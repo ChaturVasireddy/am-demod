@@ -1,14 +1,12 @@
 #-----------------------------------------------------------
-# Vivado v2023.2 (64-bit)
-# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
-# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
-# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
-# Start of session at: Sat Sep  5 00:49:07 2026
-# Process ID: 6556
-# Current directory: C:/Mac/Home/Documents/Projects/hdl/library/axi_ad9361
-# Command line: vivado.exe -mode batch -source C:/Mac/Home/Documents/Projects/hdl/library/axi_ad9361/axi_ad9361_ip.tcl
-# Log file: C:/Mac/Home/Documents/Projects/hdl/library/axi_ad9361/vivado.log
-# Journal file: C:/Mac/Home/Documents/Projects/hdl/library/axi_ad9361\vivado.jou
-# Running On: CHATURVASIR0775, OS: Windows, CPU Frequency: 3072 MHz, CPU Physical cores: 4, Host memory: 6435 MB
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Sat Sep  5 16:54:16 2026
+# Process ID: 4956
+# Current directory: C:/Mac/Home/Documents/Projects/am-demod/hdl/library/axi_ad9361
+# Command line: vivado.exe -mode batch -source C:/Mac/Home/Documents/Projects/am-demod/hdl/library/axi_ad9361/axi_ad9361_ip.tcl
+# Log file: C:/Mac/Home/Documents/Projects/am-demod/hdl/library/axi_ad9361/vivado.log
+# Journal file: C:/Mac/Home/Documents/Projects/am-demod/hdl/library/axi_ad9361\vivado.jou
 #-----------------------------------------------------------
-source C:/Mac/Home/Documents/Projects/hdl/library/axi_ad9361/axi_ad9361_ip.tcl
+source C:/Mac/Home/Documents/Projects/am-demod/hdl/library/axi_ad9361/axi_ad9361_ip.tcl

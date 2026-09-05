@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Sat Sep  5 16:57:03 2026
+# Process ID: 6164
+# Current directory: C:/Mac/Home/Documents/Projects/am-demod/hdl/library/axi_gpreg
+# Command line: vivado.exe -mode batch -source C:/Mac/Home/Documents/Projects/am-demod/hdl/library/axi_gpreg/axi_gpreg_ip.tcl
+# Log file: C:/Mac/Home/Documents/Projects/am-demod/hdl/library/axi_gpreg/vivado.log
+# Journal file: C:/Mac/Home/Documents/Projects/am-demod/hdl/library/axi_gpreg\vivado.jou
+#-----------------------------------------------------------
+source C:/Mac/Home/Documents/Projects/am-demod/hdl/library/axi_gpreg/axi_gpreg_ip.tcl

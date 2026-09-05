@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Sat Sep  5 16:59:24 2026
+# Process ID: 6536
+# Current directory: C:/Mac/Home/Documents/Projects/am-demod/hdl/library/xilinx/util_clkdiv
+# Command line: vivado.exe -mode batch -source C:/Mac/Home/Documents/Projects/am-demod/hdl/library/xilinx/util_clkdiv/util_clkdiv_ip.tcl
+# Log file: C:/Mac/Home/Documents/Projects/am-demod/hdl/library/xilinx/util_clkdiv/vivado.log
+# Journal file: C:/Mac/Home/Documents/Projects/am-demod/hdl/library/xilinx/util_clkdiv\vivado.jou
+#-----------------------------------------------------------
+source C:/Mac/Home/Documents/Projects/am-demod/hdl/library/xilinx/util_clkdiv/util_clkdiv_ip.tcl
