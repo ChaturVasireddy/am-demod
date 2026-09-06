@@ -1,0 +1,29 @@
+16:32:32 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\temp_xsdb_launch_script.tcl
+16:32:32 INFO  : Platform repository initialization has completed.
+16:32:33 INFO  : Registering command handlers for Vitis TCF services
+16:32:36 INFO  : XSCT server has started successfully.
+16:32:40 INFO  : Successfully done setting XSCT server connection channel  
+16:32:40 INFO  : plnx-install-location is set to ''
+16:32:40 INFO  : Successfully done query RDI_DATADIR 
+16:32:40 INFO  : Successfully done setting workspace for the tool. 
+16:40:13 INFO  : Result from executing command 'getProjects': system_top
+16:40:13 INFO  : Result from executing command 'getPlatforms': 
+16:40:13 WARN  : An unexpected exception occurred in the module 'platform project logging'
+16:40:14 INFO  : Platform 'system_top' is added to custom repositories.
+16:40:26 INFO  : Platform 'system_top' is added to custom repositories.
+16:44:18 INFO  : Result from executing command 'getProjects': system_top
+16:44:18 INFO  : Result from executing command 'getPlatforms': system_top|C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/system_top.xpfm
+16:57:48 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\temp_xsdb_launch_script.tcl
+16:57:54 INFO  : XSCT server has started successfully.
+16:57:54 INFO  : plnx-install-location is set to ''
+16:57:54 INFO  : Successfully done setting XSCT server connection channel  
+16:57:54 INFO  : Successfully done setting workspace for the tool. 
+16:57:56 INFO  : Platform repository initialization has completed.
+16:58:01 INFO  : Successfully done query RDI_DATADIR 
+16:58:02 INFO  : Registering command handlers for Vitis TCF services
+17:02:31 INFO  : Result from executing command 'getProjects': system_top
+17:02:31 INFO  : Result from executing command 'getPlatforms': system_top 2|C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/system_top 2.xpfm;system_top|C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/system_top.xpfm
+17:02:32 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+17:17:42 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+17:17:54 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+19:39:40 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
