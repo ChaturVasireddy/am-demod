@@ -1,0 +1,7 @@
+//arch = zynq; split = false; format = BIN
+the_ROM_image:
+{
+	[bootloader]C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/boot/fsbl.elf
+	C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/bitstream/system_top.bit
+	C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/Debug/my-app.elf
+}
