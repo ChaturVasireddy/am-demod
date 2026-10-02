@@ -532,6 +532,29 @@ struct ad9361_rf_phy *ad9361_phy_b;
 int main(void)
 {
 	int32_t status;
+//mycode start ************************************************************************************************************
+struct no_os_gpio_desc *led_gpio;
+
+struct no_os_gpio_init_param led_gpio_init = {
+    .number = 0,
+    .platform_ops = GPIO_OPS,
+    .extra = GPIO_PARAM
+};
+
+status = no_os_gpio_get(&led_gpio, &led_gpio_init);
+if (status != 0) {
+    printf("LED GPIO init failed\n");
+    return status;
+}
+
+status = no_os_gpio_direction_output(led_gpio, NO_OS_GPIO_LOW);
+if (status != 0) {
+    printf("LED GPIO direction failed\n");
+    return status;
+}
+
+no_os_gpio_set_value(led_gpio, NO_OS_GPIO_LOW);
+//mycode end ************************************************************************************************************
 #ifdef XILINX_PLATFORM
 	Xil_ICacheEnable();
 	Xil_DCacheEnable();
