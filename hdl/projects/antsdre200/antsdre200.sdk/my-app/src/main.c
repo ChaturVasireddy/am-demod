@@ -99,7 +99,7 @@ static uint8_t out_buff[MAX_SIZE_BASE_ADDR];
 /************************ Variables Definitions *******************************/
 /******************************************************************************/
 
-#if defined(DAC_DMA_EXAMPLE) || defined(IIO_SUPPORT)
+#if defined(DAC_DMA_EXAMPLE) || defined(IIO_SUPPORT) || defined(ADC_DMA_EXAMPLE)
 uint32_t dac_buffer[DAC_BUFFER_SAMPLES] __attribute__ ((aligned));
 uint16_t adc_buffer[ADC_BUFFER_SAMPLES * ADC_CHANNELS] __attribute__ ((
 			aligned));
@@ -532,6 +532,29 @@ struct ad9361_rf_phy *ad9361_phy_b;
 int main(void)
 {
 	int32_t status;
+
+	struct no_os_gpio_desc *led_gpio;
+
+struct no_os_gpio_init_param led_gpio_init = {
+    .number = 0,
+    .platform_ops = GPIO_OPS,
+    .extra = GPIO_PARAM
+};
+
+status = no_os_gpio_get(&led_gpio, &led_gpio_init);
+if (status != 0) {
+    printf("LED GPIO init failed\n");
+    return status;
+}
+
+status = no_os_gpio_direction_output(led_gpio, NO_OS_GPIO_HIGH);
+if (status != 0) {
+    printf("LED GPIO direction failed\n");
+    return status;
+}
+
+no_os_gpio_set_value(led_gpio, NO_OS_GPIO_HIGH);
+
 #ifdef XILINX_PLATFORM
 	Xil_ICacheEnable();
 	Xil_DCacheEnable();
@@ -828,9 +851,11 @@ int main(void)
 #else
 	Xil_DCacheInvalidateRange((uintptr_t)adc_buffer, sizeof(adc_buffer));
 #endif
+for(;;){
 	printf("DAC_DMA_EXAMPLE: address=%#lx samples=%lu channels=%u bits=%lu\n",
 	       (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels,
 	       8 * sizeof(adc_buffer[0]));
+	}
 #endif
 #endif
 #endif
