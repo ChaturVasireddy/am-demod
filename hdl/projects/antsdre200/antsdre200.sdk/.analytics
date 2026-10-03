@@ -20,21 +20,3 @@ timestamp=[2026-09-14 00:36:37], mode=WORKBENCH_START, duration=0:00:17.206, dur
 timestamp=[2026-09-14 00:36:39], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.342, duration_ms=342, data={}
 timestamp=[2026-09-14 00:36:40], mode=WORKBENCH_UI_INIT, duration=0:00:03.625, duration_ms=3625, data={editors_count=4, platform_editors_count=0, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,my-app,my-app_system,system_top}
 timestamp=[2026-09-14 00:37:41], mode=MISC, duration=0:00:09.355, duration_ms=9355, data={name=my-app_system, type=bif_creation}
-timestamp=[2026-09-15 16:20:02], mode=WORKBENCH_START, duration=0:00:17.122, duration_ms=17122, data={}
-timestamp=[2026-09-15 16:20:05], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.534, duration_ms=534, data={}
-timestamp=[2026-09-15 16:20:07], mode=WORKBENCH_UI_INIT, duration=0:00:04.249, duration_ms=4249, data={editors_count=4, platform_editors_count=0, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,my-app,my-app_system,system_top}
-timestamp=[2026-09-15 16:21:46], mode=PLATFORM_GENERATION, duration=0:00:27.452, duration_ms=27452, data={name=system_top}
-timestamp=[2026-09-15 16:21:52], mode=BUILD, duration=0:00:04.328, duration_ms=4328, data={name=my-app, configuration=Debug, clean_build=false}
-timestamp=[2026-09-15 16:54:16], mode=BUILD, duration=0:00:04.291, duration_ms=4291, data={name=my-app, configuration=Debug, clean_build=false}
-timestamp=[2026-09-15 16:54:23], mode=BUILD, duration=0:00:01.161, duration_ms=1161, data={name=my-app, configuration=Debug, clean_build=false}
-timestamp=[2026-09-15 17:04:09], mode=WORKBENCH_START, duration=0:00:25.539, duration_ms=25539, data={}
-timestamp=[2026-09-15 17:04:12], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.382, duration_ms=382, data={}
-timestamp=[2026-09-15 17:04:14], mode=WORKBENCH_UI_INIT, duration=0:00:05.050, duration_ms=5050, data={editors_count=4, platform_editors_count=0, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,my-app,my-app_system,system_top}
-timestamp=[2026-09-15 17:04:45], mode=PLATFORM_GENERATION, duration=0:00:28.946, duration_ms=28946, data={name=system_top}
-timestamp=[2026-09-15 17:04:53], mode=BUILD, duration=0:00:05.244, duration_ms=5244, data={name=my-app, configuration=Debug, clean_build=false}
-timestamp=[2026-09-15 17:04:58], mode=BUILD, duration=0:00:02.707, duration_ms=2707, data={name=my-app, configuration=Debug, clean_build=false}
-timestamp=[2026-09-15 17:08:55], mode=BUILD, duration=0:00:47.962, duration_ms=47962, data={name=my-app, configuration=Debug, clean_build=false}
-timestamp=[2026-09-15 17:09:59], mode=BUILD, duration=0:00:01.352, duration_ms=1352, data={name=my-app, configuration=Debug, clean_build=false}
-timestamp=[2026-09-15 20:08:17], mode=WORKBENCH_START, duration=0:00:26.927, duration_ms=26927, data={}
-timestamp=[2026-09-15 20:08:19], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.581, duration_ms=581, data={}
-timestamp=[2026-09-15 20:08:22], mode=WORKBENCH_UI_INIT, duration=0:00:05.370, duration_ms=5370, data={editors_count=4, platform_editors_count=0, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,my-app,my-app_system,system_top}

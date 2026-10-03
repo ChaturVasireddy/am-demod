@@ -22,5 +22,3 @@ platform generate -quick
 platform generate
 platform generate
 platform generate
-platform generate
-platform generate
