@@ -10,6 +10,7 @@
         
         
         <collector id="org.eclipse.cdt.make.core.PerProjectSICollector">
+            <includePath path="#undef __ARM_FEATURE_COPROC" removed="true"/>
             <includePath path="#undef __ARM_FEATURE_FP16_SCALAR_ARITHMETIC" removed="true"/>
             <includePath path="#undef __ARM_FEATURE_FP16_VECTOR_ARITHMETIC" removed="true"/>
             <includePath path="#undef __ARM_FEATURE_UNALIGNED" removed="true"/>
@@ -22,6 +23,7 @@
             <includePath path="c:\xilinx\vitis\2021.1\gnu\aarch32\nt\gcc-arm-none-eabi\x86_64-oesdk-mingw32\usr\bin\arm-xilinx-eabi\../../lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/10.2.0/include-fixed"/>
             <includePath path="#undef __ARM_FEATURE_FP16_FML" removed="true"/>
             <includePath path="C:\Xilinx\Vitis\2021.1\gnu\aarch32\nt\gcc-arm-none-eabi\bin\\..\aarch32-xilinx-eabi/usr/include"/>
+            <includePath path="#undef __ARM_FEATURE_BF16_VECTOR_ARITHMETIC" removed="true"/>
             <includePath path="#undef __ARM_FEATURE_MATMUL_INT8" removed="true"/>
             <includePath path="#undef __ARM_FEATURE_FMA" removed="true"/>
             <includePath path="#undef __ARM_FEATURE_DOTPROD" removed="true"/>
@@ -2433,13 +2435,17 @@
         
         
         <collector id="org.eclipse.cdt.make.core.PerProjectSICollector">
+            <includePath path="#undef __ARM_NEON__" removed="true"/>
             <includePath path="#undef __ARM_FEATURE_CRYPTO" removed="true"/>
             <includePath path="#undef __ARM_ASM_SYNTAX_UNIFIED__" removed="true"/>
             <includePath path="#undef __ARM_FEATURE_COPROC" removed="true"/>
             <includePath path="#undef __ARM_FEATURE_CDE" removed="true"/>
             <includePath path="c:\xilinx\vitis\2021.1\gnu\aarch32\nt\gcc-arm-none-eabi\x86_64-oesdk-mingw32\usr\bin\arm-xilinx-eabi\../../lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/10.2.0/include"/>
+            <includePath path="#undef __ARM_NEON" removed="true"/>
             <includePath path="c:\xilinx\vitis\2021.1\gnu\aarch32\nt\gcc-arm-none-eabi\x86_64-oesdk-mingw32\usr\bin\arm-xilinx-eabi\../../lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/10.2.0/include-fixed"/>
+            <includePath path="#undef __ARM_NEON_FP" removed="true"/>
             <includePath path="C:\Xilinx\Vitis\2021.1\gnu\aarch32\nt\gcc-arm-none-eabi\bin\\..\aarch32-xilinx-eabi/usr/include"/>
+            <includePath path="#undef __thumb__" removed="true"/>
             <includePath path="#undef __ARM_FEATURE_CDE_COPROC" removed="true"/>
             <includePath path="#undef __FDPIC__" removed="true"/>
             <definedSymbol symbol="__STDC__=1"/>

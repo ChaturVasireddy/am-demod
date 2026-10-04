@@ -833,7 +833,7 @@ no_os_gpio_set_value(led_gpio, NO_OS_GPIO_HIGH);
 		// Address of data destination
 		.dest_addr = (uintptr_t)adc_buffer
 	};
-
+for (;;) {
 	/* Read the data from the ADC DMA. */
 	axi_dmac_transfer_start(rx_dmac, &read_transfer);
 
@@ -851,11 +851,24 @@ no_os_gpio_set_value(led_gpio, NO_OS_GPIO_HIGH);
 #else
 	Xil_DCacheInvalidateRange((uintptr_t)adc_buffer, sizeof(adc_buffer));
 #endif
-for(;;){
-	printf("DAC_DMA_EXAMPLE: address=%#lx samples=%lu channels=%u bits=%lu\n",
-	       (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels,
-	       8 * sizeof(adc_buffer[0]));
-	}
+// for(;;){
+// 	printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n",
+// 	       (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels,
+// 	       8 * sizeof(adc_buffer[0]));
+// 	}
+    printf("ADC: %u %u %u %u %u %u %u %u\n",
+           adc_buffer[0],
+           adc_buffer[1],
+           adc_buffer[2],
+           adc_buffer[3],
+           adc_buffer[4],
+           adc_buffer[5],
+           adc_buffer[6],
+           adc_buffer[7]);
+
+    no_os_udelay(500000);
+	adc_buffer[1] = 1234;
+}
 #endif
 #endif
 #endif
