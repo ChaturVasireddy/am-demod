@@ -1,0 +1,4 @@
+01:19:49 **** Build of configuration Debug for project my-app_system ****
+make all 
+Generating bif file for the system project
+generate_system_bif.bat 59070 C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/system_top.xpfm standalone_ps7_cortexa9_0 C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app_system/Debug/system.bif

@@ -1,15 +1,99 @@
-04:37:56 **** Incremental Build of configuration Debug for project my-app ****
+01:19:40 **** Incremental Build of configuration Debug for project my-app ****
 make all 
 make --no-print-directory pre-build
 a9-linaro-pre-build-step
 ' '
 make --no-print-directory main-build
+'Building file: ../src/command.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/command.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IC:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/command.d" -MT"src/command.o" -o "src/command.o" "../src/command.c"
+../src/command.c: In function 'get_register':
+../src/command.c:162:29: warning: passing argument 1 of 'ad9361_spi_read' from incompatible pointer type [-Wincompatible-pointer-types]
+  162 |   reg_val = ad9361_spi_read(&spi, reg_addr);
+      |                             ^~~~
+      |                             |
+      |                             struct spi_device *
+In file included from ../src/ad9361_util.h:49,
+                 from ../src/ad9361_api.h:45,
+                 from ../src/command.c:45:
+../src/ad9361.h:3445:48: note: expected 'struct no_os_spi_desc *' but argument is of type 'struct spi_device *'
+ 3445 | int32_t ad9361_spi_read(struct no_os_spi_desc *spi, uint32_t reg);
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~^~~
+../src/command.c: In function 'set_dds_tx1_tone1_phase':
+../src/command.c:771:64: warning: pointer targets in passing argument 3 of 'axi_dac_dds_get_phase' differ in signedness [-Wpointer-sign]
+  771 |   axi_dac_dds_get_phase(ad9361_phy->tx_dac, DDS_CHAN_TX1_I_F1, &phase);
+      |                                                                ^~~~~~
+      |                                                                |
+      |                                                                int32_t * {aka long int *}
+In file included from ../src/command.c:46:
+../src/axi_dac_core.h:146:35: note: expected 'uint32_t *' {aka 'long unsigned int *'} but argument is of type 'int32_t *' {aka 'long int *'}
+  146 |          uint32_t chan, uint32_t *phase);
+      |                         ~~~~~~~~~~^~~~~
+../src/command.c: In function 'set_dds_tx1_tone2_phase':
+../src/command.c:807:64: warning: pointer targets in passing argument 3 of 'axi_dac_dds_get_phase' differ in signedness [-Wpointer-sign]
+  807 |   axi_dac_dds_get_phase(ad9361_phy->tx_dac, DDS_CHAN_TX1_I_F2, &phase);
+      |                                                                ^~~~~~
+      |                                                                |
+      |                                                                int32_t * {aka long int *}
+In file included from ../src/command.c:46:
+../src/axi_dac_core.h:146:35: note: expected 'uint32_t *' {aka 'long unsigned int *'} but argument is of type 'int32_t *' {aka 'long int *'}
+  146 |          uint32_t chan, uint32_t *phase);
+      |                         ~~~~~~~~~~^~~~~
+../src/command.c: In function 'set_dds_tx2_tone1_phase':
+../src/command.c:971:64: warning: pointer targets in passing argument 3 of 'axi_dac_dds_get_phase' differ in signedness [-Wpointer-sign]
+  971 |   axi_dac_dds_get_phase(ad9361_phy->tx_dac, DDS_CHAN_TX2_I_F1, &phase);
+      |                                                                ^~~~~~
+      |                                                                |
+      |                                                                int32_t * {aka long int *}
+In file included from ../src/command.c:46:
+../src/axi_dac_core.h:146:35: note: expected 'uint32_t *' {aka 'long unsigned int *'} but argument is of type 'int32_t *' {aka 'long int *'}
+  146 |          uint32_t chan, uint32_t *phase);
+      |                         ~~~~~~~~~~^~~~~
+../src/command.c: In function 'set_dds_tx2_tone2_phase':
+../src/command.c:1007:64: warning: pointer targets in passing argument 3 of 'axi_dac_dds_get_phase' differ in signedness [-Wpointer-sign]
+ 1007 |   axi_dac_dds_get_phase(ad9361_phy->tx_dac, DDS_CHAN_TX2_I_F2, &phase);
+      |                                                                ^~~~~~
+      |                                                                |
+      |                                                                int32_t * {aka long int *}
+In file included from ../src/command.c:46:
+../src/axi_dac_core.h:146:35: note: expected 'uint32_t *' {aka 'long unsigned int *'} but argument is of type 'int32_t *' {aka 'long int *'}
+  146 |          uint32_t chan, uint32_t *phase);
+      |                         ~~~~~~~~~~^~~~~
+'Finished building: ../src/command.c'
+' '
 'Building file: ../src/main.c'
 'Invoking: ARM v7 gcc compiler'
 arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IC:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
 ../src/main.c: In function 'main':
-../src/main.c:679:11: warning: unused variable 'samples' [-Wunused-variable]
-  679 |  uint32_t samples = 16384;
+../src/main.c:866:43: warning: format '%lx' expects argument of type 'long unsigned int', but argument 2 has type 'unsigned int' [-Wformat=]
+  866 |  printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n",
+      |                                        ~~~^
+      |                                           |
+      |                                           long unsigned int
+      |                                        %#x
+  867 |         (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels,
+      |         ~~~~~~~~~~~~~~~~~~~~~              
+      |         |
+      |         unsigned int
+../src/main.c:866:55: warning: format '%lu' expects argument of type 'long unsigned int', but argument 3 has type 'unsigned int' [-Wformat=]
+  866 |  printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n",
+      |                                                     ~~^
+      |                                                       |
+      |                                                       long unsigned int
+      |                                                     %u
+../src/main.c:866:76: warning: format '%lu' expects argument of type 'long unsigned int', but argument 5 has type 'unsigned int' [-Wformat=]
+  866 |  printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n",
+      |                                                                          ~~^
+      |                                                                            |
+      |                                                                            long unsigned int
+      |                                                                          %u
+  867 |         (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels,
+  868 |         8 * sizeof(adc_buffer[0]));
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~                                           
+      |         |
+      |         unsigned int
+../src/main.c:686:11: warning: unused variable 'samples' [-Wunused-variable]
+  686 |  uint32_t samples = 16384;
       |           ^~~~~~~
 'Finished building: ../src/main.c'
 ' '
@@ -21,9 +105,9 @@ arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=non
 'Invoking: ARM v7 Print Size'
 arm-none-eabi-size my-app.elf  |tee "my-app.elf.size"
    text	   data	    bss	    dec	    hex	filename
- 251687	   5832	 157920	 415439	  656cf	my-app.elf
+ 251951	   5832	  28656	 286439	  45ee7	my-app.elf
 'Finished building: my-app.elf.size'
 ' '
 
-04:37:58 Build Finished (took 2s.360ms)
+01:19:46 Build Finished (took 6s.211ms)
 

@@ -101,7 +101,7 @@ static uint8_t out_buff[MAX_SIZE_BASE_ADDR];
 
 #if defined(DAC_DMA_EXAMPLE) || defined(IIO_SUPPORT) || defined(ADC_DMA_EXAMPLE)
 uint32_t dac_buffer[DAC_BUFFER_SAMPLES] __attribute__ ((aligned));
-uint16_t adc_buffer[ADC_BUFFER_SAMPLES * ADC_CHANNELS] __attribute__ ((
+uint16_t adc_buffer[MY_ADC_BUFFER_SIZE] __attribute__ ((
 			aligned));
 #endif
 
@@ -555,6 +555,13 @@ if (status != 0) {
 
 no_os_gpio_set_value(led_gpio, NO_OS_GPIO_HIGH);
 
+printf("before loop");
+for (int i = 0; i < 10; i++) {
+    printf("waiting\n");
+	no_os_mdelay(500);
+}
+printf("starting\n");
+
 #ifdef XILINX_PLATFORM
 	Xil_ICacheEnable();
 	Xil_DCacheEnable();
@@ -678,6 +685,7 @@ no_os_gpio_set_value(led_gpio, NO_OS_GPIO_HIGH);
 	(defined ADC_DMA_EXAMPLE)
 	uint32_t samples = 16384;
 #if (defined ADC_DMA_IRQ_EXAMPLE)
+	printf("IRQ strating\n");
 	/**
 	 * Xilinx platform dependent initialization for IRQ.
 	 */
@@ -709,7 +717,7 @@ no_os_gpio_set_value(led_gpio, NO_OS_GPIO_HIGH);
 
 	struct no_os_callback_desc rx_dmac_callback = {
 		.ctx = rx_dmac,
-		.legacy_callback = axi_dmac_default_isr,
+		.legacy_callback = axi_dmac_dev_to_mem_isr,
 	};
 
 	status = no_os_irq_register_callback(irq_desc,
@@ -727,6 +735,7 @@ no_os_gpio_set_value(led_gpio, NO_OS_GPIO_HIGH);
 		return status;
 
 	samples = 2097150;
+	printf("IRQ ending\n");
 #endif
 	// NOTE: To prevent unwanted data loss, it's recommended to invalidate
 	// cache after each axi_dmac_transfer_start() call, keeping in mind that the
@@ -835,8 +844,10 @@ no_os_gpio_set_value(led_gpio, NO_OS_GPIO_HIGH);
 	};
 for (;;) {
 	/* Read the data from the ADC DMA. */
-	axi_dmac_transfer_start(rx_dmac, &read_transfer);
-
+	status=axi_dmac_transfer_start(rx_dmac, &read_transfer);
+	if(status < 0)
+		printf("error starting transfer\n");
+	
 	/* Wait until transfer finishes */
 	status = axi_dmac_transfer_wait_completion(rx_dmac, 500);
 	if(status < 0)
@@ -852,11 +863,11 @@ for (;;) {
 	Xil_DCacheInvalidateRange((uintptr_t)adc_buffer, sizeof(adc_buffer));
 #endif
 // for(;;){
-// 	printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n",
-// 	       (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels,
-// 	       8 * sizeof(adc_buffer[0]));
+	printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n",
+	       (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels,
+	       8 * sizeof(adc_buffer[0]));
 // 	}
-    printf("ADC: %u %u %u %u %u %u %u %u\n",
+    printf("ADC meowo : %u %u %u %u %u %u %u %u\n",
            adc_buffer[0],
            adc_buffer[1],
            adc_buffer[2],
