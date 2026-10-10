@@ -924,7 +924,7 @@ int32_t axi_dac_init_finish(struct axi_dac *dac)
 	dac->clock_hz = freq * ratio;
 	dac->clock_hz = (dac->clock_hz * 390625) >> 8;
 
-	printf("%s: Successfully initialized (%"PRIu64" Hz)\n",
+	printf("%s: Successfully initialized DAC (%"PRIu64" Hz)\n",
 	       dac->name, dac->clock_hz);
 
 	return 0;

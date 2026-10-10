@@ -101,7 +101,7 @@ static uint8_t out_buff[MAX_SIZE_BASE_ADDR];
 
 #if defined(DAC_DMA_EXAMPLE) || defined(IIO_SUPPORT) || defined(ADC_DMA_EXAMPLE)
 uint32_t dac_buffer[DAC_BUFFER_SAMPLES] __attribute__ ((aligned));
-uint16_t adc_buffer[MY_ADC_BUFFER_SIZE] __attribute__ ((
+uint16_t adc_buffer[MY_ADC_BUFFER_SIZE*ADC_CHANNELS] __attribute__ ((
 			aligned));
 #endif
 
@@ -555,13 +555,6 @@ if (status != 0) {
 
 no_os_gpio_set_value(led_gpio, NO_OS_GPIO_HIGH);
 
-printf("before loop");
-for (int i = 0; i < 10; i++) {
-    printf("waiting\n");
-	no_os_mdelay(500);
-}
-printf("starting\n");
-
 #ifdef XILINX_PLATFORM
 	Xil_ICacheEnable();
 	Xil_DCacheEnable();
@@ -867,18 +860,11 @@ for (;;) {
 	       (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels,
 	       8 * sizeof(adc_buffer[0]));
 // 	}
-    printf("ADC meowo : %u %u %u %u %u %u %u %u\n",
-           adc_buffer[0],
-           adc_buffer[1],
-           adc_buffer[2],
-           adc_buffer[3],
-           adc_buffer[4],
-           adc_buffer[5],
-           adc_buffer[6],
-           adc_buffer[7]);
-
-    no_os_udelay(500000);
-	adc_buffer[1] = 1234;
+	for (int i = 0; i < 3600; i += 4) {
+    	printf("%d %d\n",
+           (int16_t)adc_buffer[i],
+           (int16_t)adc_buffer[i + 1]);
+	}
 }
 #endif
 #endif

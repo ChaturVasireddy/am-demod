@@ -581,7 +581,7 @@ int32_t axi_adc_init_finish(struct axi_adc *adc)
 	adc->clock_hz = freq * ratio;
 	adc->clock_hz = (adc->clock_hz * 390625) >> 8;
 
-	printf("%s: Successfully initialized (%"PRIu64" Hz)\n",
+	printf("%s: Successfully initialized ADC (%"PRIu64" Hz)\n",
 	       adc->name, adc->clock_hz);
 
 	return 0;
