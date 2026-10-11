@@ -89,7 +89,7 @@
                                 								
                                 <option id="xilinx.gnu.linker.inferred.swplatform.flags.1863401396" superClass="xilinx.gnu.linker.inferred.swplatform.flags" valueType="libs">
                                     									
-                                    <listOptionValue builtIn="false" value="-Wl,--start-group,-lxil,-lgcc,-lc,--end-group"/>
+                                    <listOptionValue builtIn="false" value="-Wl,--start-group,-lxil,-lgcc,-lc,-lm,--end-group"/>
                                     								
                                 </option>
                                 								
@@ -119,7 +119,7 @@
                                 								
                                 <option id="xilinx.gnu.linker.inferred.swplatform.flags.1356351157" superClass="xilinx.gnu.linker.inferred.swplatform.flags" valueType="libs">
                                     									
-                                    <listOptionValue builtIn="false" value="-Wl,--start-group,-lxil,-lgcc,-lc,--end-group"/>
+                                    <listOptionValue builtIn="false" value="-Wl,--start-group,-lxil,-lgcc,-lc,-lm,--end-group"/>
                                     								
                                 </option>
                                 								
@@ -233,7 +233,7 @@
                                 								
                                 <option id="xilinx.gnu.linker.inferred.swplatform.flags.1903423331" superClass="xilinx.gnu.linker.inferred.swplatform.flags" valueType="libs">
                                     									
-                                    <listOptionValue builtIn="false" value="-Wl,--start-group,-lxil,-lgcc,-lc,--end-group"/>
+                                    <listOptionValue builtIn="false" value="-Wl,--start-group,-lxil,-lgcc,-lc,-lm,--end-group"/>
                                     								
                                 </option>
                                 								
@@ -263,7 +263,7 @@
                                 								
                                 <option id="xilinx.gnu.linker.inferred.swplatform.flags.1858137557" superClass="xilinx.gnu.linker.inferred.swplatform.flags" valueType="libs">
                                     									
-                                    <listOptionValue builtIn="false" value="-Wl,--start-group,-lxil,-lgcc,-lc,--end-group"/>
+                                    <listOptionValue builtIn="false" value="-Wl,--start-group,-lxil,-lgcc,-lc,-lm,--end-group"/>
                                     								
                                 </option>
                                 								

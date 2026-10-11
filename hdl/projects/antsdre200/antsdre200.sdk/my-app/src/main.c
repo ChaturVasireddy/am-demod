@@ -41,6 +41,7 @@
 /***************************** Include Files **********************************/
 /******************************************************************************/
 #include <inttypes.h>
+#include <math.h>
 #include "app_config.h"
 #include "ad9361_api.h"
 #include "parameters.h"
@@ -71,6 +72,32 @@
 /******************************************************************************/
 
 uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned));
+
+#define PI 3.14159265358979323846
+static double iq_tone_freq_hz = 150000.0;
+
+static double measure_amplitude(double tone_freq_hz)
+{
+	double sum_i = 0.0;
+	double sum_q = 0.0;
+
+	if (RX_SAMPLING_RATE_HZ == 0)
+		return 0.0;
+
+	for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
+	{
+		uint32_t word = n * 4; /* Skip RX2 I/Q; each frame has four words. */
+		double phase = 2.0 * PI * tone_freq_hz * n / (double)RX_SAMPLING_RATE_HZ;
+		double i_sample = (int16_t)adc_buffer[word];
+		double q_sample = (int16_t)adc_buffer[word + 1];
+
+		/* Mix by exp(-j*phase), accumulating complex baseband. */
+		sum_i += i_sample * cos(phase) + q_sample * sin(phase);
+		sum_q += q_sample * cos(phase) - i_sample * sin(phase);
+	}
+	return 2.0 * sqrt(sum_i * sum_i + sum_q * sum_q) /
+		   MY_ADC_BUFFER_SIZE;
+}
 
 #define AD9361_ADC_DAC_BYTES_PER_SAMPLE 2
 
@@ -495,7 +522,7 @@ int main(void)
 
 	ad9361_init(&ad9361_phy, &default_init_param);
 
-	status = ad9361_set_rx_sampling_freq(ad9361_phy, 4000000);
+	status = ad9361_set_rx_sampling_freq(ad9361_phy, RX_SAMPLING_RATE_HZ);
 	// if (status < 0) {
 	// 	printf("Failed to set RX sampling frequency to 1 Hz: %" PRIi32 "\n",
 	// 	       status);
@@ -512,14 +539,17 @@ int main(void)
 	// 	}
 	// }
 
-	uint8_t rx_lo_power;
-	status = ad9361_get_rx_lo_power(ad9361_phy, &rx_lo_power);
-	if (status < 0) {
-		printf("Failed to read RX LO power status: %" PRIi32 "\n", status);
-	} else {
-		printf("RX local oscillator is %s\n",
-		       rx_lo_power == ON ? "on" : "off");
-	}
+	// uint8_t rx_lo_power;
+	// status = ad9361_get_rx_lo_power(ad9361_phy, &rx_lo_power);
+	// if (status < 0)
+	// {
+	// 	printf("Failed to read RX LO power status: %" PRIi32 "\n", status);
+	// }
+	// else
+	// {
+	// 	printf("RX local oscillator is %s\n",
+	// 		   rx_lo_power == ON ? "on" : "off");
+	// }
 
 	ad9361_set_tx_fir_config(ad9361_phy, tx_fir_config);
 	ad9361_set_rx_fir_config(ad9361_phy, rx_fir_config);
@@ -570,6 +600,8 @@ int main(void)
 		// {
 		// 	printf("%d %d\n", (int16_t)adc_buffer[i], (int16_t)adc_buffer[i + 1]);
 		// }
+		double amplitude = measure_amplitude(iq_tone_freq_hz);
+		printf("RX1 amplitude: %.2f \n", amplitude);
 	}
 
 #ifdef CONSOLE_COMMANDS
