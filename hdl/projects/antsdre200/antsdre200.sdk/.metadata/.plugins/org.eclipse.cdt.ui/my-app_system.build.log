@@ -1,8 +1,8 @@
-15:45:50 **** Incremental Build of configuration Debug for project my-app_system ****
+19:01:50 **** Build of configuration Debug for project my-app_system ****
 make all 
 Generating bif file for the system project
-generate_system_bif.bat 61692 C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/system_top.xpfm standalone_ps7_cortexa9_0 C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app_system/Debug/system.bif
+generate_system_bif.bat 57954 C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/system_top.xpfm standalone_ps7_cortexa9_0 C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app_system/Debug/system.bif
 Command canceled
 
-15:46:35 Build Cancelled (took 44s.788ms)
+23:17:31 Build Cancelled (took 4h:15m:41s.875ms)
 

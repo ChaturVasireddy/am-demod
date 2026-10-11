@@ -495,15 +495,35 @@ int main(void)
 
 	ad9361_init(&ad9361_phy, &default_init_param);
 
+	status = ad9361_set_rx_sampling_freq(ad9361_phy, 4000000);
+	// if (status < 0) {
+	// 	printf("Failed to set RX sampling frequency to 1 Hz: %" PRIi32 "\n",
+	// 	       status);
+	// } else {
+	// 	uint32_t rx_sampling_freq_hz;
+	// 	status = ad9361_get_rx_sampling_freq(ad9361_phy,
+	// 					     &rx_sampling_freq_hz);
+	// 	if (status < 0) {
+	// 		printf("RX sampling frequency set, but readback failed: %" PRIi32 "\n",
+	// 		       status);
+	// 	} else {
+	// 		printf("RX sampling frequency: %" PRIu32 " Hz\n",
+	// 		       rx_sampling_freq_hz);
+	// 	}
+	// }
+
+	uint8_t rx_lo_power;
+	status = ad9361_get_rx_lo_power(ad9361_phy, &rx_lo_power);
+	if (status < 0) {
+		printf("Failed to read RX LO power status: %" PRIi32 "\n", status);
+	} else {
+		printf("RX local oscillator is %s\n",
+		       rx_lo_power == ON ? "on" : "off");
+	}
+
 	ad9361_set_tx_fir_config(ad9361_phy, tx_fir_config);
 	ad9361_set_rx_fir_config(ad9361_phy, rx_fir_config);
 
-	status = axi_dmac_init(&tx_dmac, &tx_dmac_init);
-	if (status < 0)
-	{
-		printf("axi_dmac_init tx init error: %" PRIi32 "\n", status);
-		return status;
-	}
 	status = axi_dmac_init(&rx_dmac, &rx_dmac_init);
 	if (status < 0)
 	{
@@ -536,7 +556,7 @@ int main(void)
 		/* Read the data from the ADC DMA. */
 		status = axi_dmac_transfer_start(rx_dmac, &read_transfer);
 		if (status < 0)
-			printf("error starting transfer\n");
+			return status;
 
 		/* Wait until transfer finishes */
 		status = axi_dmac_transfer_wait_completion(rx_dmac, 500);
@@ -545,21 +565,15 @@ int main(void)
 
 		Xil_DCacheInvalidateRange((uintptr_t)adc_buffer, sizeof(adc_buffer));
 
-		// for(;;){
-		printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n",
-			   (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels,
-			   8 * sizeof(adc_buffer[0]));
-		// 	}
-		for (int i = 0; i < 3600; i += 4)
-		{
-			printf("%d %d\n",
-				   (int16_t)adc_buffer[i],
-				   (int16_t)adc_buffer[i + 1]);
-		}
+		printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n", (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels, 8 * sizeof(adc_buffer[0]));
+		// for (int i = 0; i < MY_ADC_BUFFER_SIZE * ADC_CHANNELS; i += 4)
+		// {
+		// 	printf("%d %d\n", (int16_t)adc_buffer[i], (int16_t)adc_buffer[i + 1]);
+		// }
 	}
 
+#ifdef CONSOLE_COMMANDS
 	get_help(NULL, 0);
-
 	while (1)
 	{
 		console_get_command(received_cmd);
@@ -584,6 +598,7 @@ int main(void)
 		}
 	}
 	printf("Done.\n");
+#endif
 
 	ad9361_remove(ad9361_phy);
 

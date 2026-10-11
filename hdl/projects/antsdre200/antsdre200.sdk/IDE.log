@@ -396,3 +396,56 @@ java.lang.NullPointerException
 16:11:18 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
 16:11:18 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
 16:11:20 INFO  : Bootgen command execution is done.
+19:01:43 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+19:01:52 ERROR : (XSDB Server)ERROR: [Hsi 55-1571] The design file C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa is already opened
+
+19:02:36 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+19:02:36 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+19:02:38 INFO  : Bootgen command execution is done.
+23:18:18 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\temp_xsdb_launch_script.tcl
+23:18:23 INFO  : XSCT server has started successfully.
+23:18:23 INFO  : plnx-install-location is set to ''
+23:18:23 INFO  : Successfully done setting XSCT server connection channel  
+23:18:23 INFO  : Successfully done setting workspace for the tool. 
+23:18:31 INFO  : Platform repository initialization has completed.
+23:18:31 INFO  : Successfully done query RDI_DATADIR 
+23:18:34 INFO  : Registering command handlers for Vitis TCF services
+23:18:36 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+23:19:08 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+23:19:08 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+23:19:10 INFO  : Bootgen command execution is done.
+00:25:52 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+00:27:52 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+00:27:52 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+00:27:54 INFO  : Bootgen command execution is done.
+00:30:28 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+00:30:53 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+00:30:53 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+00:30:56 INFO  : Bootgen command execution is done.
+00:33:32 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+00:35:05 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+00:35:27 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+00:35:27 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+00:35:30 INFO  : Bootgen command execution is done.
+00:42:16 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+00:42:53 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+00:42:53 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+00:42:55 INFO  : Bootgen command execution is done.
+00:43:46 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+00:44:20 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+00:44:20 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+00:44:22 INFO  : Bootgen command execution is done.
+00:55:48 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+00:56:10 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+00:56:35 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+00:56:35 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+00:56:37 INFO  : Bootgen command execution is done.
+00:58:22 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+00:58:42 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+00:58:42 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+00:58:44 INFO  : Bootgen command execution is done.
+01:02:51 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+01:09:18 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+01:09:35 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+01:09:35 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+01:09:37 INFO  : Bootgen command execution is done.
