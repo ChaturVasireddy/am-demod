@@ -73,30 +73,20 @@
 
 uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned));
 
-#define PI 3.14159265358979323846
-static double iq_tone_freq_hz = 150000.0;
-
-static double measure_amplitude(double tone_freq_hz)
+static double measure_amplitude(void)
 {
 	double sum_i = 0.0;
 	double sum_q = 0.0;
 
-	if (RX_SAMPLING_RATE_HZ == 0)
-		return 0.0;
-
 	for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
 	{
-		uint32_t word = n * 4; /* Skip RX2 I/Q; each frame has four words. */
-		double phase = 2.0 * PI * tone_freq_hz * n / (double)RX_SAMPLING_RATE_HZ;
-		double i_sample = (int16_t)adc_buffer[word];
-		double q_sample = (int16_t)adc_buffer[word + 1];
-
-		/* Mix by exp(-j*phase), accumulating complex baseband. */
-		sum_i += i_sample * cos(phase) + q_sample * sin(phase);
-		sum_q += q_sample * cos(phase) - i_sample * sin(phase);
+		uint32_t word = n * 4;
+		sum_i += (int16_t)adc_buffer[word];
+		sum_q += (int16_t)adc_buffer[word + 1];
 	}
-	return 2.0 * sqrt(sum_i * sum_i + sum_q * sum_q) /
-		   MY_ADC_BUFFER_SIZE;
+	sum_i /= MY_ADC_BUFFER_SIZE;
+	sum_q /= MY_ADC_BUFFER_SIZE;
+	return 2 * sqrt(sum_i * sum_i + sum_q * sum_q);
 }
 
 #define AD9361_ADC_DAC_BYTES_PER_SAMPLE 2
@@ -522,6 +512,13 @@ int main(void)
 
 	ad9361_init(&ad9361_phy, &default_init_param);
 
+	status = ad9361_set_rx_lo_freq(ad9361_phy, 1000000000ULL);
+	if (status < 0)
+	{
+		printf("Failed to set RX LO frequency %" PRIi32 "\n", status);
+		return status;
+	}
+
 	status = ad9361_set_rx_sampling_freq(ad9361_phy, RX_SAMPLING_RATE_HZ);
 	// if (status < 0) {
 	// 	printf("Failed to set RX sampling frequency to 1 Hz: %" PRIi32 "\n",
@@ -539,17 +536,47 @@ int main(void)
 	// 	}
 	// }
 
-	// uint8_t rx_lo_power;
-	// status = ad9361_get_rx_lo_power(ad9361_phy, &rx_lo_power);
-	// if (status < 0)
-	// {
-	// 	printf("Failed to read RX LO power status: %" PRIi32 "\n", status);
-	// }
-	// else
-	// {
-	// 	printf("RX local oscillator is %s\n",
-	// 		   rx_lo_power == ON ? "on" : "off");
-	// }
+	// LO--------------------------------
+	uint8_t rx_lo_power;
+	status = ad9361_get_rx_lo_power(ad9361_phy, &rx_lo_power);
+	rx_lo_power = !rx_lo_power;
+	if (status < 0)
+	{
+		printf("Failed to read RX LO power status: %" PRIi32 "\n", status);
+	}
+	else
+	{
+		printf("RX local oscillator is %s\n", rx_lo_power == ON ? "on" : "off");
+	}
+
+	uint64_t rx_lo_freq_hz;
+	status = ad9361_get_rx_lo_freq(ad9361_phy, &rx_lo_freq_hz);
+	if (status < 0)
+	{
+		printf("Failed to read RX LO frequency: %" PRIi32 "\n", status);
+	}
+	else
+	{
+		printf("RX LO frequency: %" PRIu64 " Hz\n", rx_lo_freq_hz);
+	}
+
+	// AGC----------------------------------
+
+	status = ad9361_set_rx_gain_control_mode(ad9361_phy, 0, RF_GAIN_MGC);
+	if (status < 0)
+	{
+		printf("Failed to read RX1 gain control mode: %" PRIi32 "\n", status);
+	}
+	uint8_t rx1_gain_control_mode;
+	status = ad9361_get_rx_gain_control_mode(ad9361_phy, 0, &rx1_gain_control_mode);
+	if (status < 0)
+	{
+		printf("Failed to read RX1 gain control mode: %" PRIi32 "\n", status);
+	}
+	else
+	{
+		printf("RX1 AGC is %s\n", rx1_gain_control_mode == RF_GAIN_MGC ? "off (manual gain)" : "on");
+	}
 
 	ad9361_set_tx_fir_config(ad9361_phy, tx_fir_config);
 	ad9361_set_rx_fir_config(ad9361_phy, rx_fir_config);
@@ -595,12 +622,12 @@ int main(void)
 
 		Xil_DCacheInvalidateRange((uintptr_t)adc_buffer, sizeof(adc_buffer));
 
-		printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n", (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels, 8 * sizeof(adc_buffer[0]));
-		// for (int i = 0; i < MY_ADC_BUFFER_SIZE * ADC_CHANNELS; i += 4)
-		// {
-		// 	printf("%d %d\n", (int16_t)adc_buffer[i], (int16_t)adc_buffer[i + 1]);
-		// }
-		double amplitude = measure_amplitude(iq_tone_freq_hz);
+		// printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n", (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels, 8 * sizeof(adc_buffer[0]));
+		//  for (int i = 0; i < MY_ADC_BUFFER_SIZE * ADC_CHANNELS; i += 4)
+		//  {
+		//  	printf("%d %d\n", (int16_t)adc_buffer[i], (int16_t)adc_buffer[i + 1]);
+		//  }
+		double amplitude = measure_amplitude();
 		printf("RX1 amplitude: %.2f \n", amplitude);
 	}
 
