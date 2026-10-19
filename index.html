@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AC impact on amplitude by temperature</title>
+  <style>
+    :root{color-scheme:light;--ink:#142536;--muted:#647487;--line:#dfe6ed;--bg:#f4f7fa;--blue:#3776d2;--red:#d74c56}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{max-width:1460px;margin:auto;padding:36px 34px 50px}header{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:24px}
+    h1{font-size:clamp(25px,3vw,38px);line-height:1.1;letter-spacing:-.04em;margin:0 0 9px}header p{margin:0;color:var(--muted)}.badge{background:#e9f0f8;color:#405976;border-radius:30px;padding:8px 13px;font-size:13px;white-space:nowrap}
+    .panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #1b3b5d0b;overflow:hidden}.chart-head{padding:22px 24px 12px;display:flex;justify-content:space-between;align-items:center;gap:20px}.chart-head h2{font-size:18px;margin:0}.unit{color:var(--muted);font-size:13px}
+    .legend{display:flex;flex-wrap:wrap;gap:18px;padding:0 24px 14px;color:#45586d;font-size:13px}.key{display:inline-flex;align-items:center;gap:7px}.swatch{width:13px;height:13px;border-radius:3px}.swatch.max{background:var(--blue)}.line-key{width:18px;height:0;border-top:2px solid var(--red)}.line-key.med{border-color:var(--blue);border-top-style:dashed}
+    .scroll{overflow-x:auto;overscroll-behavior-x:contain}svg{display:block;width:100%;height:auto;min-width:980px}.grid{stroke:#e8edf2;stroke-width:1}.axis{fill:#647487;font-size:12px}.temp{fill:#45586d;font-size:11px}.label{fill:#526477;font-size:12px}.range{fill:var(--blue);opacity:.78}.meanline{stroke:var(--red);stroke-width:2}.medianline{stroke:var(--blue);stroke-width:2;stroke-dasharray:4 3}.mean-dot{fill:var(--red);stroke:white;stroke-width:1.5}.median-diamond{fill:var(--blue);stroke:white;stroke-width:1.2}.bar-n{fill:#65778a;font-size:9px}.empty{fill:#a1adba;font-size:10px}
+    .caption{border-top:1px solid var(--line);padding:13px 24px 17px;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:16px 18px}.stat strong{display:block;font-size:22px;letter-spacing:-.03em}.stat span{font-size:12px;color:var(--muted)}
+    .table-wrap{overflow:auto;max-height:450px}.table-title{padding:19px 22px 10px;font-size:16px;margin:0}.data-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}.data-table th,.data-table td{text-align:right;padding:9px 12px;border-bottom:1px solid #edf1f4}.data-table th{position:sticky;top:0;background:#f8fafc;color:#53667a;z-index:1}.data-table th:first-child,.data-table td:first-child{text-align:left;padding-left:22px}.data-table tr:last-child td{border:0}.condition{color:#405976;font-weight:600}.foot{font-size:12px;color:var(--muted);margin:18px 2px 0}
+    @media(max-width:700px){main{padding:24px 14px 35px}header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.chart-head{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<main>
+  <header><div><h1>Does the AC change amplitude?</h1><p>Amplitude spread at each measured temperature</p></div><div class="badge" id="coverage">Loading readings…</div></header>
+  <div class="stats" id="stats"></div>
+  <section class="panel">
+    <div class="chart-head"><h2>Amplitude by temperature</h2><span class="unit">Amplitude · grouped by measured temperature (°C)</span></div>
+    <div class="legend"><span class="key"><i class="swatch max"></i>Min–max range</span><span class="key"><i class="line-key"></i>Average (mean)</span><span class="key"><i class="line-key med"></i>Median</span><span class="key">Each condition has its own bar</span></div>
+    <div class="scroll"><svg id="chart" role="img" aria-label="Grouped range bars and average and median markers by temperature"></svg></div>
+    <div class="caption">Blue columns show the complete minimum-to-maximum range. Red circles indicate the arithmetic average and blue diamonds the median. Labels at the bar foot show sample counts. Scroll horizontally to inspect the temperature sequence.</div>
+  </section>
+  <section class="panel" style="margin-top:18px"><h2 class="table-title">Exact readings by temperature</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Temp (°C)</th><th>AC off n</th><th>Off min</th><th>Off max</th><th>Off average</th><th>Off median</th><th>AC on n</th><th>On min</th><th>On max</th><th>On average</th><th>On median</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
+  <p class="foot">“Average” is the arithmetic mean. “Mean” is often used as a synonym for average, so the separate blue marker uses the median to show the middle observation. Temperature groups with no readings for a condition are left blank.</p>
+</main>
+<script src="amp_temperature_data.json"></script>
+<script>
+const raw = window.AMP_DATA;
+const conditions = ['AC off','AC on'];
+const temps = [...new Set(conditions.flatMap(c=>Object.keys(raw[c]).map(Number)))].sort((a,b)=>a-b);
+const fmt = n => Number(n).toFixed(2);
+document.getElementById('coverage').textContent = `${temps.length} temperature slots · ${Object.values(raw).reduce((s,o)=>s+Object.values(o).reduce((x,d)=>x+d.n,0),0).toLocaleString()} readings`;
+const counts = conditions.map(c=>Object.values(raw[c]).reduce((a,d)=>a+d.n,0));
+document.getElementById('stats').innerHTML = `<div class="stat"><strong>${temps.length}</strong><span>distinct temperature slots</span></div><div class="stat"><strong>${counts[0].toLocaleString()}</strong><span>AC off readings</span></div><div class="stat"><strong>${counts[1].toLocaleString()}</strong><span>AC on readings</span></div><div class="stat"><strong>${temps.filter(t=>raw['AC off'][t]&&raw['AC on'][t]).length}</strong><span>slots measured in both runs</span></div>`;
+const W=Math.max(1100,temps.length*34+140),H=490,L=66,R=22,T=28,B=94,plotH=H-T-B;
+const all=conditions.flatMap(c=>Object.values(raw[c]).flatMap(d=>[d.min,d.max]));
+const lo=Math.floor((Math.min(...all)-5)/10)*10, hi=Math.ceil((Math.max(...all)+5)/10)*10;
+const y=v=>T+(hi-v)/(hi-lo)*plotH;
+const step=(W-L-R)/temps.length, barW=Math.min(10,step*.28), offsets=[-barW*.68,barW*.68];
+let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+for(let v=lo;v<=hi;v+=10){s+=`<line class="grid" x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}"/><text class="axis" x="${L-12}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+s+=`<text class="label" transform="translate(18 ${T+plotH/2}) rotate(-90)" text-anchor="middle">Amplitude</text>`;
+temps.forEach((t,i)=>{const cx=L+step*(i+.5);s+=`<text class="temp" transform="translate(${cx} ${H-B+13}) rotate(-55)" text-anchor="end">${fmt(t)}</text>`;
+ conditions.forEach((c,j)=>{const d=raw[c][t];const x=cx+offsets[j]-barW/2;if(!d){return;}const yMax=y(d.max),yMin=y(d.min);s+=`<rect class="range" x="${x}" y="${yMax}" width="${barW}" height="${Math.max(1,yMin-yMax)}" rx="2"><title>${c}, ${fmt(t)}°C: min ${fmt(d.min)}, max ${fmt(d.max)}, average ${fmt(d.mean)}, median ${fmt(d.median)}, n=${d.n}</title></rect>`;
+ s+=`<line class="meanline" x1="${x-2}" y1="${y(d.mean)}" x2="${x+barW+2}" y2="${y(d.mean)}"/><circle class="mean-dot" cx="${x+barW/2}" cy="${y(d.mean)}" r="3.1"/>`;
+ const yy=y(d.median),xx=x+barW/2,ds=3.5;s+=`<path class="median-diamond" d="M ${xx} ${yy-ds} L ${xx+ds} ${yy} L ${xx} ${yy+ds} L ${xx-ds} ${yy} Z"/>`;
+ s+=`<text class="bar-n" x="${xx}" y="${H-B+35+j*11}" text-anchor="middle">${d.n}</text>`;
+ });
+});
+s+=`<text class="label" x="${L}" y="${H-9}">Samples per bar (AC off / AC on)</text></svg>`;
+document.getElementById('chart').outerHTML=s;
+document.getElementById('tbody').innerHTML=temps.map(t=>{const a=raw['AC off'][t],b=raw['AC on'][t];const vals=d=>d?[d.n,fmt(d.min),fmt(d.max),fmt(d.mean),fmt(d.median)]:['—','—','—','—','—'];return `<tr><td>${fmt(t)}</td><td>${vals(a).map((v,i)=>i===0?`<span class="condition">${v}</span>`:v).join('</td><td>')}</td><td>${vals(b).map((v,i)=>i===0?`<span class="condition">${v}</span>`:v).join('</td><td>')}</td></tr>`}).join('');
+</script>
+</body>
+</html>

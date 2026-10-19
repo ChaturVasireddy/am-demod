@@ -73,20 +73,59 @@
 
 uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned));
 
-static double measure_amplitude(void)
+#define PI 3.14159265358979323846
+static double desired_if_freq_hz = 500002.0;
+static double check_desired_if_freq_hz = 500002.0;
+
+static double measure_amplitude(double tone_freq_hz, double *if_error_hz)
 {
 	double sum_i = 0.0;
 	double sum_q = 0.0;
+	double phase_dot = 0.0;
+	double phase_cross = 0.0;
+	double previous_i = 0.0;
+	double previous_q = 0.0;
+
+	if (if_error_hz)
+		*if_error_hz = 0.0;
+
+	if (RX_SAMPLING_RATE_HZ == 0 || MY_ADC_BUFFER_SIZE == 0)
+		return 0.0;
 
 	for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
 	{
 		uint32_t word = n * 4;
-		sum_i += (int16_t)adc_buffer[word];
-		sum_q += (int16_t)adc_buffer[word + 1];
+		double phase = 2.0 * PI * tone_freq_hz * n / (double)RX_SAMPLING_RATE_HZ;
+		double cos_phase = cos(phase);
+		double sin_phase = sin(phase);
+		double i_sample = (int16_t)adc_buffer[word];
+		double q_sample = (int16_t)adc_buffer[word + 1];
+
+		/* Demodulate the complex IF by exp(-j*phase). */
+		double baseband_i = i_sample * cos_phase + q_sample * sin_phase;
+		double baseband_q = q_sample * cos_phase - i_sample * sin_phase;
+		sum_i += baseband_i;
+		sum_q += baseband_q;
+		if (n > 0)
+		{
+			phase_dot += previous_i * baseband_i + previous_q * baseband_q;
+			phase_cross += previous_i * baseband_q - previous_q * baseband_i;
+		}
+		previous_i = baseband_i;
+		previous_q = baseband_q;
+
+		double sample_phase_deg = atan2(baseband_q, baseband_i) * 180.0 / PI;
 	}
+
 	sum_i /= MY_ADC_BUFFER_SIZE;
 	sum_q /= MY_ADC_BUFFER_SIZE;
-	return 2 * sqrt(sum_i * sum_i + sum_q * sum_q);
+	double amplitude = sqrt(sum_i * sum_i + sum_q * sum_q);
+	if (if_error_hz && phase_dot != 0.0)
+	{
+		double phase_step = atan2(phase_cross, phase_dot);
+		*if_error_hz = phase_step * RX_SAMPLING_RATE_HZ / (2.0 * PI);
+	}
+	return amplitude;
 }
 
 #define AD9361_ADC_DAC_BYTES_PER_SAMPLE 2
@@ -512,31 +551,44 @@ int main(void)
 
 	ad9361_init(&ad9361_phy, &default_init_param);
 
-	status = ad9361_set_rx_lo_freq(ad9361_phy, 1000000000ULL);
+	status = ad9361_set_rx_lo_freq(ad9361_phy, 999500000ULL);
 	if (status < 0)
 	{
 		printf("Failed to set RX LO frequency %" PRIi32 "\n", status);
 		return status;
 	}
 
-	status = ad9361_set_rx_sampling_freq(ad9361_phy, RX_SAMPLING_RATE_HZ);
-	// if (status < 0) {
-	// 	printf("Failed to set RX sampling frequency to 1 Hz: %" PRIi32 "\n",
-	// 	       status);
-	// } else {
-	// 	uint32_t rx_sampling_freq_hz;
-	// 	status = ad9361_get_rx_sampling_freq(ad9361_phy,
-	// 					     &rx_sampling_freq_hz);
-	// 	if (status < 0) {
-	// 		printf("RX sampling frequency set, but readback failed: %" PRIi32 "\n",
-	// 		       status);
-	// 	} else {
-	// 		printf("RX sampling frequency: %" PRIu32 " Hz\n",
-	// 		       rx_sampling_freq_hz);
-	// 	}
-	// }
+	status = ad9361_set_rx_rf_bandwidth(ad9361_phy, 1000000);
+	if (status < 0)
+	{
+		printf("Failed to set RX RF bandwidth to 1MHz: %" PRIi32 "\n", status);
+		return status;
+	}
+	else
+	{
+		printf("bandwidth set to 1Mhz\n");
+	}
 
-	// LO--------------------------------
+	status = ad9361_set_rx_sampling_freq(ad9361_phy, RX_SAMPLING_RATE_HZ);
+	if (status < 0)
+	{
+		printf("Failed to set RX sampling frequency %" PRIi32 "\n", status);
+	}
+	else
+	{
+		uint32_t rx_sampling_freq_hz;
+		status = ad9361_get_rx_sampling_freq(ad9361_phy,
+											 &rx_sampling_freq_hz);
+		if (status < 0)
+		{
+			printf("RX sampling frequency set, but readback failed: %" PRIi32 "\n", status);
+		}
+		else
+		{
+			printf("RX sampling frequency: %" PRIu32 " Hz\n", rx_sampling_freq_hz);
+		}
+	}
+
 	uint8_t rx_lo_power;
 	status = ad9361_get_rx_lo_power(ad9361_phy, &rx_lo_power);
 	rx_lo_power = !rx_lo_power;
@@ -560,8 +612,6 @@ int main(void)
 		printf("RX LO frequency: %" PRIu64 " Hz\n", rx_lo_freq_hz);
 	}
 
-	// AGC----------------------------------
-
 	status = ad9361_set_rx_gain_control_mode(ad9361_phy, 0, RF_GAIN_MGC);
 	if (status < 0)
 	{
@@ -578,8 +628,42 @@ int main(void)
 		printf("RX1 AGC is %s\n", rx1_gain_control_mode == RF_GAIN_MGC ? "off (manual gain)" : "on");
 	}
 
-	ad9361_set_tx_fir_config(ad9361_phy, tx_fir_config);
-	ad9361_set_rx_fir_config(ad9361_phy, rx_fir_config);
+	uint8_t rx_quad_track_enabled;
+	status = ad9361_get_rx_quad_track_en_dis(ad9361_phy,
+											 &rx_quad_track_enabled);
+	if (status < 0)
+	{
+		printf("Failed to read RX quadrature tracking status: %" PRIi32 "\n", status);
+	}
+	else
+	{
+		printf("RX quadrature tracking is %s\n", rx_quad_track_enabled ? "enabled" : "disabled");
+	}
+
+	uint8_t rx_rfdc_track_enabled;
+	status = ad9361_get_rx_rfdc_track_en_dis(ad9361_phy, &rx_rfdc_track_enabled);
+	if (status < 0)
+	{
+		printf("Failed to read RX RF DC tracking status: %" PRIi32 "\n", status);
+	}
+	else
+	{
+		printf("RX RF DC tracking is %s\n", rx_rfdc_track_enabled == ENABLE ? "enabled" : "disabled");
+	}
+
+	uint8_t rx_bbdc_track_enabled;
+	status = ad9361_get_rx_bbdc_track_en_dis(ad9361_phy, &rx_bbdc_track_enabled);
+	if (status < 0)
+	{
+		printf("Failed to read RX baseband DC tracking status: %" PRIi32 "\n", status);
+	}
+	else
+	{
+		printf("RX baseband DC tracking is %s\n", rx_bbdc_track_enabled == ENABLE ? "enabled" : "disabled");
+	}
+
+	// ad9361_set_tx_fir_config(ad9361_phy, tx_fir_config);
+	// ad9361_set_rx_fir_config(ad9361_phy, rx_fir_config);
 
 	status = axi_dmac_init(&rx_dmac, &rx_dmac_init);
 	if (status < 0)
@@ -627,8 +711,42 @@ int main(void)
 		//  {
 		//  	printf("%d %d\n", (int16_t)adc_buffer[i], (int16_t)adc_buffer[i + 1]);
 		//  }
-		double amplitude = measure_amplitude();
-		printf("RX1 amplitude: %.2f \n", amplitude);
+		double if_error_hz;
+		double amplitude = measure_amplitude(desired_if_freq_hz, &if_error_hz);
+		printf("amp %.2f 		", amplitude);
+		printf("freq error %.2f Hz		", if_error_hz);
+
+		double requested_correction_hz = if_error_hz * 0.1;
+		if (requested_correction_hz > 10000.0)
+			requested_correction_hz = 10000.0;
+		else if (requested_correction_hz < -10000.0)
+			requested_correction_hz = -10000.0;
+
+		check_desired_if_freq_hz += requested_correction_hz;
+		if (check_desired_if_freq_hz <= 600002.0 && check_desired_if_freq_hz >= 400002.0)
+		{
+			desired_if_freq_hz += requested_correction_hz;
+			printf("adjusted freq %.2f Hz		", desired_if_freq_hz);
+		}
+		else
+			printf("adjustment outside 100khz range		");
+
+		struct rf_rssi rx1_rssi = {0};
+		status = ad9361_get_rx_rssi(ad9361_phy, 0, &rx1_rssi);
+		printf("RSSI %" PRIu32 ".%02" PRIu32 " dB		", rx1_rssi.symbol / (uint32_t)rx1_rssi.multiplier, (rx1_rssi.symbol % (uint32_t)rx1_rssi.multiplier) * 100 / (uint32_t)rx1_rssi.multiplier);
+
+		int32_t temperature_millidegrees_c;
+		status = ad9361_get_temperature(ad9361_phy, &temperature_millidegrees_c);
+		if (status < 0)
+		{
+			printf("Failed to read AD9361 temperature: %" PRIi32 "\n", status);
+		}
+		else
+		{
+			int64_t temperature_abs = temperature_millidegrees_c < 0 ? -(int64_t)temperature_millidegrees_c : temperature_millidegrees_c;
+			printf("temp %s%" PRIi64 ".%03" PRIi64 " C\n", temperature_millidegrees_c < 0 ? "-" : "", temperature_abs / 1000, temperature_abs % 1000);
+		}
+		no_os_mdelay(250);
 	}
 
 #ifdef CONSOLE_COMMANDS
