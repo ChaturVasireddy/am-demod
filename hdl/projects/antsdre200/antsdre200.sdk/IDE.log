@@ -599,3 +599,16 @@ java.lang.NullPointerException
 15:13:36 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
 15:13:36 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
 15:13:41 INFO  : Bootgen command execution is done.
+15:52:04 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+15:52:26 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+15:52:54 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+15:52:54 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+15:53:00 INFO  : Bootgen command execution is done.
+16:03:22 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+16:03:53 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+16:03:53 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+16:03:57 INFO  : Bootgen command execution is done.
+16:05:04 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+16:05:43 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
+16:05:43 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
+16:05:47 INFO  : Bootgen command execution is done.

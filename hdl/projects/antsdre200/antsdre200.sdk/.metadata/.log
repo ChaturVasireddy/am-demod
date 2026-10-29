@@ -12942,3 +12942,126 @@ Command-line arguments:  -os win32 -ws win32 -arch x86_64
 
 !ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 15:13:25.718
 !MESSAGE Opening file dialog using preferences. Current path: C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage, Local preference: bootgen_files_selection, Group preference: null
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:04.883
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Thread: Worker-14: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:04.964
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-14: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:04.982
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-14: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:05.046
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.5",
+}]. Thread: Worker-14: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 15:52:05.054
+!MESSAGE Generating MD5 hash for file: C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top\sw\system_top\standalone_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:05.103
+!MESSAGE XSCT Command: [::hsi::utils::closesw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-14: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:05.146
+!MESSAGE XSCT command with result: [::hsi::utils::closesw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-14: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:26.062
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Thread: Worker-16: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:26.103
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-16: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:26.105
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-16: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:26.184
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.5",
+}]. Thread: Worker-16: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 15:52:26.200
+!MESSAGE Generating MD5 hash for file: C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top\sw\system_top\standalone_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:26.216
+!MESSAGE XSCT Command: [::hsi::utils::closesw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-16: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 15:52:26.226
+!MESSAGE XSCT command with result: [::hsi::utils::closesw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-16: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 15:52:40.210
+!MESSAGE Opening file dialog using preferences. Current path: null, Local preference: bootgen_files_selection, Group preference: null
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 15:52:40.216
+!MESSAGE Preference loaded using local preference: \\Mac\Home\Downloads
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 15:52:46.162
+!MESSAGE Opening file dialog using preferences. Current path: C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage, Local preference: bootgen_files_selection, Group preference: null
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:03:22.627
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Thread: Worker-18: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:03:22.684
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-18: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:03:22.698
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-18: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:03:22.758
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.5",
+}]. Thread: Worker-18: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 16:03:22.760
+!MESSAGE Generating MD5 hash for file: C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top\sw\system_top\standalone_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:03:22.784
+!MESSAGE XSCT Command: [::hsi::utils::closesw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-18: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:03:22.806
+!MESSAGE XSCT command with result: [::hsi::utils::closesw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-18: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 16:03:43.575
+!MESSAGE Opening file dialog using preferences. Current path: null, Local preference: bootgen_files_selection, Group preference: null
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 16:03:43.575
+!MESSAGE Preference loaded using local preference: \\Mac\Home\Downloads
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 16:03:47.762
+!MESSAGE Opening file dialog using preferences. Current path: C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage, Local preference: bootgen_files_selection, Group preference: null
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:05:04.529
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:05:04.616
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:05:04.642
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:05:04.677
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.5",
+}]. Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 16:05:04.855
+!MESSAGE Generating MD5 hash for file: C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top\sw\system_top\standalone_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:05:04.942
+!MESSAGE XSCT Command: [::hsi::utils::closesw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-10-19 16:05:04.983
+!MESSAGE XSCT command with result: [::hsi::utils::closesw C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-26: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 16:05:27.257
+!MESSAGE Opening file dialog using preferences. Current path: null, Local preference: bootgen_files_selection, Group preference: null
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 16:05:27.262
+!MESSAGE Preference loaded using local preference: \\Mac\Home\Downloads
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-10-19 16:05:31.558
+!MESSAGE Opening file dialog using preferences. Current path: C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage, Local preference: bootgen_files_selection, Group preference: null

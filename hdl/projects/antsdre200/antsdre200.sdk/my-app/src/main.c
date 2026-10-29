@@ -101,7 +101,6 @@ static double measure_amplitude(double tone_freq_hz, double *if_error_hz)
 		double i_sample = (int16_t)adc_buffer[word];
 		double q_sample = (int16_t)adc_buffer[word + 1];
 
-		/* Demodulate the complex IF by exp(-j*phase). */
 		double baseband_i = i_sample * cos_phase + q_sample * sin_phase;
 		double baseband_q = q_sample * cos_phase - i_sample * sin_phase;
 		sum_i += baseband_i;
@@ -612,10 +611,10 @@ int main(void)
 		printf("RX LO frequency: %" PRIu64 " Hz\n", rx_lo_freq_hz);
 	}
 
-	status = ad9361_set_rx_gain_control_mode(ad9361_phy, 0, RF_GAIN_MGC);
+	status = ad9361_set_rx_gain_control_mode(ad9361_phy, 0, RF_GAIN_SLOWATTACK_AGC);
 	if (status < 0)
 	{
-		printf("Failed to read RX1 gain control mode: %" PRIi32 "\n", status);
+		printf("Failed to enable RX1 slow-attack AGC: %" PRIi32 "\n", status);
 	}
 	uint8_t rx1_gain_control_mode;
 	status = ad9361_get_rx_gain_control_mode(ad9361_phy, 0, &rx1_gain_control_mode);
@@ -625,7 +624,11 @@ int main(void)
 	}
 	else
 	{
-		printf("RX1 AGC is %s\n", rx1_gain_control_mode == RF_GAIN_MGC ? "off (manual gain)" : "on");
+		printf("RX1 gain control mode: %s\n",
+			   rx1_gain_control_mode == RF_GAIN_MGC ? "manual" : rx1_gain_control_mode == RF_GAIN_FASTATTACK_AGC ? "fast AGC"
+															 : rx1_gain_control_mode == RF_GAIN_SLOWATTACK_AGC	 ? "slow AGC"
+															 : rx1_gain_control_mode == RF_GAIN_HYBRID_AGC		 ? "hybrid AGC"
+																												 : "unknown");
 	}
 
 	uint8_t rx_quad_track_enabled;
@@ -713,7 +716,17 @@ int main(void)
 		//  }
 		double if_error_hz;
 		double amplitude = measure_amplitude(desired_if_freq_hz, &if_error_hz);
-		printf("amp %.2f 		", amplitude);
+		int32_t rx1_gain_db;
+		status = ad9361_get_rx_rf_gain(ad9361_phy, 0, &rx1_gain_db);
+		if (status < 0)
+		{
+			printf("Failed to read RX1 gain: %" PRIi32 "\n", status);
+			continue;
+		}
+		double rx1_gain_linear = pow(10.0, rx1_gain_db / 20.0);
+		double input_referred_amplitude = amplitude / rx1_gain_linear;
+		printf("amp %.5f 		", input_referred_amplitude);
+
 		printf("freq error %.2f Hz		", if_error_hz);
 
 		double requested_correction_hz = if_error_hz * 0.1;
@@ -746,7 +759,7 @@ int main(void)
 			int64_t temperature_abs = temperature_millidegrees_c < 0 ? -(int64_t)temperature_millidegrees_c : temperature_millidegrees_c;
 			printf("temp %s%" PRIi64 ".%03" PRIi64 " C\n", temperature_millidegrees_c < 0 ? "-" : "", temperature_abs / 1000, temperature_abs % 1000);
 		}
-		no_os_mdelay(250);
+		no_os_mdelay(50);
 	}
 
 #ifdef CONSOLE_COMMANDS
