@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <section name="Workbench">
-	<item key="sdx.custom.platform.repository.locations" value="C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top"/>
-	<item key="sdx.custom.platform.repository.last.directory.dialog.location" value="C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top"/>
+	<item key="sdx.custom.platform.repository.locations" value="C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top;C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top"/>
+	<item key="sdx.custom.platform.repository.last.directory.dialog.location" value="C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top"/>
 </section>

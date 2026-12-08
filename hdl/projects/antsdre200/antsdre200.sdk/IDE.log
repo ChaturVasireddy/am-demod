@@ -612,3 +612,21 @@ java.lang.NullPointerException
 16:05:43 INFO  : Invoking Bootgen: bootgen -image my-app_system.bif -arch zynq -o \\Mac\Home\Downloads\BOOT.bin -w on
 16:05:43 INFO  : Overwriting existing bif file C:\Mac\Home\Documents\Projects\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\bootimage\my-app_system.bif
 16:05:47 INFO  : Bootgen command execution is done.
+20:34:15 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\temp_xsdb_launch_script.tcl
+20:34:24 ERROR : Error encountered while initializing user repository paths
+Reason: No Platforms Found.
+
+
+20:34:24 INFO  : Platform repository initialization has completed.
+20:34:25 INFO  : Registering command handlers for Vitis TCF services
+20:34:28 INFO  : XSCT server has started successfully.
+20:34:28 INFO  : plnx-install-location is set to ''
+20:34:35 INFO  : Successfully done setting XSCT server connection channel  
+20:34:35 INFO  : Successfully done query RDI_DATADIR 
+20:34:35 INFO  : Successfully done setting workspace for the tool. 
+20:39:36 INFO  : Result from executing command 'getProjects': system_top
+20:39:36 INFO  : Result from executing command 'getPlatforms': 
+20:39:36 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+21:03:43 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+21:07:07 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+21:07:24 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
