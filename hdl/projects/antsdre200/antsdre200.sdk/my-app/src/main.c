@@ -77,53 +77,8 @@ uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned));
 static double desired_if_freq_hz = 500002.0;
 static double check_desired_if_freq_hz = 500002.0;
 
-static double measure_amplitude(double tone_freq_hz, double *if_error_hz)
+static double measure_amplitude(double tone_freq_hz)
 {
-	double sum_i = 0.0;
-	double sum_q = 0.0;
-	double phase_dot = 0.0;
-	double phase_cross = 0.0;
-	double previous_i = 0.0;
-	double previous_q = 0.0;
-
-	if (if_error_hz)
-		*if_error_hz = 0.0;
-
-	if (RX_SAMPLING_RATE_HZ == 0 || MY_ADC_BUFFER_SIZE == 0)
-		return 0.0;
-
-	for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
-	{
-		uint32_t word = n * 4;
-		double phase = 2.0 * PI * tone_freq_hz * n / (double)RX_SAMPLING_RATE_HZ;
-		double cos_phase = cos(phase);
-		double sin_phase = sin(phase);
-		double i_sample = (int16_t)adc_buffer[word];
-		double q_sample = (int16_t)adc_buffer[word + 1];
-
-		double baseband_i = i_sample * cos_phase + q_sample * sin_phase;
-		double baseband_q = q_sample * cos_phase - i_sample * sin_phase;
-		sum_i += baseband_i;
-		sum_q += baseband_q;
-		if (n > 0)
-		{
-			phase_dot += previous_i * baseband_i + previous_q * baseband_q;
-			phase_cross += previous_i * baseband_q - previous_q * baseband_i;
-		}
-		previous_i = baseband_i;
-		previous_q = baseband_q;
-
-		double sample_phase_deg = atan2(baseband_q, baseband_i) * 180.0 / PI;
-	}
-
-	sum_i /= MY_ADC_BUFFER_SIZE;
-	sum_q /= MY_ADC_BUFFER_SIZE;
-	double amplitude = sqrt(sum_i * sum_i + sum_q * sum_q);
-	if (if_error_hz && phase_dot != 0.0)
-	{
-		double phase_step = atan2(phase_cross, phase_dot);
-		*if_error_hz = phase_step * RX_SAMPLING_RATE_HZ / (2.0 * PI);
-	}
 	return amplitude;
 }
 
@@ -714,8 +669,12 @@ int main(void)
 		//  {
 		//  	printf("%d %d\n", (int16_t)adc_buffer[i], (int16_t)adc_buffer[i + 1]);
 		//  }
-		double if_error_hz;
-		double amplitude = measure_amplitude(desired_if_freq_hz, &if_error_hz);
+
+
+
+
+
+		double amplitude = measure_amplitude(desired_if_freq_hz);
 		int32_t rx1_gain_db;
 		status = ad9361_get_rx_rf_gain(ad9361_phy, 0, &rx1_gain_db);
 		if (status < 0)
@@ -727,23 +686,9 @@ int main(void)
 		double input_referred_amplitude = amplitude / rx1_gain_linear;
 		printf("amp %.5f 		", input_referred_amplitude);
 
-		printf("freq error %.2f Hz		", if_error_hz);
 
-		double requested_correction_hz = if_error_hz * 0.1;
-		if (requested_correction_hz > 10000.0)
-			requested_correction_hz = 10000.0;
-		else if (requested_correction_hz < -10000.0)
-			requested_correction_hz = -10000.0;
 
-		check_desired_if_freq_hz += requested_correction_hz;
-		if (check_desired_if_freq_hz <= 600002.0 && check_desired_if_freq_hz >= 400002.0)
-		{
-			desired_if_freq_hz += requested_correction_hz;
-//			desired_if_freq_hz=493419.05;
-			printf("adjusted freq %.2f Hz		", desired_if_freq_hz);
-		}
-		else
-			printf("adjustment outside 100khz range		");
+
 
 		struct rf_rssi rx1_rssi = {0};
 		status = ad9361_get_rx_rssi(ad9361_phy, 0, &rx1_rssi);
