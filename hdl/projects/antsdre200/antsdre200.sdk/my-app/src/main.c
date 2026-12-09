@@ -79,11 +79,14 @@ uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned));
 static double desired_if_freq_hz = 500002.0;
 static double check_desired_if_freq_hz = 500002.0;
 
-static int get_amp(double center_freq, double search_bw, double *amplitude)
+static int get_amp(double center_freq, double search_bw, double *amplitude,
+		   double *peak_freq)
 {
 	static kiss_fft_cpx iq_samples[MY_ADC_BUFFER_SIZE];
 	static kiss_fft_cpx czt_spectrum[MY_ADC_BUFFER_SIZE];
 	double peak_magnitude_squared = 0.0;
+	double start_freq;
+	double freq_step;
 	uint32_t peak_bin = 0;
 	int status;
 
@@ -99,6 +102,8 @@ static int get_amp(double center_freq, double search_bw, double *amplitude)
 	if (status < 0)
 		return status;
 
+	start_freq = center_freq - search_bw / 2.0;
+	freq_step = search_bw / (MY_ADC_BUFFER_SIZE - 1U);
 	for (uint32_t k = 0; k < MY_ADC_BUFFER_SIZE; k++)
 	{
 		double real = czt_spectrum[k].r;
@@ -115,6 +120,7 @@ static int get_amp(double center_freq, double search_bw, double *amplitude)
 	double peak_real = czt_spectrum[peak_bin].r;
 	double peak_imag = czt_spectrum[peak_bin].i;
 	*amplitude = sqrt(peak_real * peak_real + peak_imag * peak_imag);
+	*peak_freq = start_freq + peak_bin * freq_step;
 	return 0;
 }
 
@@ -711,7 +717,8 @@ int main(void)
 
 		double center_freq = 500000.0;
 		double amplitude;
-		status = get_amp(center_freq, 100000.0, &amplitude);
+		double peak_freq;
+		status = get_amp(center_freq, 100000.0, &amplitude, &peak_freq);
 		if (status < 0)
 		{
 			printf("Failed to calculate amplitude with CZT: %" PRIi32 "\n", status);
@@ -728,7 +735,7 @@ int main(void)
 		}
 		double rx1_gain_linear = pow(10.0, rx1_gain_db / 20.0);
 		double input_referred_amplitude = amplitude / rx1_gain_linear;
-		printf("amp %.5f 		", input_referred_amplitude);
+		printf("peak %.2f Hz 	 amp %.5f 		", peak_freq, input_referred_amplitude);
 
 
 
