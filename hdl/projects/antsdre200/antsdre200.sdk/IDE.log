@@ -1803,3 +1803,106 @@ con
 ----------------End of Script----------------
 
 12:37:16 INFO  : Launch script is exported to file 'C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\scripts\debugger_my-app-default.tcl'
+12:37:51 INFO  : Disconnected from the channel tcfchan#4.
+12:37:52 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:38:02 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+----------------End of Script----------------
+
+12:38:02 ERROR : Could not find ARM device on the board for connection 'Local'.
+Check if the target is in:
+1. Split JTAG - No operations are possible with ARM DAP.
+2. Non JTAG bootmode - Bootrom may need time to enable DAP.
+Please try again.
+
+
+Troubleshooting hints:
+1. Check whether board is connected to system properly.
+2. In case of zynq board, check whether Digilent/Xilinx cable switch settings are correct.
+3. If you are using Xilinx Platform Cable USB, ensure that status LED is green.
+12:38:58 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:38:59 INFO  : Jtag cable 'Digilent JTAG-HS3 210299C0F101' is selected.
+12:38:59 INFO  : 'jtag frequency' command is executed.
+12:38:59 INFO  : Context for 'APU' is selected.
+12:38:59 INFO  : System reset is completed.
+12:39:02 INFO  : 'after 3000' command is executed.
+12:39:02 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299C0F101" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299C0F101-23727093-0"}' command is executed.
+12:39:04 ERROR : fpga configuration failed. DONE PIN is not HIGH
+12:39:04 ERROR : Exception occured while running Program Device.
+java.lang.RuntimeException: fpga configuration failed. DONE PIN is not HIGH
+12:39:04 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+----------------End of Script----------------
+
+12:39:04 ERROR : fpga configuration failed. DONE PIN is not HIGH
+12:39:51 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:40:00 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+----------------End of Script----------------
+
+12:40:00 ERROR : Could not find ARM device on the board for connection 'Local'.
+Check if the target is in:
+1. Split JTAG - No operations are possible with ARM DAP.
+2. Non JTAG bootmode - Bootrom may need time to enable DAP.
+Please try again.
+
+
+Troubleshooting hints:
+1. Check whether board is connected to system properly.
+2. In case of zynq board, check whether Digilent/Xilinx cable switch settings are correct.
+3. If you are using Xilinx Platform Cable USB, ensure that status LED is green.
+12:40:08 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:40:17 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+----------------End of Script----------------
+
+12:40:17 ERROR : Could not find ARM device on the board for connection 'Local'.
+Check if the target is in:
+1. Split JTAG - No operations are possible with ARM DAP.
+2. Non JTAG bootmode - Bootrom may need time to enable DAP.
+Please try again.
+
+
+Troubleshooting hints:
+1. Check whether board is connected to system properly.
+2. In case of zynq board, check whether Digilent/Xilinx cable switch settings are correct.
+3. If you are using Xilinx Platform Cable USB, ensure that status LED is green.
+12:40:25 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:40:25 INFO  : Jtag cable 'Digilent JTAG-HS3 210299C0F101' is selected.
+12:40:25 INFO  : 'jtag frequency' command is executed.
+12:40:25 INFO  : Context for 'APU' is selected.
+12:40:26 INFO  : System reset is completed.
+12:40:29 INFO  : 'after 3000' command is executed.
+12:40:29 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299C0F101" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299C0F101-23727093-0"}' command is executed.
+12:40:31 ERROR : fpga configuration failed. DONE PIN is not HIGH
+12:40:31 ERROR : Exception occured while running Program Device.
+java.lang.RuntimeException: fpga configuration failed. DONE PIN is not HIGH
+12:40:31 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+----------------End of Script----------------
+
+12:40:31 ERROR : fpga configuration failed. DONE PIN is not HIGH
+12:41:38 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:41:39 INFO  : Jtag cable 'Digilent JTAG-HS3 210299C0F101' is selected.
+12:41:39 INFO  : 'jtag frequency' command is executed.
+12:41:39 INFO  : Context for 'APU' is selected.
+12:41:39 INFO  : System reset is completed.
+12:41:42 INFO  : 'after 3000' command is executed.
+12:41:42 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299C0F101" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299C0F101-23727093-0"}' command is executed.
+12:41:45 ERROR : fpga configuration failed. DONE PIN is not HIGH
+12:41:45 ERROR : Exception occured while running Program Device.
+java.lang.RuntimeException: fpga configuration failed. DONE PIN is not HIGH
+12:41:45 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+----------------End of Script----------------
+
+12:41:45 ERROR : fpga configuration failed. DONE PIN is not HIGH
