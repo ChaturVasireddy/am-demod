@@ -739,6 +739,7 @@ int main(void)
 		if (check_desired_if_freq_hz <= 600002.0 && check_desired_if_freq_hz >= 400002.0)
 		{
 			desired_if_freq_hz += requested_correction_hz;
+//			desired_if_freq_hz=493419.05;
 			printf("adjusted freq %.2f Hz		", desired_if_freq_hz);
 		}
 		else
