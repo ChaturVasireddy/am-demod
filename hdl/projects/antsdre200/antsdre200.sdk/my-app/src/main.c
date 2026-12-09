@@ -67,6 +67,8 @@
 #include "console.h"
 #endif
 
+#include "kissfft/kiss_fft.h"
+
 /******************************************************************************/
 /************************ Variables Definitions *******************************/
 /******************************************************************************/
@@ -74,12 +76,23 @@
 uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned));
 
 #define PI 3.14159265358979323846
-static double desired_if_freq_hz = 500002.0;
-static double check_desired_if_freq_hz = 500002.0;
+static double center_freq = 500002.0;
 
-static double measure_amplitude(double tone_freq_hz)
+static double get_amp(double center_freq)
 {
-	return amplitude;
+
+	double sum_i = 0.0;
+	double sum_q = 0.0;
+
+	for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
+	{
+		uint32_t word = n * 4;
+		sum_i += (int16_t)adc_buffer[word];
+		sum_q += (int16_t)adc_buffer[word + 1];
+	}
+	sum_i /= MY_ADC_BUFFER_SIZE;
+	sum_q /= MY_ADC_BUFFER_SIZE;
+	return 2 * sqrt(sum_i * sum_i + sum_q * sum_q);
 }
 
 #define AD9361_ADC_DAC_BYTES_PER_SAMPLE 2
@@ -673,8 +686,10 @@ int main(void)
 
 
 
+		center_freq=500000;
+		double amplitude = get_amp(center_freq);
+		
 
-		double amplitude = measure_amplitude(desired_if_freq_hz);
 		int32_t rx1_gain_db;
 		status = ad9361_get_rx_rf_gain(ad9361_phy, 0, &rx1_gain_db);
 		if (status < 0)
