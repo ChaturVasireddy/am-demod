@@ -67,7 +67,7 @@
 #include "console.h"
 #endif
 
-#include "kissfft/kiss_fft.h"
+#include "czt.h"
 
 /******************************************************************************/
 /************************ Variables Definitions *******************************/
@@ -76,23 +76,46 @@
 uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned));
 
 #define PI 3.14159265358979323846
-static double center_freq = 500002.0;
+static double desired_if_freq_hz = 500002.0;
+static double check_desired_if_freq_hz = 500002.0;
 
-static double get_amp(double center_freq)
+static int get_amp(double center_freq, double search_bw, double *amplitude)
 {
-
-	double sum_i = 0.0;
-	double sum_q = 0.0;
+	static kiss_fft_cpx iq_samples[MY_ADC_BUFFER_SIZE];
+	static kiss_fft_cpx czt_spectrum[MY_ADC_BUFFER_SIZE];
+	double peak_magnitude_squared = 0.0;
+	uint32_t peak_bin = 0;
+	int status;
 
 	for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
 	{
-		uint32_t word = n * 4;
-		sum_i += (int16_t)adc_buffer[word];
-		sum_q += (int16_t)adc_buffer[word + 1];
+		uint32_t word = n * ADC_CHANNELS;
+		iq_samples[n].r = (kiss_fft_scalar)(int16_t)adc_buffer[word];
+		iq_samples[n].i = (kiss_fft_scalar)(int16_t)adc_buffer[word + 1];
 	}
-	sum_i /= MY_ADC_BUFFER_SIZE;
-	sum_q /= MY_ADC_BUFFER_SIZE;
-	return 2 * sqrt(sum_i * sum_i + sum_q * sum_q);
+
+	status = czt(iq_samples, MY_ADC_BUFFER_SIZE, RX_SAMPLING_RATE_HZ,
+		     center_freq, search_bw, czt_spectrum);
+	if (status < 0)
+		return status;
+
+	for (uint32_t k = 0; k < MY_ADC_BUFFER_SIZE; k++)
+	{
+		double real = czt_spectrum[k].r;
+		double imag = czt_spectrum[k].i;
+		double magnitude_squared = real * real + imag * imag;
+
+		if (magnitude_squared > peak_magnitude_squared)
+		{
+			peak_magnitude_squared = magnitude_squared;
+			peak_bin = k;
+		}
+	}
+
+	double peak_real = czt_spectrum[peak_bin].r;
+	double peak_imag = czt_spectrum[peak_bin].i;
+	*amplitude = sqrt(peak_real * peak_real + peak_imag * peak_imag);
+	return 0;
 }
 
 #define AD9361_ADC_DAC_BYTES_PER_SAMPLE 2
@@ -686,8 +709,14 @@ int main(void)
 
 
 
-		center_freq=500000;
-		double amplitude = get_amp(center_freq);
+		double center_freq = 500000.0;
+		double amplitude;
+		status = get_amp(center_freq, 100000.0, &amplitude);
+		if (status < 0)
+		{
+			printf("Failed to calculate amplitude with CZT: %" PRIi32 "\n", status);
+			continue;
+		}
 		
 
 		int32_t rx1_gain_db;
