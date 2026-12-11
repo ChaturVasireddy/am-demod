@@ -73,11 +73,10 @@
 /************************ Variables Definitions *******************************/
 /******************************************************************************/
 
-uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned));
+uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned(64)));
 
 #define PI 3.14159265358979323846
-static double desired_if_freq_hz = 500002.0;
-static double check_desired_if_freq_hz = 500002.0;
+
 
 static int get_amp(double center_freq, double search_bw, double *amplitude,
 		   double *peak_freq)
@@ -526,7 +525,7 @@ int main(void)
 	no_os_gpio_set_value(led_gpio, NO_OS_GPIO_HIGH);
 
 	Xil_ICacheEnable();
-	Xil_DCacheEnable();
+	Xil_DCacheDisable();
 	default_init_param.spi_param.extra = &xil_spi_param;
 	default_init_param.spi_param.platform_ops = &xil_spi_ops;
 
@@ -554,7 +553,7 @@ int main(void)
 		return status;
 	}
 
-	status = ad9361_set_rx_rf_bandwidth(ad9361_phy, 1000000);
+	status = ad9361_set_rx_rf_bandwidth(ad9361_phy, 2000000);
 	if (status < 0)
 	{
 		printf("Failed to set RX RF bandwidth to 1MHz: %" PRIi32 "\n", status);
@@ -613,6 +612,30 @@ int main(void)
 	{
 		printf("Failed to enable RX1 slow-attack AGC: %" PRIi32 "\n", status);
 	}
+
+	status = ad9361_set_rx_quad_track_en_dis(ad9361_phy, 0);
+	if (status < 0)
+	{
+		printf("Failed to disable RX quadrature tracking: %" PRIi32 "\n",
+		       status);
+		return status;
+	}
+
+	status = ad9361_set_rx_rfdc_track_en_dis(ad9361_phy, 0);
+	if (status < 0)
+	{
+		printf("Failed to disable RX RF DC tracking: %" PRIi32 "\n",
+		       status);
+		return status;
+	}
+
+	status = ad9361_set_rx_bbdc_track_en_dis(ad9361_phy, 0);
+	if (status < 0)
+	{
+		printf("Failed to disable RX baseband DC tracking: %" PRIi32 "\n",
+		       status);
+		return status;
+	}
 	uint8_t rx1_gain_control_mode;
 	status = ad9361_get_rx_gain_control_mode(ad9361_phy, 0, &rx1_gain_control_mode);
 	if (status < 0)
@@ -665,6 +688,13 @@ int main(void)
 	// ad9361_set_tx_fir_config(ad9361_phy, tx_fir_config);
 	// ad9361_set_rx_fir_config(ad9361_phy, rx_fir_config);
 
+	status = ad9361_set_rx_fir_en_dis(ad9361_phy, 0);
+	if (status < 0)
+	{
+		printf("Failed to disable RX FIR filter: %" PRIi32 "\n", status);
+		return status;
+	}
+
 	status = axi_dmac_init(&rx_dmac, &rx_dmac_init);
 	if (status < 0)
 	{
@@ -706,6 +736,14 @@ int main(void)
 
 		Xil_DCacheInvalidateRange((uintptr_t)adc_buffer, sizeof(adc_buffer));
 
+		// for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
+		// {
+		// 	uint32_t word = n * ADC_CHANNELS;
+		// 	printf("%" PRIu32 ": I=%" PRId16 " Q=%" PRId16 "\n",
+		// 	       n, (int16_t)adc_buffer[word],
+		// 	       (int16_t)adc_buffer[word + 1]);
+		// }
+
 		// printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n", (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels, 8 * sizeof(adc_buffer[0]));
 		//  for (int i = 0; i < MY_ADC_BUFFER_SIZE * ADC_CHANNELS; i += 4)
 		//  {
@@ -715,10 +753,10 @@ int main(void)
 
 
 
-		double center_freq = 500000.0;
+		double center_freq = 499010.0;
 		double amplitude;
 		double peak_freq;
-		status = get_amp(center_freq, 100000.0, &amplitude, &peak_freq);
+		status = get_amp(center_freq, 50000.0, &amplitude, &peak_freq);
 		if (status < 0)
 		{
 			printf("Failed to calculate amplitude with CZT: %" PRIi32 "\n", status);
@@ -735,12 +773,14 @@ int main(void)
 		}
 		double rx1_gain_linear = pow(10.0, rx1_gain_db / 20.0);
 		double input_referred_amplitude = amplitude / rx1_gain_linear;
-		printf("peak %.2f Hz 	 amp %.5f 		", peak_freq, input_referred_amplitude);
+		double input_referred_amplitude_db =
+			20.0 * log10(input_referred_amplitude);
+		printf("peak %.2f Hz 	 amp %.5f (%.2f dB) 		",peak_freq, input_referred_amplitude,input_referred_amplitude_db);
 
 
 
 
-
+		
 		struct rf_rssi rx1_rssi = {0};
 		status = ad9361_get_rx_rssi(ad9361_phy, 0, &rx1_rssi);
 		printf("RSSI %" PRIu32 ".%02" PRIu32 " dB		", rx1_rssi.symbol / (uint32_t)rx1_rssi.multiplier, (rx1_rssi.symbol % (uint32_t)rx1_rssi.multiplier) * 100 / (uint32_t)rx1_rssi.multiplier);
@@ -756,7 +796,7 @@ int main(void)
 			int64_t temperature_abs = temperature_millidegrees_c < 0 ? -(int64_t)temperature_millidegrees_c : temperature_millidegrees_c;
 			printf("temp %s%" PRIi64 ".%03" PRIi64 " C\n", temperature_millidegrees_c < 0 ? "-" : "", temperature_abs / 1000, temperature_abs % 1000);
 		}
-		no_os_mdelay(50);
+		no_os_mdelay(5);
 	}
 
 #ifdef CONSOLE_COMMANDS
