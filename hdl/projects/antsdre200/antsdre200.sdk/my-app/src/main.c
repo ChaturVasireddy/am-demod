@@ -50,6 +50,7 @@
 #include "no_os_delay.h"
 
 #include <xparameters.h>
+#include <xtime_l.h>
 #include <xil_cache.h>
 #include "spi_extra.h"
 #include "gpio_extra.h"
@@ -78,50 +79,50 @@ uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned(64
 #define PI 3.14159265358979323846
 
 
-static int get_amp(double center_freq, double search_bw, double *amplitude,
-		   double *peak_freq)
-{
-	static kiss_fft_cpx iq_samples[MY_ADC_BUFFER_SIZE];
-	static kiss_fft_cpx czt_spectrum[MY_ADC_BUFFER_SIZE];
-	double peak_magnitude_squared = 0.0;
-	double start_freq;
-	double freq_step;
-	uint32_t peak_bin = 0;
-	int status;
+// static int get_amp(double center_freq, double search_bw, double *amplitude,
+// 		   double *peak_freq)
+// {
+// 	static kiss_fft_cpx iq_samples[MY_ADC_BUFFER_SIZE];
+// 	static kiss_fft_cpx czt_spectrum[MY_ADC_BUFFER_SIZE];
+// 	double peak_magnitude_squared = 0.0;
+// 	double start_freq;
+// 	double freq_step;
+// 	uint32_t peak_bin = 0;
+// 	int status;
 
-	for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
-	{
-		uint32_t word = n * ADC_CHANNELS;
-		iq_samples[n].r = (kiss_fft_scalar)(int16_t)adc_buffer[word];
-		iq_samples[n].i = (kiss_fft_scalar)(int16_t)adc_buffer[word + 1];
-	}
+// 	for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
+// 	{
+// 		uint32_t word = n * ADC_CHANNELS;
+// 		iq_samples[n].r = (kiss_fft_scalar)(int16_t)adc_buffer[word];
+// 		iq_samples[n].i = (kiss_fft_scalar)(int16_t)adc_buffer[word + 1];
+// 	}
 
-	status = czt(iq_samples, MY_ADC_BUFFER_SIZE, RX_SAMPLING_RATE_HZ,
-		     center_freq, search_bw, czt_spectrum);
-	if (status < 0)
-		return status;
+// 	status = czt(iq_samples, MY_ADC_BUFFER_SIZE, RX_SAMPLING_RATE_HZ,
+// 		     center_freq, search_bw, czt_spectrum);
+// 	if (status < 0)
+// 		return status;
 
-	start_freq = center_freq - search_bw / 2.0;
-	freq_step = search_bw / (MY_ADC_BUFFER_SIZE - 1U);
-	for (uint32_t k = 0; k < MY_ADC_BUFFER_SIZE; k++)
-	{
-		double real = czt_spectrum[k].r;
-		double imag = czt_spectrum[k].i;
-		double magnitude_squared = real * real + imag * imag;
+// 	start_freq = center_freq - search_bw / 2.0;
+// 	freq_step = search_bw / (MY_ADC_BUFFER_SIZE - 1U);
+// 	for (uint32_t k = 0; k < MY_ADC_BUFFER_SIZE; k++)
+// 	{
+// 		double real = czt_spectrum[k].r;
+// 		double imag = czt_spectrum[k].i;
+// 		double magnitude_squared = real * real + imag * imag;
 
-		if (magnitude_squared > peak_magnitude_squared)
-		{
-			peak_magnitude_squared = magnitude_squared;
-			peak_bin = k;
-		}
-	}
+// 		if (magnitude_squared > peak_magnitude_squared)
+// 		{
+// 			peak_magnitude_squared = magnitude_squared;
+// 			peak_bin = k;
+// 		}
+// 	}
 
-	double peak_real = czt_spectrum[peak_bin].r;
-	double peak_imag = czt_spectrum[peak_bin].i;
-	*amplitude = sqrt(peak_real * peak_real + peak_imag * peak_imag);
-	*peak_freq = start_freq + peak_bin * freq_step;
-	return 0;
-}
+// 	double peak_real = czt_spectrum[peak_bin].r;
+// 	double peak_imag = czt_spectrum[peak_bin].i;
+// 	*amplitude = sqrt(peak_real * peak_real + peak_imag * peak_imag);
+// 	*peak_freq = start_freq + peak_bin * freq_step;
+// 	return 0;
+// }
 
 #define AD9361_ADC_DAC_BYTES_PER_SAMPLE 2
 
@@ -738,6 +739,9 @@ int main(void)
 
 	for (;;)
 	{
+		XTime cycle_start;
+		XTime_GetTime(&cycle_start);
+
 		/* Read the data from the ADC DMA. */
 		status = axi_dmac_transfer_start(rx_dmac, &read_transfer);
 		if (status < 0)
@@ -752,8 +756,6 @@ int main(void)
 
 		double peak_magnitude_squared = 0.0;
 		uint32_t peak_bin = 0;
-		int32_t peak_i = 0;
-		int32_t peak_q = 0;
 		for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
 		{
 			uint32_t word = n * ADC_CHANNELS;
@@ -772,8 +774,6 @@ int main(void)
 			{
 				peak_magnitude_squared = magnitude_squared;
 				peak_bin = n;
-				peak_i = i_value;
-				peak_q = q_value;
 			}
 		}
 
@@ -781,9 +781,7 @@ int main(void)
 			499010.0 - 50000.0 / 2.0 +
 			peak_bin * (50000.0 / (MY_ADC_BUFFER_SIZE - 1U));
 		double peak_amplitude = sqrt(peak_magnitude_squared) / 32768.0;
-		printf("CZT peak: bin=%" PRIu32 " frequency=%.2f Hz "
-		       "amplitude=%.6f ADC counts (I=%" PRId32 " Q=%" PRId32 ")\n",
-		       peak_bin, peak_freq_hz, peak_amplitude, peak_i, peak_q);
+		printf("frequency=%.2f Hz 		amplitude=%.6f		", peak_freq_hz, peak_amplitude);
 
 		// printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n", (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels, 8 * sizeof(adc_buffer[0]));
 		//  for (int i = 0; i < MY_ADC_BUFFER_SIZE * ADC_CHANNELS; i += 4)
@@ -837,7 +835,7 @@ int main(void)
 			int64_t temperature_abs = temperature_millidegrees_c < 0 ? -(int64_t)temperature_millidegrees_c : temperature_millidegrees_c;
 			printf("temp %s%" PRIi64 ".%03" PRIi64 " C\n", temperature_millidegrees_c < 0 ? "-" : "", temperature_abs / 1000, temperature_abs % 1000);
 		}
-		no_os_mdelay(500);
+		no_os_mdelay(7);
 	}
 
 #ifdef CONSOLE_COMMANDS

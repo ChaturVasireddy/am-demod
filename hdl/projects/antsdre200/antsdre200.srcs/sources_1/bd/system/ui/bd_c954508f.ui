@@ -1,65 +1,65 @@
 {
    "ActiveEmotionalView":"Default View",
    "Default View_ScaleFactor":"1.16629",
-   "Default View_TopLeft":"1697,334",
+   "Default View_TopLeft":"1713,338",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
 #  -string -flagsOSRD
-preplace port ddr -pg 1 -lvl 12 -x 5250 -y 1720 -defaultsOSRD
-preplace port iic_main -pg 1 -lvl 12 -x 5250 -y 2660 -defaultsOSRD
-preplace port fixed_io -pg 1 -lvl 12 -x 5250 -y 1750 -defaultsOSRD
-preplace port MDIO_PHY -pg 1 -lvl 12 -x 5250 -y 1440 -defaultsOSRD
-preplace port RGMII -pg 1 -lvl 12 -x 5250 -y 1470 -defaultsOSRD
-preplace port port-id_spi0_csn_2_o -pg 1 -lvl 12 -x 5250 -y 1970 -defaultsOSRD
-preplace port port-id_spi0_csn_1_o -pg 1 -lvl 12 -x 5250 -y 1940 -defaultsOSRD
-preplace port port-id_spi0_csn_0_o -pg 1 -lvl 12 -x 5250 -y 1910 -defaultsOSRD
+preplace port ddr -pg 1 -lvl 12 -x 5260 -y 1720 -defaultsOSRD
+preplace port iic_main -pg 1 -lvl 12 -x 5260 -y 2660 -defaultsOSRD
+preplace port fixed_io -pg 1 -lvl 12 -x 5260 -y 1750 -defaultsOSRD
+preplace port MDIO_PHY -pg 1 -lvl 12 -x 5260 -y 1440 -defaultsOSRD
+preplace port RGMII -pg 1 -lvl 12 -x 5260 -y 1470 -defaultsOSRD
+preplace port port-id_spi0_csn_2_o -pg 1 -lvl 12 -x 5260 -y 1970 -defaultsOSRD
+preplace port port-id_spi0_csn_1_o -pg 1 -lvl 12 -x 5260 -y 1940 -defaultsOSRD
+preplace port port-id_spi0_csn_0_o -pg 1 -lvl 12 -x 5260 -y 1910 -defaultsOSRD
 preplace port port-id_spi0_csn_i -pg 1 -lvl 0 -x -70 -y 2390 -defaultsOSRD
 preplace port port-id_spi0_clk_i -pg 1 -lvl 0 -x -70 -y 2360 -defaultsOSRD
-preplace port port-id_spi0_clk_o -pg 1 -lvl 12 -x 5250 -y 1820 -defaultsOSRD
+preplace port port-id_spi0_clk_o -pg 1 -lvl 12 -x 5260 -y 1820 -defaultsOSRD
 preplace port port-id_spi0_sdo_i -pg 1 -lvl 0 -x -70 -y 2450 -defaultsOSRD
-preplace port port-id_spi0_sdo_o -pg 1 -lvl 12 -x 5250 -y 1860 -defaultsOSRD
+preplace port port-id_spi0_sdo_o -pg 1 -lvl 12 -x 5260 -y 1860 -defaultsOSRD
 preplace port port-id_spi0_sdi_i -pg 1 -lvl 0 -x -70 -y 2420 -defaultsOSRD
-preplace port port-id_spi1_csn_2_o -pg 1 -lvl 12 -x 5250 -y 2170 -defaultsOSRD
-preplace port port-id_spi1_csn_1_o -pg 1 -lvl 12 -x 5250 -y 2140 -defaultsOSRD
-preplace port port-id_spi1_csn_0_o -pg 1 -lvl 12 -x 5250 -y 2110 -defaultsOSRD
+preplace port port-id_spi1_csn_2_o -pg 1 -lvl 12 -x 5260 -y 2170 -defaultsOSRD
+preplace port port-id_spi1_csn_1_o -pg 1 -lvl 12 -x 5260 -y 2140 -defaultsOSRD
+preplace port port-id_spi1_csn_0_o -pg 1 -lvl 12 -x 5260 -y 2110 -defaultsOSRD
 preplace port port-id_spi1_csn_i -pg 1 -lvl 0 -x -70 -y 2510 -defaultsOSRD
 preplace port port-id_spi1_clk_i -pg 1 -lvl 0 -x -70 -y 2480 -defaultsOSRD
-preplace port port-id_spi1_clk_o -pg 1 -lvl 12 -x 5250 -y 2020 -defaultsOSRD
+preplace port port-id_spi1_clk_o -pg 1 -lvl 12 -x 5260 -y 2020 -defaultsOSRD
 preplace port port-id_spi1_sdo_i -pg 1 -lvl 0 -x -70 -y 2570 -defaultsOSRD
-preplace port port-id_spi1_sdo_o -pg 1 -lvl 12 -x 5250 -y 2060 -defaultsOSRD
+preplace port port-id_spi1_sdo_o -pg 1 -lvl 12 -x 5260 -y 2060 -defaultsOSRD
 preplace port port-id_spi1_sdi_i -pg 1 -lvl 0 -x -70 -y 2540 -defaultsOSRD
 preplace port port-id_otg_vbusoc -pg 1 -lvl 0 -x -70 -y 2600 -defaultsOSRD
-preplace port port-id_enable -pg 1 -lvl 12 -x 5250 -y 220 -defaultsOSRD
-preplace port port-id_txnrx -pg 1 -lvl 12 -x 5250 -y 250 -defaultsOSRD
+preplace port port-id_enable -pg 1 -lvl 12 -x 5260 -y 220 -defaultsOSRD
+preplace port port-id_txnrx -pg 1 -lvl 12 -x 5260 -y 250 -defaultsOSRD
 preplace port port-id_up_enable -pg 1 -lvl 0 -x -70 -y 900 -defaultsOSRD
 preplace port port-id_up_txnrx -pg 1 -lvl 0 -x -70 -y 930 -defaultsOSRD
-preplace port port-id_tdd_sync_o -pg 1 -lvl 12 -x 5250 -y 2690 -defaultsOSRD
+preplace port port-id_tdd_sync_o -pg 1 -lvl 12 -x 5260 -y 2690 -defaultsOSRD
 preplace port port-id_tdd_sync_i -pg 1 -lvl 0 -x -70 -y 2860 -defaultsOSRD
-preplace port port-id_tdd_sync_t -pg 1 -lvl 12 -x 5250 -y 2920 -defaultsOSRD
+preplace port port-id_tdd_sync_t -pg 1 -lvl 12 -x 5260 -y 2920 -defaultsOSRD
 preplace port port-id_gps_pps -pg 1 -lvl 0 -x -70 -y 370 -defaultsOSRD
 preplace port port-id_rx_clk_in_p -pg 1 -lvl 0 -x -70 -y 200 -defaultsOSRD
 preplace port port-id_rx_clk_in_n -pg 1 -lvl 0 -x -70 -y 170 -defaultsOSRD
 preplace port port-id_rx_frame_in_p -pg 1 -lvl 0 -x -70 -y 320 -defaultsOSRD
 preplace port port-id_rx_frame_in_n -pg 1 -lvl 0 -x -70 -y 290 -defaultsOSRD
-preplace port port-id_tx_clk_out_p -pg 1 -lvl 12 -x 5250 -y 40 -defaultsOSRD
-preplace port port-id_tx_clk_out_n -pg 1 -lvl 12 -x 5250 -y 70 -defaultsOSRD
-preplace port port-id_tx_frame_out_p -pg 1 -lvl 12 -x 5250 -y 100 -defaultsOSRD
-preplace port port-id_tx_frame_out_n -pg 1 -lvl 12 -x 5250 -y 130 -defaultsOSRD
+preplace port port-id_tx_clk_out_p -pg 1 -lvl 12 -x 5260 -y 40 -defaultsOSRD
+preplace port port-id_tx_clk_out_n -pg 1 -lvl 12 -x 5260 -y 70 -defaultsOSRD
+preplace port port-id_tx_frame_out_p -pg 1 -lvl 12 -x 5260 -y 100 -defaultsOSRD
+preplace port port-id_tx_frame_out_n -pg 1 -lvl 12 -x 5260 -y 130 -defaultsOSRD
 preplace portBus gpio_i -pg 1 -lvl 0 -x -70 -y 2330 -defaultsOSRD
-preplace portBus gpio_o -pg 1 -lvl 12 -x 5250 -y 1390 -defaultsOSRD
-preplace portBus gpio_t -pg 1 -lvl 12 -x 5250 -y 1690 -defaultsOSRD
+preplace portBus gpio_o -pg 1 -lvl 12 -x 5260 -y 1390 -defaultsOSRD
+preplace portBus gpio_t -pg 1 -lvl 12 -x 5260 -y 1690 -defaultsOSRD
 preplace portBus gp_in_0 -pg 1 -lvl 0 -x -70 -y 2630 -defaultsOSRD
 preplace portBus gp_in_1 -pg 1 -lvl 0 -x -70 -y 2660 -defaultsOSRD
 preplace portBus gp_in_2 -pg 1 -lvl 0 -x -70 -y 2690 -defaultsOSRD
 preplace portBus gp_in_3 -pg 1 -lvl 0 -x -70 -y 2720 -defaultsOSRD
-preplace portBus gp_out_0 -pg 1 -lvl 12 -x 5250 -y 2410 -defaultsOSRD
-preplace portBus gp_out_1 -pg 1 -lvl 12 -x 5250 -y 2450 -defaultsOSRD
-preplace portBus gp_out_2 -pg 1 -lvl 12 -x 5250 -y 2490 -defaultsOSRD
-preplace portBus gp_out_3 -pg 1 -lvl 12 -x 5250 -y 2530 -defaultsOSRD
+preplace portBus gp_out_0 -pg 1 -lvl 12 -x 5260 -y 2410 -defaultsOSRD
+preplace portBus gp_out_1 -pg 1 -lvl 12 -x 5260 -y 2450 -defaultsOSRD
+preplace portBus gp_out_2 -pg 1 -lvl 12 -x 5260 -y 2490 -defaultsOSRD
+preplace portBus gp_out_3 -pg 1 -lvl 12 -x 5260 -y 2530 -defaultsOSRD
 preplace portBus rx_data_in_p -pg 1 -lvl 0 -x -70 -y 260 -defaultsOSRD
 preplace portBus rx_data_in_n -pg 1 -lvl 0 -x -70 -y 230 -defaultsOSRD
-preplace portBus tx_data_out_p -pg 1 -lvl 12 -x 5250 -y 160 -defaultsOSRD
-preplace portBus tx_data_out_n -pg 1 -lvl 12 -x 5250 -y 190 -defaultsOSRD
+preplace portBus tx_data_out_p -pg 1 -lvl 12 -x 5260 -y 160 -defaultsOSRD
+preplace portBus tx_data_out_n -pg 1 -lvl 12 -x 5260 -y 190 -defaultsOSRD
 preplace inst sys_ps7 -pg 1 -lvl 10 -x 4460 -y 1970 -defaultsOSRD
 preplace inst axi_iic_main -pg 1 -lvl 11 -x 5070 -y 2680 -defaultsOSRD
 preplace inst sys_concat_intc -pg 1 -lvl 9 -x 4010 -y 1850 -defaultsOSRD
@@ -87,6 +87,12 @@ preplace inst axi_hp2_interconnect -pg 1 -lvl 9 -x 4010 -y 2260 -defaultsOSRD
 preplace inst axi_gpreg -pg 1 -lvl 11 -x 5070 -y 2460 -defaultsOSRD
 preplace inst adc_czt_0 -pg 1 -lvl 6 -x 2250 -y 610 -defaultsOSRD
 preplace netloc GND_1_dout 1 8 1 3760 1700n
+preplace netloc adc_czt_0_bin_valid 1 6 1 2480 560n
+preplace netloc adc_czt_0_fifo_wr_data_0 1 6 1 2460 600n
+preplace netloc adc_czt_0_fifo_wr_data_1 1 6 1 2450 620n
+preplace netloc adc_czt_0_fifo_wr_data_2 1 6 1 2430 640n
+preplace netloc adc_czt_0_fifo_wr_data_3 1 6 1 2410 660n
+preplace netloc adc_czt_0_pack_enable 1 6 1 2470 580n
 preplace netloc axi_ad9361_adc_data_i0 1 4 5 1520 -80 N -80 N -80 NJ -80 3690
 preplace netloc axi_ad9361_adc_data_i1 1 4 5 1500 -70 N -70 N -70 NJ -70 3720
 preplace netloc axi_ad9361_adc_data_q0 1 4 5 1510 -60 N -60 N -60 NJ -60 3710
@@ -185,6 +191,9 @@ preplace netloc tdd_sync_i_1 1 0 11 NJ 2860 NJ 2860 NJ 2860 NJ 2860 NJ 2860 N 28
 preplace netloc up_enable_1 1 0 8 NJ 900 NJ 900 NJ 900 NJ 900 NJ 900 1960 840 N 840 3100J
 preplace netloc up_txnrx_1 1 0 8 NJ 930 NJ 930 NJ 930 NJ 930 NJ 930 N 930 2420 920 3120J
 preplace netloc util_ad9361_adc_fifo_din_ovf 1 5 3 N 440 N 440 3090
+preplace netloc util_ad9361_adc_fifo_dout_data_0 1 5 1 1940 500n
+preplace netloc util_ad9361_adc_fifo_dout_data_1 1 5 1 1910 560n
+preplace netloc util_ad9361_adc_fifo_dout_enable_0 1 5 1 1950 460n
 preplace netloc util_ad9361_adc_pack_fifo_wr_overflow 1 4 4 1610 790 1960 830 N 830 3050
 preplace netloc util_ad9361_dac_upack_fifo_rd_data_0 1 6 4 2520 2450 3120J 2420 3690J 2380 4150
 preplace netloc util_ad9361_dac_upack_fifo_rd_data_1 1 6 4 2500 2520 NJ 2520 NJ 2520 4170
@@ -198,15 +207,6 @@ preplace netloc util_ad9361_divclk_reset_peripheral_reset 1 4 5 1490J 890 1930 7
 preplace netloc util_ad9361_divclk_sel_Res 1 2 1 710 1010n
 preplace netloc util_ad9361_divclk_sel_concat_dout 1 1 1 NJ 1500
 preplace netloc util_ad9361_tdd_sync_sync_out 1 7 5 3210 2580 NJ 2580 NJ 2580 4840J 2590 5230
-preplace netloc adc_czt_0_pack_enable 1 6 1 2470 580n
-preplace netloc adc_czt_0_bin_valid 1 6 1 2480 560n
-preplace netloc util_ad9361_adc_fifo_dout_enable_0 1 5 1 1950 460n
-preplace netloc util_ad9361_adc_fifo_dout_data_0 1 5 1 1940 500n
-preplace netloc util_ad9361_adc_fifo_dout_data_1 1 5 1 1910 560n
-preplace netloc adc_czt_0_fifo_wr_data_0 1 6 1 2460 600n
-preplace netloc adc_czt_0_fifo_wr_data_1 1 6 1 2450 620n
-preplace netloc adc_czt_0_fifo_wr_data_2 1 6 1 2430 640n
-preplace netloc adc_czt_0_fifo_wr_data_3 1 6 1 2410 660n
 preplace netloc S00_AXI_1 1 6 5 2510 960 NJ 960 NJ 960 NJ 960 4790
 preplace netloc axi_ad9361_adc_dma_m_dest_axi 1 8 1 3600 2040n
 preplace netloc axi_ad9361_dac_dma_m_axis 1 8 1 3700 1420n
@@ -227,8 +227,8 @@ preplace netloc sys_ps7_MDIO_ETHERNET_0 1 10 1 4810 1510n
 preplace netloc sys_rgmii_MDIO_PHY 1 11 1 5230J 1440n
 preplace netloc sys_rgmii_RGMII 1 11 1 NJ 1470
 preplace netloc util_ad9361_adc_pack_packed_fifo_wr 1 7 1 3160 660n
-levelinfo -pg 1 -70 170 550 960 1310 1770 2250 2900 3420 4010 4460 5070 5250
-pagesize -pg 1 -db -bbox -sgen -230 -230 5420 2940
+levelinfo -pg 1 -70 170 550 960 1310 1770 2250 2900 3420 4010 4460 5070 5260
+pagesize -pg 1 -db -bbox -sgen -230 -230 5430 2940
 "
 }
 0
