@@ -317,23 +317,32 @@ module adc_czt_fft #(
     generate for (ram_bank = 0; ram_bank < 2; ram_bank = ram_bank + 1) begin : fft_bank
         (* ram_style = "block" *) reg [95:0] memory [0:2047];
         reg [95:0] data_a, data_b;
-        // Port A loads input, reads butterflies/output, or writes butterfly A.
+        // Select one address per physical port before accessing the RAM.
+        // This matches Vivado's synchronous true dual-port BRAM template.
+        wire load_write = state == LOAD && input_valid && ram_bank == 0;
+        wire butterfly_write = multiply_valid && bank != ram_bank;
+        wire read_a = (issue || state == READ_OUTPUT) && bank == ram_bank;
+        wire read_b = issue && bank == ram_bank;
+        wire [10:0] port_a_address = load_write ? reversed :
+            butterfly_write ? address_a_pipe[3] :
+            state == READ_OUTPUT ? read_index : address_a;
+        wire [10:0] port_b_address =
+            butterfly_write ? address_b_pipe[3] : address_b;
+        wire [95:0] port_a_data = load_write ? {input_re, input_im} : write_a;
+
         always @(posedge clk) begin
-            if (state == LOAD && input_valid && ram_bank == 0)
-                memory[reversed] <= {input_re, input_im};
-            else if (multiply_valid && bank != ram_bank)
-                memory[address_a_pipe[3]] <= write_a;
-            if (issue && bank == ram_bank)
-                data_a <= memory[address_a];
-            else if (state == READ_OUTPUT && bank == ram_bank)
-                data_a <= memory[read_index];
+            if (load_write || butterfly_write || read_a) begin
+                if (load_write || butterfly_write)
+                    memory[port_a_address] <= port_a_data;
+                data_a <= memory[port_a_address];
+            end
         end
-        // Port B reads or writes the other operand of a butterfly.
         always @(posedge clk) begin
-            if (multiply_valid && bank != ram_bank)
-                memory[address_b_pipe[3]] <= write_b;
-            if (issue && bank == ram_bank)
-                data_b <= memory[address_b];
+            if (butterfly_write || read_b) begin
+                if (butterfly_write)
+                    memory[port_b_address] <= write_b;
+                data_b <= memory[port_b_address];
+            end
         end
         assign ram_a_re[ram_bank] = data_a[95:48];
         assign ram_a_im[ram_bank] = data_a[47:0];
