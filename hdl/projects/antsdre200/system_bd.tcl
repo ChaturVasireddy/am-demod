@@ -274,7 +274,19 @@ ad_connect axi_ad9361/adc_valid_q1 util_ad9361_adc_fifo/din_valid_3
 ad_connect axi_ad9361/adc_data_q1 util_ad9361_adc_fifo/din_data_3
 ad_connect util_ad9361_adc_fifo/din_ovf axi_ad9361/adc_dovf
 
-# adc-path channel pack
+# adc-path CZT and channel pack
+
+# The module reference must be available before the block design is generated.
+set czt_source_dir [file dirname [file normalize [info script]]]
+add_files -norecurse -fileset sources_1 [list \
+  [file join $czt_source_dir adc_czt.v] \
+  [file join $czt_source_dir adc_czt_twiddle.mem]]
+create_bd_cell -type module -reference adc_czt rx1_czt
+ad_connect util_ad9361_divclk/clk_out rx1_czt/clk
+ad_connect util_ad9361_divclk_reset/peripheral_reset rx1_czt/reset
+ad_connect util_ad9361_adc_fifo/dout_valid_0 rx1_czt/sample_valid
+ad_connect util_ad9361_adc_fifo/dout_data_0 rx1_czt/sample_i
+ad_connect util_ad9361_adc_fifo/dout_data_1 rx1_czt/sample_q
 
 ad_ip_instance util_cpack2 util_ad9361_adc_pack { \
   NUM_OF_CHANNELS 4 \
@@ -284,12 +296,13 @@ ad_ip_instance util_cpack2 util_ad9361_adc_pack { \
 ad_connect util_ad9361_divclk/clk_out util_ad9361_adc_pack/clk
 ad_connect util_ad9361_divclk_reset/peripheral_reset util_ad9361_adc_pack/reset
 
-ad_connect util_ad9361_adc_fifo/dout_valid_0 util_ad9361_adc_pack/fifo_wr_en
+ad_connect rx1_czt/bin_valid util_ad9361_adc_pack/fifo_wr_en
 ad_connect util_ad9361_adc_pack/fifo_wr_overflow util_ad9361_adc_fifo/dout_ovf
+ad_connect util_ad9361_adc_pack/fifo_wr_overflow rx1_czt/fifo_overflow
 
 for {set i 0} {$i < 4} {incr i} {
-  ad_connect util_ad9361_adc_fifo/dout_enable_${i} util_ad9361_adc_pack/enable_${i}
-  ad_connect util_ad9361_adc_fifo/dout_data_${i} util_ad9361_adc_pack/fifo_wr_data_${i}
+  ad_connect VCC util_ad9361_adc_pack/enable_${i}
+  ad_connect rx1_czt/fifo_wr_data_${i} util_ad9361_adc_pack/fifo_wr_data_${i}
 }
 
 # adc-path dma
@@ -304,7 +317,11 @@ ad_ip_parameter axi_ad9361_adc_dma CONFIG.AXI_SLICE_DEST 0
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_2D_TRANSFER 0
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_DATA_WIDTH_SRC 64
 ad_connect util_ad9361_divclk/clk_out axi_ad9361_adc_dma/fifo_wr_clk
-ad_connect util_ad9361_adc_pack/packed_fifo_wr axi_ad9361_adc_dma/fifo_wr
+ad_connect rx1_czt/packed_frame_start axi_ad9361_adc_dma/fifo_wr_sync
+ad_connect util_ad9361_adc_pack/packed_fifo_wr_data axi_ad9361_adc_dma/fifo_wr_din
+ad_connect util_ad9361_adc_pack/packed_fifo_wr_en axi_ad9361_adc_dma/fifo_wr_en
+ad_connect axi_ad9361_adc_dma/fifo_wr_overflow util_ad9361_adc_pack/packed_fifo_wr_overflow
+ad_connect axi_ad9361_adc_dma/fifo_wr_xfer_req rx1_czt/dma_request
 ad_connect sys_cpu_resetn axi_ad9361_adc_dma/m_dest_axi_aresetn
 
 # dac-path rfifo

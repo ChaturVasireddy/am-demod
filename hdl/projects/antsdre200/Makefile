@@ -6,6 +6,7 @@
 PROJECT_NAME := antsdre200
 
 M_DEPS += system.xdc
+M_DEPS += adc_czt.v adc_czt_twiddle.mem
 M_DEPS += ../../library/common/ad_iobuf.v
 M_DEPS += ../../library/axi_ad9361/axi_ad9361_delay.tcl
 
