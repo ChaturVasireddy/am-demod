@@ -1,8 +1,10 @@
 `timescale 1ns/1ps
 
-// Unit-circle CZT evaluated directly at 2000 equally spaced frequencies.
-// Captures contiguous RX1 windows at 4 MS/s, then emits their CZT bins.
-// Bin k is the normalized sum at 474010 Hz + k * 50000 Hz / 1999.
+// Block pipeline for a 1024-input, 1024-output unit-circle Bluestein CZT.
+// Input samples are accepted during CAPTURE only. Samples arriving during
+// processing or output stalls are skipped. RX2 is unused. Output components
+// are normalized by 1024 and packed as signed Q15 real then imaginary.
+// The stream carries no bin index or frame marker.
 module adc_czt (
     (* X_INTERFACE_IGNORE = "true" *)
     input wire clk,
@@ -29,190 +31,382 @@ module adc_czt (
     (* X_INTERFACE_IGNORE = "true" *)
     output wire [15:0] fifo_wr_data_3
 );
+    // Regenerate the .mem files with generate_czt_coefficients.py after edits.
     localparam integer CENTER_FREQ_HZ = 499010;
     localparam integer BANDWIDTH_HZ = 50000;
     localparam integer SAMPLE_RATE_HZ = 4000000;
-    localparam integer FRAME_SIZE = 2000;
-    localparam integer LANES = 4;
-    localparam integer GROUPS = FRAME_SIZE / LANES;
-    localparam integer ACC_WIDTH = 43;
+    localparam integer FRAME_SIZE = 1024;
+    localparam integer FFT_SIZE = 2048;
+    localparam integer WIDTH = 48;
 
-    // Unsigned turns modulo 2^48. Round the start and bin-spacing constants.
-    localparam [79:0] TURN = 80'd1 << 48;
-    localparam integer START_FREQ_HZ = CENTER_FREQ_HZ - BANDWIDTH_HZ / 2;
-    localparam [63:0] BIN_DENOMINATOR = 64'd1 * SAMPLE_RATE_HZ * (FRAME_SIZE - 1);
-    localparam [47:0] START_STEP =
-        (TURN * START_FREQ_HZ + SAMPLE_RATE_HZ / 2) / SAMPLE_RATE_HZ;
-    localparam [47:0] BIN_STEP =
-        (TURN * BANDWIDTH_HZ + BIN_DENOMINATOR / 2) / BIN_DENOMINATOR;
-    localparam [47:0] ROM_ROUND = 48'd1 << 35;
+    // Data and coefficients use 20 fractional bits internally.
+    // FFT and IFFT each divide by 2048. The final factor 2 gives CZT / 1024.
+    localparam CAPTURE = 0, PAD = 1, PROCESS = 2;
+    reg [1:0] state;
+    reg [10:0] input_index;
+    wire input_accept;
+    wire pre_valid;
+    wire signed [WIDTH-1:0] pre_re, pre_im;
+    reg signed [WIDTH-1:0] input_re, input_im;
+    reg [63:0] pre_coefficient;
+    reg input_valid;
 
-    localparam [2:0] CAPTURE = 0, START_BIN = 1, MAC = 2, DIVIDE = 3,
-                     EMIT = 4, WAIT_PACK = 5, CHECK_WRITE = 6;
+    (* rom_style = "block" *) reg [63:0] pre_rom [0:FRAME_SIZE-1];
+    (* rom_style = "block" *) reg [63:0] kernel_rom [0:FFT_SIZE-1];
+    (* rom_style = "block" *) reg [63:0] post_rom [0:FRAME_SIZE-1];
+    initial begin
+        $readmemh("adc_czt_pre.mem", pre_rom);
+        $readmemh("adc_czt_kernel.mem", kernel_rom);
+        $readmemh("adc_czt_post.mem", post_rom);
+    end
 
-    reg [2:0] state;
-    reg [10:0] capture_index, bin_index;
-    reg [8:0] group_index;
-    reg issue, read_valid, product_valid;
-    reg read_last, product_last;
-    reg [47:0] step;
+    assign input_accept = !reset &&
+        ((state == CAPTURE && sample_valid) || state == PAD);
+    adc_czt_multiply pre_chirp (
+        .clk(clk), .reset(reset), .valid_in(input_valid),
+        .a_re(input_re), .a_im(input_im),
+        .b_re(pre_coefficient[63:32]), .b_im(pre_coefficient[31:0]),
+        .valid_out(pre_valid), .result_re(pre_re), .result_im(pre_im)
+    );
 
-    reg signed [ACC_WIDTH-1:0] acc_re, acc_im;
-    wire signed [32:0] lane_re [0:LANES-1];
-    wire signed [32:0] lane_im [0:LANES-1];
-    wire signed [ACC_WIDTH-1:0] sum_re =
-        lane_re[0] + lane_re[1] + lane_re[2] + lane_re[3];
-    wire signed [ACC_WIDTH-1:0] sum_im =
-        lane_im[0] + lane_im[1] + lane_im[2] + lane_im[3];
-    wire signed [ACC_WIDTH-1:0] total_re = acc_re + sum_re;
-    wire signed [ACC_WIDTH-1:0] total_im = acc_im + sum_im;
+    wire fft_valid, fft_ready;
+    wire signed [WIDTH-1:0] fft_re, fft_im;
+    adc_czt_fft forward_fft (
+        .clk(clk), .reset(reset),
+        .input_valid(pre_valid), .input_ready(),
+        .input_re(pre_re), .input_im(pre_im),
+        .output_valid(fft_valid), .output_ready(fft_ready),
+        .output_re(fft_re), .output_im(fft_im)
+    );
 
-    reg [ACC_WIDTH-1:0] quotient_re, quotient_im;
-    reg [10:0] remainder_re, remainder_im;
-    wire [11:0] trial_re = {remainder_re, quotient_re[ACC_WIDTH-1]};
-    wire [11:0] trial_im = {remainder_im, quotient_im[ACC_WIDTH-1]};
-    wire take_re = trial_re >= FRAME_SIZE;
-    wire take_im = trial_im >= FRAME_SIZE;
-    reg negative_re, negative_im;
-    reg [5:0] divide_left;
-    wire [31:0] result_re = negative_re ? -quotient_re[31:0] : quotient_re[31:0];
-    wire [31:0] result_im = negative_im ? -quotient_im[31:0] : quotient_im[31:0];
+    reg [10:0] kernel_index;
+    reg kernel_valid;
+    reg [63:0] kernel_coefficient;
+    reg signed [WIDTH-1:0] kernel_input_re, kernel_input_im;
+    wire convolution_valid, inverse_ready;
+    wire signed [WIDTH-1:0] convolution_re, convolution_im;
+    // The inverse FFT accepts the entire block before computation starts.
+    assign fft_ready = inverse_ready;
+    adc_czt_multiply kernel_multiply (
+        .clk(clk), .reset(reset), .valid_in(kernel_valid),
+        .a_re(kernel_input_re), .a_im(kernel_input_im),
+        .b_re(kernel_coefficient[63:32]), .b_im(kernel_coefficient[31:0]),
+        .valid_out(convolution_valid),
+        .result_re(convolution_re), .result_im(convolution_im)
+    );
 
-    // Packer lane 0 occupies the least significant halfword of the DMA beat.
-    // Each signed component has 15 fractional bits.
+    wire inverse_valid, inverse_output_ready;
+    wire signed [WIDTH-1:0] inverse_re, inverse_im;
+    adc_czt_fft #(.INVERSE(1)) inverse_fft (
+        .clk(clk), .reset(reset),
+        .input_valid(convolution_valid), .input_ready(inverse_ready),
+        .input_re(convolution_re), .input_im(convolution_im),
+        .output_valid(inverse_valid), .output_ready(inverse_output_ready),
+        .output_re(inverse_re), .output_im(inverse_im)
+    );
+
+    reg [10:0] output_index;
+    reg post_valid, post_busy;
+    reg [63:0] post_coefficient;
+    reg signed [WIDTH-1:0] post_input_re, post_input_im;
+    wire post_result_valid;
+    wire signed [WIDTH-1:0] post_re, post_im;
+    adc_czt_multiply post_chirp (
+        .clk(clk), .reset(reset), .valid_in(post_valid),
+        .a_re(post_input_re), .a_im(post_input_im),
+        .b_re(post_coefficient[63:32]), .b_im(post_coefficient[31:0]),
+        .valid_out(post_result_valid), .result_re(post_re), .result_im(post_im)
+    );
+
+    // Emit one beat, wait for the packer and DMA overflow registers, then retry
+    // or advance. Each beat keeps all four halfwords together.
+    localparam OUTPUT_IDLE = 0, EMIT = 1, WAIT_PACK = 2, CHECK_WRITE = 3;
+    reg [1:0] output_state;
+    reg [31:0] result_re, result_im;
+    assign pack_enable = 1'b1;
+    assign bin_valid = !reset && output_state == EMIT;
     assign {fifo_wr_data_3, fifo_wr_data_2, fifo_wr_data_1, fifo_wr_data_0} =
         {result_im, result_re};
-    assign bin_valid = !reset && state == EMIT;
-    // All four halfwords must be packed together, independent of RX2 enables.
-    assign pack_enable = 1'b1;
+    assign inverse_output_ready = output_index >= FRAME_SIZE || !post_busy;
 
-    genvar lane;
-    generate for (lane = 0; lane < LANES; lane = lane + 1) begin : mac_lane
-        (* ram_style = "block" *) reg [31:0] samples [0:GROUPS-1];
-        // Words contain round(32767*cos(theta)) and round(32767*sin(theta)).
-        (* rom_style = "block" *) reg [31:0] twiddle [0:4095];
-        initial $readmemh("adc_czt_twiddle.mem", twiddle);
-
-        reg [47:0] phase;
-        reg [31:0] iq, cs;
-        wire signed [15:0] i = iq[31:16];
-        wire signed [15:0] q = iq[15:0];
-        wire signed [15:0] c = cs[31:16];
-        wire signed [15:0] s = cs[15:0];
-        reg signed [31:0] i_cos, q_sin, q_cos, i_sin;
-
-        always @(posedge clk) begin
-            if (!reset && state == CAPTURE &&
-                sample_valid && capture_index[1:0] == lane)
-                samples[capture_index[10:2]] <= {sample_i, sample_q};
-
-            if (state == START_BIN)
-                phase <= ROM_ROUND + lane * step;
-            else if (issue)
-                phase <= phase + (step << 2);
-
-            if (issue) begin
-                iq <= samples[group_index];
-                cs <= twiddle[phase[47:36]];
-            end
-
-            if (read_valid) begin
-                i_cos <= i * c;
-                q_sin <= q * s;
-                q_cos <= q * c;
-                i_sin <= i * s;
-            end
+    // Multiply by 2 and convert Q20 to Q15, with signed nearest rounding.
+    function [31:0] output_word;
+        input signed [WIDTH-1:0] value;
+        reg signed [WIDTH:0] rounded;
+        begin
+            rounded = value + 49'sd8;
+            if (value < 0)
+                rounded = value + 49'sd7;
+            output_word = rounded >>> 4;
         end
-
-        // Multiply I+jQ by cos(theta)-j*sin(theta).
-        assign lane_re[lane] = i_cos + q_sin;
-        assign lane_im[lane] = q_cos - i_sin;
-    end endgenerate
+    endfunction
 
     always @(posedge clk) begin
         if (reset) begin
             state <= CAPTURE;
-            capture_index <= 0;
-            issue <= 0;
+            input_index <= 0;
+            input_valid <= 0;
+            kernel_index <= 0;
+            kernel_valid <= 0;
+            output_index <= 0;
+            post_valid <= 0;
+            post_busy <= 0;
+            output_state <= OUTPUT_IDLE;
+            result_re <= 0;
+            result_im <= 0;
+        end else begin
+            input_valid <= input_accept;
+            if (input_accept) begin
+                input_re <= state == PAD ? 48'sd0 :
+                    ($signed({{32{sample_i[15]}}, sample_i}) <<< 20);
+                input_im <= state == PAD ? 48'sd0 :
+                    ($signed({{32{sample_q[15]}}, sample_q}) <<< 20);
+                pre_coefficient <= pre_rom[input_index[9:0]];
+                input_index <= input_index + 1'b1;
+                if (input_index == FRAME_SIZE - 1)
+                    state <= PAD;
+                if (input_index == FFT_SIZE - 1)
+                    state <= PROCESS;
+            end
+
+            kernel_valid <= fft_valid && fft_ready;
+            if (fft_valid && fft_ready) begin
+                kernel_input_re <= fft_re;
+                kernel_input_im <= fft_im;
+                kernel_coefficient <= kernel_rom[kernel_index];
+                kernel_index <= kernel_index + 1'b1;
+            end
+
+            post_valid <= 0;
+            if (inverse_valid && inverse_output_ready) begin
+                output_index <= output_index + 1'b1;
+                if (output_index < FRAME_SIZE) begin
+                    post_input_re <= inverse_re;
+                    post_input_im <= inverse_im;
+                    post_coefficient <= post_rom[output_index[9:0]];
+                    post_valid <= 1;
+                    post_busy <= 1;
+                end
+                if (output_index == FFT_SIZE - 1) begin
+                    state <= CAPTURE;
+                    input_index <= 0;
+                end
+            end
+            if (post_result_valid) begin
+                result_re <= output_word(post_re);
+                result_im <= output_word(post_im);
+                output_state <= EMIT;
+            end
+            case (output_state)
+                EMIT: output_state <= WAIT_PACK;
+                WAIT_PACK: output_state <= CHECK_WRITE;
+                CHECK_WRITE: begin
+                    if (fifo_overflow)
+                        output_state <= EMIT;
+                    else begin
+                        output_state <= OUTPUT_IDLE;
+                        post_busy <= 0;
+                    end
+                end
+            endcase
+        end
+    end
+endmodule
+
+// Three arithmetic stages, accepting one complex multiply each clock.
+// Signed rounding to Q20 after four full precision real products.
+module adc_czt_multiply (
+    input wire clk, reset, valid_in,
+    input wire signed [47:0] a_re, a_im,
+    input wire signed [31:0] b_re, b_im,
+    output reg valid_out,
+    output reg signed [47:0] result_re, result_im
+);
+    reg [1:0] valid_pipe;
+    reg signed [79:0] rr, ii, ri, ir;
+    reg signed [80:0] sum_re, sum_im;
+    always @(posedge clk) begin
+        if (reset) begin
+            valid_pipe <= 0;
+            valid_out <= 0;
+        end else begin
+            valid_pipe <= {valid_pipe[0], valid_in};
+            valid_out <= valid_pipe[1];
+        end
+        if (valid_in) begin
+            rr <= a_re * b_re;
+            ii <= a_im * b_im;
+            ri <= a_re * b_im;
+            ir <= a_im * b_re;
+        end
+        if (valid_pipe[0]) begin
+            sum_re <= {rr[79], rr} - {ii[79], ii};
+            sum_im <= {ri[79], ri} + {ir[79], ir};
+        end
+        if (valid_pipe[1]) begin
+            result_re <= (sum_re + (sum_re < 0 ? 81'sd524287 : 81'sd524288)) >>> 20;
+            result_im <= (sum_im + (sum_im < 0 ? 81'sd524287 : 81'sd524288)) >>> 20;
+        end
+    end
+endmodule
+
+// 2048-point radix-2 DIT FFT with bit-reversed loading and natural-order output.
+// Separate ping-pong RAM banks allow one butterfly to enter the pipeline per
+// clock. A stage drains before the banks exchange roles. Every stage scales
+// by 1/2. INVERSE conjugates the twiddles and also scales by 1/2048 overall.
+module adc_czt_fft #(
+    parameter INVERSE = 0
+) (
+    input wire clk, reset,
+    input wire input_valid,
+    output wire input_ready,
+    input wire signed [47:0] input_re, input_im,
+    output wire output_valid,
+    input wire output_ready,
+    output wire signed [47:0] output_re, output_im
+);
+    localparam LOAD = 0, RUN = 1, DRAIN = 2, READ_OUTPUT = 3, SEND_OUTPUT = 4;
+    reg [2:0] state;
+    reg [10:0] load_index, read_index;
+    reg [3:0] stage;
+    reg bank;
+    reg [10:0] issued;
+    wire issue = state == RUN && issued < 1024;
+    wire [10:0] mask = (11'd1 << stage) - 1'b1;
+    wire [10:0] address_a =
+        ((issued >> stage) << (stage + 1'b1)) | (issued & mask);
+    wire [10:0] address_b = address_a | (11'd1 << stage);
+    wire [9:0] twiddle_address = (issued & mask) << (10 - stage);
+    wire [10:0] reversed;
+    genvar bit_index;
+    generate for (bit_index = 0; bit_index < 11; bit_index = bit_index + 1) begin : reverse_bits
+        assign reversed[bit_index] = load_index[10-bit_index];
+    end endgenerate
+
+    (* rom_style = "block" *) reg [63:0] twiddle_rom [0:1023];
+    initial $readmemh("adc_czt_twiddle.mem", twiddle_rom);
+    reg [63:0] twiddle;
+    reg read_valid;
+    wire multiply_valid;
+    wire signed [47:0] rotated_re, rotated_im;
+    wire signed [47:0] ram_a_re [0:1], ram_a_im [0:1];
+    wire signed [47:0] ram_b_re [0:1], ram_b_im [0:1];
+    wire signed [31:0] twiddle_re = twiddle[63:32];
+    wire signed [31:0] twiddle_im = INVERSE ?
+        -$signed(twiddle[31:0]) : $signed(twiddle[31:0]);
+    adc_czt_multiply butterfly_multiply (
+        .clk(clk), .reset(reset), .valid_in(read_valid),
+        .a_re(ram_b_re[bank]), .a_im(ram_b_im[bank]),
+        .b_re(twiddle_re), .b_im(twiddle_im),
+        .valid_out(multiply_valid), .result_re(rotated_re), .result_im(rotated_im)
+    );
+
+    reg [10:0] address_a_pipe [0:3], address_b_pipe [0:3];
+    reg signed [47:0] a_re_pipe [0:2], a_im_pipe [0:2];
+    wire signed [47:0] aligned_re = a_re_pipe[2];
+    wire signed [47:0] aligned_im = a_im_pipe[2];
+    reg [3:0] last_pipe;
+    wire signed [48:0] plus_re = {aligned_re[47], aligned_re} + {rotated_re[47], rotated_re};
+    wire signed [48:0] plus_im = {aligned_im[47], aligned_im} + {rotated_im[47], rotated_im};
+    wire signed [48:0] minus_re = {aligned_re[47], aligned_re} - {rotated_re[47], rotated_re};
+    wire signed [48:0] minus_im = {aligned_im[47], aligned_im} - {rotated_im[47], rotated_im};
+    wire [95:0] write_a = {plus_re[48:1], plus_im[48:1]};
+    wire [95:0] write_b = {minus_re[48:1], minus_im[48:1]};
+
+    genvar ram_bank;
+    generate for (ram_bank = 0; ram_bank < 2; ram_bank = ram_bank + 1) begin : fft_bank
+        (* ram_style = "block" *) reg [95:0] memory [0:2047];
+        reg [95:0] data_a, data_b;
+        // Port A loads input, reads butterflies/output, or writes butterfly A.
+        always @(posedge clk) begin
+            if (state == LOAD && input_valid && ram_bank == 0)
+                memory[reversed] <= {input_re, input_im};
+            else if (multiply_valid && bank != ram_bank)
+                memory[address_a_pipe[3]] <= write_a;
+            if (issue && bank == ram_bank)
+                data_a <= memory[address_a];
+            else if (state == READ_OUTPUT && bank == ram_bank)
+                data_a <= memory[read_index];
+        end
+        // Port B reads or writes the other operand of a butterfly.
+        always @(posedge clk) begin
+            if (multiply_valid && bank != ram_bank)
+                memory[address_b_pipe[3]] <= write_b;
+            if (issue && bank == ram_bank)
+                data_b <= memory[address_b];
+        end
+        assign ram_a_re[ram_bank] = data_a[95:48];
+        assign ram_a_im[ram_bank] = data_a[47:0];
+        assign ram_b_re[ram_bank] = data_b[95:48];
+        assign ram_b_im[ram_bank] = data_b[47:0];
+    end endgenerate
+
+    assign input_ready = !reset && state == LOAD;
+    assign output_valid = !reset && state == SEND_OUTPUT;
+    assign output_re = ram_a_re[bank];
+    assign output_im = ram_a_im[bank];
+
+    integer pipe_index;
+    always @(posedge clk) begin
+        if (reset) begin
+            state <= LOAD;
+            load_index <= 0;
+            read_index <= 0;
+            stage <= 0;
+            bank <= 0;
+            issued <= 0;
             read_valid <= 0;
-            product_valid <= 0;
+            last_pipe <= 0;
         end else begin
             read_valid <= issue;
-            product_valid <= read_valid;
-            read_last <= group_index == GROUPS - 1;
-            product_last <= read_last;
-
+            last_pipe <= {last_pipe[2:0], issue && issued == 1023};
+            address_a_pipe[0] <= address_a;
+            address_b_pipe[0] <= address_b;
+            for (pipe_index = 1; pipe_index < 4; pipe_index = pipe_index + 1) begin
+                address_a_pipe[pipe_index] <= address_a_pipe[pipe_index-1];
+                address_b_pipe[pipe_index] <= address_b_pipe[pipe_index-1];
+            end
+            a_re_pipe[0] <= ram_a_re[bank];
+            a_im_pipe[0] <= ram_a_im[bank];
+            for (pipe_index = 1; pipe_index < 3; pipe_index = pipe_index + 1) begin
+                a_re_pipe[pipe_index] <= a_re_pipe[pipe_index-1];
+                a_im_pipe[pipe_index] <= a_im_pipe[pipe_index-1];
+            end
+            if (issue) begin
+                twiddle <= twiddle_rom[twiddle_address];
+                issued <= issued + 1'b1;
+                if (issued == 1023)
+                    state <= DRAIN;
+            end
             case (state)
-                CAPTURE: if (sample_valid) begin
-                    if (capture_index == FRAME_SIZE - 1) begin
-                        capture_index <= 0;
-                        bin_index <= 0;
-                        step <= START_STEP;
-                        state <= START_BIN;
+                LOAD: if (input_valid) begin
+                    load_index <= load_index + 1'b1;
+                    if (load_index == 2047) begin
+                        state <= RUN;
+                        stage <= 0;
+                        bank <= 0;
+                        issued <= 0;
+                    end
+                end
+                DRAIN: if (multiply_valid && last_pipe[3]) begin
+                    bank <= !bank;
+                    issued <= 0;
+                    if (stage == 10) begin
+                        read_index <= 0;
+                        state <= READ_OUTPUT;
                     end else begin
-                        capture_index <= capture_index + 1'b1;
+                        stage <= stage + 1'b1;
+                        state <= RUN;
                     end
                 end
-
-                START_BIN: begin
-                    group_index <= 0;
-                    acc_re <= 0;
-                    acc_im <= 0;
-                    issue <= 1;
-                    state <= MAC;
+                READ_OUTPUT: state <= SEND_OUTPUT;
+                SEND_OUTPUT: if (output_ready) begin
+                    read_index <= read_index + 1'b1;
+                    if (read_index == 2047)
+                        state <= LOAD;
+                    else
+                        state <= READ_OUTPUT;
                 end
-
-                MAC: begin
-                    if (issue) begin
-                        if (group_index == GROUPS - 1)
-                            issue <= 0;
-                        else
-                            group_index <= group_index + 1'b1;
-                    end
-
-                    if (product_valid) begin
-                        acc_re <= total_re;
-                        acc_im <= total_im;
-                        if (product_last) begin
-                            negative_re <= total_re[ACC_WIDTH-1];
-                            negative_im <= total_im[ACC_WIDTH-1];
-                            quotient_re <= total_re[ACC_WIDTH-1] ? -total_re : total_re;
-                            quotient_im <= total_im[ACC_WIDTH-1] ? -total_im : total_im;
-                            remainder_re <= 0;
-                            remainder_im <= 0;
-                            divide_left <= ACC_WIDTH;
-                            state <= DIVIDE;
-                        end
-                    end
-                end
-
-                // Restoring division by the frame size, truncated toward zero.
-                DIVIDE: begin
-                    quotient_re <= {quotient_re[ACC_WIDTH-2:0], take_re};
-                    quotient_im <= {quotient_im[ACC_WIDTH-2:0], take_im};
-                    remainder_re <= take_re ? trial_re - FRAME_SIZE : trial_re;
-                    remainder_im <= take_im ? trial_im - FRAME_SIZE : trial_im;
-                    divide_left <= divide_left - 1'b1;
-                    if (divide_left == 1)
-                        state <= EMIT;
-                end
-
-                // The packer registers the beat, then the DMA registers overflow.
-                EMIT: state <= WAIT_PACK;
-                WAIT_PACK: state <= CHECK_WRITE;
-                CHECK_WRITE: begin
-                    if (fifo_overflow) begin
-                        state <= EMIT;
-                    end else if (bin_index == FRAME_SIZE - 1) begin
-                        state <= CAPTURE;
-                    end else begin
-                        bin_index <= bin_index + 1'b1;
-                        step <= step + BIN_STEP;
-                        state <= START_BIN;
-                    end
-                end
-
-                default: state <= CAPTURE;
             endcase
         end
     end

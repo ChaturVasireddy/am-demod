@@ -280,7 +280,10 @@ ad_connect util_ad9361_adc_fifo/din_ovf axi_ad9361/adc_dovf
 set czt_source_dir [file dirname [file normalize [info script]]]
 add_files -norecurse -fileset sources_1 [list \
   [file join $czt_source_dir adc_czt.v] \
-  [file join $czt_source_dir adc_czt_twiddle.mem]]
+  [file join $czt_source_dir adc_czt_twiddle.mem] \
+  [file join $czt_source_dir adc_czt_pre.mem] \
+  [file join $czt_source_dir adc_czt_kernel.mem] \
+  [file join $czt_source_dir adc_czt_post.mem]]
 create_bd_cell -type module -reference adc_czt rx1_czt
 ad_connect util_ad9361_divclk/clk_out rx1_czt/clk
 ad_connect util_ad9361_divclk_reset/peripheral_reset rx1_czt/reset
