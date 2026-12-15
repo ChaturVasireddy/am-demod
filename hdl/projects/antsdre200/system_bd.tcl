@@ -301,7 +301,7 @@ ad_connect util_ad9361_adc_pack/fifo_wr_overflow util_ad9361_adc_fifo/dout_ovf
 ad_connect util_ad9361_adc_pack/fifo_wr_overflow rx1_czt/fifo_overflow
 
 for {set i 0} {$i < 4} {incr i} {
-  ad_connect VCC util_ad9361_adc_pack/enable_${i}
+  ad_connect rx1_czt/pack_enable util_ad9361_adc_pack/enable_${i}
   ad_connect rx1_czt/fifo_wr_data_${i} util_ad9361_adc_pack/fifo_wr_data_${i}
 }
 
@@ -317,11 +317,7 @@ ad_ip_parameter axi_ad9361_adc_dma CONFIG.AXI_SLICE_DEST 0
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_2D_TRANSFER 0
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_DATA_WIDTH_SRC 64
 ad_connect util_ad9361_divclk/clk_out axi_ad9361_adc_dma/fifo_wr_clk
-ad_connect rx1_czt/packed_frame_start axi_ad9361_adc_dma/fifo_wr_sync
-ad_connect util_ad9361_adc_pack/packed_fifo_wr_data axi_ad9361_adc_dma/fifo_wr_din
-ad_connect util_ad9361_adc_pack/packed_fifo_wr_en axi_ad9361_adc_dma/fifo_wr_en
-ad_connect axi_ad9361_adc_dma/fifo_wr_overflow util_ad9361_adc_pack/packed_fifo_wr_overflow
-ad_connect axi_ad9361_adc_dma/fifo_wr_xfer_req rx1_czt/dma_request
+ad_connect util_ad9361_adc_pack/packed_fifo_wr axi_ad9361_adc_dma/fifo_wr
 ad_connect sys_cpu_resetn axi_ad9361_adc_dma/m_dest_axi_aresetn
 
 # dac-path rfifo

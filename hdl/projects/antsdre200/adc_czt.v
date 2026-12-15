@@ -1,15 +1,13 @@
 `timescale 1ns/1ps
 
 // Unit-circle CZT evaluated directly at 2000 equally spaced frequencies.
-// Each DMA request captures one contiguous RX1 window at 4 MS/s.
+// Captures contiguous RX1 windows at 4 MS/s, then emits their CZT bins.
 // Bin k is the normalized sum at 474010 Hz + k * 50000 Hz / 1999.
 module adc_czt (
     (* X_INTERFACE_IGNORE = "true" *)
     input wire clk,
     (* X_INTERFACE_IGNORE = "true" *)
     input wire reset,
-    (* X_INTERFACE_IGNORE = "true" *)
-    input wire dma_request,
     (* X_INTERFACE_IGNORE = "true" *)
     input wire fifo_overflow,
     (* X_INTERFACE_IGNORE = "true" *)
@@ -21,7 +19,7 @@ module adc_czt (
     (* X_INTERFACE_IGNORE = "true" *)
     output wire bin_valid,
     (* X_INTERFACE_IGNORE = "true" *)
-    output reg packed_frame_start,
+    output wire pack_enable,
     (* X_INTERFACE_IGNORE = "true" *)
     output wire [15:0] fifo_wr_data_0,
     (* X_INTERFACE_IGNORE = "true" *)
@@ -84,10 +82,9 @@ module adc_czt (
     // Each signed component has 15 fractional bits.
     assign {fifo_wr_data_3, fifo_wr_data_2, fifo_wr_data_1, fifo_wr_data_0} =
         {result_im, result_re};
-    assign bin_valid = !reset && dma_request && state == EMIT;
-    // Match the one-cycle register latency of the four-channel packer.
-    always @(posedge clk)
-        packed_frame_start <= bin_valid && bin_index == 0;
+    assign bin_valid = !reset && state == EMIT;
+    // All four halfwords must be packed together, independent of RX2 enables.
+    assign pack_enable = 1'b1;
 
     genvar lane;
     generate for (lane = 0; lane < LANES; lane = lane + 1) begin : mac_lane
@@ -105,7 +102,7 @@ module adc_czt (
         reg signed [31:0] i_cos, q_sin, q_cos, i_sin;
 
         always @(posedge clk) begin
-            if (!reset && dma_request && state == CAPTURE &&
+            if (!reset && state == CAPTURE &&
                 sample_valid && capture_index[1:0] == lane)
                 samples[capture_index[10:2]] <= {sample_i, sample_q};
 
@@ -133,7 +130,7 @@ module adc_czt (
     end endgenerate
 
     always @(posedge clk) begin
-        if (reset || !dma_request) begin
+        if (reset) begin
             state <= CAPTURE;
             capture_index <= 0;
             issue <= 0;
