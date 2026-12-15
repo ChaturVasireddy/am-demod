@@ -227,8 +227,8 @@ AD9361_InitParam default_init_param = {
 	{8, 5920},		// dcxo_coarse_and_fine_tune[2] *** adi,dcxo-coarse-and-fine-tune
 	CLKOUT_DISABLE, // clk_output_mode_select *** adi,clk-output-mode-select
 	/* Gain Control */
-	2,	  // gc_rx1_mode *** adi,gc-rx1-mode
-	2,	  // gc_rx2_mode *** adi,gc-rx2-mode
+	RF_GAIN_MGC, // gc_rx1_mode *** adi,gc-rx1-mode
+	RF_GAIN_MGC, // gc_rx2_mode *** adi,gc-rx2-mode
 	58,	  // gc_adc_large_overload_thresh *** adi,gc-adc-large-overload-thresh
 	4,	  // gc_adc_ovr_sample_size *** adi,gc-adc-ovr-sample-size
 	47,	  // gc_adc_small_overload_thresh *** adi,gc-adc-small-overload-thresh
@@ -607,10 +607,24 @@ int main(void)
 		printf("RX LO frequency: %" PRIu64 " Hz\n", rx_lo_freq_hz);
 	}
 
-	status = ad9361_set_rx_gain_control_mode(ad9361_phy, 0, RF_GAIN_SLOWATTACK_AGC);
-	if (status < 0)
+	for (uint8_t rx_channel = 0; rx_channel < 2; rx_channel++)
 	{
-		printf("Failed to enable RX1 slow-attack AGC: %" PRIi32 "\n", status);
+		status = ad9361_set_rx_gain_control_mode(ad9361_phy, rx_channel,
+							 RF_GAIN_MGC);
+		if (status < 0)
+		{
+			printf("Failed to set RX%u manual gain mode: %" PRIi32 "\n",
+			       rx_channel + 1, status);
+			return status;
+		}
+
+		status = ad9361_set_rx_rf_gain(ad9361_phy, rx_channel, 0);
+		if (status < 0)
+		{
+			printf("Failed to set RX%u gain to 0 dB: %" PRIi32 "\n",
+			       rx_channel + 1, status);
+			return status;
+		}
 	}
 
 	status = ad9361_set_rx_quad_track_en_dis(ad9361_phy, 0);

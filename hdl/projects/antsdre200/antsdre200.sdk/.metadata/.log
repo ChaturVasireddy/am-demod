@@ -6002,3 +6002,138 @@ Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.]. Thread: Worker-3: Launch
 
 !ENTRY com.xilinx.sdk.utils 0 0 2026-12-11 11:27:46.729
 !MESSAGE XSCT command with result: [con], Result: [null, ]. Thread: Worker-3: Launching Debugger_my-app-Default
+!SESSION 2026-12-15 12:15:05.519 -----------------------------------------------
+eclipse.buildId=2021.1
+java.version=11.0.2
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY org.eclipse.core.resources 2 10035 2026-12-15 12:16:15.787
+!MESSAGE The workspace exited with unsaved changes in the previous session; refreshing workspace to recover changes.
+
+!ENTRY org.eclipse.ui 4 4 2026-12-15 12:16:21.555
+!MESSAGE Plug-in 'org.eclipse.ui.editors' contributed an invalid Menu Extension (Path: 'navigate' is invalid): org.eclipse.ui.edit.text.gotoLastEditPosition
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:16:40.785
+!MESSAGE XSCT Command: [::hsi::utils::init_repo], Thread: Worker-6: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:16:40.786
+!MESSAGE XSCT Command: [plnx-install-path  ; ::scw::scw_mode gui], Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:16:40.795
+!MESSAGE XSCT Command: [set sdk::sdk_chan tcfchan#0], Thread: Thread-29
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:16:40.832
+!MESSAGE XSCT command with result: [plnx-install-path  ; ::scw::scw_mode gui], Result: [null, ]. Thread: Thread-11
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:16:46.981
+!MESSAGE XSCT command with result: [::hsi::utils::init_repo], Result: [null, ]. Thread: Worker-6: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:16:46.981
+!MESSAGE XSCT command with result: [set sdk::sdk_chan tcfchan#0], Result: [null, tcfchan#0]. Thread: Thread-29
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:16:46.982
+!MESSAGE XSCT Command: [set query_var1 $::env(RDI_DATADIR)], Thread: Worker-6: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:16:46.983
+!MESSAGE XSCT Command: [setws C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk], Thread: Thread-29
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:16:46.985
+!MESSAGE XSCT command with result: [set query_var1 $::env(RDI_DATADIR)], Result: [null, c:/Xilinx/Vitis/2021.1/data]. Thread: Worker-6: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:16:47.006
+!MESSAGE XSCT command with result: [setws C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk], Result: [null, ]. Thread: Thread-29
+
+!ENTRY org.eclipse.launchbar.core 2 0 2026-12-15 12:16:52.569
+!MESSAGE Enablement expression is missing for descriptor type org.eclipse.cdt.debug.core.coreBuildDescriptorType
+
+!ENTRY org.eclipse.launchbar.core 2 0 2026-12-15 12:16:52.570
+!MESSAGE Enablement expression is missing for config provider for org.eclipse.cdt.debug.core.coreBuildDescriptorType
+
+!ENTRY org.eclipse.launchbar.core 2 0 2026-12-15 12:16:52.571
+!MESSAGE Enablement expression is missing for config provider for org.eclipse.cdt.debug.core.coreBuildDescriptorType
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:32.075
+!MESSAGE XSCT Command: [::hsi::utils::openhw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa], Thread: Worker-3: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:36.625
+!MESSAGE XSCT command with result: [::hsi::utils::openhw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa], Result: [null, ]. Thread: Worker-3: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:36.636
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Thread: Worker-3: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:36.651
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-3: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:36.652
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-3: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:36.664
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.5",
+}]. Thread: Worker-3: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-12-15 12:17:36.668
+!MESSAGE Generating MD5 hash for file: C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top\sw\system_top\standalone_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:36.677
+!MESSAGE XSCT Command: [::hsi::utils::closesw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-3: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:36.683
+!MESSAGE XSCT command with result: [::hsi::utils::closesw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-3: Build Project
+
+!ENTRY com.xilinx.sdx.core 1 0 2026-12-15 12:17:41.044
+!MESSAGE Build step failed, canceling full build chain.
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:59.336
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Thread: Worker-2: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:59.368
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-2: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:59.369
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-2: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:59.427
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.5",
+}]. Thread: Worker-2: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-12-15 12:17:59.428
+!MESSAGE Generating MD5 hash for file: C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top\sw\system_top\standalone_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:59.432
+!MESSAGE XSCT Command: [::hsi::utils::closesw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-2: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:17:59.470
+!MESSAGE XSCT command with result: [::hsi::utils::closesw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-2: Build Project
+
+!ENTRY com.xilinx.sdx.core 1 0 2026-12-15 12:18:00.737
+!MESSAGE Build step failed, canceling full build chain.
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:20:28.338
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Thread: Worker-9: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:20:28.349
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss ], Result: [null, ]. Thread: Worker-9: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:20:28.350
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-9: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:20:28.360
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, {"procname": "ps7_cortexa9_0",
+"osname": "standalone",
+"osver": "7.5",
+}]. Thread: Worker-9: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-12-15 12:20:28.361
+!MESSAGE Generating MD5 hash for file: C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\system_top\export\system_top\sw\system_top\standalone_ps7_cortexa9_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:20:28.362
+!MESSAGE XSCT Command: [::hsi::utils::closesw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Thread: Worker-9: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-12-15 12:20:28.369
+!MESSAGE XSCT command with result: [::hsi::utils::closesw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/system.mss], Result: [null, ]. Thread: Worker-9: Build Project
