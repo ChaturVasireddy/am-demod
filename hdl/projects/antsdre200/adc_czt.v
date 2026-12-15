@@ -4,18 +4,31 @@
 // Each DMA request captures one contiguous RX1 window at 4 MS/s.
 // Bin k is the normalized sum at 474010 Hz + k * 50000 Hz / 1999.
 module adc_czt (
+    (* X_INTERFACE_IGNORE = "true" *)
     input wire clk,
+    (* X_INTERFACE_IGNORE = "true" *)
     input wire reset,
+    (* X_INTERFACE_IGNORE = "true" *)
     input wire dma_request,
+    (* X_INTERFACE_IGNORE = "true" *)
     input wire fifo_overflow,
+    (* X_INTERFACE_IGNORE = "true" *)
     input wire sample_valid,
+    (* X_INTERFACE_IGNORE = "true" *)
     input wire [15:0] sample_i,
+    (* X_INTERFACE_IGNORE = "true" *)
     input wire [15:0] sample_q,
+    (* X_INTERFACE_IGNORE = "true" *)
     output wire bin_valid,
+    (* X_INTERFACE_IGNORE = "true" *)
     output reg packed_frame_start,
+    (* X_INTERFACE_IGNORE = "true" *)
     output wire [15:0] fifo_wr_data_0,
+    (* X_INTERFACE_IGNORE = "true" *)
     output wire [15:0] fifo_wr_data_1,
+    (* X_INTERFACE_IGNORE = "true" *)
     output wire [15:0] fifo_wr_data_2,
+    (* X_INTERFACE_IGNORE = "true" *)
     output wire [15:0] fifo_wr_data_3
 );
     localparam integer CENTER_FREQ_HZ = 499010;
