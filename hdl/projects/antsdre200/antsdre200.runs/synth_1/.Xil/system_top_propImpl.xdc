@@ -1,4 +1,4 @@
-set_property SRC_FILE_INFO {cfile:c:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/system.xdc rfile:../../../system.xdc id:1} [current_design]
+set_property SRC_FILE_INFO {cfile:C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system.xdc rfile:../../../system.xdc id:1} [current_design]
 set_property src_info {type:XDC file:1 line:1 export:INPUT save:INPUT read:READ} [current_design]
 set_property  -dict {PACKAGE_PIN  L20   IOSTANDARD LVCMOS18 PULLTYPE PULLUP} [get_ports iic_scl]           ;
 set_property src_info {type:XDC file:1 line:2 export:INPUT save:INPUT read:READ} [current_design]

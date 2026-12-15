@@ -46,7 +46,8 @@
       "axi_ad9361_dac_dma": "",
       "axi_hp1_interconnect": "",
       "axi_hp2_interconnect": "",
-      "axi_gpreg": ""
+      "axi_gpreg": "",
+      "adc_czt_0": ""
     },
     "interface_ports": {
       "ddr": {
@@ -1415,7 +1416,7 @@
         "inst_hier_path": "rom_sys_0",
         "parameters": {
           "PATH_TO_FILE": {
-            "value": "C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/mem_init_sys.txt"
+            "value": "c:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/mem_init_sys.txt"
           },
           "ROM_ADDR_BITS": {
             "value": "9"
@@ -2610,6 +2611,85 @@
             "value": "4"
           }
         }
+      },
+      "adc_czt_0": {
+        "vlnv": "xilinx.com:module_ref:adc_czt:1.0",
+        "xci_name": "system_adc_czt_0_1",
+        "xci_path": "ip\\system_adc_czt_0_1\\system_adc_czt_0_1.xci",
+        "inst_hier_path": "adc_czt_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "adc_czt",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "CLK_DOMAIN": {
+                "value": "system_util_ad9361_divclk_0_clk_out",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "fifo_overflow": {
+            "direction": "I"
+          },
+          "sample_valid": {
+            "direction": "I"
+          },
+          "sample_i": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "sample_q": {
+            "direction": "I",
+            "left": "15",
+            "right": "0"
+          },
+          "bin_valid": {
+            "direction": "O"
+          },
+          "pack_enable": {
+            "direction": "O"
+          },
+          "fifo_wr_data_0": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "fifo_wr_data_1": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "fifo_wr_data_2": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          },
+          "fifo_wr_data_3": {
+            "direction": "O",
+            "left": "15",
+            "right": "0"
+          }
+        }
       }
     },
     "interface_nets": {
@@ -2750,6 +2830,45 @@
           "sys_concat_intc/In2",
           "sys_concat_intc/In1",
           "sys_concat_intc/In0"
+        ]
+      },
+      "adc_czt_0_bin_valid": {
+        "ports": [
+          "adc_czt_0/bin_valid",
+          "util_ad9361_adc_pack/fifo_wr_en"
+        ]
+      },
+      "adc_czt_0_fifo_wr_data_0": {
+        "ports": [
+          "adc_czt_0/fifo_wr_data_0",
+          "util_ad9361_adc_pack/fifo_wr_data_0"
+        ]
+      },
+      "adc_czt_0_fifo_wr_data_1": {
+        "ports": [
+          "adc_czt_0/fifo_wr_data_1",
+          "util_ad9361_adc_pack/fifo_wr_data_1"
+        ]
+      },
+      "adc_czt_0_fifo_wr_data_2": {
+        "ports": [
+          "adc_czt_0/fifo_wr_data_2",
+          "util_ad9361_adc_pack/fifo_wr_data_2"
+        ]
+      },
+      "adc_czt_0_fifo_wr_data_3": {
+        "ports": [
+          "adc_czt_0/fifo_wr_data_3",
+          "util_ad9361_adc_pack/fifo_wr_data_3"
+        ]
+      },
+      "adc_czt_0_pack_enable": {
+        "ports": [
+          "adc_czt_0/pack_enable",
+          "util_ad9361_adc_pack/enable_0",
+          "util_ad9361_adc_pack/enable_1",
+          "util_ad9361_adc_pack/enable_2",
+          "util_ad9361_adc_pack/enable_3"
         ]
       },
       "axi_ad9361_adc_data_i0": {
@@ -3391,61 +3510,26 @@
       "util_ad9361_adc_fifo_dout_data_0": {
         "ports": [
           "util_ad9361_adc_fifo/dout_data_0",
-          "util_ad9361_adc_pack/fifo_wr_data_0"
+          "adc_czt_0/sample_i"
         ]
       },
       "util_ad9361_adc_fifo_dout_data_1": {
         "ports": [
           "util_ad9361_adc_fifo/dout_data_1",
-          "util_ad9361_adc_pack/fifo_wr_data_1"
-        ]
-      },
-      "util_ad9361_adc_fifo_dout_data_2": {
-        "ports": [
-          "util_ad9361_adc_fifo/dout_data_2",
-          "util_ad9361_adc_pack/fifo_wr_data_2"
-        ]
-      },
-      "util_ad9361_adc_fifo_dout_data_3": {
-        "ports": [
-          "util_ad9361_adc_fifo/dout_data_3",
-          "util_ad9361_adc_pack/fifo_wr_data_3"
+          "adc_czt_0/sample_q"
         ]
       },
       "util_ad9361_adc_fifo_dout_enable_0": {
         "ports": [
           "util_ad9361_adc_fifo/dout_enable_0",
-          "util_ad9361_adc_pack/enable_0"
-        ]
-      },
-      "util_ad9361_adc_fifo_dout_enable_1": {
-        "ports": [
-          "util_ad9361_adc_fifo/dout_enable_1",
-          "util_ad9361_adc_pack/enable_1"
-        ]
-      },
-      "util_ad9361_adc_fifo_dout_enable_2": {
-        "ports": [
-          "util_ad9361_adc_fifo/dout_enable_2",
-          "util_ad9361_adc_pack/enable_2"
-        ]
-      },
-      "util_ad9361_adc_fifo_dout_enable_3": {
-        "ports": [
-          "util_ad9361_adc_fifo/dout_enable_3",
-          "util_ad9361_adc_pack/enable_3"
-        ]
-      },
-      "util_ad9361_adc_fifo_dout_valid_0": {
-        "ports": [
-          "util_ad9361_adc_fifo/dout_valid_0",
-          "util_ad9361_adc_pack/fifo_wr_en"
+          "adc_czt_0/sample_valid"
         ]
       },
       "util_ad9361_adc_pack_fifo_wr_overflow": {
         "ports": [
           "util_ad9361_adc_pack/fifo_wr_overflow",
-          "util_ad9361_adc_fifo/dout_ovf"
+          "util_ad9361_adc_fifo/dout_ovf",
+          "adc_czt_0/fifo_overflow"
         ]
       },
       "util_ad9361_dac_upack_fifo_rd_data_0": {
@@ -3496,7 +3580,8 @@
           "axi_ad9361_adc_dma/fifo_wr_clk",
           "axi_ad9361_dac_fifo/din_clk",
           "util_ad9361_dac_upack/clk",
-          "axi_ad9361_dac_dma/m_axis_aclk"
+          "axi_ad9361_dac_dma/m_axis_aclk",
+          "adc_czt_0/clk"
         ]
       },
       "util_ad9361_divclk_reset_peripheral_aresetn": {
@@ -3510,7 +3595,8 @@
         "ports": [
           "util_ad9361_divclk_reset/peripheral_reset",
           "util_ad9361_adc_pack/reset",
-          "util_ad9361_dac_upack/reset"
+          "util_ad9361_dac_upack/reset",
+          "adc_czt_0/reset"
         ]
       },
       "util_ad9361_divclk_sel_Res": {

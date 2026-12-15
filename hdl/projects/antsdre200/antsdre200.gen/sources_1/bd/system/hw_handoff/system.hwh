@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sat Sep  5 17:44:04 2026" VIVADOVERSION="2021.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Dec 15 13:36:58 2026" VIVADOVERSION="2021.1">
 
   <SYSTEMINFO ARCH="zynq" DEVICE="7z020" NAME="system" PACKAGE="clg400" SPEEDGRADE="-2"/>
 
@@ -112,191 +112,6 @@
     <PORT DIR="I" NAME="otg_vbusoc" SIGIS="undef" SIGNAME="External_Ports_otg_vbusoc">
       <CONNECTIONS>
         <CONNECTION INSTANCE="sys_logic_inv" PORT="Op1"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT CLKFREQUENCY="100000000" DIR="O" NAME="MDIO_PHY_mdc" SIGIS="clk" SIGNAME="sys_rgmii_mdio_phy_mdc">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_rgmii" PORT="mdio_phy_mdc"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="I" NAME="MDIO_PHY_mdio_i" SIGIS="undef" SIGNAME="sys_rgmii_mdio_phy_i">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_rgmii" PORT="mdio_phy_i"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="O" NAME="MDIO_PHY_mdio_o" SIGIS="undef" SIGNAME="sys_rgmii_mdio_phy_o">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_rgmii" PORT="mdio_phy_o"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="O" NAME="MDIO_PHY_mdio_t" SIGIS="undef" SIGNAME="sys_rgmii_mdio_phy_t">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_rgmii" PORT="mdio_phy_t"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="I" LEFT="3" NAME="RGMII_rd" RIGHT="0" SIGIS="undef" SIGNAME="sys_rgmii_rgmii_rxd">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_rxd"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="I" NAME="RGMII_rx_ctl" SIGIS="undef" SIGNAME="sys_rgmii_rgmii_rx_ctl">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_rx_ctl"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT CLKFREQUENCY="100000000" DIR="I" NAME="RGMII_rxc" SIGIS="clk" SIGNAME="sys_rgmii_rgmii_rxc">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_rxc"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="O" LEFT="3" NAME="RGMII_td" RIGHT="0" SIGIS="undef" SIGNAME="sys_rgmii_rgmii_txd">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_txd"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="O" NAME="RGMII_tx_ctl" SIGIS="undef" SIGNAME="sys_rgmii_rgmii_tx_ctl">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_tx_ctl"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT CLKFREQUENCY="100000000" DIR="O" NAME="RGMII_txc" SIGIS="clk" SIGNAME="sys_rgmii_rgmii_txc">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_txc"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="ddr_cas_n" SIGIS="undef" SIGNAME="sys_ps7_DDR_CAS_n">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_CAS_n"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="ddr_cke" SIGIS="undef" SIGNAME="sys_ps7_DDR_CKE">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_CKE"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT CLKFREQUENCY="100000000" DIR="IO" NAME="ddr_ck_n" SIGIS="clk" SIGNAME="sys_ps7_DDR_Clk_n">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_Clk_n"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT CLKFREQUENCY="100000000" DIR="IO" NAME="ddr_ck_p" SIGIS="clk" SIGNAME="sys_ps7_DDR_Clk">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_Clk"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="ddr_cs_n" SIGIS="undef" SIGNAME="sys_ps7_DDR_CS_n">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_CS_n"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="ddr_reset_n" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="sys_ps7_DDR_DRSTB">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_DRSTB"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="ddr_odt" SIGIS="undef" SIGNAME="sys_ps7_DDR_ODT">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_ODT"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="ddr_ras_n" SIGIS="undef" SIGNAME="sys_ps7_DDR_RAS_n">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_RAS_n"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="ddr_we_n" SIGIS="undef" SIGNAME="sys_ps7_DDR_WEB">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_WEB"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" LEFT="2" NAME="ddr_ba" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_BankAddr">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_BankAddr"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" LEFT="14" NAME="ddr_addr" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_Addr">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_Addr"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" LEFT="3" NAME="ddr_dm" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_DM">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_DM"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" LEFT="31" NAME="ddr_dq" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_DQ">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_DQ"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" LEFT="3" NAME="ddr_dqs_n" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_DQS_n">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_DQS_n"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" LEFT="3" NAME="ddr_dqs_p" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_DQS">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_DQS"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" LEFT="53" NAME="fixed_io_mio" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_MIO">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="MIO"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="fixed_io_ddr_vrn" SIGIS="undef" SIGNAME="sys_ps7_DDR_VRN">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_VRN"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="fixed_io_ddr_vrp" SIGIS="undef" SIGNAME="sys_ps7_DDR_VRP">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_VRP"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="fixed_io_ps_srstb" SIGIS="undef" SIGNAME="sys_ps7_PS_SRSTB">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="PS_SRSTB"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="fixed_io_ps_clk" SIGIS="undef" SIGNAME="sys_ps7_PS_CLK">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="PS_CLK"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="IO" NAME="fixed_io_ps_porb" SIGIS="undef" SIGNAME="sys_ps7_PS_PORB">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="sys_ps7" PORT="PS_PORB"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="I" NAME="iic_main_scl_i" SIGIS="undef" SIGNAME="axi_iic_main_scl_i">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="axi_iic_main" PORT="scl_i"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="O" NAME="iic_main_scl_o" SIGIS="undef" SIGNAME="axi_iic_main_scl_o">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="axi_iic_main" PORT="scl_o"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="O" NAME="iic_main_scl_t" SIGIS="undef" SIGNAME="axi_iic_main_scl_t">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="axi_iic_main" PORT="scl_t"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="I" NAME="iic_main_sda_i" SIGIS="undef" SIGNAME="axi_iic_main_sda_i">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="axi_iic_main" PORT="sda_i"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="O" NAME="iic_main_sda_o" SIGIS="undef" SIGNAME="axi_iic_main_sda_o">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="axi_iic_main" PORT="sda_o"/>
-      </CONNECTIONS>
-    </PORT>
-    <PORT DIR="O" NAME="iic_main_sda_t" SIGIS="undef" SIGNAME="axi_iic_main_sda_t">
-      <CONNECTIONS>
-        <CONNECTION INSTANCE="axi_iic_main" PORT="sda_t"/>
       </CONNECTIONS>
     </PORT>
     <PORT DIR="O" NAME="enable" SIGIS="undef" SIGNAME="axi_ad9361_enable">
@@ -439,6 +254,191 @@
         <CONNECTION INSTANCE="axi_ad9361" PORT="tx_data_out_n"/>
       </CONNECTIONS>
     </PORT>
+    <PORT DIR="I" NAME="iic_main_scl_i" SIGIS="undef" SIGNAME="axi_iic_main_scl_i">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="axi_iic_main" PORT="scl_i"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="iic_main_scl_o" SIGIS="undef" SIGNAME="axi_iic_main_scl_o">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="axi_iic_main" PORT="scl_o"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="iic_main_scl_t" SIGIS="undef" SIGNAME="axi_iic_main_scl_t">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="axi_iic_main" PORT="scl_t"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="iic_main_sda_i" SIGIS="undef" SIGNAME="axi_iic_main_sda_i">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="axi_iic_main" PORT="sda_i"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="iic_main_sda_o" SIGIS="undef" SIGNAME="axi_iic_main_sda_o">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="axi_iic_main" PORT="sda_o"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="iic_main_sda_t" SIGIS="undef" SIGNAME="axi_iic_main_sda_t">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="axi_iic_main" PORT="sda_t"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="ddr_cas_n" SIGIS="undef" SIGNAME="sys_ps7_DDR_CAS_n">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_CAS_n"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="ddr_cke" SIGIS="undef" SIGNAME="sys_ps7_DDR_CKE">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_CKE"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT CLKFREQUENCY="100000000" DIR="IO" NAME="ddr_ck_n" SIGIS="clk" SIGNAME="sys_ps7_DDR_Clk_n">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_Clk_n"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT CLKFREQUENCY="100000000" DIR="IO" NAME="ddr_ck_p" SIGIS="clk" SIGNAME="sys_ps7_DDR_Clk">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_Clk"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="ddr_cs_n" SIGIS="undef" SIGNAME="sys_ps7_DDR_CS_n">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_CS_n"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="ddr_reset_n" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="sys_ps7_DDR_DRSTB">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_DRSTB"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="ddr_odt" SIGIS="undef" SIGNAME="sys_ps7_DDR_ODT">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_ODT"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="ddr_ras_n" SIGIS="undef" SIGNAME="sys_ps7_DDR_RAS_n">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_RAS_n"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="ddr_we_n" SIGIS="undef" SIGNAME="sys_ps7_DDR_WEB">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_WEB"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" LEFT="2" NAME="ddr_ba" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_BankAddr">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_BankAddr"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" LEFT="14" NAME="ddr_addr" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_Addr">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_Addr"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" LEFT="3" NAME="ddr_dm" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_DM">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_DM"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" LEFT="31" NAME="ddr_dq" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_DQ">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_DQ"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" LEFT="3" NAME="ddr_dqs_n" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_DQS_n">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_DQS_n"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" LEFT="3" NAME="ddr_dqs_p" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_DDR_DQS">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_DQS"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" LEFT="53" NAME="fixed_io_mio" RIGHT="0" SIGIS="undef" SIGNAME="sys_ps7_MIO">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="MIO"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="fixed_io_ddr_vrn" SIGIS="undef" SIGNAME="sys_ps7_DDR_VRN">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_VRN"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="fixed_io_ddr_vrp" SIGIS="undef" SIGNAME="sys_ps7_DDR_VRP">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="DDR_VRP"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="fixed_io_ps_srstb" SIGIS="undef" SIGNAME="sys_ps7_PS_SRSTB">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="PS_SRSTB"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="fixed_io_ps_clk" SIGIS="undef" SIGNAME="sys_ps7_PS_CLK">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="PS_CLK"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="IO" NAME="fixed_io_ps_porb" SIGIS="undef" SIGNAME="sys_ps7_PS_PORB">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_ps7" PORT="PS_PORB"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT CLKFREQUENCY="100000000" DIR="O" NAME="MDIO_PHY_mdc" SIGIS="clk" SIGNAME="sys_rgmii_mdio_phy_mdc">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_rgmii" PORT="mdio_phy_mdc"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="MDIO_PHY_mdio_i" SIGIS="undef" SIGNAME="sys_rgmii_mdio_phy_i">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_rgmii" PORT="mdio_phy_i"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="MDIO_PHY_mdio_o" SIGIS="undef" SIGNAME="sys_rgmii_mdio_phy_o">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_rgmii" PORT="mdio_phy_o"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="MDIO_PHY_mdio_t" SIGIS="undef" SIGNAME="sys_rgmii_mdio_phy_t">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_rgmii" PORT="mdio_phy_t"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" LEFT="3" NAME="RGMII_rd" RIGHT="0" SIGIS="undef" SIGNAME="sys_rgmii_rgmii_rxd">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_rxd"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="RGMII_rx_ctl" SIGIS="undef" SIGNAME="sys_rgmii_rgmii_rx_ctl">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_rx_ctl"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT CLKFREQUENCY="100000000" DIR="I" NAME="RGMII_rxc" SIGIS="clk" SIGNAME="sys_rgmii_rgmii_rxc">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_rxc"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="3" NAME="RGMII_td" RIGHT="0" SIGIS="undef" SIGNAME="sys_rgmii_rgmii_txd">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_txd"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="RGMII_tx_ctl" SIGIS="undef" SIGNAME="sys_rgmii_rgmii_tx_ctl">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_tx_ctl"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT CLKFREQUENCY="100000000" DIR="O" NAME="RGMII_txc" SIGIS="clk" SIGNAME="sys_rgmii_rgmii_txc">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_txc"/>
+      </CONNECTIONS>
+    </PORT>
   </EXTERNALPORTS>
 
   <EXTERNALINTERFACES>
@@ -541,6 +541,79 @@
             <CONNECTION INSTANCE="sys_concat_intc" PORT="In2"/>
             <CONNECTION INSTANCE="sys_concat_intc" PORT="In1"/>
             <CONNECTION INSTANCE="sys_concat_intc" PORT="In0"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/adc_czt_0" HWVERSION="1.0" INSTANCE="adc_czt_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="adc_czt" VLNV="xilinx.com:module_ref:adc_czt:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="system_adc_czt_0_1"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="util_ad9361_divclk_clk_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_divclk" PORT="clk_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="reset" POLARITY="ACTIVE_HIGH" SIGIS="rst" SIGNAME="util_ad9361_divclk_reset_peripheral_reset">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_divclk_reset" PORT="peripheral_reset"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="fifo_overflow" SIGIS="undef" SIGNAME="util_ad9361_adc_pack_fifo_wr_overflow">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_overflow"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="sample_valid" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_enable_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_enable_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="sample_i" RIGHT="0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_data_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_data_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="15" NAME="sample_q" RIGHT="0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_data_1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_data_1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="bin_valid" SIGIS="undef" SIGNAME="adc_czt_0_bin_valid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_en"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="pack_enable" SIGIS="undef" SIGNAME="adc_czt_0_pack_enable">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="enable_0"/>
+            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="enable_1"/>
+            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="enable_2"/>
+            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="enable_3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="fifo_wr_data_0" RIGHT="0" SIGIS="undef" SIGNAME="adc_czt_0_fifo_wr_data_0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_data_0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="fifo_wr_data_1" RIGHT="0" SIGIS="undef" SIGNAME="adc_czt_0_fifo_wr_data_1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_data_1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="fifo_wr_data_2" RIGHT="0" SIGIS="undef" SIGNAME="adc_czt_0_fifo_wr_data_2">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_data_2"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="fifo_wr_data_3" RIGHT="0" SIGIS="undef" SIGNAME="adc_czt_0_fifo_wr_data_3">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_data_3"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -2331,6 +2404,61 @@
             <CONNECTION INSTANCE="sys_rstgen" PORT="peripheral_aresetn"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="I" NAME="M01_ACLK" SIGIS="clk" SIGNAME="sys_ps7_FCLK_CLK0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_ps7" PORT="FCLK_CLK0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M01_ARESETN" SIGIS="rst" SIGNAME="sys_rstgen_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_rstgen" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M02_ACLK" SIGIS="clk" SIGNAME="sys_ps7_FCLK_CLK0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_ps7" PORT="FCLK_CLK0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M02_ARESETN" SIGIS="rst" SIGNAME="sys_rstgen_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_rstgen" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M03_ACLK" SIGIS="clk" SIGNAME="sys_ps7_FCLK_CLK0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_ps7" PORT="FCLK_CLK0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M03_ARESETN" SIGIS="rst" SIGNAME="sys_rstgen_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_rstgen" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M04_ACLK" SIGIS="clk" SIGNAME="sys_ps7_FCLK_CLK0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_ps7" PORT="FCLK_CLK0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M04_ARESETN" SIGIS="rst" SIGNAME="sys_rstgen_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_rstgen" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M05_ACLK" SIGIS="clk" SIGNAME="sys_ps7_FCLK_CLK0">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_ps7" PORT="FCLK_CLK0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="M05_ARESETN" SIGIS="rst" SIGNAME="sys_rstgen_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_rstgen" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="11" NAME="S00_AXI_awid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_awid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_AWID"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="I" LEFT="31" NAME="S00_AXI_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_awaddr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_AWADDR"/>
@@ -2381,6 +2509,11 @@
             <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_AWREADY"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="I" LEFT="11" NAME="S00_AXI_wid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_wid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_WID"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="I" LEFT="31" NAME="S00_AXI_wdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_wdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_WDATA"/>
@@ -2406,6 +2539,11 @@
             <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_WREADY"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="O" LEFT="11" NAME="S00_AXI_bid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_bid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_BID"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="1" NAME="S00_AXI_bresp" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_bresp">
           <CONNECTIONS>
             <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_BRESP"/>
@@ -2419,6 +2557,11 @@
         <PORT DIR="I" NAME="S00_AXI_bready" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_bready">
           <CONNECTIONS>
             <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_BREADY"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="11" NAME="S00_AXI_arid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_arid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_ARID"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" LEFT="31" NAME="S00_AXI_araddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_araddr">
@@ -2471,6 +2614,11 @@
             <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_ARREADY"/>
           </CONNECTIONS>
         </PORT>
+        <PORT DIR="O" LEFT="11" NAME="S00_AXI_rid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_rid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_RID"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="O" LEFT="31" NAME="S00_AXI_rdata" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_rdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_RDATA"/>
@@ -2501,18 +2649,11 @@
             <CONNECTION INSTANCE="axi_sysid_0" PORT="s_axi_awaddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M00_AXI_awlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M00_AXI_awsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M00_AXI_awburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M00_AXI_awlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M00_AXI_awcache" SIGIS="undef"/>
         <PORT DIR="O" LEFT="2" NAME="M00_AXI_awprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M00_AXI_awprot">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_sysid_0" PORT="s_axi_awprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M00_AXI_awregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M00_AXI_awqos" SIGIS="undef"/>
         <PORT DIR="O" LEFT="0" NAME="M00_AXI_awvalid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M00_AXI_awvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_sysid_0" PORT="s_axi_awvalid"/>
@@ -2533,7 +2674,6 @@
             <CONNECTION INSTANCE="axi_sysid_0" PORT="s_axi_wstrb"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M00_AXI_wlast" SIGIS="undef"/>
         <PORT DIR="O" LEFT="0" NAME="M00_AXI_wvalid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M00_AXI_wvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_sysid_0" PORT="s_axi_wvalid"/>
@@ -2564,18 +2704,11 @@
             <CONNECTION INSTANCE="axi_sysid_0" PORT="s_axi_araddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M00_AXI_arlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M00_AXI_arsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M00_AXI_arburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M00_AXI_arlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M00_AXI_arcache" SIGIS="undef"/>
         <PORT DIR="O" LEFT="2" NAME="M00_AXI_arprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M00_AXI_arprot">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_sysid_0" PORT="s_axi_arprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M00_AXI_arregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M00_AXI_arqos" SIGIS="undef"/>
         <PORT DIR="O" LEFT="0" NAME="M00_AXI_arvalid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M00_AXI_arvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_sysid_0" PORT="s_axi_arvalid"/>
@@ -2596,7 +2729,6 @@
             <CONNECTION INSTANCE="axi_sysid_0" PORT="s_axi_rresp"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M00_AXI_rlast" SIGIS="undef"/>
         <PORT DIR="I" LEFT="0" NAME="M00_AXI_rvalid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M00_AXI_rvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_sysid_0" PORT="s_axi_rvalid"/>
@@ -2607,29 +2739,12 @@
             <CONNECTION INSTANCE="axi_sysid_0" PORT="s_axi_rready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M01_ACLK" SIGIS="clk" SIGNAME="sys_ps7_FCLK_CLK0">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_ps7" PORT="FCLK_CLK0"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="M01_ARESETN" SIGIS="rst" SIGNAME="sys_rstgen_peripheral_aresetn">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_rstgen" PORT="peripheral_aresetn"/>
-          </CONNECTIONS>
-        </PORT>
         <PORT DIR="O" LEFT="31" NAME="M01_AXI_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M01_AXI_awaddr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_iic_main" PORT="s_axi_awaddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M01_AXI_awlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_awsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_awburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_awlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_awcache" SIGIS="undef"/>
         <PORT DIR="O" NAME="M01_AXI_awprot" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_awregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_awqos" SIGIS="undef"/>
         <PORT DIR="O" LEFT="0" NAME="M01_AXI_awvalid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M01_AXI_awvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_iic_main" PORT="s_axi_awvalid"/>
@@ -2650,7 +2765,6 @@
             <CONNECTION INSTANCE="axi_iic_main" PORT="s_axi_wstrb"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M01_AXI_wlast" SIGIS="undef"/>
         <PORT DIR="O" LEFT="0" NAME="M01_AXI_wvalid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M01_AXI_wvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_iic_main" PORT="s_axi_wvalid"/>
@@ -2681,14 +2795,7 @@
             <CONNECTION INSTANCE="axi_iic_main" PORT="s_axi_araddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M01_AXI_arlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_arsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_arburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_arlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_arcache" SIGIS="undef"/>
         <PORT DIR="O" NAME="M01_AXI_arprot" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_arregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M01_AXI_arqos" SIGIS="undef"/>
         <PORT DIR="O" LEFT="0" NAME="M01_AXI_arvalid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M01_AXI_arvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_iic_main" PORT="s_axi_arvalid"/>
@@ -2709,7 +2816,6 @@
             <CONNECTION INSTANCE="axi_iic_main" PORT="s_axi_rresp"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M01_AXI_rlast" SIGIS="undef"/>
         <PORT DIR="I" LEFT="0" NAME="M01_AXI_rvalid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M01_AXI_rvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_iic_main" PORT="s_axi_rvalid"/>
@@ -2720,33 +2826,16 @@
             <CONNECTION INSTANCE="axi_iic_main" PORT="s_axi_rready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M02_ACLK" SIGIS="clk" SIGNAME="sys_ps7_FCLK_CLK0">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_ps7" PORT="FCLK_CLK0"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="M02_ARESETN" SIGIS="rst" SIGNAME="sys_rstgen_peripheral_aresetn">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_rstgen" PORT="peripheral_aresetn"/>
-          </CONNECTIONS>
-        </PORT>
         <PORT DIR="O" LEFT="31" NAME="M02_AXI_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_ad9361_s_axi_awaddr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361" PORT="s_axi_awaddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M02_AXI_awlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M02_AXI_awsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M02_AXI_awburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M02_AXI_awlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M02_AXI_awcache" SIGIS="undef"/>
         <PORT DIR="O" LEFT="2" NAME="M02_AXI_awprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_ad9361_s_axi_awprot">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361" PORT="s_axi_awprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M02_AXI_awregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M02_AXI_awqos" SIGIS="undef"/>
         <PORT DIR="O" NAME="M02_AXI_awvalid" SIGIS="undef" SIGNAME="axi_ad9361_s_axi_awvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361" PORT="s_axi_awvalid"/>
@@ -2767,7 +2856,6 @@
             <CONNECTION INSTANCE="axi_ad9361" PORT="s_axi_wstrb"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M02_AXI_wlast" SIGIS="undef"/>
         <PORT DIR="O" NAME="M02_AXI_wvalid" SIGIS="undef" SIGNAME="axi_ad9361_s_axi_wvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361" PORT="s_axi_wvalid"/>
@@ -2798,18 +2886,11 @@
             <CONNECTION INSTANCE="axi_ad9361" PORT="s_axi_araddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M02_AXI_arlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M02_AXI_arsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M02_AXI_arburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M02_AXI_arlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M02_AXI_arcache" SIGIS="undef"/>
         <PORT DIR="O" LEFT="2" NAME="M02_AXI_arprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_ad9361_s_axi_arprot">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361" PORT="s_axi_arprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M02_AXI_arregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M02_AXI_arqos" SIGIS="undef"/>
         <PORT DIR="O" NAME="M02_AXI_arvalid" SIGIS="undef" SIGNAME="axi_ad9361_s_axi_arvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361" PORT="s_axi_arvalid"/>
@@ -2830,7 +2911,6 @@
             <CONNECTION INSTANCE="axi_ad9361" PORT="s_axi_rresp"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M02_AXI_rlast" SIGIS="undef"/>
         <PORT DIR="I" NAME="M02_AXI_rvalid" SIGIS="undef" SIGNAME="axi_ad9361_s_axi_rvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361" PORT="s_axi_rvalid"/>
@@ -2841,33 +2921,16 @@
             <CONNECTION INSTANCE="axi_ad9361" PORT="s_axi_rready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M03_ACLK" SIGIS="clk" SIGNAME="sys_ps7_FCLK_CLK0">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_ps7" PORT="FCLK_CLK0"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="M03_ARESETN" SIGIS="rst" SIGNAME="sys_rstgen_peripheral_aresetn">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_rstgen" PORT="peripheral_aresetn"/>
-          </CONNECTIONS>
-        </PORT>
         <PORT DIR="O" LEFT="31" NAME="M03_AXI_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_ad9361_adc_dma_s_axi_awaddr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_adc_dma" PORT="s_axi_awaddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M03_AXI_awlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M03_AXI_awsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M03_AXI_awburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M03_AXI_awlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M03_AXI_awcache" SIGIS="undef"/>
         <PORT DIR="O" LEFT="2" NAME="M03_AXI_awprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_ad9361_adc_dma_s_axi_awprot">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_adc_dma" PORT="s_axi_awprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M03_AXI_awregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M03_AXI_awqos" SIGIS="undef"/>
         <PORT DIR="O" NAME="M03_AXI_awvalid" SIGIS="undef" SIGNAME="axi_ad9361_adc_dma_s_axi_awvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_adc_dma" PORT="s_axi_awvalid"/>
@@ -2888,7 +2951,6 @@
             <CONNECTION INSTANCE="axi_ad9361_adc_dma" PORT="s_axi_wstrb"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M03_AXI_wlast" SIGIS="undef"/>
         <PORT DIR="O" NAME="M03_AXI_wvalid" SIGIS="undef" SIGNAME="axi_ad9361_adc_dma_s_axi_wvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_adc_dma" PORT="s_axi_wvalid"/>
@@ -2919,18 +2981,11 @@
             <CONNECTION INSTANCE="axi_ad9361_adc_dma" PORT="s_axi_araddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M03_AXI_arlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M03_AXI_arsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M03_AXI_arburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M03_AXI_arlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M03_AXI_arcache" SIGIS="undef"/>
         <PORT DIR="O" LEFT="2" NAME="M03_AXI_arprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_ad9361_adc_dma_s_axi_arprot">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_adc_dma" PORT="s_axi_arprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M03_AXI_arregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M03_AXI_arqos" SIGIS="undef"/>
         <PORT DIR="O" NAME="M03_AXI_arvalid" SIGIS="undef" SIGNAME="axi_ad9361_adc_dma_s_axi_arvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_adc_dma" PORT="s_axi_arvalid"/>
@@ -2951,7 +3006,6 @@
             <CONNECTION INSTANCE="axi_ad9361_adc_dma" PORT="s_axi_rresp"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M03_AXI_rlast" SIGIS="undef"/>
         <PORT DIR="I" NAME="M03_AXI_rvalid" SIGIS="undef" SIGNAME="axi_ad9361_adc_dma_s_axi_rvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_adc_dma" PORT="s_axi_rvalid"/>
@@ -2962,33 +3016,16 @@
             <CONNECTION INSTANCE="axi_ad9361_adc_dma" PORT="s_axi_rready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M04_ACLK" SIGIS="clk" SIGNAME="sys_ps7_FCLK_CLK0">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_ps7" PORT="FCLK_CLK0"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="M04_ARESETN" SIGIS="rst" SIGNAME="sys_rstgen_peripheral_aresetn">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_rstgen" PORT="peripheral_aresetn"/>
-          </CONNECTIONS>
-        </PORT>
         <PORT DIR="O" LEFT="31" NAME="M04_AXI_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_ad9361_dac_dma_s_axi_awaddr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="s_axi_awaddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M04_AXI_awlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M04_AXI_awsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M04_AXI_awburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M04_AXI_awlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M04_AXI_awcache" SIGIS="undef"/>
         <PORT DIR="O" LEFT="2" NAME="M04_AXI_awprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_ad9361_dac_dma_s_axi_awprot">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="s_axi_awprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M04_AXI_awregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M04_AXI_awqos" SIGIS="undef"/>
         <PORT DIR="O" NAME="M04_AXI_awvalid" SIGIS="undef" SIGNAME="axi_ad9361_dac_dma_s_axi_awvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="s_axi_awvalid"/>
@@ -3009,7 +3046,6 @@
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="s_axi_wstrb"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M04_AXI_wlast" SIGIS="undef"/>
         <PORT DIR="O" NAME="M04_AXI_wvalid" SIGIS="undef" SIGNAME="axi_ad9361_dac_dma_s_axi_wvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="s_axi_wvalid"/>
@@ -3040,18 +3076,11 @@
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="s_axi_araddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M04_AXI_arlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M04_AXI_arsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M04_AXI_arburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M04_AXI_arlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M04_AXI_arcache" SIGIS="undef"/>
         <PORT DIR="O" LEFT="2" NAME="M04_AXI_arprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_ad9361_dac_dma_s_axi_arprot">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="s_axi_arprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M04_AXI_arregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M04_AXI_arqos" SIGIS="undef"/>
         <PORT DIR="O" NAME="M04_AXI_arvalid" SIGIS="undef" SIGNAME="axi_ad9361_dac_dma_s_axi_arvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="s_axi_arvalid"/>
@@ -3072,7 +3101,6 @@
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="s_axi_rresp"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M04_AXI_rlast" SIGIS="undef"/>
         <PORT DIR="I" NAME="M04_AXI_rvalid" SIGIS="undef" SIGNAME="axi_ad9361_dac_dma_s_axi_rvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="s_axi_rvalid"/>
@@ -3083,33 +3111,16 @@
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="s_axi_rready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M05_ACLK" SIGIS="clk" SIGNAME="sys_ps7_FCLK_CLK0">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_ps7" PORT="FCLK_CLK0"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" NAME="M05_ARESETN" SIGIS="rst" SIGNAME="sys_rstgen_peripheral_aresetn">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_rstgen" PORT="peripheral_aresetn"/>
-          </CONNECTIONS>
-        </PORT>
         <PORT DIR="O" LEFT="31" NAME="M05_AXI_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M05_AXI_awaddr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_gpreg" PORT="s_axi_awaddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M05_AXI_awlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M05_AXI_awsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M05_AXI_awburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M05_AXI_awlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M05_AXI_awcache" SIGIS="undef"/>
         <PORT DIR="O" LEFT="2" NAME="M05_AXI_awprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M05_AXI_awprot">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_gpreg" PORT="s_axi_awprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M05_AXI_awregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M05_AXI_awqos" SIGIS="undef"/>
         <PORT DIR="O" NAME="M05_AXI_awvalid" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M05_AXI_awvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_gpreg" PORT="s_axi_awvalid"/>
@@ -3130,7 +3141,6 @@
             <CONNECTION INSTANCE="axi_gpreg" PORT="s_axi_wstrb"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M05_AXI_wlast" SIGIS="undef"/>
         <PORT DIR="O" NAME="M05_AXI_wvalid" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M05_AXI_wvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_gpreg" PORT="s_axi_wvalid"/>
@@ -3161,18 +3171,11 @@
             <CONNECTION INSTANCE="axi_gpreg" PORT="s_axi_araddr"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M05_AXI_arlen" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M05_AXI_arsize" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M05_AXI_arburst" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M05_AXI_arlock" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M05_AXI_arcache" SIGIS="undef"/>
         <PORT DIR="O" LEFT="2" NAME="M05_AXI_arprot" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M05_AXI_arprot">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_gpreg" PORT="s_axi_arprot"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="M05_AXI_arregion" SIGIS="undef"/>
-        <PORT DIR="O" NAME="M05_AXI_arqos" SIGIS="undef"/>
         <PORT DIR="O" NAME="M05_AXI_arvalid" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M05_AXI_arvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_gpreg" PORT="s_axi_arvalid"/>
@@ -3193,7 +3196,6 @@
             <CONNECTION INSTANCE="axi_gpreg" PORT="s_axi_rresp"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="M05_AXI_rlast" SIGIS="undef"/>
         <PORT DIR="I" NAME="M05_AXI_rvalid" SIGIS="undef" SIGNAME="axi_cpu_interconnect_M05_AXI_rvalid">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_gpreg" PORT="s_axi_rvalid"/>
@@ -3204,35 +3206,11 @@
             <CONNECTION INSTANCE="axi_gpreg" PORT="s_axi_rready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="11" NAME="S00_AXI_arid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_arid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_ARID"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="11" NAME="S00_AXI_awid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_awid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_AWID"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="11" NAME="S00_AXI_bid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_bid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_BID"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" LEFT="11" NAME="S00_AXI_rid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_rid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_RID"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="I" LEFT="11" NAME="S00_AXI_wid" RIGHT="0" SIGIS="undef" SIGNAME="axi_cpu_interconnect_S00_AXI_wid">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="sys_ps7" PORT="M_AXI_GP0_WID"/>
-          </CONNECTIONS>
-        </PORT>
       </PORTS>
       <BUSINTERFACES>
         <BUSINTERFACE BUSNAME="sys_ps7_M_AXI_GP0" DATAWIDTH="32" NAME="S00_AXI" TYPE="SLAVE" VLNV="xilinx.com:interface:aximm:1.0">
           <PORTMAPS>
+            <PORTMAP LOGICAL="AWID" PHYSICAL="S00_AXI_awid"/>
             <PORTMAP LOGICAL="AWADDR" PHYSICAL="S00_AXI_awaddr"/>
             <PORTMAP LOGICAL="AWLEN" PHYSICAL="S00_AXI_awlen"/>
             <PORTMAP LOGICAL="AWSIZE" PHYSICAL="S00_AXI_awsize"/>
@@ -3243,14 +3221,17 @@
             <PORTMAP LOGICAL="AWQOS" PHYSICAL="S00_AXI_awqos"/>
             <PORTMAP LOGICAL="AWVALID" PHYSICAL="S00_AXI_awvalid"/>
             <PORTMAP LOGICAL="AWREADY" PHYSICAL="S00_AXI_awready"/>
+            <PORTMAP LOGICAL="WID" PHYSICAL="S00_AXI_wid"/>
             <PORTMAP LOGICAL="WDATA" PHYSICAL="S00_AXI_wdata"/>
             <PORTMAP LOGICAL="WSTRB" PHYSICAL="S00_AXI_wstrb"/>
             <PORTMAP LOGICAL="WLAST" PHYSICAL="S00_AXI_wlast"/>
             <PORTMAP LOGICAL="WVALID" PHYSICAL="S00_AXI_wvalid"/>
             <PORTMAP LOGICAL="WREADY" PHYSICAL="S00_AXI_wready"/>
+            <PORTMAP LOGICAL="BID" PHYSICAL="S00_AXI_bid"/>
             <PORTMAP LOGICAL="BRESP" PHYSICAL="S00_AXI_bresp"/>
             <PORTMAP LOGICAL="BVALID" PHYSICAL="S00_AXI_bvalid"/>
             <PORTMAP LOGICAL="BREADY" PHYSICAL="S00_AXI_bready"/>
+            <PORTMAP LOGICAL="ARID" PHYSICAL="S00_AXI_arid"/>
             <PORTMAP LOGICAL="ARADDR" PHYSICAL="S00_AXI_araddr"/>
             <PORTMAP LOGICAL="ARLEN" PHYSICAL="S00_AXI_arlen"/>
             <PORTMAP LOGICAL="ARSIZE" PHYSICAL="S00_AXI_arsize"/>
@@ -3261,53 +3242,33 @@
             <PORTMAP LOGICAL="ARQOS" PHYSICAL="S00_AXI_arqos"/>
             <PORTMAP LOGICAL="ARVALID" PHYSICAL="S00_AXI_arvalid"/>
             <PORTMAP LOGICAL="ARREADY" PHYSICAL="S00_AXI_arready"/>
+            <PORTMAP LOGICAL="RID" PHYSICAL="S00_AXI_rid"/>
             <PORTMAP LOGICAL="RDATA" PHYSICAL="S00_AXI_rdata"/>
             <PORTMAP LOGICAL="RRESP" PHYSICAL="S00_AXI_rresp"/>
             <PORTMAP LOGICAL="RLAST" PHYSICAL="S00_AXI_rlast"/>
             <PORTMAP LOGICAL="RVALID" PHYSICAL="S00_AXI_rvalid"/>
             <PORTMAP LOGICAL="RREADY" PHYSICAL="S00_AXI_rready"/>
-            <PORTMAP LOGICAL="ARID" PHYSICAL="S00_AXI_arid"/>
-            <PORTMAP LOGICAL="AWID" PHYSICAL="S00_AXI_awid"/>
-            <PORTMAP LOGICAL="BID" PHYSICAL="S00_AXI_bid"/>
-            <PORTMAP LOGICAL="RID" PHYSICAL="S00_AXI_rid"/>
-            <PORTMAP LOGICAL="WID" PHYSICAL="S00_AXI_wid"/>
           </PORTMAPS>
         </BUSINTERFACE>
         <BUSINTERFACE BUSNAME="axi_cpu_interconnect_M00_AXI" DATAWIDTH="32" NAME="M00_AXI" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
           <PORTMAPS>
             <PORTMAP LOGICAL="AWADDR" PHYSICAL="M00_AXI_awaddr"/>
-            <PORTMAP LOGICAL="AWLEN" PHYSICAL="M00_AXI_awlen"/>
-            <PORTMAP LOGICAL="AWSIZE" PHYSICAL="M00_AXI_awsize"/>
-            <PORTMAP LOGICAL="AWBURST" PHYSICAL="M00_AXI_awburst"/>
-            <PORTMAP LOGICAL="AWLOCK" PHYSICAL="M00_AXI_awlock"/>
-            <PORTMAP LOGICAL="AWCACHE" PHYSICAL="M00_AXI_awcache"/>
             <PORTMAP LOGICAL="AWPROT" PHYSICAL="M00_AXI_awprot"/>
-            <PORTMAP LOGICAL="AWREGION" PHYSICAL="M00_AXI_awregion"/>
-            <PORTMAP LOGICAL="AWQOS" PHYSICAL="M00_AXI_awqos"/>
             <PORTMAP LOGICAL="AWVALID" PHYSICAL="M00_AXI_awvalid"/>
             <PORTMAP LOGICAL="AWREADY" PHYSICAL="M00_AXI_awready"/>
             <PORTMAP LOGICAL="WDATA" PHYSICAL="M00_AXI_wdata"/>
             <PORTMAP LOGICAL="WSTRB" PHYSICAL="M00_AXI_wstrb"/>
-            <PORTMAP LOGICAL="WLAST" PHYSICAL="M00_AXI_wlast"/>
             <PORTMAP LOGICAL="WVALID" PHYSICAL="M00_AXI_wvalid"/>
             <PORTMAP LOGICAL="WREADY" PHYSICAL="M00_AXI_wready"/>
             <PORTMAP LOGICAL="BRESP" PHYSICAL="M00_AXI_bresp"/>
             <PORTMAP LOGICAL="BVALID" PHYSICAL="M00_AXI_bvalid"/>
             <PORTMAP LOGICAL="BREADY" PHYSICAL="M00_AXI_bready"/>
             <PORTMAP LOGICAL="ARADDR" PHYSICAL="M00_AXI_araddr"/>
-            <PORTMAP LOGICAL="ARLEN" PHYSICAL="M00_AXI_arlen"/>
-            <PORTMAP LOGICAL="ARSIZE" PHYSICAL="M00_AXI_arsize"/>
-            <PORTMAP LOGICAL="ARBURST" PHYSICAL="M00_AXI_arburst"/>
-            <PORTMAP LOGICAL="ARLOCK" PHYSICAL="M00_AXI_arlock"/>
-            <PORTMAP LOGICAL="ARCACHE" PHYSICAL="M00_AXI_arcache"/>
             <PORTMAP LOGICAL="ARPROT" PHYSICAL="M00_AXI_arprot"/>
-            <PORTMAP LOGICAL="ARREGION" PHYSICAL="M00_AXI_arregion"/>
-            <PORTMAP LOGICAL="ARQOS" PHYSICAL="M00_AXI_arqos"/>
             <PORTMAP LOGICAL="ARVALID" PHYSICAL="M00_AXI_arvalid"/>
             <PORTMAP LOGICAL="ARREADY" PHYSICAL="M00_AXI_arready"/>
             <PORTMAP LOGICAL="RDATA" PHYSICAL="M00_AXI_rdata"/>
             <PORTMAP LOGICAL="RRESP" PHYSICAL="M00_AXI_rresp"/>
-            <PORTMAP LOGICAL="RLAST" PHYSICAL="M00_AXI_rlast"/>
             <PORTMAP LOGICAL="RVALID" PHYSICAL="M00_AXI_rvalid"/>
             <PORTMAP LOGICAL="RREADY" PHYSICAL="M00_AXI_rready"/>
           </PORTMAPS>
@@ -3315,38 +3276,22 @@
         <BUSINTERFACE BUSNAME="axi_cpu_interconnect_M01_AXI" DATAWIDTH="32" NAME="M01_AXI" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
           <PORTMAPS>
             <PORTMAP LOGICAL="AWADDR" PHYSICAL="M01_AXI_awaddr"/>
-            <PORTMAP LOGICAL="AWLEN" PHYSICAL="M01_AXI_awlen"/>
-            <PORTMAP LOGICAL="AWSIZE" PHYSICAL="M01_AXI_awsize"/>
-            <PORTMAP LOGICAL="AWBURST" PHYSICAL="M01_AXI_awburst"/>
-            <PORTMAP LOGICAL="AWLOCK" PHYSICAL="M01_AXI_awlock"/>
-            <PORTMAP LOGICAL="AWCACHE" PHYSICAL="M01_AXI_awcache"/>
             <PORTMAP LOGICAL="AWPROT" PHYSICAL="M01_AXI_awprot"/>
-            <PORTMAP LOGICAL="AWREGION" PHYSICAL="M01_AXI_awregion"/>
-            <PORTMAP LOGICAL="AWQOS" PHYSICAL="M01_AXI_awqos"/>
             <PORTMAP LOGICAL="AWVALID" PHYSICAL="M01_AXI_awvalid"/>
             <PORTMAP LOGICAL="AWREADY" PHYSICAL="M01_AXI_awready"/>
             <PORTMAP LOGICAL="WDATA" PHYSICAL="M01_AXI_wdata"/>
             <PORTMAP LOGICAL="WSTRB" PHYSICAL="M01_AXI_wstrb"/>
-            <PORTMAP LOGICAL="WLAST" PHYSICAL="M01_AXI_wlast"/>
             <PORTMAP LOGICAL="WVALID" PHYSICAL="M01_AXI_wvalid"/>
             <PORTMAP LOGICAL="WREADY" PHYSICAL="M01_AXI_wready"/>
             <PORTMAP LOGICAL="BRESP" PHYSICAL="M01_AXI_bresp"/>
             <PORTMAP LOGICAL="BVALID" PHYSICAL="M01_AXI_bvalid"/>
             <PORTMAP LOGICAL="BREADY" PHYSICAL="M01_AXI_bready"/>
             <PORTMAP LOGICAL="ARADDR" PHYSICAL="M01_AXI_araddr"/>
-            <PORTMAP LOGICAL="ARLEN" PHYSICAL="M01_AXI_arlen"/>
-            <PORTMAP LOGICAL="ARSIZE" PHYSICAL="M01_AXI_arsize"/>
-            <PORTMAP LOGICAL="ARBURST" PHYSICAL="M01_AXI_arburst"/>
-            <PORTMAP LOGICAL="ARLOCK" PHYSICAL="M01_AXI_arlock"/>
-            <PORTMAP LOGICAL="ARCACHE" PHYSICAL="M01_AXI_arcache"/>
             <PORTMAP LOGICAL="ARPROT" PHYSICAL="M01_AXI_arprot"/>
-            <PORTMAP LOGICAL="ARREGION" PHYSICAL="M01_AXI_arregion"/>
-            <PORTMAP LOGICAL="ARQOS" PHYSICAL="M01_AXI_arqos"/>
             <PORTMAP LOGICAL="ARVALID" PHYSICAL="M01_AXI_arvalid"/>
             <PORTMAP LOGICAL="ARREADY" PHYSICAL="M01_AXI_arready"/>
             <PORTMAP LOGICAL="RDATA" PHYSICAL="M01_AXI_rdata"/>
             <PORTMAP LOGICAL="RRESP" PHYSICAL="M01_AXI_rresp"/>
-            <PORTMAP LOGICAL="RLAST" PHYSICAL="M01_AXI_rlast"/>
             <PORTMAP LOGICAL="RVALID" PHYSICAL="M01_AXI_rvalid"/>
             <PORTMAP LOGICAL="RREADY" PHYSICAL="M01_AXI_rready"/>
           </PORTMAPS>
@@ -3354,38 +3299,22 @@
         <BUSINTERFACE BUSNAME="axi_cpu_interconnect_M02_AXI" DATAWIDTH="32" NAME="M02_AXI" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
           <PORTMAPS>
             <PORTMAP LOGICAL="AWADDR" PHYSICAL="M02_AXI_awaddr"/>
-            <PORTMAP LOGICAL="AWLEN" PHYSICAL="M02_AXI_awlen"/>
-            <PORTMAP LOGICAL="AWSIZE" PHYSICAL="M02_AXI_awsize"/>
-            <PORTMAP LOGICAL="AWBURST" PHYSICAL="M02_AXI_awburst"/>
-            <PORTMAP LOGICAL="AWLOCK" PHYSICAL="M02_AXI_awlock"/>
-            <PORTMAP LOGICAL="AWCACHE" PHYSICAL="M02_AXI_awcache"/>
             <PORTMAP LOGICAL="AWPROT" PHYSICAL="M02_AXI_awprot"/>
-            <PORTMAP LOGICAL="AWREGION" PHYSICAL="M02_AXI_awregion"/>
-            <PORTMAP LOGICAL="AWQOS" PHYSICAL="M02_AXI_awqos"/>
             <PORTMAP LOGICAL="AWVALID" PHYSICAL="M02_AXI_awvalid"/>
             <PORTMAP LOGICAL="AWREADY" PHYSICAL="M02_AXI_awready"/>
             <PORTMAP LOGICAL="WDATA" PHYSICAL="M02_AXI_wdata"/>
             <PORTMAP LOGICAL="WSTRB" PHYSICAL="M02_AXI_wstrb"/>
-            <PORTMAP LOGICAL="WLAST" PHYSICAL="M02_AXI_wlast"/>
             <PORTMAP LOGICAL="WVALID" PHYSICAL="M02_AXI_wvalid"/>
             <PORTMAP LOGICAL="WREADY" PHYSICAL="M02_AXI_wready"/>
             <PORTMAP LOGICAL="BRESP" PHYSICAL="M02_AXI_bresp"/>
             <PORTMAP LOGICAL="BVALID" PHYSICAL="M02_AXI_bvalid"/>
             <PORTMAP LOGICAL="BREADY" PHYSICAL="M02_AXI_bready"/>
             <PORTMAP LOGICAL="ARADDR" PHYSICAL="M02_AXI_araddr"/>
-            <PORTMAP LOGICAL="ARLEN" PHYSICAL="M02_AXI_arlen"/>
-            <PORTMAP LOGICAL="ARSIZE" PHYSICAL="M02_AXI_arsize"/>
-            <PORTMAP LOGICAL="ARBURST" PHYSICAL="M02_AXI_arburst"/>
-            <PORTMAP LOGICAL="ARLOCK" PHYSICAL="M02_AXI_arlock"/>
-            <PORTMAP LOGICAL="ARCACHE" PHYSICAL="M02_AXI_arcache"/>
             <PORTMAP LOGICAL="ARPROT" PHYSICAL="M02_AXI_arprot"/>
-            <PORTMAP LOGICAL="ARREGION" PHYSICAL="M02_AXI_arregion"/>
-            <PORTMAP LOGICAL="ARQOS" PHYSICAL="M02_AXI_arqos"/>
             <PORTMAP LOGICAL="ARVALID" PHYSICAL="M02_AXI_arvalid"/>
             <PORTMAP LOGICAL="ARREADY" PHYSICAL="M02_AXI_arready"/>
             <PORTMAP LOGICAL="RDATA" PHYSICAL="M02_AXI_rdata"/>
             <PORTMAP LOGICAL="RRESP" PHYSICAL="M02_AXI_rresp"/>
-            <PORTMAP LOGICAL="RLAST" PHYSICAL="M02_AXI_rlast"/>
             <PORTMAP LOGICAL="RVALID" PHYSICAL="M02_AXI_rvalid"/>
             <PORTMAP LOGICAL="RREADY" PHYSICAL="M02_AXI_rready"/>
           </PORTMAPS>
@@ -3393,38 +3322,22 @@
         <BUSINTERFACE BUSNAME="axi_cpu_interconnect_M03_AXI" DATAWIDTH="32" NAME="M03_AXI" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
           <PORTMAPS>
             <PORTMAP LOGICAL="AWADDR" PHYSICAL="M03_AXI_awaddr"/>
-            <PORTMAP LOGICAL="AWLEN" PHYSICAL="M03_AXI_awlen"/>
-            <PORTMAP LOGICAL="AWSIZE" PHYSICAL="M03_AXI_awsize"/>
-            <PORTMAP LOGICAL="AWBURST" PHYSICAL="M03_AXI_awburst"/>
-            <PORTMAP LOGICAL="AWLOCK" PHYSICAL="M03_AXI_awlock"/>
-            <PORTMAP LOGICAL="AWCACHE" PHYSICAL="M03_AXI_awcache"/>
             <PORTMAP LOGICAL="AWPROT" PHYSICAL="M03_AXI_awprot"/>
-            <PORTMAP LOGICAL="AWREGION" PHYSICAL="M03_AXI_awregion"/>
-            <PORTMAP LOGICAL="AWQOS" PHYSICAL="M03_AXI_awqos"/>
             <PORTMAP LOGICAL="AWVALID" PHYSICAL="M03_AXI_awvalid"/>
             <PORTMAP LOGICAL="AWREADY" PHYSICAL="M03_AXI_awready"/>
             <PORTMAP LOGICAL="WDATA" PHYSICAL="M03_AXI_wdata"/>
             <PORTMAP LOGICAL="WSTRB" PHYSICAL="M03_AXI_wstrb"/>
-            <PORTMAP LOGICAL="WLAST" PHYSICAL="M03_AXI_wlast"/>
             <PORTMAP LOGICAL="WVALID" PHYSICAL="M03_AXI_wvalid"/>
             <PORTMAP LOGICAL="WREADY" PHYSICAL="M03_AXI_wready"/>
             <PORTMAP LOGICAL="BRESP" PHYSICAL="M03_AXI_bresp"/>
             <PORTMAP LOGICAL="BVALID" PHYSICAL="M03_AXI_bvalid"/>
             <PORTMAP LOGICAL="BREADY" PHYSICAL="M03_AXI_bready"/>
             <PORTMAP LOGICAL="ARADDR" PHYSICAL="M03_AXI_araddr"/>
-            <PORTMAP LOGICAL="ARLEN" PHYSICAL="M03_AXI_arlen"/>
-            <PORTMAP LOGICAL="ARSIZE" PHYSICAL="M03_AXI_arsize"/>
-            <PORTMAP LOGICAL="ARBURST" PHYSICAL="M03_AXI_arburst"/>
-            <PORTMAP LOGICAL="ARLOCK" PHYSICAL="M03_AXI_arlock"/>
-            <PORTMAP LOGICAL="ARCACHE" PHYSICAL="M03_AXI_arcache"/>
             <PORTMAP LOGICAL="ARPROT" PHYSICAL="M03_AXI_arprot"/>
-            <PORTMAP LOGICAL="ARREGION" PHYSICAL="M03_AXI_arregion"/>
-            <PORTMAP LOGICAL="ARQOS" PHYSICAL="M03_AXI_arqos"/>
             <PORTMAP LOGICAL="ARVALID" PHYSICAL="M03_AXI_arvalid"/>
             <PORTMAP LOGICAL="ARREADY" PHYSICAL="M03_AXI_arready"/>
             <PORTMAP LOGICAL="RDATA" PHYSICAL="M03_AXI_rdata"/>
             <PORTMAP LOGICAL="RRESP" PHYSICAL="M03_AXI_rresp"/>
-            <PORTMAP LOGICAL="RLAST" PHYSICAL="M03_AXI_rlast"/>
             <PORTMAP LOGICAL="RVALID" PHYSICAL="M03_AXI_rvalid"/>
             <PORTMAP LOGICAL="RREADY" PHYSICAL="M03_AXI_rready"/>
           </PORTMAPS>
@@ -3432,38 +3345,22 @@
         <BUSINTERFACE BUSNAME="axi_cpu_interconnect_M04_AXI" DATAWIDTH="32" NAME="M04_AXI" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
           <PORTMAPS>
             <PORTMAP LOGICAL="AWADDR" PHYSICAL="M04_AXI_awaddr"/>
-            <PORTMAP LOGICAL="AWLEN" PHYSICAL="M04_AXI_awlen"/>
-            <PORTMAP LOGICAL="AWSIZE" PHYSICAL="M04_AXI_awsize"/>
-            <PORTMAP LOGICAL="AWBURST" PHYSICAL="M04_AXI_awburst"/>
-            <PORTMAP LOGICAL="AWLOCK" PHYSICAL="M04_AXI_awlock"/>
-            <PORTMAP LOGICAL="AWCACHE" PHYSICAL="M04_AXI_awcache"/>
             <PORTMAP LOGICAL="AWPROT" PHYSICAL="M04_AXI_awprot"/>
-            <PORTMAP LOGICAL="AWREGION" PHYSICAL="M04_AXI_awregion"/>
-            <PORTMAP LOGICAL="AWQOS" PHYSICAL="M04_AXI_awqos"/>
             <PORTMAP LOGICAL="AWVALID" PHYSICAL="M04_AXI_awvalid"/>
             <PORTMAP LOGICAL="AWREADY" PHYSICAL="M04_AXI_awready"/>
             <PORTMAP LOGICAL="WDATA" PHYSICAL="M04_AXI_wdata"/>
             <PORTMAP LOGICAL="WSTRB" PHYSICAL="M04_AXI_wstrb"/>
-            <PORTMAP LOGICAL="WLAST" PHYSICAL="M04_AXI_wlast"/>
             <PORTMAP LOGICAL="WVALID" PHYSICAL="M04_AXI_wvalid"/>
             <PORTMAP LOGICAL="WREADY" PHYSICAL="M04_AXI_wready"/>
             <PORTMAP LOGICAL="BRESP" PHYSICAL="M04_AXI_bresp"/>
             <PORTMAP LOGICAL="BVALID" PHYSICAL="M04_AXI_bvalid"/>
             <PORTMAP LOGICAL="BREADY" PHYSICAL="M04_AXI_bready"/>
             <PORTMAP LOGICAL="ARADDR" PHYSICAL="M04_AXI_araddr"/>
-            <PORTMAP LOGICAL="ARLEN" PHYSICAL="M04_AXI_arlen"/>
-            <PORTMAP LOGICAL="ARSIZE" PHYSICAL="M04_AXI_arsize"/>
-            <PORTMAP LOGICAL="ARBURST" PHYSICAL="M04_AXI_arburst"/>
-            <PORTMAP LOGICAL="ARLOCK" PHYSICAL="M04_AXI_arlock"/>
-            <PORTMAP LOGICAL="ARCACHE" PHYSICAL="M04_AXI_arcache"/>
             <PORTMAP LOGICAL="ARPROT" PHYSICAL="M04_AXI_arprot"/>
-            <PORTMAP LOGICAL="ARREGION" PHYSICAL="M04_AXI_arregion"/>
-            <PORTMAP LOGICAL="ARQOS" PHYSICAL="M04_AXI_arqos"/>
             <PORTMAP LOGICAL="ARVALID" PHYSICAL="M04_AXI_arvalid"/>
             <PORTMAP LOGICAL="ARREADY" PHYSICAL="M04_AXI_arready"/>
             <PORTMAP LOGICAL="RDATA" PHYSICAL="M04_AXI_rdata"/>
             <PORTMAP LOGICAL="RRESP" PHYSICAL="M04_AXI_rresp"/>
-            <PORTMAP LOGICAL="RLAST" PHYSICAL="M04_AXI_rlast"/>
             <PORTMAP LOGICAL="RVALID" PHYSICAL="M04_AXI_rvalid"/>
             <PORTMAP LOGICAL="RREADY" PHYSICAL="M04_AXI_rready"/>
           </PORTMAPS>
@@ -3471,38 +3368,22 @@
         <BUSINTERFACE BUSNAME="axi_cpu_interconnect_M05_AXI" DATAWIDTH="32" NAME="M05_AXI" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
           <PORTMAPS>
             <PORTMAP LOGICAL="AWADDR" PHYSICAL="M05_AXI_awaddr"/>
-            <PORTMAP LOGICAL="AWLEN" PHYSICAL="M05_AXI_awlen"/>
-            <PORTMAP LOGICAL="AWSIZE" PHYSICAL="M05_AXI_awsize"/>
-            <PORTMAP LOGICAL="AWBURST" PHYSICAL="M05_AXI_awburst"/>
-            <PORTMAP LOGICAL="AWLOCK" PHYSICAL="M05_AXI_awlock"/>
-            <PORTMAP LOGICAL="AWCACHE" PHYSICAL="M05_AXI_awcache"/>
             <PORTMAP LOGICAL="AWPROT" PHYSICAL="M05_AXI_awprot"/>
-            <PORTMAP LOGICAL="AWREGION" PHYSICAL="M05_AXI_awregion"/>
-            <PORTMAP LOGICAL="AWQOS" PHYSICAL="M05_AXI_awqos"/>
             <PORTMAP LOGICAL="AWVALID" PHYSICAL="M05_AXI_awvalid"/>
             <PORTMAP LOGICAL="AWREADY" PHYSICAL="M05_AXI_awready"/>
             <PORTMAP LOGICAL="WDATA" PHYSICAL="M05_AXI_wdata"/>
             <PORTMAP LOGICAL="WSTRB" PHYSICAL="M05_AXI_wstrb"/>
-            <PORTMAP LOGICAL="WLAST" PHYSICAL="M05_AXI_wlast"/>
             <PORTMAP LOGICAL="WVALID" PHYSICAL="M05_AXI_wvalid"/>
             <PORTMAP LOGICAL="WREADY" PHYSICAL="M05_AXI_wready"/>
             <PORTMAP LOGICAL="BRESP" PHYSICAL="M05_AXI_bresp"/>
             <PORTMAP LOGICAL="BVALID" PHYSICAL="M05_AXI_bvalid"/>
             <PORTMAP LOGICAL="BREADY" PHYSICAL="M05_AXI_bready"/>
             <PORTMAP LOGICAL="ARADDR" PHYSICAL="M05_AXI_araddr"/>
-            <PORTMAP LOGICAL="ARLEN" PHYSICAL="M05_AXI_arlen"/>
-            <PORTMAP LOGICAL="ARSIZE" PHYSICAL="M05_AXI_arsize"/>
-            <PORTMAP LOGICAL="ARBURST" PHYSICAL="M05_AXI_arburst"/>
-            <PORTMAP LOGICAL="ARLOCK" PHYSICAL="M05_AXI_arlock"/>
-            <PORTMAP LOGICAL="ARCACHE" PHYSICAL="M05_AXI_arcache"/>
             <PORTMAP LOGICAL="ARPROT" PHYSICAL="M05_AXI_arprot"/>
-            <PORTMAP LOGICAL="ARREGION" PHYSICAL="M05_AXI_arregion"/>
-            <PORTMAP LOGICAL="ARQOS" PHYSICAL="M05_AXI_arqos"/>
             <PORTMAP LOGICAL="ARVALID" PHYSICAL="M05_AXI_arvalid"/>
             <PORTMAP LOGICAL="ARREADY" PHYSICAL="M05_AXI_arready"/>
             <PORTMAP LOGICAL="RDATA" PHYSICAL="M05_AXI_rdata"/>
             <PORTMAP LOGICAL="RRESP" PHYSICAL="M05_AXI_rresp"/>
-            <PORTMAP LOGICAL="RLAST" PHYSICAL="M05_AXI_rlast"/>
             <PORTMAP LOGICAL="RVALID" PHYSICAL="M05_AXI_rvalid"/>
             <PORTMAP LOGICAL="RREADY" PHYSICAL="M05_AXI_rready"/>
           </PORTMAPS>
@@ -5476,7 +5357,7 @@
       <PARAMETERS>
         <PARAMETER NAME="ROM_WIDTH" VALUE="32"/>
         <PARAMETER NAME="ROM_ADDR_BITS" VALUE="9"/>
-        <PARAMETER NAME="PATH_TO_FILE" VALUE="C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/mem_init_sys.txt"/>
+        <PARAMETER NAME="PATH_TO_FILE" VALUE="c:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/mem_init_sys.txt"/>
         <PARAMETER NAME="Component_Name" VALUE="system_rom_sys_0_0"/>
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
@@ -8224,52 +8105,28 @@
         </PORT>
         <PORT DIR="O" NAME="dout_enable_0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_enable_0">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="enable_0"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="sample_valid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="dout_valid_0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_valid_0">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_en"/>
-          </CONNECTIONS>
-        </PORT>
+        <PORT DIR="O" NAME="dout_valid_0" SIGIS="undef"/>
         <PORT DIR="O" LEFT="15" NAME="dout_data_0" RIGHT="0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_data_0">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_data_0"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="sample_i"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="dout_enable_1" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_enable_1">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="enable_1"/>
-          </CONNECTIONS>
-        </PORT>
+        <PORT DIR="O" NAME="dout_enable_1" SIGIS="undef"/>
         <PORT DIR="O" NAME="dout_valid_1" SIGIS="undef"/>
         <PORT DIR="O" LEFT="15" NAME="dout_data_1" RIGHT="0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_data_1">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_data_1"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="sample_q"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" NAME="dout_enable_2" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_enable_2">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="enable_2"/>
-          </CONNECTIONS>
-        </PORT>
+        <PORT DIR="O" NAME="dout_enable_2" SIGIS="undef"/>
         <PORT DIR="O" NAME="dout_valid_2" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="15" NAME="dout_data_2" RIGHT="0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_data_2">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_data_2"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT DIR="O" NAME="dout_enable_3" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_enable_3">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="enable_3"/>
-          </CONNECTIONS>
-        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="dout_data_2" RIGHT="0" SIGIS="undef"/>
+        <PORT DIR="O" NAME="dout_enable_3" SIGIS="undef"/>
         <PORT DIR="O" NAME="dout_valid_3" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="15" NAME="dout_data_3" RIGHT="0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_data_3">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_data_3"/>
-          </CONNECTIONS>
-        </PORT>
+        <PORT DIR="O" LEFT="15" NAME="dout_data_3" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="I" NAME="dout_ovf" SIGIS="undef" SIGNAME="util_ad9361_adc_pack_fifo_wr_overflow">
           <CONNECTIONS>
             <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="fifo_wr_overflow"/>
@@ -8298,54 +8155,55 @@
             <CONNECTION INSTANCE="util_ad9361_divclk_reset" PORT="peripheral_reset"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="enable_0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_enable_0">
+        <PORT DIR="I" NAME="enable_0" SIGIS="undef" SIGNAME="adc_czt_0_pack_enable">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_enable_0"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="pack_enable"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="enable_1" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_enable_1">
+        <PORT DIR="I" NAME="enable_1" SIGIS="undef" SIGNAME="adc_czt_0_pack_enable">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_enable_1"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="pack_enable"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="enable_2" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_enable_2">
+        <PORT DIR="I" NAME="enable_2" SIGIS="undef" SIGNAME="adc_czt_0_pack_enable">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_enable_2"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="pack_enable"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="enable_3" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_enable_3">
+        <PORT DIR="I" NAME="enable_3" SIGIS="undef" SIGNAME="adc_czt_0_pack_enable">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_enable_3"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="pack_enable"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="fifo_wr_en" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_valid_0">
+        <PORT DIR="I" NAME="fifo_wr_en" SIGIS="undef" SIGNAME="adc_czt_0_bin_valid">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_valid_0"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="bin_valid"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="fifo_wr_overflow" SIGIS="undef" SIGNAME="util_ad9361_adc_pack_fifo_wr_overflow">
           <CONNECTIONS>
             <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_ovf"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="fifo_overflow"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="15" NAME="fifo_wr_data_0" RIGHT="0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_data_0">
+        <PORT DIR="I" LEFT="15" NAME="fifo_wr_data_0" RIGHT="0" SIGIS="undef" SIGNAME="adc_czt_0_fifo_wr_data_0">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_data_0"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="fifo_wr_data_0"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="15" NAME="fifo_wr_data_1" RIGHT="0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_data_1">
+        <PORT DIR="I" LEFT="15" NAME="fifo_wr_data_1" RIGHT="0" SIGIS="undef" SIGNAME="adc_czt_0_fifo_wr_data_1">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_data_1"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="fifo_wr_data_1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="15" NAME="fifo_wr_data_2" RIGHT="0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_data_2">
+        <PORT DIR="I" LEFT="15" NAME="fifo_wr_data_2" RIGHT="0" SIGIS="undef" SIGNAME="adc_czt_0_fifo_wr_data_2">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_data_2"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="fifo_wr_data_2"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="15" NAME="fifo_wr_data_3" RIGHT="0" SIGIS="undef" SIGNAME="util_ad9361_adc_fifo_dout_data_3">
+        <PORT DIR="I" LEFT="15" NAME="fifo_wr_data_3" RIGHT="0" SIGIS="undef" SIGNAME="adc_czt_0_fifo_wr_data_3">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="util_ad9361_adc_fifo" PORT="dout_data_3"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="fifo_wr_data_3"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="packed_fifo_wr_en" SIGIS="undef" SIGNAME="axi_ad9361_adc_dma_fifo_wr_en">
@@ -8526,6 +8384,7 @@
             <CONNECTION INSTANCE="axi_ad9361_dac_fifo" PORT="din_clk"/>
             <CONNECTION INSTANCE="util_ad9361_dac_upack" PORT="clk"/>
             <CONNECTION INSTANCE="axi_ad9361_dac_dma" PORT="m_axis_aclk"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="clk"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -8570,6 +8429,7 @@
           <CONNECTIONS>
             <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="reset"/>
             <CONNECTION INSTANCE="util_ad9361_dac_upack" PORT="reset"/>
+            <CONNECTION INSTANCE="adc_czt_0" PORT="reset"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="0" NAME="interconnect_aresetn" POLARITY="ACTIVE_LOW" RIGHT="0" SIGIS="rst"/>

@@ -1,8 +1,8 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date         : Sat Sep  5 17:56:03 2026
-| Host         : CHATURVASIR0775 running 64-bit major release  (build 9200)
+| Date         : Tue Dec 15 13:42:22 2026
+| Host         : meow running 64-bit major release  (build 9200)
 | Command      : report_utilization -file system_top_utilization_synth.rpt -pb system_top_utilization_synth.pb
 | Design       : system_top
 | Device       : 7z020clg400-2
@@ -192,6 +192,7 @@ Table of Contents
 | system_axi_ad9361_adc_dma_0       |    1 |
 | system_axi_ad9361_0               |    1 |
 | system_auto_pc_0                  |    1 |
+| system_adc_czt_0_1                |    1 |
 +-----------------------------------+------+
 
 

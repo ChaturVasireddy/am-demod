@@ -1,8 +1,8 @@
 //Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-//Date        : Sat Sep  5 17:43:40 2026
-//Host        : CHATURVASIR0775 running 64-bit major release  (build 9200)
+//Date        : Tue Dec 15 13:36:35 2026
+//Host        : meow running 64-bit major release  (build 9200)
 //Command     : generate_target system.bd
 //Design      : system
 //Purpose     : IP block netlist
@@ -1176,7 +1176,7 @@ module s00_couplers_imp_WZLZH6
         .s_axi_wvalid(s00_couplers_to_auto_pc_WVALID));
 endmodule
 
-(* CORE_GENERATION_INFO = "system,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=system,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=34,numReposBlks=26,numNonXlnxBlks=12,numHierBlks=8,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "system.hwdef" *) 
+(* CORE_GENERATION_INFO = "system,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=system,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=35,numReposBlks=27,numNonXlnxBlks=12,numHierBlks=8,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "system.hwdef" *) 
 module system
    (MDIO_PHY_mdc,
     MDIO_PHY_mdio_i,
@@ -1392,6 +1392,12 @@ module system
   wire S00_AXI_1_WREADY;
   wire [3:0]S00_AXI_1_WSTRB;
   wire S00_AXI_1_WVALID;
+  wire adc_czt_0_bin_valid;
+  wire [15:0]adc_czt_0_fifo_wr_data_0;
+  wire [15:0]adc_czt_0_fifo_wr_data_1;
+  wire [15:0]adc_czt_0_fifo_wr_data_2;
+  wire [15:0]adc_czt_0_fifo_wr_data_3;
+  wire adc_czt_0_pack_enable;
   wire [15:0]axi_ad9361_adc_data_i0;
   wire [15:0]axi_ad9361_adc_data_i1;
   wire [15:0]axi_ad9361_adc_data_q0;
@@ -1720,13 +1726,7 @@ module system
   wire util_ad9361_adc_fifo_din_ovf;
   wire [15:0]util_ad9361_adc_fifo_dout_data_0;
   wire [15:0]util_ad9361_adc_fifo_dout_data_1;
-  wire [15:0]util_ad9361_adc_fifo_dout_data_2;
-  wire [15:0]util_ad9361_adc_fifo_dout_data_3;
   wire util_ad9361_adc_fifo_dout_enable_0;
-  wire util_ad9361_adc_fifo_dout_enable_1;
-  wire util_ad9361_adc_fifo_dout_enable_2;
-  wire util_ad9361_adc_fifo_dout_enable_3;
-  wire util_ad9361_adc_fifo_dout_valid_0;
   wire util_ad9361_adc_pack_fifo_wr_overflow;
   wire [63:0]util_ad9361_adc_pack_packed_fifo_wr_DATA;
   wire util_ad9361_adc_pack_packed_fifo_wr_EN;
@@ -1813,6 +1813,19 @@ module system
   assign up_txnrx_1 = up_txnrx;
   system_GND_1_0 GND_1
        (.dout(GND_1_dout));
+  system_adc_czt_0_1 adc_czt_0
+       (.bin_valid(adc_czt_0_bin_valid),
+        .clk(util_ad9361_divclk_clk_out),
+        .fifo_overflow(util_ad9361_adc_pack_fifo_wr_overflow),
+        .fifo_wr_data_0(adc_czt_0_fifo_wr_data_0),
+        .fifo_wr_data_1(adc_czt_0_fifo_wr_data_1),
+        .fifo_wr_data_2(adc_czt_0_fifo_wr_data_2),
+        .fifo_wr_data_3(adc_czt_0_fifo_wr_data_3),
+        .pack_enable(adc_czt_0_pack_enable),
+        .reset(util_ad9361_divclk_reset_peripheral_reset),
+        .sample_i(util_ad9361_adc_fifo_dout_data_0),
+        .sample_q(util_ad9361_adc_fifo_dout_data_1),
+        .sample_valid(util_ad9361_adc_fifo_dout_enable_0));
   system_axi_ad9361_0 axi_ad9361
        (.adc_data_i0(axi_ad9361_adc_data_i0),
         .adc_data_i1(axi_ad9361_adc_data_i1),
@@ -2584,26 +2597,20 @@ module system
         .dout_clk(util_ad9361_divclk_clk_out),
         .dout_data_0(util_ad9361_adc_fifo_dout_data_0),
         .dout_data_1(util_ad9361_adc_fifo_dout_data_1),
-        .dout_data_2(util_ad9361_adc_fifo_dout_data_2),
-        .dout_data_3(util_ad9361_adc_fifo_dout_data_3),
         .dout_enable_0(util_ad9361_adc_fifo_dout_enable_0),
-        .dout_enable_1(util_ad9361_adc_fifo_dout_enable_1),
-        .dout_enable_2(util_ad9361_adc_fifo_dout_enable_2),
-        .dout_enable_3(util_ad9361_adc_fifo_dout_enable_3),
         .dout_ovf(util_ad9361_adc_pack_fifo_wr_overflow),
-        .dout_rstn(util_ad9361_divclk_reset_peripheral_aresetn),
-        .dout_valid_0(util_ad9361_adc_fifo_dout_valid_0));
+        .dout_rstn(util_ad9361_divclk_reset_peripheral_aresetn));
   system_util_ad9361_adc_pack_0 util_ad9361_adc_pack
        (.clk(util_ad9361_divclk_clk_out),
-        .enable_0(util_ad9361_adc_fifo_dout_enable_0),
-        .enable_1(util_ad9361_adc_fifo_dout_enable_1),
-        .enable_2(util_ad9361_adc_fifo_dout_enable_2),
-        .enable_3(util_ad9361_adc_fifo_dout_enable_3),
-        .fifo_wr_data_0(util_ad9361_adc_fifo_dout_data_0),
-        .fifo_wr_data_1(util_ad9361_adc_fifo_dout_data_1),
-        .fifo_wr_data_2(util_ad9361_adc_fifo_dout_data_2),
-        .fifo_wr_data_3(util_ad9361_adc_fifo_dout_data_3),
-        .fifo_wr_en(util_ad9361_adc_fifo_dout_valid_0),
+        .enable_0(adc_czt_0_pack_enable),
+        .enable_1(adc_czt_0_pack_enable),
+        .enable_2(adc_czt_0_pack_enable),
+        .enable_3(adc_czt_0_pack_enable),
+        .fifo_wr_data_0(adc_czt_0_fifo_wr_data_0),
+        .fifo_wr_data_1(adc_czt_0_fifo_wr_data_1),
+        .fifo_wr_data_2(adc_czt_0_fifo_wr_data_2),
+        .fifo_wr_data_3(adc_czt_0_fifo_wr_data_3),
+        .fifo_wr_en(adc_czt_0_bin_valid),
         .fifo_wr_overflow(util_ad9361_adc_pack_fifo_wr_overflow),
         .packed_fifo_wr_data(util_ad9361_adc_pack_packed_fifo_wr_DATA),
         .packed_fifo_wr_en(util_ad9361_adc_pack_packed_fifo_wr_EN),

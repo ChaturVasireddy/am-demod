@@ -17,7 +17,7 @@ proc create_report { reportName command } {
   }
 }
 namespace eval ::optrace {
-  variable script "C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.runs/impl_1/system_top.tcl"
+  variable script "C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/impl_1/system_top.tcl"
   variable category "vivado_impl"
 }
 
@@ -115,8 +115,7 @@ proc step_failed { step } {
 OPTRACE "impl_1" END { }
 }
 
-set_msg_config -id {33-285} -limit 100
-set_msg_config -id {33-288} -limit 100
+set_msg_config -id {HDL-1065} -limit 10000
 set_msg_config  -id {Vivado 12-1790}  -string {{Evaluation} {features} {should} {NOT} {be} {used} {in} {production} {systems.}}  -new_severity {WARNING} 
 set_msg_config  -id {Designutils 20-3303}  -string {{HDPYFinalizeIO}}  -new_severity {INFO} 
 set_msg_config  -id {Place 30-73}  -string {{axi_spi}}  -new_severity {WARNING} 
@@ -136,20 +135,41 @@ start_step init_design
 set ACTIVE_STEP init_design
 set rc [catch {
   create_msg_db init_design.pb
-  set_param messaging.defaultLimit 2000
   set_param chipscope.maxJobs 1
-  reset_param project.defaultXPMLibraries 
-  open_checkpoint C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.runs/impl_1/system_top.dcp
-  set_property webtalk.parent_dir C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.cache/wt [current_project]
-  set_property parent.project_path C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.xpr [current_project]
+OPTRACE "create in-memory project" START { }
+  create_project -in_memory -part xc7z020clg400-2
+  set_property design_mode GateLvl [current_fileset]
+  set_param project.singleFileAddWarning.threshold 0
+OPTRACE "create in-memory project" END { }
+OPTRACE "set parameters" START { }
+  set_property webtalk.parent_dir C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.cache/wt [current_project]
+  set_property parent.project_path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.xpr [current_project]
   set_property ip_repo_paths {
-  C:/Mac/Home/Documents/Projects/am-demod/hdl/library
-  C:/Mac/Home/Documents/Projects/am-demod/ghdl/library
+  C:/Users/chatu/Documents/am-demod/hdl/library
+  C:/Users/chatu/Documents/am-demod/ghdl/library
 } [current_project]
   update_ip_catalog
   set_property ip_output_repo C:/Mac/Home/Documents/Projects/am-demod/hdl/ipcache [current_project]
   set_property ip_cache_permissions {read write} [current_project]
   set_property XPM_LIBRARIES {XPM_CDC XPM_FIFO XPM_MEMORY} [current_project]
+OPTRACE "set parameters" END { }
+OPTRACE "add files" START { }
+  add_files -quiet C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/system_top.dcp
+  set_msg_config -source 4 -id {BD 41-1661} -limit 0
+  set_param project.isImplRun true
+  add_files C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.srcs/sources_1/bd/system/system.bd
+  set_param project.isImplRun false
+OPTRACE "read constraints: implementation" START { }
+  read_xdc C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system.xdc
+OPTRACE "read constraints: implementation" END { }
+OPTRACE "add files" END { }
+OPTRACE "link_design" START { }
+  set_param project.isImplRun true
+  link_design -top system_top -part xc7z020clg400-2
+OPTRACE "link_design" END { }
+  set_param project.isImplRun false
+OPTRACE "gray box cells" START { }
+OPTRACE "gray box cells" END { }
 OPTRACE "init_design_reports" START { REPORT }
 OPTRACE "init_design_reports" END { }
 OPTRACE "init_design_write_hwdef" START { }

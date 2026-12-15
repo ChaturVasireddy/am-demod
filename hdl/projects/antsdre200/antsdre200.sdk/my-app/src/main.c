@@ -750,13 +750,40 @@ int main(void)
 
 		Xil_DCacheInvalidateRange((uintptr_t)adc_buffer, sizeof(adc_buffer));
 
-		// for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
-		// {
-		// 	uint32_t word = n * ADC_CHANNELS;
-		// 	printf("%" PRIu32 ": I=%" PRId16 " Q=%" PRId16 "\n",
-		// 	       n, (int16_t)adc_buffer[word],
-		// 	       (int16_t)adc_buffer[word + 1]);
-		// }
+		double peak_magnitude_squared = 0.0;
+		uint32_t peak_bin = 0;
+		int32_t peak_i = 0;
+		int32_t peak_q = 0;
+		for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
+		{
+			uint32_t word = n * ADC_CHANNELS;
+			int32_t i_value =
+				(int32_t)(int16_t)adc_buffer[word + 1U] * 65536 +
+				adc_buffer[word];
+			int32_t q_value =
+				(int32_t)(int16_t)adc_buffer[word + 3U] * 65536 +
+				adc_buffer[word + 2U];
+			double magnitude_squared =
+				(double)i_value * i_value + (double)q_value * q_value;
+
+			// printf("%" PRIu32 ": I=%" PRId32 " Q=%" PRId32 "\n",
+			//        n, i_value, q_value);
+			if (magnitude_squared > peak_magnitude_squared)
+			{
+				peak_magnitude_squared = magnitude_squared;
+				peak_bin = n;
+				peak_i = i_value;
+				peak_q = q_value;
+			}
+		}
+
+		double peak_freq_hz =
+			499010.0 - 50000.0 / 2.0 +
+			peak_bin * (50000.0 / (MY_ADC_BUFFER_SIZE - 1U));
+		double peak_amplitude = sqrt(peak_magnitude_squared) / 32768.0;
+		printf("CZT peak: bin=%" PRIu32 " frequency=%.2f Hz "
+		       "amplitude=%.6f ADC counts (I=%" PRId32 " Q=%" PRId32 ")\n",
+		       peak_bin, peak_freq_hz, peak_amplitude, peak_i, peak_q);
 
 		// printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n", (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels, 8 * sizeof(adc_buffer[0]));
 		//  for (int i = 0; i < MY_ADC_BUFFER_SIZE * ADC_CHANNELS; i += 4)
@@ -767,29 +794,29 @@ int main(void)
 
 
 
-		double center_freq = 499010.0;
-		double amplitude;
-		double peak_freq;
-		status = get_amp(center_freq, 50000.0, &amplitude, &peak_freq);
-		if (status < 0)
-		{
-			printf("Failed to calculate amplitude with CZT: %" PRIi32 "\n", status);
-			continue;
-		}
+		// double center_freq = 499010.0;
+		// double amplitude;
+		// double peak_freq;
+		// status = get_amp(center_freq, 50000.0, &amplitude, &peak_freq);
+		// if (status < 0)
+		// {
+		// 	printf("Failed to calculate amplitude with CZT: %" PRIi32 "\n", status);
+		// 	continue;
+		// }
 		
 
-		int32_t rx1_gain_db;
-		status = ad9361_get_rx_rf_gain(ad9361_phy, 0, &rx1_gain_db);
-		if (status < 0)
-		{
-			printf("Failed to read RX1 gain: %" PRIi32 "\n", status);
-			continue;
-		}
-		double rx1_gain_linear = pow(10.0, rx1_gain_db / 20.0);
-		double input_referred_amplitude = amplitude / rx1_gain_linear;
-		double input_referred_amplitude_db =
-			20.0 * log10(input_referred_amplitude);
-		printf("peak %.2f Hz 	 amp %.5f (%.2f dB) 		",peak_freq, input_referred_amplitude,input_referred_amplitude_db);
+		// int32_t rx1_gain_db;
+		// status = ad9361_get_rx_rf_gain(ad9361_phy, 0, &rx1_gain_db);
+		// if (status < 0)
+		// {
+		// 	printf("Failed to read RX1 gain: %" PRIi32 "\n", status);
+		// 	continue;
+		// }
+		// double rx1_gain_linear = pow(10.0, rx1_gain_db / 20.0);
+		// double input_referred_amplitude = amplitude / rx1_gain_linear;
+		// double input_referred_amplitude_db =
+		// 	20.0 * log10(input_referred_amplitude);
+		// printf("peak %.2f Hz 	 amp %.5f (%.2f dB) 		",peak_freq, input_referred_amplitude,input_referred_amplitude_db);
 
 
 
@@ -810,7 +837,7 @@ int main(void)
 			int64_t temperature_abs = temperature_millidegrees_c < 0 ? -(int64_t)temperature_millidegrees_c : temperature_millidegrees_c;
 			printf("temp %s%" PRIi64 ".%03" PRIi64 " C\n", temperature_millidegrees_c < 0 ? "-" : "", temperature_abs / 1000, temperature_abs % 1000);
 		}
-		no_os_mdelay(5);
+		no_os_mdelay(500);
 	}
 
 #ifdef CONSOLE_COMMANDS
