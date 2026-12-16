@@ -23,6 +23,8 @@ module adc_czt (
     (* X_INTERFACE_IGNORE = "true" *)
     output wire pack_enable,
     (* X_INTERFACE_IGNORE = "true" *)
+    output reg acquisition_busy,
+    (* X_INTERFACE_IGNORE = "true" *)
     output wire [15:0] fifo_wr_data_0,
     (* X_INTERFACE_IGNORE = "true" *)
     output wire [15:0] fifo_wr_data_1,
@@ -107,6 +109,7 @@ module adc_czt (
 
     reg [10:0] output_index;
     reg post_valid, post_busy;
+    reg post_last;
     reg [63:0] post_coefficient;
     reg signed [WIDTH-1:0] post_input_re, post_input_im;
     wire post_result_valid;
@@ -144,6 +147,8 @@ module adc_czt (
     always @(posedge clk) begin
         if (reset) begin
             state <= CAPTURE;
+            acquisition_busy <= 0;
+            post_last <= 0;
             input_index <= 0;
             input_valid <= 0;
             kernel_index <= 0;
@@ -157,6 +162,8 @@ module adc_czt (
         end else begin
             input_valid <= input_accept;
             if (input_accept) begin
+                if (state == CAPTURE && input_index == 0)
+                    acquisition_busy <= 1;
                 input_re <= state == PAD ? 48'sd0 :
                     ($signed({{32{sample_i[15]}}, sample_i}) <<< 20);
                 input_im <= state == PAD ? 48'sd0 :
@@ -184,6 +191,7 @@ module adc_czt (
                     post_input_re <= inverse_re;
                     post_input_im <= inverse_im;
                     post_coefficient <= post_rom[output_index[9:0]];
+                    post_last <= output_index == FRAME_SIZE - 1;
                     post_valid <= 1;
                     post_busy <= 1;
                 end
@@ -193,6 +201,8 @@ module adc_czt (
                 end
             end
             if (post_result_valid) begin
+                if (post_last)
+                    acquisition_busy <= 0;
                 result_re <= output_word(post_re);
                 result_im <= output_word(post_im);
                 output_state <= EMIT;

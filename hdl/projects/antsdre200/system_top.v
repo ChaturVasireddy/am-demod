@@ -36,6 +36,7 @@
 `timescale 1ns/100ps
 
 module system_top (
+  output          gpio_00,
   output          MDIO_PHY_mdc,
   inout           MDIO_PHY_mdio_io,
   input [3:0]     RGMII_rd,
@@ -190,6 +191,7 @@ module system_top (
   // instantiations
 
   system_wrapper i_system_wrapper (
+    .gpio_00 (gpio_00),
     .MDIO_PHY_mdc(MDIO_PHY_mdc),
     .MDIO_PHY_mdio_io(MDIO_PHY_mdio_io),
     .RGMII_rd(RGMII_rd),

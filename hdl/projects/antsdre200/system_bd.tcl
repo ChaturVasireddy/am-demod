@@ -285,6 +285,8 @@ add_files -norecurse -fileset sources_1 [list \
   [file join $czt_source_dir adc_czt_kernel.mem] \
   [file join $czt_source_dir adc_czt_post.mem]]
 create_bd_cell -type module -reference adc_czt rx1_czt
+create_bd_port -dir O gpio_00
+ad_connect rx1_czt/acquisition_busy gpio_00
 ad_connect util_ad9361_divclk/clk_out rx1_czt/clk
 ad_connect util_ad9361_divclk_reset/peripheral_reset rx1_czt/reset
 ad_connect util_ad9361_adc_fifo/dout_valid_0 rx1_czt/sample_valid
