@@ -33,8 +33,6 @@
       },
       "axi_ad9361": "",
       "util_ad9361_tdd_sync": "",
-      "axi_hp1_interconnect": "",
-      "axi_hp2_interconnect": "",
       "axi_gpreg": ""
     },
     "interface_ports": {
@@ -2193,120 +2191,6 @@
           }
         }
       },
-      "axi_hp1_interconnect": {
-        "vlnv": "xilinx.com:ip:smartconnect:1.0",
-        "xci_name": "system_axi_hp1_interconnect_0",
-        "xci_path": "ip\\system_axi_hp1_interconnect_0\\system_axi_hp1_interconnect_0.xci",
-        "inst_hier_path": "axi_hp1_interconnect",
-        "parameters": {
-          "NUM_MI": {
-            "value": "1"
-          },
-          "NUM_SI": {
-            "value": "1"
-          }
-        },
-        "interface_ports": {
-          "S00_AXI": {
-            "mode": "Slave",
-            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
-            "parameters": {
-              "NUM_READ_OUTSTANDING": {
-                "value": "0"
-              },
-              "NUM_WRITE_OUTSTANDING": {
-                "value": "8"
-              }
-            },
-            "bridges": [
-              "M00_AXI"
-            ]
-          },
-          "M00_AXI": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
-            "parameters": {
-              "MAX_BURST_LENGTH": {
-                "value": "16"
-              },
-              "NUM_READ_OUTSTANDING": {
-                "value": "0"
-              },
-              "NUM_WRITE_OUTSTANDING": {
-                "value": "8"
-              },
-              "RUSER_BITS_PER_BYTE": {
-                "value": "0"
-              },
-              "SUPPORTS_NARROW_BURST": {
-                "value": "0"
-              },
-              "WUSER_BITS_PER_BYTE": {
-                "value": "0"
-              }
-            }
-          }
-        }
-      },
-      "axi_hp2_interconnect": {
-        "vlnv": "xilinx.com:ip:smartconnect:1.0",
-        "xci_name": "system_axi_hp2_interconnect_0",
-        "xci_path": "ip\\system_axi_hp2_interconnect_0\\system_axi_hp2_interconnect_0.xci",
-        "inst_hier_path": "axi_hp2_interconnect",
-        "parameters": {
-          "NUM_MI": {
-            "value": "1"
-          },
-          "NUM_SI": {
-            "value": "1"
-          }
-        },
-        "interface_ports": {
-          "S00_AXI": {
-            "mode": "Slave",
-            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
-            "parameters": {
-              "NUM_READ_OUTSTANDING": {
-                "value": "8"
-              },
-              "NUM_WRITE_OUTSTANDING": {
-                "value": "0"
-              }
-            },
-            "bridges": [
-              "M00_AXI"
-            ]
-          },
-          "M00_AXI": {
-            "mode": "Master",
-            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
-            "parameters": {
-              "MAX_BURST_LENGTH": {
-                "value": "16"
-              },
-              "NUM_READ_OUTSTANDING": {
-                "value": "8"
-              },
-              "NUM_WRITE_OUTSTANDING": {
-                "value": "0"
-              },
-              "RUSER_BITS_PER_BYTE": {
-                "value": "0"
-              },
-              "SUPPORTS_NARROW_BURST": {
-                "value": "0"
-              },
-              "WUSER_BITS_PER_BYTE": {
-                "value": "0"
-              }
-            }
-          }
-        }
-      },
       "axi_gpreg": {
         "vlnv": "analog.com:user:axi_gpreg:1.0",
         "xci_name": "system_axi_gpreg_0",
@@ -2351,18 +2235,6 @@
         "interface_ports": [
           "axi_cpu_interconnect/M05_AXI",
           "axi_gpreg/s_axi"
-        ]
-      },
-      "axi_hp1_interconnect_M00_AXI": {
-        "interface_ports": [
-          "axi_hp1_interconnect/M00_AXI",
-          "sys_ps7/S_AXI_HP1"
-        ]
-      },
-      "axi_hp2_interconnect_M00_AXI": {
-        "interface_ports": [
-          "axi_hp2_interconnect/M00_AXI",
-          "sys_ps7/S_AXI_HP2"
         ]
       },
       "axi_iic_main_IIC": {
@@ -2690,9 +2562,7 @@
           "axi_ad9361/s_axi_aclk",
           "axi_cpu_interconnect/M03_ACLK",
           "axi_cpu_interconnect/M04_ACLK",
-          "axi_hp1_interconnect/aclk",
           "sys_ps7/S_AXI_HP1_ACLK",
-          "axi_hp2_interconnect/aclk",
           "sys_ps7/S_AXI_HP2_ACLK",
           "axi_cpu_interconnect/M05_ACLK",
           "axi_gpreg/s_axi_aclk"
@@ -2719,8 +2589,6 @@
           "axi_ad9361/s_axi_aresetn",
           "axi_cpu_interconnect/M03_ARESETN",
           "axi_cpu_interconnect/M04_ARESETN",
-          "axi_hp1_interconnect/aresetn",
-          "axi_hp2_interconnect/aresetn",
           "axi_cpu_interconnect/M05_ARESETN",
           "axi_gpreg/s_axi_aresetn"
         ]
