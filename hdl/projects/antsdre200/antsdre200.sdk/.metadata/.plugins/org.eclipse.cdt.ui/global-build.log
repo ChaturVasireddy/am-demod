@@ -1,6 +1,6 @@
 Nothing to build in platform 'system_top'
 
-17:17:35 **** Incremental Build of configuration Debug for project my-app ****
+18:09:17 **** Incremental Build of configuration Debug for project my-app ****
 make all 
 make --no-print-directory pre-build
 a9-linaro-pre-build-step
@@ -19,6 +19,6 @@ arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=non
 'Invoking: ARM v7 Print Size'
 arm-none-eabi-size my-app.elf  |tee "my-app.elf.size"
    text	   data	    bss	    dec	    hex	filename
- 268587	   5833	  97536	 371956	  5acf4	my-app.elf
+ 268651	   5833	  97536	 372020	  5ad34	my-app.elf
 'Finished building: my-app.elf.size'
 ' '

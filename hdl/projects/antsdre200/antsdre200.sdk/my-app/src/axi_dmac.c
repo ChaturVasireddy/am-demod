@@ -487,6 +487,10 @@ int32_t axi_dmac_transfer_start(struct axi_dmac *dmac,
 		/* Specify the length of the transfer and trigger transfer. */
 		axi_dmac_write(dmac, AXI_DMAC_REG_X_LENGTH, burst_size);
 		axi_dmac_write(dmac, AXI_DMAC_REG_Y_LENGTH, 0x0);
+		/* Clear latched status from the previous transfer before submitting. */
+		axi_dmac_read(dmac, AXI_DMAC_REG_IRQ_PENDING, &reg_val);
+		if (reg_val)
+			axi_dmac_write(dmac, AXI_DMAC_REG_IRQ_PENDING, reg_val);
 		axi_dmac_write(dmac, AXI_DMAC_REG_TRANSFER_SUBMIT, AXI_DMAC_TRANSFER_SUBMIT);
 	} else {
 		return -1;
@@ -529,6 +533,7 @@ int32_t axi_dmac_transfer_wait_completion(struct axi_dmac *dmac,
 			}
 			axi_dmac_read(dmac, AXI_DMAC_REG_IRQ_PENDING, &reg_val);
 		}
+		axi_dmac_write(dmac, AXI_DMAC_REG_IRQ_PENDING, reg_val);
 	}
 
 	return 0;

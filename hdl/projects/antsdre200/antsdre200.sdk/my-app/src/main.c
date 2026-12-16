@@ -835,7 +835,11 @@ int main(void)
 			int64_t temperature_abs = temperature_millidegrees_c < 0 ? -(int64_t)temperature_millidegrees_c : temperature_millidegrees_c;
 			printf("temp %s%" PRIi64 ".%03" PRIi64 " C\n", temperature_millidegrees_c < 0 ? "-" : "", temperature_abs / 1000, temperature_abs % 1000);
 		}
-		no_os_mdelay(7);
+		// XTime cycle_end;
+		// XTime_GetTime(&cycle_end);
+		// uint64_t cycle_time_ms =(uint64_t)(cycle_end - cycle_start) * 1000U /COUNTS_PER_SECOND;
+		// printf("Cycle time: %" PRIu64 " ms\n", cycle_time_ms);
+		// no_os_mdelay(7);
 	}
 
 #ifdef CONSOLE_COMMANDS
