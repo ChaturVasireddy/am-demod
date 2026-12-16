@@ -60,7 +60,6 @@
 
 #include "axi_adc_core.h"
 #include "axi_dac_core.h"
-#include "axi_dmac.h"
 #include "no_os_error.h"
 
 #ifdef CONSOLE_COMMANDS
@@ -77,52 +76,6 @@
 uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned(64)));
 
 #define PI 3.14159265358979323846
-
-
-// static int get_amp(double center_freq, double search_bw, double *amplitude,
-// 		   double *peak_freq)
-// {
-// 	static kiss_fft_cpx iq_samples[MY_ADC_BUFFER_SIZE];
-// 	static kiss_fft_cpx czt_spectrum[MY_ADC_BUFFER_SIZE];
-// 	double peak_magnitude_squared = 0.0;
-// 	double start_freq;
-// 	double freq_step;
-// 	uint32_t peak_bin = 0;
-// 	int status;
-
-// 	for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
-// 	{
-// 		uint32_t word = n * ADC_CHANNELS;
-// 		iq_samples[n].r = (kiss_fft_scalar)(int16_t)adc_buffer[word];
-// 		iq_samples[n].i = (kiss_fft_scalar)(int16_t)adc_buffer[word + 1];
-// 	}
-
-// 	status = czt(iq_samples, MY_ADC_BUFFER_SIZE, RX_SAMPLING_RATE_HZ,
-// 		     center_freq, search_bw, czt_spectrum);
-// 	if (status < 0)
-// 		return status;
-
-// 	start_freq = center_freq - search_bw / 2.0;
-// 	freq_step = search_bw / (MY_ADC_BUFFER_SIZE - 1U);
-// 	for (uint32_t k = 0; k < MY_ADC_BUFFER_SIZE; k++)
-// 	{
-// 		double real = czt_spectrum[k].r;
-// 		double imag = czt_spectrum[k].i;
-// 		double magnitude_squared = real * real + imag * imag;
-
-// 		if (magnitude_squared > peak_magnitude_squared)
-// 		{
-// 			peak_magnitude_squared = magnitude_squared;
-// 			peak_bin = k;
-// 		}
-// 	}
-
-// 	double peak_real = czt_spectrum[peak_bin].r;
-// 	double peak_imag = czt_spectrum[peak_bin].i;
-// 	*amplitude = sqrt(peak_real * peak_real + peak_imag * peak_imag);
-// 	*peak_freq = start_freq + peak_bin * freq_step;
-// 	return 0;
-// }
 
 #define AD9361_ADC_DAC_BYTES_PER_SAMPLE 2
 
@@ -158,11 +111,6 @@ struct axi_dac_init tx_dac_init = {
 	TX_CORE_BASEADDR,
 	4,
 	NULL};
-struct axi_dmac_init rx_dmac_init = {"rx_dmac", CF_AD9361_RX_DMA_BASEADDR, IRQ_DISABLED};
-struct axi_dmac *rx_dmac;
-
-struct axi_dmac_init tx_dmac_init = {"tx_dmac", CF_AD9361_TX_DMA_BASEADDR, IRQ_DISABLED};
-struct axi_dmac *tx_dmac;
 
 #ifdef CONSOLE_COMMANDS
 extern command cmd_list[];
@@ -230,16 +178,16 @@ AD9361_InitParam default_init_param = {
 	/* Gain Control */
 	RF_GAIN_MGC, // gc_rx1_mode *** adi,gc-rx1-mode
 	RF_GAIN_MGC, // gc_rx2_mode *** adi,gc-rx2-mode
-	58,	  // gc_adc_large_overload_thresh *** adi,gc-adc-large-overload-thresh
-	4,	  // gc_adc_ovr_sample_size *** adi,gc-adc-ovr-sample-size
-	47,	  // gc_adc_small_overload_thresh *** adi,gc-adc-small-overload-thresh
-	8192, // gc_dec_pow_measurement_duration *** adi,gc-dec-pow-measurement-duration
-	0,	  // gc_dig_gain_enable *** adi,gc-dig-gain-enable
-	800,  // gc_lmt_overload_high_thresh *** adi,gc-lmt-overload-high-thresh
-	704,  // gc_lmt_overload_low_thresh *** adi,gc-lmt-overload-low-thresh
-	24,	  // gc_low_power_thresh *** adi,gc-low-power-thresh
-	15,	  // gc_max_dig_gain *** adi,gc-max-dig-gain
-	0,	  // gc_use_rx_fir_out_for_dec_pwr_meas_enable *** adi,gc-use-rx-fir-out-for-dec-pwr-meas-enable
+	58,			 // gc_adc_large_overload_thresh *** adi,gc-adc-large-overload-thresh
+	4,			 // gc_adc_ovr_sample_size *** adi,gc-adc-ovr-sample-size
+	47,			 // gc_adc_small_overload_thresh *** adi,gc-adc-small-overload-thresh
+	8192,		 // gc_dec_pow_measurement_duration *** adi,gc-dec-pow-measurement-duration
+	0,			 // gc_dig_gain_enable *** adi,gc-dig-gain-enable
+	800,		 // gc_lmt_overload_high_thresh *** adi,gc-lmt-overload-high-thresh
+	704,		 // gc_lmt_overload_low_thresh *** adi,gc-lmt-overload-low-thresh
+	24,			 // gc_low_power_thresh *** adi,gc-low-power-thresh
+	15,			 // gc_max_dig_gain *** adi,gc-max-dig-gain
+	0,			 // gc_use_rx_fir_out_for_dec_pwr_meas_enable *** adi,gc-use-rx-fir-out-for-dec-pwr-meas-enable
 	/* Gain MGC Control */
 	2, // mgc_dec_gain_step *** adi,mgc-dec-gain-step
 	2, // mgc_inc_gain_step *** adi,mgc-inc-gain-step
@@ -611,11 +559,11 @@ int main(void)
 	for (uint8_t rx_channel = 0; rx_channel < 2; rx_channel++)
 	{
 		status = ad9361_set_rx_gain_control_mode(ad9361_phy, rx_channel,
-							 RF_GAIN_MGC);
+												 RF_GAIN_MGC);
 		if (status < 0)
 		{
 			printf("Failed to set RX%u manual gain mode: %" PRIi32 "\n",
-			       rx_channel + 1, status);
+				   rx_channel + 1, status);
 			return status;
 		}
 
@@ -623,7 +571,7 @@ int main(void)
 		if (status < 0)
 		{
 			printf("Failed to set RX%u gain to 0 dB: %" PRIi32 "\n",
-			       rx_channel + 1, status);
+				   rx_channel + 1, status);
 			return status;
 		}
 	}
@@ -632,7 +580,7 @@ int main(void)
 	if (status < 0)
 	{
 		printf("Failed to disable RX quadrature tracking: %" PRIi32 "\n",
-		       status);
+			   status);
 		return status;
 	}
 
@@ -640,7 +588,7 @@ int main(void)
 	if (status < 0)
 	{
 		printf("Failed to disable RX RF DC tracking: %" PRIi32 "\n",
-		       status);
+			   status);
 		return status;
 	}
 
@@ -648,7 +596,7 @@ int main(void)
 	if (status < 0)
 	{
 		printf("Failed to disable RX baseband DC tracking: %" PRIi32 "\n",
-		       status);
+			   status);
 		return status;
 	}
 	uint8_t rx1_gain_control_mode;
@@ -710,115 +658,10 @@ int main(void)
 		return status;
 	}
 
-	status = axi_dmac_init(&rx_dmac, &rx_dmac_init);
-	if (status < 0)
-	{
-		printf("axi_dmac_init rx init error: %" PRIi32 "\n", status);
-		return status;
-	}
-
-	axi_adc_init(&ad9361_phy->rx_adc, &rx_adc_init);
 	Xil_DCacheFlush();
-
-	// NOTE: To prevent unwanted data loss, it's recommended to invalidate
-	// cache after each axi_dmac_transfer_start() call, keeping in mind that the
-	// size of the capture and the start address must be aligned to the size
-	// of the cache line.
-
-	struct axi_dma_transfer read_transfer = {
-		// Number of bytes to write/read
-		.size = sizeof(adc_buffer),
-		// Transfer done flag
-		.transfer_done = 0,
-		// Signal transfer mode
-		.cyclic = NO,
-		// Address of data source
-		.src_addr = 0,
-		// Address of data destination
-		.dest_addr = (uintptr_t)adc_buffer};
 
 	for (;;)
 	{
-
-		/* Read the data from the ADC DMA. */
-		status = axi_dmac_transfer_start(rx_dmac, &read_transfer);
-		if (status < 0)
-			return status;
-
-		/* Wait until transfer finishes */
-		status = axi_dmac_transfer_wait_completion(rx_dmac, 500);
-		if (status < 0)
-			return status;
-
-		Xil_DCacheInvalidateRange((uintptr_t)adc_buffer, sizeof(adc_buffer));
-
-		double peak_magnitude_squared = 0.0;
-		uint32_t peak_bin = 0;
-		for (uint32_t n = 0; n < MY_ADC_BUFFER_SIZE; n++)
-		{
-			uint32_t word = n * ADC_CHANNELS;
-			int32_t i_value =
-				(int32_t)(int16_t)adc_buffer[word + 1U] * 65536 +
-				adc_buffer[word];
-			int32_t q_value =
-				(int32_t)(int16_t)adc_buffer[word + 3U] * 65536 +
-				adc_buffer[word + 2U];
-			double magnitude_squared =
-				(double)i_value * i_value + (double)q_value * q_value;
-
-			// printf("%" PRIu32 ": I=%" PRId32 " Q=%" PRId32 "\n",
-			//        n, i_value, q_value);
-			if (magnitude_squared > peak_magnitude_squared)
-			{
-				peak_magnitude_squared = magnitude_squared;
-				peak_bin = n;
-			}
-		}
-
-		double peak_freq_hz =
-			499010.0 - 50000.0 / 2.0 +
-			peak_bin * (50000.0 / (MY_ADC_BUFFER_SIZE - 1U));
-		double peak_amplitude = sqrt(peak_magnitude_squared) / 32768.0;
-		
-		printf("frequency=%.2f Hz 		amplitude=%.6f		", peak_freq_hz, peak_amplitude);
-
-		// printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n", (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels, 8 * sizeof(adc_buffer[0]));
-		//  for (int i = 0; i < MY_ADC_BUFFER_SIZE * ADC_CHANNELS; i += 4)
-		//  {
-		//  	printf("%d %d\n", (int16_t)adc_buffer[i], (int16_t)adc_buffer[i + 1]);
-		//  }
-
-
-
-
-		// double center_freq = 499010.0;
-		// double amplitude;
-		// double peak_freq;
-		// status = get_amp(center_freq, 50000.0, &amplitude, &peak_freq);
-		// if (status < 0)
-		// {
-		// 	printf("Failed to calculate amplitude with CZT: %" PRIi32 "\n", status);
-		// 	continue;
-		// }
-		
-
-		// int32_t rx1_gain_db;
-		// status = ad9361_get_rx_rf_gain(ad9361_phy, 0, &rx1_gain_db);
-		// if (status < 0)
-		// {
-		// 	printf("Failed to read RX1 gain: %" PRIi32 "\n", status);
-		// 	continue;
-		// }
-		// double rx1_gain_linear = pow(10.0, rx1_gain_db / 20.0);
-		// double input_referred_amplitude = amplitude / rx1_gain_linear;
-		// double input_referred_amplitude_db =
-		// 	20.0 * log10(input_referred_amplitude);
-		// printf("peak %.2f Hz 	 amp %.5f (%.2f dB) 		",peak_freq, input_referred_amplitude,input_referred_amplitude_db);
-
-
-
-
-		
 		struct rf_rssi rx1_rssi = {0};
 		status = ad9361_get_rx_rssi(ad9361_phy, 0, &rx1_rssi);
 		printf("RSSI %" PRIu32 ".%02" PRIu32 " dB		", rx1_rssi.symbol / (uint32_t)rx1_rssi.multiplier, (rx1_rssi.symbol % (uint32_t)rx1_rssi.multiplier) * 100 / (uint32_t)rx1_rssi.multiplier);
@@ -834,7 +677,7 @@ int main(void)
 			int64_t temperature_abs = temperature_millidegrees_c < 0 ? -(int64_t)temperature_millidegrees_c : temperature_millidegrees_c;
 			printf("temp %s%" PRIi64 ".%03" PRIi64 " C\n", temperature_millidegrees_c < 0 ? "-" : "", temperature_abs / 1000, temperature_abs % 1000);
 		}
-		// no_os_mdelay(7);
+		no_os_mdelay(7);
 	}
 
 #ifdef CONSOLE_COMMANDS
