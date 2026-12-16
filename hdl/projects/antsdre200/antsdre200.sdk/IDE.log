@@ -5596,3 +5596,104 @@ con
 
 18:09:52 INFO  : Launch script is exported to file 'C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\scripts\debugger_my-app-default.tcl'
 18:16:12 INFO  : Disconnected from the channel tcfchan#7.
+11:57:17 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\temp_xsdb_launch_script.tcl
+11:57:27 INFO  : Platform repository initialization has completed.
+11:57:28 INFO  : Registering command handlers for Vitis TCF services
+11:57:32 INFO  : XSCT server has started successfully.
+11:57:39 INFO  : plnx-install-location is set to ''
+11:57:39 INFO  : Successfully done setting XSCT server connection channel  
+11:57:39 INFO  : Successfully done query RDI_DATADIR 
+11:57:39 INFO  : Successfully done setting workspace for the tool. 
+12:00:07 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:00:08 INFO  : Jtag cable 'Digilent JTAG-HS3 210299C0F101' is selected.
+12:00:08 INFO  : 'jtag frequency' command is executed.
+12:00:08 INFO  : Context for 'APU' is selected.
+12:00:08 INFO  : System reset is completed.
+12:00:11 INFO  : 'after 3000' command is executed.
+12:00:11 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299C0F101" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299C0F101-23727093-0"}' command is executed.
+12:00:14 INFO  : Device configured successfully with "C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/bitstream/system_top.bit"
+12:00:14 INFO  : Context for 'APU' is selected.
+12:00:14 INFO  : Hardware design and registers information is loaded from 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa'.
+12:00:14 INFO  : 'configparams force-mem-access 1' command is executed.
+12:00:14 INFO  : Context for 'APU' is selected.
+12:00:14 INFO  : Sourcing of 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/psinit/ps7_init.tcl' is done.
+12:00:15 INFO  : 'ps7_init' command is executed.
+12:00:15 INFO  : 'ps7_post_config' command is executed.
+12:00:15 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:00:16 INFO  : The application 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/Debug/my-app.elf' is downloaded to processor 'ps7_cortexa9_0'.
+12:00:16 INFO  : 'configparams force-mem-access 0' command is executed.
+12:00:16 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299C0F101" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299C0F101-23727093-0"}
+fpga -file C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/bitstream/system_top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/Debug/my-app.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+12:00:16 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:00:16 INFO  : 'con' command is executed.
+12:00:16 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+12:00:16 INFO  : Launch script is exported to file 'C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\scripts\debugger_my-app-default.tcl'
+12:00:24 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+12:00:40 INFO  : Disconnected from the channel tcfchan#1.
+12:00:41 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+12:00:43 INFO  : Jtag cable 'Digilent JTAG-HS3 210299C0F101' is selected.
+12:00:43 INFO  : 'jtag frequency' command is executed.
+12:00:43 INFO  : Context for 'APU' is selected.
+12:00:43 INFO  : System reset is completed.
+12:00:46 INFO  : 'after 3000' command is executed.
+12:00:46 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299C0F101" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299C0F101-23727093-0"}' command is executed.
+12:00:48 INFO  : Device configured successfully with "C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/bitstream/system_top.bit"
+12:00:48 INFO  : Context for 'APU' is selected.
+12:00:52 INFO  : Hardware design and registers information is loaded from 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa'.
+12:00:52 INFO  : 'configparams force-mem-access 1' command is executed.
+12:00:52 INFO  : Context for 'APU' is selected.
+12:00:52 INFO  : Sourcing of 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/psinit/ps7_init.tcl' is done.
+12:00:52 INFO  : 'ps7_init' command is executed.
+12:00:52 INFO  : 'ps7_post_config' command is executed.
+12:00:52 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:00:53 INFO  : The application 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/Debug/my-app.elf' is downloaded to processor 'ps7_cortexa9_0'.
+12:00:53 INFO  : 'configparams force-mem-access 0' command is executed.
+12:00:53 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299C0F101" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299C0F101-23727093-0"}
+fpga -file C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/bitstream/system_top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/Debug/my-app.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+12:00:53 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+12:00:53 INFO  : 'con' command is executed.
+12:00:53 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+12:00:53 INFO  : Launch script is exported to file 'C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\scripts\debugger_my-app-default.tcl'
+12:03:26 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...

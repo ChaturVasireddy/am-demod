@@ -739,8 +739,6 @@ int main(void)
 
 	for (;;)
 	{
-		XTime cycle_start;
-		XTime_GetTime(&cycle_start);
 
 		/* Read the data from the ADC DMA. */
 		status = axi_dmac_transfer_start(rx_dmac, &read_transfer);
@@ -781,6 +779,7 @@ int main(void)
 			499010.0 - 50000.0 / 2.0 +
 			peak_bin * (50000.0 / (MY_ADC_BUFFER_SIZE - 1U));
 		double peak_amplitude = sqrt(peak_magnitude_squared) / 32768.0;
+		
 		printf("frequency=%.2f Hz 		amplitude=%.6f		", peak_freq_hz, peak_amplitude);
 
 		// printf("DAC_DMA_EXAMPLE meow: address=%#lx samples=%lu channels=%u bits=%lu\n", (uintptr_t)adc_buffer, NO_OS_ARRAY_SIZE(adc_buffer), rx_adc_init.num_channels, 8 * sizeof(adc_buffer[0]));
@@ -835,10 +834,6 @@ int main(void)
 			int64_t temperature_abs = temperature_millidegrees_c < 0 ? -(int64_t)temperature_millidegrees_c : temperature_millidegrees_c;
 			printf("temp %s%" PRIi64 ".%03" PRIi64 " C\n", temperature_millidegrees_c < 0 ? "-" : "", temperature_abs / 1000, temperature_abs % 1000);
 		}
-		// XTime cycle_end;
-		// XTime_GetTime(&cycle_end);
-		// uint64_t cycle_time_ms =(uint64_t)(cycle_end - cycle_start) * 1000U /COUNTS_PER_SECOND;
-		// printf("Cycle time: %" PRIu64 " ms\n", cycle_time_ms);
 		// no_os_mdelay(7);
 	}
 

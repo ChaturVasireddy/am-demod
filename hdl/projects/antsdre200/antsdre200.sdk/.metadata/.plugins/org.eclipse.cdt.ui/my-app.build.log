@@ -1,4 +1,4 @@
-18:09:17 **** Incremental Build of configuration Debug for project my-app ****
+12:03:26 **** Incremental Build of configuration Debug for project my-app ****
 make all 
 make --no-print-directory pre-build
 a9-linaro-pre-build-step
@@ -21,5 +21,5 @@ arm-none-eabi-size my-app.elf  |tee "my-app.elf.size"
 'Finished building: my-app.elf.size'
 ' '
 
-18:09:20 Build Finished (took 2s.176ms)
+12:03:28 Build Finished (took 2s.64ms)
 
