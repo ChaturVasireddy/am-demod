@@ -338,3 +338,8 @@ timestamp=[2026-12-16 13:49:11], mode=WORKBENCH_UI_INIT, duration=0:00:01.563, d
 timestamp=[2026-12-16 13:49:15], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.206, duration_ms=206, data={}
 timestamp=[2026-12-16 13:49:46], mode=PLATFORM_GENERATION, duration=0:00:07.575, duration_ms=7575, data={name=system_top}
 timestamp=[2026-12-16 13:49:51], mode=BUILD, duration=0:00:01.217, duration_ms=1217, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-16 17:43:57], mode=WORKBENCH_START, duration=0:00:10.431, duration_ms=10431, data={}
+timestamp=[2026-12-16 17:43:59], mode=WORKBENCH_UI_INIT, duration=0:00:01.520, duration_ms=1520, data={editors_count=5, platform_editors_count=0, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,my-app,my-app_system,system_top}
+timestamp=[2026-12-16 17:44:03], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.129, duration_ms=129, data={}
+timestamp=[2026-12-16 17:44:08], mode=PLATFORM_GENERATION, duration=0:00:05.764, duration_ms=5764, data={name=system_top}
+timestamp=[2026-12-16 17:44:13], mode=BUILD, duration=0:00:02.140, duration_ms=2140, data={name=my-app, configuration=Debug, clean_build=false}

@@ -1,7 +1,28 @@
-13:49:38 **** Incremental Build of project system_top ****
-buildplatform.bat 64413 system_top no_domain_build 
-XSDB Server Channel: tcfchan#1
-Reading the platform  : "system_top"
+17:44:02 **** Incremental Build of project system_top ****
+buildplatform.bat -1 system_top standalone_ps7_cortexa9_0,zynq_fsbl 
 
-13:49:45 Build Finished (took 7s.196ms)
+****** Xilinx Software Commandline Tool (XSCT) v2021.1
+  **** SW Build 1933 on 2021-06-09-14:19:58
+    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+
+
+XSDB Server URL: TCP:localhost:56216
+xsct% XSDB Server Channel: tcfchan#0
+INFO: [Hsi 55-2053] elapsed time for repository (c:/Xilinx/Vitis/2021.1/data/embeddedsw) loading 0 seconds
+No connection could be made because the target machine actively refused it
+    while executing
+"error $message"
+    (procedure "connect" line 143)
+    invoked from within
+"connect -u TCP:localhost:$XSDB_PORT"
+    invoked from within
+"if { $iswindows == 1 } {    
+
+    set XSDB_PORT [lindex $argv 0]
+    set PLATFORM_NAME [lindex $argv 1]
+    set arglen [llength $argv]
+    set lastind..."
+    (file "C:/Xilinx/Vitis/2021.1\scripts\vitis\util\buildplatform.tcl" line 11)
+
+17:44:07 Build Finished (took 5s.394ms)
 

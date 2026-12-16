@@ -1,11 +1,47 @@
-13:49:38 **** Incremental Build of project system_top ****
-buildplatform.bat 64413 system_top no_domain_build 
-XSDB Server Channel: tcfchan#1
-Reading the platform  : "system_top"
-13:49:50 **** Incremental Build of configuration Debug for project my-app ****
+17:44:02 **** Incremental Build of project system_top ****
+buildplatform.bat -1 system_top standalone_ps7_cortexa9_0,zynq_fsbl 
+
+****** Xilinx Software Commandline Tool (XSCT) v2021.1
+  **** SW Build 1933 on 2021-06-09-14:19:58
+    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+
+
+XSDB Server URL: TCP:localhost:56216
+xsct% XSDB Server Channel: tcfchan#0
+INFO: [Hsi 55-2053] elapsed time for repository (c:/Xilinx/Vitis/2021.1/data/embeddedsw) loading 0 seconds
+No connection could be made because the target machine actively refused it
+    while executing
+"error $message"
+    (procedure "connect" line 143)
+    invoked from within
+"connect -u TCP:localhost:$XSDB_PORT"
+    invoked from within
+"if { $iswindows == 1 } {    
+
+    set XSDB_PORT [lindex $argv 0]
+    set PLATFORM_NAME [lindex $argv 1]
+    set arglen [llength $argv]
+    set lastind..."
+    (file "C:/Xilinx/Vitis/2021.1\scripts\vitis\util\buildplatform.tcl" line 11)
+17:44:11 **** Incremental Build of configuration Debug for project my-app ****
 make all 
 make --no-print-directory pre-build
 a9-linaro-pre-build-step
 ' '
 make --no-print-directory main-build
-make[1]: Nothing to be done for 'main-build'.
+'Building file: ../src/main.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IC:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/bspinclude/include -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+'Finished building: ../src/main.c'
+' '
+'Building target: my-app.elf'
+'Invoking: ARM v7 gcc linker'
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LC:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/bsplib/lib -o "my-app.elf"  ./src/kissfft/kiss_fft.o  ./src/ad9361.o ./src/ad9361_api.o ./src/ad9361_conv.o ./src/ad9361_util.o ./src/axi_adc_core.o ./src/axi_dac_core.o ./src/axi_dmac.o ./src/axi_io.o ./src/command.o ./src/console.o ./src/czt.o ./src/delay.o ./src/main.o ./src/no_os_gpio.o ./src/no_os_irq.o ./src/no_os_spi.o ./src/no_os_util.o ./src/xilinx_gpio.o ./src/xilinx_irq.o ./src/xilinx_spi.o   -Wl,--start-group,-lxil,-lgcc,-lc,-lm,--end-group
+'Finished building target: my-app.elf'
+' '
+'Invoking: ARM v7 Print Size'
+arm-none-eabi-size my-app.elf  |tee "my-app.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+ 268651	   5833	  97536	 372020	  5ad34	my-app.elf
+'Finished building: my-app.elf.size'
+' '

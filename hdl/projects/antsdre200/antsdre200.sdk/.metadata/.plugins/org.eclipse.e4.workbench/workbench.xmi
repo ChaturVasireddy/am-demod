@@ -42,6 +42,7 @@
           <children xsi:type="basic:PartSashContainer" xmi:id="_7iAVFfhTEfGnabD8ZIuB2A" selectedElement="_7iAVG_hTEfGnabD8ZIuB2A" horizontal="true">
             <children xsi:type="basic:PartSashContainer" xmi:id="_7iAVFvhTEfGnabD8ZIuB2A" containerData="2500" selectedElement="_7iAVF_hTEfGnabD8ZIuB2A">
               <children xsi:type="basic:PartStack" xmi:id="_7iAVF_hTEfGnabD8ZIuB2A" elementId="com.xilinx.ide.projectExplorerMStack" containerData="5000" selectedElement="_7iAVGPhTEfGnabD8ZIuB2A">
+                <tags>active</tags>
                 <children xsi:type="advanced:Placeholder" xmi:id="_7iAVGPhTEfGnabD8ZIuB2A" elementId="com.xilinx.ide.projectExplorer" ref="_7iAWffhTEfGnabD8ZIuB2A" closeable="true">
                   <tags>View</tags>
                   <tags>categoryTag:Xilinx</tags>
@@ -56,8 +57,8 @@
             </children>
             <children xsi:type="basic:PartSashContainer" xmi:id="_7iAVG_hTEfGnabD8ZIuB2A" containerData="7500" selectedElement="_7iAVIPhTEfGnabD8ZIuB2A">
               <children xsi:type="basic:PartSashContainer" xmi:id="_7iAVHPhTEfGnabD8ZIuB2A" containerData="7500" selectedElement="_7iAVHfhTEfGnabD8ZIuB2A" horizontal="true">
-                <children xsi:type="advanced:Placeholder" xmi:id="_7iAVHfhTEfGnabD8ZIuB2A" elementId="org.eclipse.ui.editorss" containerData="8000" ref="_7iAWc_hTEfGnabD8ZIuB2A"/>
-                <children xsi:type="basic:PartStack" xmi:id="_7iAVHvhTEfGnabD8ZIuB2A" elementId="org.eclipse.ui.views.ContentOutlineMStack" containerData="2000" selectedElement="_7iAVH_hTEfGnabD8ZIuB2A">
+                <children xsi:type="advanced:Placeholder" xmi:id="_7iAVHfhTEfGnabD8ZIuB2A" elementId="org.eclipse.ui.editorss" containerData="7083" ref="_7iAWc_hTEfGnabD8ZIuB2A"/>
+                <children xsi:type="basic:PartStack" xmi:id="_7iAVHvhTEfGnabD8ZIuB2A" elementId="org.eclipse.ui.views.ContentOutlineMStack" containerData="2917" selectedElement="_7iAVH_hTEfGnabD8ZIuB2A">
                   <children xsi:type="advanced:Placeholder" xmi:id="_7iAVH_hTEfGnabD8ZIuB2A" elementId="org.eclipse.ui.views.ContentOutline" ref="_7iAW3PhTEfGnabD8ZIuB2A" closeable="true">
                     <tags>View</tags>
                     <tags>categoryTag:General</tags>
@@ -66,7 +67,6 @@
               </children>
               <children xsi:type="basic:PartSashContainer" xmi:id="_7iAVIPhTEfGnabD8ZIuB2A" containerData="2500" selectedElement="_7iAVIfhTEfGnabD8ZIuB2A" horizontal="true">
                 <children xsi:type="basic:PartStack" xmi:id="_7iAVIfhTEfGnabD8ZIuB2A" elementId="org.eclipse.ui.console.ConsoleViewMStack" containerData="6000" selectedElement="_7iAVIvhTEfGnabD8ZIuB2A">
-                  <tags>active</tags>
                   <children xsi:type="advanced:Placeholder" xmi:id="_7iAVIvhTEfGnabD8ZIuB2A" elementId="org.eclipse.ui.console.ConsoleView" ref="_7iAWtvhTEfGnabD8ZIuB2A" closeable="true">
                     <tags>View</tags>
                     <tags>categoryTag:General</tags>
@@ -414,7 +414,7 @@
           <tags>org.eclipse.cdt.ui.editor.CEditor</tags>
         </children>
         <children xsi:type="basic:Part" xmi:id="_7iAWefhTEfGnabD8ZIuB2A" elementId="org.eclipse.e4.ui.compatibility.editor" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityEditor" label="main.c" iconURI="platform:/plugin/org.eclipse.cdt.ui/icons/obj16/c_file_obj.gif" closeable="true">
-          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.cdt.ui.editor.CEditor&quot; name=&quot;main.c&quot; partName=&quot;main.c&quot; title=&quot;main.c&quot; tooltip=&quot;my-app/src/main.c&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/my-app/src/main.c&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;4965&quot; selectionTopPixel=&quot;2231&quot;/>&#xD;&#xA;&lt;/editor>"/>
+          <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;editor id=&quot;org.eclipse.cdt.ui.editor.CEditor&quot; name=&quot;main.c&quot; partName=&quot;main.c&quot; title=&quot;main.c&quot; tooltip=&quot;my-app/src/main.c&quot;>&#xD;&#xA;&lt;input factoryID=&quot;org.eclipse.ui.part.FileEditorInputFactory&quot; path=&quot;/my-app/src/main.c&quot;/>&#xD;&#xA;&lt;editorState selectionHorizontalPixel=&quot;0&quot; selectionLength=&quot;0&quot; selectionOffset=&quot;4954&quot; selectionTopPixel=&quot;2530&quot;/>&#xD;&#xA;&lt;/editor>"/>
           <tags>Editor</tags>
           <tags>removeOnHide</tags>
           <tags>org.eclipse.cdt.ui.editor.CEditor</tags>
@@ -427,6 +427,8 @@
       <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;view CommonNavigator.LINKING_ENABLED=&quot;1&quot; org.eclipse.cdt.ui.cview.groupincludes=&quot;false&quot; org.eclipse.cdt.ui.cview.groupmacros=&quot;false&quot; org.eclipse.cdt.ui.editor.CUChildren=&quot;true&quot;>&#xD;&#xA;&lt;lastRecentlyUsedFilters/>&#xD;&#xA;&lt;/view>"/>
       <tags>View</tags>
       <tags>categoryTag:Xilinx</tags>
+      <tags>active</tags>
+      <tags>activeOnClose</tags>
       <menus xmi:id="_7iAWfvhTEfGnabD8ZIuB2A" elementId="com.xilinx.ide.projectExplorer">
         <tags>ViewMenu</tags>
         <tags>menuContribution:menu</tags>
@@ -527,6 +529,9 @@
       <menus xsi:type="menu:PopupMenu" xmi:id="_XuODYPkpEfG_8Yer-CEj5w" elementId="com.xilinx.ide.projectExplorer#PopupMenu">
         <tags>menuContribution:popup</tags>
       </menus>
+      <menus xsi:type="menu:PopupMenu" xmi:id="_K8dlIPlKEfGOmLZON3l6tg" elementId="com.xilinx.ide.projectExplorer#PopupMenu">
+        <tags>menuContribution:popup</tags>
+      </menus>
       <toolbar xmi:id="_7iAWpfhTEfGnabD8ZIuB2A" elementId="com.xilinx.ide.projectExplorer"/>
     </sharedElements>
     <sharedElements xsi:type="basic:Part" xmi:id="_7iAWqvhTEfGnabD8ZIuB2A" elementId="com.xilinx.sdx.assistant.assistantView" contributionURI="bundleclass://org.eclipse.ui.workbench/org.eclipse.ui.internal.e4.compatibility.CompatibilityView" label="Assistant" iconURI="platform:/plugin/com.xilinx.sdx.assistant/icons/assistant_view.png" tooltip="Assistant to manage Scout project setup, builds, and reports." closeable="true">
@@ -547,8 +552,6 @@
       <persistedState key="memento" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>&#xD;&#xA;&lt;view/>"/>
       <tags>View</tags>
       <tags>categoryTag:General</tags>
-      <tags>active</tags>
-      <tags>activeOnClose</tags>
       <menus xmi:id="_7iAWt_hTEfGnabD8ZIuB2A" elementId="org.eclipse.ui.console.ConsoleView">
         <tags>ViewMenu</tags>
         <tags>menuContribution:menu</tags>
@@ -3489,6 +3492,7 @@
   <addons xmi:id="__HfpsfiCEfGsibuY_4cbxA" elementId="com.xilinx.sdk.targetmanager.ui.addon.view" contributionURI="bundleclass://com.xilinx.sdk.targetmanager/com.xilinx.sdk.targetmanager.ui.ViewVisibilityAdapterAddon"/>
   <addons xmi:id="_uKUQQfkZEfG9ip4fs6MkQw" elementId="com.xilinx.sdk.targetmanager.ui.addon.view" contributionURI="bundleclass://com.xilinx.sdk.targetmanager/com.xilinx.sdk.targetmanager.ui.ViewVisibilityAdapterAddon"/>
   <addons xmi:id="_WEN_sPkpEfG_8Yer-CEj5w" elementId="com.xilinx.sdk.targetmanager.ui.addon.view" contributionURI="bundleclass://com.xilinx.sdk.targetmanager/com.xilinx.sdk.targetmanager.ui.ViewVisibilityAdapterAddon"/>
+  <addons xmi:id="_JZXasflKEfGOmLZON3l6tg" elementId="com.xilinx.sdk.targetmanager.ui.addon.view" contributionURI="bundleclass://com.xilinx.sdk.targetmanager/com.xilinx.sdk.targetmanager.ui.ViewVisibilityAdapterAddon"/>
   <categories xmi:id="_7iF0-fhTEfGnabD8ZIuB2A" elementId="org.eclipse.team.ui.category.team" name="Team" description="Actions that apply when working with a Team"/>
   <categories xmi:id="_7iF0-vhTEfGnabD8ZIuB2A" elementId="org.eclipse.ui.category.views" name="Views" description="Commands for opening views"/>
   <categories xmi:id="_7iF0-_hTEfGnabD8ZIuB2A" elementId="org.eclipse.ui.category.edit" name="Edit"/>

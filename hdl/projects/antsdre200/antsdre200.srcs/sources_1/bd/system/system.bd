@@ -7,8 +7,7 @@
       "name": "system",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2021.1",
-      "validated": "true"
+      "tool_version": "2021.1"
     },
     "design_tree": {
       "sys_ps7": "",
@@ -34,76 +33,15 @@
       },
       "axi_ad9361": "",
       "util_ad9361_tdd_sync": "",
-      "util_ad9361_divclk_sel_concat": "",
-      "util_ad9361_divclk_sel": "",
-      "util_ad9361_divclk": "",
-      "util_ad9361_divclk_reset": "",
-      "util_ad9361_adc_fifo": "",
-      "util_ad9361_adc_pack": "",
-      "axi_ad9361_adc_dma": "",
-      "axi_ad9361_dac_fifo": "",
-      "util_ad9361_dac_upack": "",
-      "axi_ad9361_dac_dma": "",
       "axi_hp1_interconnect": "",
       "axi_hp2_interconnect": "",
-      "axi_gpreg": "",
-      "adc_czt_0": ""
+      "axi_gpreg": ""
     },
     "interface_ports": {
       "ddr": {
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:interface:ddrx:1.0",
-        "vlnv": "xilinx.com:interface:ddrx_rtl:1.0",
-        "parameters": {
-          "AXI_ARBITRATION_SCHEME": {
-            "value": "TDM",
-            "value_src": "default"
-          },
-          "BURST_LENGTH": {
-            "value": "8",
-            "value_src": "default"
-          },
-          "CAN_DEBUG": {
-            "value": "false",
-            "value_src": "default"
-          },
-          "CAS_LATENCY": {
-            "value": "11",
-            "value_src": "default"
-          },
-          "CAS_WRITE_LATENCY": {
-            "value": "11",
-            "value_src": "default"
-          },
-          "CS_ENABLED": {
-            "value": "true",
-            "value_src": "default"
-          },
-          "DATA_MASK_ENABLED": {
-            "value": "true",
-            "value_src": "default"
-          },
-          "DATA_WIDTH": {
-            "value": "8",
-            "value_src": "default"
-          },
-          "MEMORY_TYPE": {
-            "value": "COMPONENTS",
-            "value_src": "default"
-          },
-          "MEM_ADDR_MAP": {
-            "value": "ROW_COLUMN_BANK",
-            "value_src": "default"
-          },
-          "SLOT": {
-            "value": "Single",
-            "value_src": "default"
-          },
-          "TIMEPERIOD_PS": {
-            "value": "1250",
-            "value_src": "default"
-          }
-        }
+        "vlnv": "xilinx.com:interface:ddrx_rtl:1.0"
       },
       "iic_main": {
         "mode": "Master",
@@ -113,24 +51,12 @@
       "fixed_io": {
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:display_processing_system7:fixedio:1.0",
-        "vlnv": "xilinx.com:display_processing_system7:fixedio_rtl:1.0",
-        "parameters": {
-          "CAN_DEBUG": {
-            "value": "false",
-            "value_src": "default"
-          }
-        }
+        "vlnv": "xilinx.com:display_processing_system7:fixedio_rtl:1.0"
       },
       "MDIO_PHY": {
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:interface:mdio:1.0",
-        "vlnv": "xilinx.com:interface:mdio_rtl:1.0",
-        "parameters": {
-          "CAN_DEBUG": {
-            "value": "false",
-            "value_src": "default"
-          }
-        }
+        "vlnv": "xilinx.com:interface:mdio_rtl:1.0"
       },
       "RGMII": {
         "mode": "Master",
@@ -209,17 +135,7 @@
         "right": "0"
       },
       "otg_vbusoc": {
-        "direction": "I",
-        "parameters": {
-          "PortType": {
-            "value": "undef",
-            "value_src": "ip_prop"
-          },
-          "PortType.PROP_SRC": {
-            "value": "false",
-            "value_src": "ip_prop"
-          }
-        }
+        "direction": "I"
       },
       "enable": {
         "direction": "O"
@@ -2277,216 +2193,6 @@
           }
         }
       },
-      "util_ad9361_divclk_sel_concat": {
-        "vlnv": "xilinx.com:ip:xlconcat:2.1",
-        "xci_name": "system_util_ad9361_divclk_sel_concat_0",
-        "xci_path": "ip\\system_util_ad9361_divclk_sel_concat_0\\system_util_ad9361_divclk_sel_concat_0.xci",
-        "inst_hier_path": "util_ad9361_divclk_sel_concat",
-        "parameters": {
-          "NUM_PORTS": {
-            "value": "2"
-          }
-        }
-      },
-      "util_ad9361_divclk_sel": {
-        "vlnv": "xilinx.com:ip:util_reduced_logic:2.0",
-        "xci_name": "system_util_ad9361_divclk_sel_0",
-        "xci_path": "ip\\system_util_ad9361_divclk_sel_0\\system_util_ad9361_divclk_sel_0.xci",
-        "inst_hier_path": "util_ad9361_divclk_sel",
-        "parameters": {
-          "C_SIZE": {
-            "value": "2"
-          }
-        }
-      },
-      "util_ad9361_divclk": {
-        "vlnv": "analog.com:user:util_clkdiv:1.0",
-        "xci_name": "system_util_ad9361_divclk_0",
-        "xci_path": "ip\\system_util_ad9361_divclk_0\\system_util_ad9361_divclk_0.xci",
-        "inst_hier_path": "util_ad9361_divclk"
-      },
-      "util_ad9361_divclk_reset": {
-        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
-        "xci_name": "system_util_ad9361_divclk_reset_0",
-        "xci_path": "ip\\system_util_ad9361_divclk_reset_0\\system_util_ad9361_divclk_reset_0.xci",
-        "inst_hier_path": "util_ad9361_divclk_reset"
-      },
-      "util_ad9361_adc_fifo": {
-        "vlnv": "analog.com:user:util_wfifo:1.0",
-        "xci_name": "system_util_ad9361_adc_fifo_0",
-        "xci_path": "ip\\system_util_ad9361_adc_fifo_0\\system_util_ad9361_adc_fifo_0.xci",
-        "inst_hier_path": "util_ad9361_adc_fifo",
-        "parameters": {
-          "DIN_ADDRESS_WIDTH": {
-            "value": "4"
-          },
-          "DIN_DATA_WIDTH": {
-            "value": "16"
-          },
-          "DOUT_DATA_WIDTH": {
-            "value": "16"
-          },
-          "NUM_OF_CHANNELS": {
-            "value": "4"
-          }
-        }
-      },
-      "util_ad9361_adc_pack": {
-        "vlnv": "analog.com:user:util_cpack2:1.0",
-        "xci_name": "system_util_ad9361_adc_pack_0",
-        "xci_path": "ip\\system_util_ad9361_adc_pack_0\\system_util_ad9361_adc_pack_0.xci",
-        "inst_hier_path": "util_ad9361_adc_pack",
-        "parameters": {
-          "NUM_OF_CHANNELS": {
-            "value": "4"
-          },
-          "SAMPLE_DATA_WIDTH": {
-            "value": "16"
-          }
-        }
-      },
-      "axi_ad9361_adc_dma": {
-        "vlnv": "analog.com:user:axi_dmac:1.0",
-        "xci_name": "system_axi_ad9361_adc_dma_0",
-        "xci_path": "ip\\system_axi_ad9361_adc_dma_0\\system_axi_ad9361_adc_dma_0.xci",
-        "inst_hier_path": "axi_ad9361_adc_dma",
-        "parameters": {
-          "AXI_SLICE_DEST": {
-            "value": "false"
-          },
-          "AXI_SLICE_SRC": {
-            "value": "false"
-          },
-          "CYCLIC": {
-            "value": "false"
-          },
-          "DMA_2D_TRANSFER": {
-            "value": "false"
-          },
-          "DMA_DATA_WIDTH_SRC": {
-            "value": "64"
-          },
-          "DMA_TYPE_DEST": {
-            "value": "0"
-          },
-          "DMA_TYPE_SRC": {
-            "value": "2"
-          },
-          "SYNC_TRANSFER_START": {
-            "value": "true"
-          }
-        },
-        "interface_ports": {
-          "m_dest_axi": {
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
-            "mode": "Master",
-            "address_space_ref": "m_dest_axi",
-            "base_address": {
-              "minimum": "0x00000000",
-              "maximum": "0x1FFFFFFF",
-              "width": "29"
-            },
-            "parameters": {
-              "master_id": {
-                "value": "1"
-              }
-            }
-          }
-        },
-        "addressing": {
-          "address_spaces": {
-            "m_dest_axi": {
-              "range": "512M",
-              "width": "29"
-            }
-          }
-        }
-      },
-      "axi_ad9361_dac_fifo": {
-        "vlnv": "analog.com:user:util_rfifo:1.0",
-        "xci_name": "system_axi_ad9361_dac_fifo_0",
-        "xci_path": "ip\\system_axi_ad9361_dac_fifo_0\\system_axi_ad9361_dac_fifo_0.xci",
-        "inst_hier_path": "axi_ad9361_dac_fifo",
-        "parameters": {
-          "DIN_ADDRESS_WIDTH": {
-            "value": "4"
-          },
-          "DIN_DATA_WIDTH": {
-            "value": "16"
-          },
-          "DOUT_DATA_WIDTH": {
-            "value": "16"
-          }
-        }
-      },
-      "util_ad9361_dac_upack": {
-        "vlnv": "analog.com:user:util_upack2:1.0",
-        "xci_name": "system_util_ad9361_dac_upack_0",
-        "xci_path": "ip\\system_util_ad9361_dac_upack_0\\system_util_ad9361_dac_upack_0.xci",
-        "inst_hier_path": "util_ad9361_dac_upack",
-        "parameters": {
-          "NUM_OF_CHANNELS": {
-            "value": "4"
-          },
-          "SAMPLE_DATA_WIDTH": {
-            "value": "16"
-          }
-        }
-      },
-      "axi_ad9361_dac_dma": {
-        "vlnv": "analog.com:user:axi_dmac:1.0",
-        "xci_name": "system_axi_ad9361_dac_dma_0",
-        "xci_path": "ip\\system_axi_ad9361_dac_dma_0\\system_axi_ad9361_dac_dma_0.xci",
-        "inst_hier_path": "axi_ad9361_dac_dma",
-        "parameters": {
-          "AXI_SLICE_DEST": {
-            "value": "false"
-          },
-          "AXI_SLICE_SRC": {
-            "value": "false"
-          },
-          "CYCLIC": {
-            "value": "true"
-          },
-          "DMA_2D_TRANSFER": {
-            "value": "false"
-          },
-          "DMA_DATA_WIDTH_DEST": {
-            "value": "64"
-          },
-          "DMA_TYPE_DEST": {
-            "value": "1"
-          },
-          "DMA_TYPE_SRC": {
-            "value": "0"
-          }
-        },
-        "interface_ports": {
-          "m_src_axi": {
-            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
-            "mode": "Master",
-            "address_space_ref": "m_src_axi",
-            "base_address": {
-              "minimum": "0x00000000",
-              "maximum": "0x1FFFFFFF",
-              "width": "29"
-            },
-            "parameters": {
-              "master_id": {
-                "value": "2"
-              }
-            }
-          }
-        },
-        "addressing": {
-          "address_spaces": {
-            "m_src_axi": {
-              "range": "512M",
-              "width": "29"
-            }
-          }
-        }
-      },
       "axi_hp1_interconnect": {
         "vlnv": "xilinx.com:ip:smartconnect:1.0",
         "xci_name": "system_axi_hp1_interconnect_0",
@@ -2614,88 +2320,6 @@
             "value": "4"
           }
         }
-      },
-      "adc_czt_0": {
-        "vlnv": "xilinx.com:module_ref:adc_czt:1.0",
-        "xci_name": "system_adc_czt_0_1",
-        "xci_path": "ip\\system_adc_czt_0_1\\system_adc_czt_0_1.xci",
-        "inst_hier_path": "adc_czt_0",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "adc_czt",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "clk": {
-            "type": "clk",
-            "direction": "I",
-            "parameters": {
-              "ASSOCIATED_RESET": {
-                "value": "reset",
-                "value_src": "constant"
-              },
-              "CLK_DOMAIN": {
-                "value": "system_util_ad9361_divclk_0_clk_out",
-                "value_src": "default_prop"
-              }
-            }
-          },
-          "reset": {
-            "type": "rst",
-            "direction": "I",
-            "parameters": {
-              "POLARITY": {
-                "value": "ACTIVE_HIGH",
-                "value_src": "const_prop"
-              }
-            }
-          },
-          "fifo_overflow": {
-            "direction": "I"
-          },
-          "sample_valid": {
-            "direction": "I"
-          },
-          "sample_i": {
-            "direction": "I",
-            "left": "15",
-            "right": "0"
-          },
-          "sample_q": {
-            "direction": "I",
-            "left": "15",
-            "right": "0"
-          },
-          "bin_valid": {
-            "direction": "O"
-          },
-          "pack_enable": {
-            "direction": "O"
-          },
-          "acquisition_busy": {
-            "direction": "O"
-          },
-          "fifo_wr_data_0": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "fifo_wr_data_1": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "fifo_wr_data_2": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          },
-          "fifo_wr_data_3": {
-            "direction": "O",
-            "left": "15",
-            "right": "0"
-          }
-        }
       }
     },
     "interface_nets": {
@@ -2703,24 +2327,6 @@
         "interface_ports": [
           "axi_cpu_interconnect/S00_AXI",
           "sys_ps7/M_AXI_GP0"
-        ]
-      },
-      "axi_ad9361_adc_dma_m_dest_axi": {
-        "interface_ports": [
-          "axi_hp1_interconnect/S00_AXI",
-          "axi_ad9361_adc_dma/m_dest_axi"
-        ]
-      },
-      "axi_ad9361_dac_dma_m_axis": {
-        "interface_ports": [
-          "axi_ad9361_dac_dma/m_axis",
-          "util_ad9361_dac_upack/s_axis"
-        ]
-      },
-      "axi_ad9361_dac_dma_m_src_axi": {
-        "interface_ports": [
-          "axi_hp2_interconnect/S00_AXI",
-          "axi_ad9361_dac_dma/m_src_axi"
         ]
       },
       "axi_cpu_interconnect_M00_AXI": {
@@ -2739,18 +2345,6 @@
         "interface_ports": [
           "axi_cpu_interconnect/M02_AXI",
           "axi_ad9361/s_axi"
-        ]
-      },
-      "axi_cpu_interconnect_M03_AXI": {
-        "interface_ports": [
-          "axi_cpu_interconnect/M03_AXI",
-          "axi_ad9361_adc_dma/s_axi"
-        ]
-      },
-      "axi_cpu_interconnect_M04_AXI": {
-        "interface_ports": [
-          "axi_cpu_interconnect/M04_AXI",
-          "axi_ad9361_dac_dma/s_axi"
         ]
       },
       "axi_cpu_interconnect_M05_AXI": {
@@ -2812,12 +2406,6 @@
           "RGMII",
           "sys_rgmii/RGMII"
         ]
-      },
-      "util_ad9361_adc_pack_packed_fifo_wr": {
-        "interface_ports": [
-          "util_ad9361_adc_pack/packed_fifo_wr",
-          "axi_ad9361_adc_dma/fifo_wr"
-        ]
       }
     },
     "nets": {
@@ -2838,255 +2426,6 @@
           "sys_concat_intc/In0"
         ]
       },
-      "adc_czt_0_acquisition_busy": {
-        "ports": [
-          "adc_czt_0/acquisition_busy",
-          "gpio_00"
-        ]
-      },
-      "adc_czt_0_bin_valid": {
-        "ports": [
-          "adc_czt_0/bin_valid",
-          "util_ad9361_adc_pack/fifo_wr_en"
-        ]
-      },
-      "adc_czt_0_fifo_wr_data_0": {
-        "ports": [
-          "adc_czt_0/fifo_wr_data_0",
-          "util_ad9361_adc_pack/fifo_wr_data_0"
-        ]
-      },
-      "adc_czt_0_fifo_wr_data_1": {
-        "ports": [
-          "adc_czt_0/fifo_wr_data_1",
-          "util_ad9361_adc_pack/fifo_wr_data_1"
-        ]
-      },
-      "adc_czt_0_fifo_wr_data_2": {
-        "ports": [
-          "adc_czt_0/fifo_wr_data_2",
-          "util_ad9361_adc_pack/fifo_wr_data_2"
-        ]
-      },
-      "adc_czt_0_fifo_wr_data_3": {
-        "ports": [
-          "adc_czt_0/fifo_wr_data_3",
-          "util_ad9361_adc_pack/fifo_wr_data_3"
-        ]
-      },
-      "adc_czt_0_pack_enable": {
-        "ports": [
-          "adc_czt_0/pack_enable",
-          "util_ad9361_adc_pack/enable_0",
-          "util_ad9361_adc_pack/enable_1",
-          "util_ad9361_adc_pack/enable_2",
-          "util_ad9361_adc_pack/enable_3"
-        ]
-      },
-      "axi_ad9361_adc_data_i0": {
-        "ports": [
-          "axi_ad9361/adc_data_i0",
-          "util_ad9361_adc_fifo/din_data_0"
-        ]
-      },
-      "axi_ad9361_adc_data_i1": {
-        "ports": [
-          "axi_ad9361/adc_data_i1",
-          "util_ad9361_adc_fifo/din_data_2"
-        ]
-      },
-      "axi_ad9361_adc_data_q0": {
-        "ports": [
-          "axi_ad9361/adc_data_q0",
-          "util_ad9361_adc_fifo/din_data_1"
-        ]
-      },
-      "axi_ad9361_adc_data_q1": {
-        "ports": [
-          "axi_ad9361/adc_data_q1",
-          "util_ad9361_adc_fifo/din_data_3"
-        ]
-      },
-      "axi_ad9361_adc_dma_irq": {
-        "ports": [
-          "axi_ad9361_adc_dma/irq",
-          "sys_concat_intc/In13"
-        ]
-      },
-      "axi_ad9361_adc_enable_i0": {
-        "ports": [
-          "axi_ad9361/adc_enable_i0",
-          "util_ad9361_adc_fifo/din_enable_0"
-        ]
-      },
-      "axi_ad9361_adc_enable_i1": {
-        "ports": [
-          "axi_ad9361/adc_enable_i1",
-          "util_ad9361_adc_fifo/din_enable_2"
-        ]
-      },
-      "axi_ad9361_adc_enable_q0": {
-        "ports": [
-          "axi_ad9361/adc_enable_q0",
-          "util_ad9361_adc_fifo/din_enable_1"
-        ]
-      },
-      "axi_ad9361_adc_enable_q1": {
-        "ports": [
-          "axi_ad9361/adc_enable_q1",
-          "util_ad9361_adc_fifo/din_enable_3"
-        ]
-      },
-      "axi_ad9361_adc_r1_mode": {
-        "ports": [
-          "axi_ad9361/adc_r1_mode",
-          "util_ad9361_divclk_sel_concat/In0"
-        ]
-      },
-      "axi_ad9361_adc_valid_i0": {
-        "ports": [
-          "axi_ad9361/adc_valid_i0",
-          "util_ad9361_adc_fifo/din_valid_0"
-        ]
-      },
-      "axi_ad9361_adc_valid_i1": {
-        "ports": [
-          "axi_ad9361/adc_valid_i1",
-          "util_ad9361_adc_fifo/din_valid_2"
-        ]
-      },
-      "axi_ad9361_adc_valid_q0": {
-        "ports": [
-          "axi_ad9361/adc_valid_q0",
-          "util_ad9361_adc_fifo/din_valid_1"
-        ]
-      },
-      "axi_ad9361_adc_valid_q1": {
-        "ports": [
-          "axi_ad9361/adc_valid_q1",
-          "util_ad9361_adc_fifo/din_valid_3"
-        ]
-      },
-      "axi_ad9361_dac_dma_irq": {
-        "ports": [
-          "axi_ad9361_dac_dma/irq",
-          "sys_concat_intc/In12"
-        ]
-      },
-      "axi_ad9361_dac_enable_i0": {
-        "ports": [
-          "axi_ad9361/dac_enable_i0",
-          "axi_ad9361_dac_fifo/dout_enable_0"
-        ]
-      },
-      "axi_ad9361_dac_enable_i1": {
-        "ports": [
-          "axi_ad9361/dac_enable_i1",
-          "axi_ad9361_dac_fifo/dout_enable_2"
-        ]
-      },
-      "axi_ad9361_dac_enable_q0": {
-        "ports": [
-          "axi_ad9361/dac_enable_q0",
-          "axi_ad9361_dac_fifo/dout_enable_1"
-        ]
-      },
-      "axi_ad9361_dac_enable_q1": {
-        "ports": [
-          "axi_ad9361/dac_enable_q1",
-          "axi_ad9361_dac_fifo/dout_enable_3"
-        ]
-      },
-      "axi_ad9361_dac_fifo_din_enable_0": {
-        "ports": [
-          "axi_ad9361_dac_fifo/din_enable_0",
-          "util_ad9361_dac_upack/enable_0"
-        ]
-      },
-      "axi_ad9361_dac_fifo_din_enable_1": {
-        "ports": [
-          "axi_ad9361_dac_fifo/din_enable_1",
-          "util_ad9361_dac_upack/enable_1"
-        ]
-      },
-      "axi_ad9361_dac_fifo_din_enable_2": {
-        "ports": [
-          "axi_ad9361_dac_fifo/din_enable_2",
-          "util_ad9361_dac_upack/enable_2"
-        ]
-      },
-      "axi_ad9361_dac_fifo_din_enable_3": {
-        "ports": [
-          "axi_ad9361_dac_fifo/din_enable_3",
-          "util_ad9361_dac_upack/enable_3"
-        ]
-      },
-      "axi_ad9361_dac_fifo_din_valid_0": {
-        "ports": [
-          "axi_ad9361_dac_fifo/din_valid_0",
-          "util_ad9361_dac_upack/fifo_rd_en"
-        ]
-      },
-      "axi_ad9361_dac_fifo_dout_data_0": {
-        "ports": [
-          "axi_ad9361_dac_fifo/dout_data_0",
-          "axi_ad9361/dac_data_i0"
-        ]
-      },
-      "axi_ad9361_dac_fifo_dout_data_1": {
-        "ports": [
-          "axi_ad9361_dac_fifo/dout_data_1",
-          "axi_ad9361/dac_data_q0"
-        ]
-      },
-      "axi_ad9361_dac_fifo_dout_data_2": {
-        "ports": [
-          "axi_ad9361_dac_fifo/dout_data_2",
-          "axi_ad9361/dac_data_i1"
-        ]
-      },
-      "axi_ad9361_dac_fifo_dout_data_3": {
-        "ports": [
-          "axi_ad9361_dac_fifo/dout_data_3",
-          "axi_ad9361/dac_data_q1"
-        ]
-      },
-      "axi_ad9361_dac_fifo_dout_unf": {
-        "ports": [
-          "axi_ad9361_dac_fifo/dout_unf",
-          "axi_ad9361/dac_dunf"
-        ]
-      },
-      "axi_ad9361_dac_r1_mode": {
-        "ports": [
-          "axi_ad9361/dac_r1_mode",
-          "util_ad9361_divclk_sel_concat/In1"
-        ]
-      },
-      "axi_ad9361_dac_valid_i0": {
-        "ports": [
-          "axi_ad9361/dac_valid_i0",
-          "axi_ad9361_dac_fifo/dout_valid_0"
-        ]
-      },
-      "axi_ad9361_dac_valid_i1": {
-        "ports": [
-          "axi_ad9361/dac_valid_i1",
-          "axi_ad9361_dac_fifo/dout_valid_2"
-        ]
-      },
-      "axi_ad9361_dac_valid_q0": {
-        "ports": [
-          "axi_ad9361/dac_valid_q0",
-          "axi_ad9361_dac_fifo/dout_valid_1"
-        ]
-      },
-      "axi_ad9361_dac_valid_q1": {
-        "ports": [
-          "axi_ad9361/dac_valid_q1",
-          "axi_ad9361_dac_fifo/dout_valid_3"
-        ]
-      },
       "axi_ad9361_enable": {
         "ports": [
           "axi_ad9361/enable",
@@ -3102,17 +2441,7 @@
       "axi_ad9361_l_clk": {
         "ports": [
           "axi_ad9361/l_clk",
-          "axi_ad9361/clk",
-          "util_ad9361_divclk/clk",
-          "util_ad9361_adc_fifo/din_clk",
-          "axi_ad9361_dac_fifo/dout_clk"
-        ]
-      },
-      "axi_ad9361_rst": {
-        "ports": [
-          "axi_ad9361/rst",
-          "util_ad9361_adc_fifo/din_rst",
-          "axi_ad9361_dac_fifo/dout_rst"
+          "axi_ad9361/clk"
         ]
       },
       "axi_ad9361_tdd_sync_cntr": {
@@ -3360,15 +2689,11 @@
           "axi_cpu_interconnect/M02_ACLK",
           "axi_ad9361/s_axi_aclk",
           "axi_cpu_interconnect/M03_ACLK",
-          "axi_ad9361_adc_dma/s_axi_aclk",
           "axi_cpu_interconnect/M04_ACLK",
-          "axi_ad9361_dac_dma/s_axi_aclk",
           "axi_hp1_interconnect/aclk",
           "sys_ps7/S_AXI_HP1_ACLK",
-          "axi_ad9361_adc_dma/m_dest_axi_aclk",
           "axi_hp2_interconnect/aclk",
           "sys_ps7/S_AXI_HP2_ACLK",
-          "axi_ad9361_dac_dma/m_src_axi_aclk",
           "axi_cpu_interconnect/M05_ACLK",
           "axi_gpreg/s_axi_aclk"
         ]
@@ -3390,15 +2715,10 @@
           "axi_cpu_interconnect/M01_ARESETN",
           "axi_iic_main/s_axi_aresetn",
           "util_ad9361_tdd_sync/rstn",
-          "util_ad9361_divclk_reset/ext_reset_in",
-          "axi_ad9361_adc_dma/m_dest_axi_aresetn",
-          "axi_ad9361_dac_dma/m_src_axi_aresetn",
           "axi_cpu_interconnect/M02_ARESETN",
           "axi_ad9361/s_axi_aresetn",
           "axi_cpu_interconnect/M03_ARESETN",
-          "axi_ad9361_adc_dma/s_axi_aresetn",
           "axi_cpu_interconnect/M04_ARESETN",
-          "axi_ad9361_dac_dma/s_axi_aresetn",
           "axi_hp1_interconnect/aresetn",
           "axi_hp2_interconnect/aresetn",
           "axi_cpu_interconnect/M05_ARESETN",
@@ -3513,116 +2833,6 @@
           "axi_ad9361/up_txnrx"
         ]
       },
-      "util_ad9361_adc_fifo_din_ovf": {
-        "ports": [
-          "util_ad9361_adc_fifo/din_ovf",
-          "axi_ad9361/adc_dovf"
-        ]
-      },
-      "util_ad9361_adc_fifo_dout_data_0": {
-        "ports": [
-          "util_ad9361_adc_fifo/dout_data_0",
-          "adc_czt_0/sample_i"
-        ]
-      },
-      "util_ad9361_adc_fifo_dout_data_1": {
-        "ports": [
-          "util_ad9361_adc_fifo/dout_data_1",
-          "adc_czt_0/sample_q"
-        ]
-      },
-      "util_ad9361_adc_fifo_dout_enable_0": {
-        "ports": [
-          "util_ad9361_adc_fifo/dout_enable_0",
-          "adc_czt_0/sample_valid"
-        ]
-      },
-      "util_ad9361_adc_pack_fifo_wr_overflow": {
-        "ports": [
-          "util_ad9361_adc_pack/fifo_wr_overflow",
-          "util_ad9361_adc_fifo/dout_ovf",
-          "adc_czt_0/fifo_overflow"
-        ]
-      },
-      "util_ad9361_dac_upack_fifo_rd_data_0": {
-        "ports": [
-          "util_ad9361_dac_upack/fifo_rd_data_0",
-          "axi_ad9361_dac_fifo/din_data_0"
-        ]
-      },
-      "util_ad9361_dac_upack_fifo_rd_data_1": {
-        "ports": [
-          "util_ad9361_dac_upack/fifo_rd_data_1",
-          "axi_ad9361_dac_fifo/din_data_1"
-        ]
-      },
-      "util_ad9361_dac_upack_fifo_rd_data_2": {
-        "ports": [
-          "util_ad9361_dac_upack/fifo_rd_data_2",
-          "axi_ad9361_dac_fifo/din_data_2"
-        ]
-      },
-      "util_ad9361_dac_upack_fifo_rd_data_3": {
-        "ports": [
-          "util_ad9361_dac_upack/fifo_rd_data_3",
-          "axi_ad9361_dac_fifo/din_data_3"
-        ]
-      },
-      "util_ad9361_dac_upack_fifo_rd_underflow": {
-        "ports": [
-          "util_ad9361_dac_upack/fifo_rd_underflow",
-          "axi_ad9361_dac_fifo/din_unf"
-        ]
-      },
-      "util_ad9361_dac_upack_fifo_rd_valid": {
-        "ports": [
-          "util_ad9361_dac_upack/fifo_rd_valid",
-          "axi_ad9361_dac_fifo/din_valid_in_0",
-          "axi_ad9361_dac_fifo/din_valid_in_1",
-          "axi_ad9361_dac_fifo/din_valid_in_2",
-          "axi_ad9361_dac_fifo/din_valid_in_3"
-        ]
-      },
-      "util_ad9361_divclk_clk_out": {
-        "ports": [
-          "util_ad9361_divclk/clk_out",
-          "util_ad9361_divclk_reset/slowest_sync_clk",
-          "util_ad9361_adc_fifo/dout_clk",
-          "util_ad9361_adc_pack/clk",
-          "axi_ad9361_adc_dma/fifo_wr_clk",
-          "axi_ad9361_dac_fifo/din_clk",
-          "util_ad9361_dac_upack/clk",
-          "axi_ad9361_dac_dma/m_axis_aclk",
-          "adc_czt_0/clk"
-        ]
-      },
-      "util_ad9361_divclk_reset_peripheral_aresetn": {
-        "ports": [
-          "util_ad9361_divclk_reset/peripheral_aresetn",
-          "util_ad9361_adc_fifo/dout_rstn",
-          "axi_ad9361_dac_fifo/din_rstn"
-        ]
-      },
-      "util_ad9361_divclk_reset_peripheral_reset": {
-        "ports": [
-          "util_ad9361_divclk_reset/peripheral_reset",
-          "util_ad9361_adc_pack/reset",
-          "util_ad9361_dac_upack/reset",
-          "adc_czt_0/reset"
-        ]
-      },
-      "util_ad9361_divclk_sel_Res": {
-        "ports": [
-          "util_ad9361_divclk_sel/Res",
-          "util_ad9361_divclk/clk_sel"
-        ]
-      },
-      "util_ad9361_divclk_sel_concat_dout": {
-        "ports": [
-          "util_ad9361_divclk_sel_concat/dout",
-          "util_ad9361_divclk_sel/Op1"
-        ]
-      },
       "util_ad9361_tdd_sync_sync_out": {
         "ports": [
           "util_ad9361_tdd_sync/sync_out",
@@ -3641,16 +2851,6 @@
                 "offset": "0x79020000",
                 "range": "64K"
               },
-              "SEG_data_axi_ad9361_adc_dma": {
-                "address_block": "/axi_ad9361_adc_dma/s_axi/axi_lite",
-                "offset": "0x7C400000",
-                "range": "4K"
-              },
-              "SEG_data_axi_ad9361_dac_dma": {
-                "address_block": "/axi_ad9361_dac_dma/s_axi/axi_lite",
-                "offset": "0x7C420000",
-                "range": "4K"
-              },
               "SEG_data_axi_gpreg": {
                 "address_block": "/axi_gpreg/s_axi/axi_lite",
                 "offset": "0x41200000",
@@ -3665,32 +2865,6 @@
                 "address_block": "/axi_sysid_0/s_axi/axi_lite",
                 "offset": "0x45000000",
                 "range": "64K"
-              }
-            }
-          }
-        }
-      },
-      "/axi_ad9361_adc_dma": {
-        "address_spaces": {
-          "m_dest_axi": {
-            "segments": {
-              "SEG_sys_ps7_HP1_DDR_LOWOCM": {
-                "address_block": "/sys_ps7/S_AXI_HP1/HP1_DDR_LOWOCM",
-                "offset": "0x00000000",
-                "range": "512M"
-              }
-            }
-          }
-        }
-      },
-      "/axi_ad9361_dac_dma": {
-        "address_spaces": {
-          "m_src_axi": {
-            "segments": {
-              "SEG_sys_ps7_HP2_DDR_LOWOCM": {
-                "address_block": "/sys_ps7/S_AXI_HP2/HP2_DDR_LOWOCM",
-                "offset": "0x00000000",
-                "range": "512M"
               }
             }
           }
