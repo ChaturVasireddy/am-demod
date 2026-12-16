@@ -108,8 +108,9 @@ module adc_czt (
     );
 
     reg [10:0] output_index;
-    reg post_valid, post_busy;
-    reg post_last;
+    reg post_valid;
+    reg [9:0] result_index, send_index;
+    (* ram_style = "block" *) reg [63:0] result_memory [0:FRAME_SIZE-1];
     reg [63:0] post_coefficient;
     reg signed [WIDTH-1:0] post_input_re, post_input_im;
     wire post_result_valid;
@@ -121,16 +122,16 @@ module adc_czt (
         .valid_out(post_result_valid), .result_re(post_re), .result_im(post_im)
     );
 
-    // Emit one beat, wait for the packer and DMA overflow registers, then retry
+    // Drain the buffered spectrum one beat at a time. Wait for overflow, then retry
     // or advance. Each beat keeps all four halfwords together.
-    localparam OUTPUT_IDLE = 0, EMIT = 1, WAIT_PACK = 2, CHECK_WRITE = 3;
-    reg [1:0] output_state;
+    localparam OUTPUT_IDLE = 0, EMIT = 1, WAIT_PACK = 2, CHECK_WRITE = 3, FETCH = 4;
+    reg [2:0] output_state;
     reg [31:0] result_re, result_im;
     assign pack_enable = 1'b1;
     assign bin_valid = !reset && output_state == EMIT;
     assign {fifo_wr_data_3, fifo_wr_data_2, fifo_wr_data_1, fifo_wr_data_0} =
         {result_im, result_re};
-    assign inverse_output_ready = output_index >= FRAME_SIZE || !post_busy;
+    assign inverse_output_ready = 1'b1;
 
     // Multiply by 2 and convert Q20 to Q15, with signed nearest rounding.
     function [31:0] output_word;
@@ -148,21 +149,22 @@ module adc_czt (
         if (reset) begin
             state <= CAPTURE;
             acquisition_busy <= 0;
-            post_last <= 0;
+            result_index <= 0;
+            send_index <= 0;
             input_index <= 0;
             input_valid <= 0;
             kernel_index <= 0;
             kernel_valid <= 0;
             output_index <= 0;
             post_valid <= 0;
-            post_busy <= 0;
+
             output_state <= OUTPUT_IDLE;
             result_re <= 0;
             result_im <= 0;
         end else begin
             input_valid <= input_accept;
             if (input_accept) begin
-                if (state == CAPTURE && input_index == 0)
+                if (state == CAPTURE && input_index == FRAME_SIZE - 1)
                     acquisition_busy <= 1;
                 input_re <= state == PAD ? 48'sd0 :
                     ($signed({{32{sample_i[15]}}, sample_i}) <<< 20);
@@ -191,31 +193,39 @@ module adc_czt (
                     post_input_re <= inverse_re;
                     post_input_im <= inverse_im;
                     post_coefficient <= post_rom[output_index[9:0]];
-                    post_last <= output_index == FRAME_SIZE - 1;
                     post_valid <= 1;
-                    post_busy <= 1;
-                end
-                if (output_index == FFT_SIZE - 1) begin
-                    state <= CAPTURE;
-                    input_index <= 0;
                 end
             end
+            // Store a full spectrum before allowing DMA backpressure to act.
             if (post_result_valid) begin
-                if (post_last)
+                result_memory[result_index] <=
+                    {output_word(post_im), output_word(post_re)};
+                result_index <= result_index + 1'b1;
+                if (result_index == FRAME_SIZE - 1) begin
                     acquisition_busy <= 0;
-                result_re <= output_word(post_re);
-                result_im <= output_word(post_im);
-                output_state <= EMIT;
+                    send_index <= 0;
+                    output_state <= FETCH;
+                end
             end
             case (output_state)
+                FETCH: begin
+                    {result_im, result_re} <= result_memory[send_index];
+                    output_state <= EMIT;
+                end
                 EMIT: output_state <= WAIT_PACK;
                 WAIT_PACK: output_state <= CHECK_WRITE;
                 CHECK_WRITE: begin
                     if (fifo_overflow)
                         output_state <= EMIT;
                     else begin
-                        output_state <= OUTPUT_IDLE;
-                        post_busy <= 0;
+                        if (send_index == FRAME_SIZE - 1) begin
+                            output_state <= OUTPUT_IDLE;
+                            state <= CAPTURE;
+                            input_index <= 0;
+                        end else begin
+                            send_index <= send_index + 1'b1;
+                            output_state <= FETCH;
+                        end
                     end
                 end
             endcase
