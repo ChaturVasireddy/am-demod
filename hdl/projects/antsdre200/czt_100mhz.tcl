@@ -1,6 +1,9 @@
 # Source with the existing system block design open after refreshing adc_czt.
 # Only the ADC processing domain is rewired. FCLK0 must be configured to 100 MHz.
-set czt_cells [get_bd_cells -hier -filter {REF_NAME == adc_czt}]
+set czt_cells [get_bd_cells -quiet adc_czt_0]
+if {[llength $czt_cells] == 0} {
+    set czt_cells [get_bd_cells -quiet rx1_czt]
+}
 if {[llength $czt_cells] != 1} {
     error "Expected one adc_czt module reference, found [llength $czt_cells]"
 }
