@@ -281,6 +281,7 @@ set czt_source_dir [file dirname [file normalize [info script]]]
 add_files -norecurse -fileset sources_1 [list \
   [file join $czt_source_dir adc_czt.v] \
   [file join $czt_source_dir adc_czt_twiddle.mem] \
+  [file join $czt_source_dir adc_czt_inverse_twiddle.mem] \
   [file join $czt_source_dir adc_czt_pre.mem] \
   [file join $czt_source_dir adc_czt_kernel.mem] \
   [file join $czt_source_dir adc_czt_post.mem]]

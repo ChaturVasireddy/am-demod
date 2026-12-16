@@ -54,3 +54,6 @@ write("adc_czt_kernel.mem", fft(kernel))
 write("adc_czt_twiddle.mem",
       [cmath.exp(-2j * math.pi * k / length) for k in range(length // 2)])
 print(f"Generated {n}-sample Bluestein ROMs, convolution length {length}")
+
+write("adc_czt_inverse_twiddle.mem",
+      [cmath.exp(2j * math.pi * k / length) for k in range(length // 2)])

@@ -263,7 +263,7 @@ endmodule
 // 2048-point radix-2 DIT FFT with bit-reversed loading and natural-order output.
 // Separate ping-pong RAM banks allow one butterfly to enter the pipeline per
 // clock. A stage drains before the banks exchange roles. Every stage scales
-// by 1/2. INVERSE conjugates the twiddles and also scales by 1/2048 overall.
+// by 1/2. INVERSE selects conjugated twiddles and scales by 1/2048 overall.
 module adc_czt_fft #(
     parameter INVERSE = 0
 ) (
@@ -294,7 +294,13 @@ module adc_czt_fft #(
     end endgenerate
 
     (* rom_style = "block" *) reg [63:0] twiddle_rom [0:1023];
-    initial $readmemh("adc_czt_twiddle.mem", twiddle_rom);
+    // Preconjugated inverse coefficients remove the ROM-to-DSP negation path.
+    initial begin
+        if (INVERSE)
+            $readmemh("adc_czt_inverse_twiddle.mem", twiddle_rom);
+        else
+            $readmemh("adc_czt_twiddle.mem", twiddle_rom);
+    end
     reg [63:0] twiddle;
     reg read_valid;
     wire multiply_valid;
@@ -302,8 +308,7 @@ module adc_czt_fft #(
     wire signed [47:0] ram_a_re [0:1], ram_a_im [0:1];
     wire signed [47:0] ram_b_re [0:1], ram_b_im [0:1];
     wire signed [31:0] twiddle_re = twiddle[63:32];
-    wire signed [31:0] twiddle_im = INVERSE ?
-        -$signed(twiddle[31:0]) : $signed(twiddle[31:0]);
+    wire signed [31:0] twiddle_im = twiddle[31:0];
     adc_czt_multiply butterfly_multiply (
         .clk(clk), .reset(reset), .valid_in(read_valid),
         .a_re(ram_b_re[bank]), .a_im(ram_b_im[bank]),
