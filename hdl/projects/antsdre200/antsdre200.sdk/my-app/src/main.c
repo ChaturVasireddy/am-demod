@@ -67,13 +67,11 @@
 #include "console.h"
 #endif
 
-#include "czt.h"
-
 /******************************************************************************/
 /************************ Variables Definitions *******************************/
 /******************************************************************************/
 
-uint16_t adc_buffer[MY_ADC_BUFFER_SIZE * ADC_CHANNELS] __attribute__((aligned(64)));
+uint16_t adc_buffer[ADC_BUFFER_SAMPLES * ADC_CHANNELS] __attribute__((aligned(64)));
 
 #define PI 3.14159265358979323846
 
