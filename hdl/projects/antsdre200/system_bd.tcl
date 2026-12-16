@@ -258,8 +258,8 @@ ad_ip_parameter util_ad9361_adc_fifo CONFIG.DIN_DATA_WIDTH 16
 ad_ip_parameter util_ad9361_adc_fifo CONFIG.DOUT_DATA_WIDTH 16
 ad_connect axi_ad9361/l_clk util_ad9361_adc_fifo/din_clk
 ad_connect axi_ad9361/rst util_ad9361_adc_fifo/din_rst
-ad_connect util_ad9361_divclk/clk_out util_ad9361_adc_fifo/dout_clk
-ad_connect util_ad9361_divclk_reset/peripheral_aresetn util_ad9361_adc_fifo/dout_rstn
+ad_connect sys_cpu_clk util_ad9361_adc_fifo/dout_clk
+ad_connect sys_cpu_resetn util_ad9361_adc_fifo/dout_rstn
 ad_connect axi_ad9361/adc_enable_i0 util_ad9361_adc_fifo/din_enable_0
 ad_connect axi_ad9361/adc_valid_i0 util_ad9361_adc_fifo/din_valid_0
 ad_connect axi_ad9361/adc_data_i0 util_ad9361_adc_fifo/din_data_0
@@ -288,8 +288,8 @@ add_files -norecurse -fileset sources_1 [list \
 create_bd_cell -type module -reference adc_czt rx1_czt
 create_bd_port -dir O gpio_00
 ad_connect rx1_czt/acquisition_busy gpio_00
-ad_connect util_ad9361_divclk/clk_out rx1_czt/clk
-ad_connect util_ad9361_divclk_reset/peripheral_reset rx1_czt/reset
+ad_connect sys_cpu_clk rx1_czt/clk
+ad_connect sys_cpu_reset rx1_czt/reset
 ad_connect util_ad9361_adc_fifo/dout_valid_0 rx1_czt/sample_valid
 ad_connect util_ad9361_adc_fifo/dout_data_0 rx1_czt/sample_i
 ad_connect util_ad9361_adc_fifo/dout_data_1 rx1_czt/sample_q
@@ -299,8 +299,8 @@ ad_ip_instance util_cpack2 util_ad9361_adc_pack { \
   SAMPLE_DATA_WIDTH 16 \
 }
 
-ad_connect util_ad9361_divclk/clk_out util_ad9361_adc_pack/clk
-ad_connect util_ad9361_divclk_reset/peripheral_reset util_ad9361_adc_pack/reset
+ad_connect sys_cpu_clk util_ad9361_adc_pack/clk
+ad_connect sys_cpu_reset util_ad9361_adc_pack/reset
 
 ad_connect rx1_czt/bin_valid util_ad9361_adc_pack/fifo_wr_en
 ad_connect util_ad9361_adc_pack/fifo_wr_overflow util_ad9361_adc_fifo/dout_ovf
@@ -322,7 +322,7 @@ ad_ip_parameter axi_ad9361_adc_dma CONFIG.AXI_SLICE_SRC 0
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.AXI_SLICE_DEST 0
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_2D_TRANSFER 0
 ad_ip_parameter axi_ad9361_adc_dma CONFIG.DMA_DATA_WIDTH_SRC 64
-ad_connect util_ad9361_divclk/clk_out axi_ad9361_adc_dma/fifo_wr_clk
+ad_connect sys_cpu_clk axi_ad9361_adc_dma/fifo_wr_clk
 ad_connect util_ad9361_adc_pack/packed_fifo_wr axi_ad9361_adc_dma/fifo_wr
 ad_connect sys_cpu_resetn axi_ad9361_adc_dma/m_dest_axi_aresetn
 
