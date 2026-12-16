@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Dec 15 16:32:55 2026" VIVADOVERSION="2021.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Dec 16 13:17:01 2026" VIVADOVERSION="2021.1">
 
   <SYSTEMINFO ARCH="zynq" DEVICE="7z020" NAME="system" PACKAGE="clg400" SPEEDGRADE="-2"/>
 
@@ -439,6 +439,11 @@
         <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_txc"/>
       </CONNECTIONS>
     </PORT>
+    <PORT DIR="O" NAME="gpio_00" SIGIS="undef" SIGNAME="adc_czt_0_acquisition_busy">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="adc_czt_0" PORT="acquisition_busy"/>
+      </CONNECTIONS>
+    </PORT>
   </EXTERNALPORTS>
 
   <EXTERNALINTERFACES>
@@ -594,6 +599,11 @@
             <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="enable_1"/>
             <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="enable_2"/>
             <CONNECTION INSTANCE="util_ad9361_adc_pack" PORT="enable_3"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="acquisition_busy" SIGIS="undef" SIGNAME="adc_czt_0_acquisition_busy">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="gpio_00"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="15" NAME="fifo_wr_data_0" RIGHT="0" SIGIS="undef" SIGNAME="adc_czt_0_fifo_wr_data_0">

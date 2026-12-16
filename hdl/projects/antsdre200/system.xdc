@@ -104,3 +104,4 @@ create_clock -name rx_clk       -period  4 [get_ports rx_clk_in_p]
 
 # CZT acquisition and processing timing output
 set_property PACKAGE_PIN V5 [get_ports gpio_00]
+set_property IOSTANDARD LVCMOS18 [get_ports gpio_00]

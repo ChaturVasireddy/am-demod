@@ -1,7 +1,7 @@
 //Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-//Date        : Tue Dec 15 16:32:48 2026
+//Date        : Wed Dec 16 13:16:54 2026
 //Host        : meow running 64-bit major release  (build 9200)
 //Command     : generate_target system.bd
 //Design      : system
@@ -1218,6 +1218,7 @@ module system
     gp_out_1,
     gp_out_2,
     gp_out_3,
+    gpio_00,
     gpio_i,
     gpio_o,
     gpio_t,
@@ -1305,6 +1306,7 @@ module system
   output [31:0]gp_out_1;
   output [31:0]gp_out_2;
   output [31:0]gp_out_3;
+  output gpio_00;
   input [63:0]gpio_i;
   output [63:0]gpio_o;
   output [63:0]gpio_t;
@@ -1392,6 +1394,7 @@ module system
   wire S00_AXI_1_WREADY;
   wire [3:0]S00_AXI_1_WSTRB;
   wire S00_AXI_1_WVALID;
+  wire adc_czt_0_acquisition_busy;
   wire adc_czt_0_bin_valid;
   wire [15:0]adc_czt_0_fifo_wr_data_0;
   wire [15:0]adc_czt_0_fifo_wr_data_1;
@@ -1762,6 +1765,7 @@ module system
   assign gp_out_1[31:0] = axi_gpreg_up_gp_out_1;
   assign gp_out_2[31:0] = axi_gpreg_up_gp_out_2;
   assign gp_out_3[31:0] = axi_gpreg_up_gp_out_3;
+  assign gpio_00 = adc_czt_0_acquisition_busy;
   assign gpio_i_1 = gpio_i[63:0];
   assign gpio_o[63:0] = sys_ps7_GPIO_O;
   assign gpio_t[63:0] = sys_ps7_GPIO_T;
@@ -1814,7 +1818,8 @@ module system
   system_GND_1_0 GND_1
        (.dout(GND_1_dout));
   system_adc_czt_0_1 adc_czt_0
-       (.bin_valid(adc_czt_0_bin_valid),
+       (.acquisition_busy(adc_czt_0_acquisition_busy),
+        .bin_valid(adc_czt_0_bin_valid),
         .clk(util_ad9361_divclk_clk_out),
         .fifo_overflow(util_ad9361_adc_pack_fifo_wr_overflow),
         .fifo_wr_data_0(adc_czt_0_fifo_wr_data_0),

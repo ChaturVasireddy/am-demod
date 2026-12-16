@@ -24,7 +24,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_axi_ad9361_dac_dma_0_synth_1'
+HD_PWD='C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_axi_ad9361_dac_dma_0_synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

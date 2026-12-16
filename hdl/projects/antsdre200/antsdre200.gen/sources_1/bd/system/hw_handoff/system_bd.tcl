@@ -183,6 +183,7 @@ proc create_root_design { parentCell } {
   set gp_out_1 [ create_bd_port -dir O -from 31 -to 0 gp_out_1 ]
   set gp_out_2 [ create_bd_port -dir O -from 31 -to 0 gp_out_2 ]
   set gp_out_3 [ create_bd_port -dir O -from 31 -to 0 gp_out_3 ]
+  set gpio_00 [ create_bd_port -dir O gpio_00 ]
   set gpio_i [ create_bd_port -dir I -from 63 -to 0 gpio_i ]
   set gpio_o [ create_bd_port -dir O -from 63 -to 0 gpio_o ]
   set gpio_t [ create_bd_port -dir O -from 63 -to 0 gpio_t ]
@@ -871,6 +872,7 @@ Flash#Quad SPI Flash#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#UART 0#UART\
 
   # Create port connections
   connect_bd_net -net GND_1_dout [get_bd_pins GND_1/dout] [get_bd_pins sys_concat_intc/In0] [get_bd_pins sys_concat_intc/In1] [get_bd_pins sys_concat_intc/In2] [get_bd_pins sys_concat_intc/In3] [get_bd_pins sys_concat_intc/In4] [get_bd_pins sys_concat_intc/In5] [get_bd_pins sys_concat_intc/In6] [get_bd_pins sys_concat_intc/In7] [get_bd_pins sys_concat_intc/In8] [get_bd_pins sys_concat_intc/In9] [get_bd_pins sys_concat_intc/In10] [get_bd_pins sys_concat_intc/In15]
+  connect_bd_net -net adc_czt_0_acquisition_busy [get_bd_ports gpio_00] [get_bd_pins adc_czt_0/acquisition_busy]
   connect_bd_net -net adc_czt_0_bin_valid [get_bd_pins adc_czt_0/bin_valid] [get_bd_pins util_ad9361_adc_pack/fifo_wr_en]
   connect_bd_net -net adc_czt_0_fifo_wr_data_0 [get_bd_pins adc_czt_0/fifo_wr_data_0] [get_bd_pins util_ad9361_adc_pack/fifo_wr_data_0]
   connect_bd_net -net adc_czt_0_fifo_wr_data_1 [get_bd_pins adc_czt_0/fifo_wr_data_1] [get_bd_pins util_ad9361_adc_pack/fifo_wr_data_1]

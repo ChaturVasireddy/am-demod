@@ -1,10 +1,10 @@
 -- Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
--- Date        : Sat Sep  5 17:46:08 2026
--- Host        : CHATURVASIR0775 running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode funcsim
---               c:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_sys_rstgen_0/system_sys_rstgen_0_sim_netlist.vhdl
+-- Date        : Wed Dec 16 13:18:35 2026
+-- Host        : meow running 64-bit major release  (build 9200)
+-- Command     : write_vhdl -force -mode funcsim -rename_top system_sys_rstgen_0 -prefix
+--               system_sys_rstgen_0_ system_sys_rstgen_0_sim_netlist.vhdl
 -- Design      : system_sys_rstgen_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -25,8 +25,6 @@ entity system_sys_rstgen_0_cdc_sync is
     aux_reset_in : in STD_LOGIC;
     slowest_sync_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_sys_rstgen_0_cdc_sync : entity is "cdc_sync";
 end system_sys_rstgen_0_cdc_sync;
 
 architecture STRUCTURE of system_sys_rstgen_0_cdc_sync is
@@ -218,8 +216,6 @@ entity system_sys_rstgen_0_upcnt_n is
     seq_cnt_en : in STD_LOGIC;
     slowest_sync_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_sys_rstgen_0_upcnt_n : entity is "upcnt_n";
 end system_sys_rstgen_0_upcnt_n;
 
 architecture STRUCTURE of system_sys_rstgen_0_upcnt_n is
@@ -384,8 +380,6 @@ entity system_sys_rstgen_0_lpf is
     ext_reset_in : in STD_LOGIC;
     aux_reset_in : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_sys_rstgen_0_lpf : entity is "lpf";
 end system_sys_rstgen_0_lpf;
 
 architecture STRUCTURE of system_sys_rstgen_0_lpf is
@@ -530,8 +524,6 @@ entity system_sys_rstgen_0_sequence_psr is
     lpf_int : in STD_LOGIC;
     slowest_sync_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_sys_rstgen_0_sequence_psr : entity is "sequence_psr";
 end system_sys_rstgen_0_sequence_psr;
 
 architecture STRUCTURE of system_sys_rstgen_0_sequence_psr is
@@ -870,8 +862,6 @@ entity system_sys_rstgen_0_proc_sys_reset is
   attribute C_NUM_PERP_ARESETN of system_sys_rstgen_0_proc_sys_reset : entity is 1;
   attribute C_NUM_PERP_RST : integer;
   attribute C_NUM_PERP_RST of system_sys_rstgen_0_proc_sys_reset : entity is 1;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_sys_rstgen_0_proc_sys_reset : entity is "proc_sys_reset";
 end system_sys_rstgen_0_proc_sys_reset;
 
 architecture STRUCTURE of system_sys_rstgen_0_proc_sys_reset is

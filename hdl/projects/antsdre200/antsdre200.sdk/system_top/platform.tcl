@@ -26,3 +26,4 @@ platform generate
 platform generate -domains standalone_ps7_cortexa9_0,zynq_fsbl 
 platform generate -domains standalone_ps7_cortexa9_0,zynq_fsbl 
 platform generate -domains 
+platform generate -domains 

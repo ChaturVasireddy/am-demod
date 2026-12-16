@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xA438F4737B06DE05",
+      "boundary_crc": "0xA88C987758B72C43",
       "device": "xc7z020clg400-2",
       "gen_directory": "../../../../antsdre200.gen/sources_1/bd/system",
       "name": "system",
@@ -328,6 +328,9 @@
         "direction": "O",
         "left": "5",
         "right": "0"
+      },
+      "gpio_00": {
+        "direction": "O"
       }
     },
     "components": {
@@ -2669,6 +2672,9 @@
           "pack_enable": {
             "direction": "O"
           },
+          "acquisition_busy": {
+            "direction": "O"
+          },
           "fifo_wr_data_0": {
             "direction": "O",
             "left": "15",
@@ -2830,6 +2836,12 @@
           "sys_concat_intc/In2",
           "sys_concat_intc/In1",
           "sys_concat_intc/In0"
+        ]
+      },
+      "adc_czt_0_acquisition_busy": {
+        "ports": [
+          "adc_czt_0/acquisition_busy",
+          "gpio_00"
         ]
       },
       "adc_czt_0_bin_valid": {

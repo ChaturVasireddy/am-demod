@@ -112,6 +112,7 @@ read_mem {
   C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt_kernel.mem
   C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt_twiddle.mem
   C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt_pre.mem
+  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt_inverse_twiddle.mem
 }
 read_verilog -library xil_defaultlib C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v
 read_ip -quiet C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.srcs/sources_1/bd/system/ip/system_adc_czt_0_1/system_adc_czt_0_1.xci

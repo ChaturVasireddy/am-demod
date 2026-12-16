@@ -64,6 +64,7 @@ module system_adc_czt_0_1 (
   sample_q,
   bin_valid,
   pack_enable,
+  acquisition_busy,
   fifo_wr_data_0,
   fifo_wr_data_1,
   fifo_wr_data_2,
@@ -82,6 +83,7 @@ input wire [15 : 0] sample_i;
 input wire [15 : 0] sample_q;
 output wire bin_valid;
 output wire pack_enable;
+output wire acquisition_busy;
 output wire [15 : 0] fifo_wr_data_0;
 output wire [15 : 0] fifo_wr_data_1;
 output wire [15 : 0] fifo_wr_data_2;
@@ -96,6 +98,7 @@ output wire [15 : 0] fifo_wr_data_3;
     .sample_q(sample_q),
     .bin_valid(bin_valid),
     .pack_enable(pack_enable),
+    .acquisition_busy(acquisition_busy),
     .fifo_wr_data_0(fifo_wr_data_0),
     .fifo_wr_data_1(fifo_wr_data_1),
     .fifo_wr_data_2(fifo_wr_data_2),

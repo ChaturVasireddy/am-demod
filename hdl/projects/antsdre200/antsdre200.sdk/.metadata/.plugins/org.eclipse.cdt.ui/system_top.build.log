@@ -1,2 +1,7 @@
-Nothing to build in platform 'system_top'
+13:49:38 **** Incremental Build of project system_top ****
+buildplatform.bat 64413 system_top no_domain_build 
+XSDB Server Channel: tcfchan#1
+Reading the platform  : "system_top"
+
+13:49:45 Build Finished (took 7s.196ms)
 

@@ -5697,3 +5697,66 @@ con
 
 12:00:53 INFO  : Launch script is exported to file 'C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\scripts\debugger_my-app-default.tcl'
 12:03:26 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+12:11:15 INFO  : Disconnected from the channel tcfchan#2.
+13:49:06 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\temp_xsdb_launch_script.tcl
+13:49:15 INFO  : Registering command handlers for Vitis TCF services
+13:49:15 INFO  : Platform repository initialization has completed.
+13:49:16 INFO  : XSCT server has started successfully.
+13:49:17 INFO  : plnx-install-location is set to ''
+13:49:17 INFO  : Successfully done setting XSCT server connection channel  
+13:49:17 INFO  : Successfully done query RDI_DATADIR 
+13:49:18 INFO  : Successfully done setting workspace for the tool. 
+13:49:45 INFO  : Result from executing command 'getProjects': system_top
+13:49:45 INFO  : Result from executing command 'getPlatforms': system_top|C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/system_top.xpfm
+13:49:46 INFO  : Checking for BSP changes to sync application flags for project 'my-app'...
+13:50:34 INFO  : The hardware specification used by project 'my-app' is out of sync with the platform. Resource files extracted from the hardware specification will be updated.
+13:50:34 INFO  : The file 'C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app\_ide\bitstream\system_top.bit' stored in project is removed.
+13:50:35 INFO  : The updated bitstream files are copied from platform to folder 'C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app\_ide\bitstream' in project 'my-app'.
+13:50:35 INFO  : The file 'C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app\_ide\psinit\ps7_init.tcl' stored in project is removed.
+13:50:47 INFO  : The updated ps init files are copied from platform to folder 'C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app\_ide\psinit' in project 'my-app'.
+13:50:50 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+13:50:51 INFO  : Jtag cable 'Digilent JTAG-HS3 210299C0F101' is selected.
+13:50:51 INFO  : 'jtag frequency' command is executed.
+13:50:51 INFO  : Context for 'APU' is selected.
+13:50:51 INFO  : System reset is completed.
+13:50:54 INFO  : 'after 3000' command is executed.
+13:50:54 INFO  : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299C0F101" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299C0F101-23727093-0"}' command is executed.
+13:50:56 INFO  : Device configured successfully with "C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/bitstream/system_top.bit"
+13:50:57 INFO  : Context for 'APU' is selected.
+13:50:57 INFO  : Hardware design and registers information is loaded from 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa'.
+13:50:57 INFO  : 'configparams force-mem-access 1' command is executed.
+13:50:57 INFO  : Context for 'APU' is selected.
+13:50:57 INFO  : Sourcing of 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/psinit/ps7_init.tcl' is done.
+13:50:57 INFO  : 'ps7_init' command is executed.
+13:50:57 INFO  : 'ps7_post_config' command is executed.
+13:50:57 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:50:58 INFO  : The application 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/Debug/my-app.elf' is downloaded to processor 'ps7_cortexa9_0'.
+13:50:58 INFO  : 'configparams force-mem-access 0' command is executed.
+13:50:58 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS3 210299C0F101" && level==0 && jtag_device_ctx=="jsn-JTAG-HS3-210299C0F101-23727093-0"}
+fpga -file C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/bitstream/system_top.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/hw/system_top.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/my-app/Debug/my-app.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+13:50:59 INFO  : Context for processor 'ps7_cortexa9_0' is selected.
+13:50:59 INFO  : 'con' command is executed.
+13:50:59 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+13:50:59 INFO  : Launch script is exported to file 'C:\Users\chatu\Documents\am-demod\hdl\projects\antsdre200\antsdre200.sdk\my-app_system\_ide\scripts\debugger_my-app-default.tcl'
+14:03:16 INFO  : Disconnected from the channel tcfchan#2.

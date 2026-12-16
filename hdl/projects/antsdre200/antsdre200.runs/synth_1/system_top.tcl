@@ -110,12 +110,13 @@ read_mem {
   C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt_kernel.mem
   C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt_twiddle.mem
   C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt_pre.mem
+  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt_inverse_twiddle.mem
 }
 read_verilog -library xil_defaultlib {
   C:/Users/chatu/Documents/am-demod/hdl/library/common/ad_iobuf.v
   C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/ltc2630_spi.v
   C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/ppsloop.v
-  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.srcs/sources_1/imports/hdl/system_wrapper.v
+  c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/hdl/system_wrapper.v
   C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system_top.v
 }
 add_files C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.srcs/sources_1/bd/system/system.bd

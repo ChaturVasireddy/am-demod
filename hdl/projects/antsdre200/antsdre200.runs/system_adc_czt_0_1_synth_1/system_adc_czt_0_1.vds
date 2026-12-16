@@ -2,8 +2,8 @@
 # Vivado v2021.1 (64-bit)
 # SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
 # IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
-# Start of session at: Tue Dec 15 16:33:14 2026
-# Process ID: 5244
+# Start of session at: Wed Dec 16 13:29:18 2026
+# Process ID: 10172
 # Current directory: C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_adc_czt_0_1_synth_1
 # Command line: vivado.exe -log system_adc_czt_0_1.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source system_adc_czt_0_1.tcl
 # Log file: C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_adc_czt_0_1_synth_1/system_adc_czt_0_1.vds
@@ -22,67 +22,67 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020
 INFO: [Device 21-403] Loading part xc7z020clg400-2
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 7804
+INFO: [Synth 8-7075] Helper process launched with PID 12604
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:08 . Memory (MB): peak = 1136.582 ; gain = 0.000
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:06 . Memory (MB): peak = 1136.691 ; gain = 0.000
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'system_adc_czt_0_1' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_adc_czt_0_1/synth/system_adc_czt_0_1.v:58]
 INFO: [Synth 8-6157] synthesizing module 'adc_czt' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:8]
-INFO: [Synth 8-3876] $readmem data file 'adc_czt_pre.mem' is read successfully [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:58]
-INFO: [Synth 8-3876] $readmem data file 'adc_czt_kernel.mem' is read successfully [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:59]
-INFO: [Synth 8-3876] $readmem data file 'adc_czt_post.mem' is read successfully [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:60]
-INFO: [Synth 8-6157] synthesizing module 'adc_czt_multiply' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:218]
-INFO: [Synth 8-6155] done synthesizing module 'adc_czt_multiply' (1#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:218]
-INFO: [Synth 8-6157] synthesizing module 'adc_czt_fft' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:257]
-INFO: [Synth 8-3876] $readmem data file 'adc_czt_twiddle.mem' is read successfully [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:287]
-INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:390]
-INFO: [Synth 8-6155] done synthesizing module 'adc_czt_fft' (2#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:257]
-INFO: [Synth 8-6157] synthesizing module 'adc_czt_fft__parameterized0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:257]
-INFO: [Synth 8-3876] $readmem data file 'adc_czt_twiddle.mem' is read successfully [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:287]
-INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:390]
-INFO: [Synth 8-6155] done synthesizing module 'adc_czt_fft__parameterized0' (2#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:257]
-INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:200]
+INFO: [Synth 8-3876] $readmem data file 'adc_czt_pre.mem' is read successfully [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:60]
+INFO: [Synth 8-3876] $readmem data file 'adc_czt_kernel.mem' is read successfully [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:61]
+INFO: [Synth 8-3876] $readmem data file 'adc_czt_post.mem' is read successfully [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:62]
+INFO: [Synth 8-6157] synthesizing module 'adc_czt_multiply' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:228]
+INFO: [Synth 8-6155] done synthesizing module 'adc_czt_multiply' (1#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:228]
+INFO: [Synth 8-6157] synthesizing module 'adc_czt_fft' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:267]
+INFO: [Synth 8-3876] $readmem data file 'adc_czt_twiddle.mem' is read successfully [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:302]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:405]
+INFO: [Synth 8-6155] done synthesizing module 'adc_czt_fft' (2#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:267]
+INFO: [Synth 8-6157] synthesizing module 'adc_czt_fft__parameterized0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:267]
+INFO: [Synth 8-3876] $readmem data file 'adc_czt_inverse_twiddle.mem' is read successfully [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:300]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:405]
+INFO: [Synth 8-6155] done synthesizing module 'adc_czt_fft__parameterized0' (2#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:267]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:210]
 INFO: [Synth 8-6155] done synthesizing module 'adc_czt' (3#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/adc_czt.v:8]
 INFO: [Synth 8-6155] done synthesizing module 'system_adc_czt_0_1' (4#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_adc_czt_0_1/synth/system_adc_czt_0_1.v:58]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:11 . Memory (MB): peak = 1136.582 ; gain = 0.000
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 1136.691 ; gain = 0.000
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:12 . Memory (MB): peak = 1136.582 ; gain = 0.000
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:09 . Memory (MB): peak = 1136.691 ; gain = 0.000
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:12 . Memory (MB): peak = 1136.582 ; gain = 0.000
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:09 . Memory (MB): peak = 1136.691 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.122 . Memory (MB): peak = 1136.582 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.106 . Memory (MB): peak = 1136.691 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1163.188 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1161.922 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.206 . Memory (MB): peak = 1165.820 ; gain = 2.633
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.174 . Memory (MB): peak = 1163.629 ; gain = 1.707
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:23 . Memory (MB): peak = 1165.820 ; gain = 29.238
+Finished Constraint Validation : Time (s): cpu = 00:00:13 ; elapsed = 00:00:19 . Memory (MB): peak = 1163.629 ; gain = 26.938
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z020clg400-2
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:23 . Memory (MB): peak = 1165.820 ; gain = 29.238
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:13 ; elapsed = 00:00:19 . Memory (MB): peak = 1163.629 ; gain = 26.938
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:23 . Memory (MB): peak = 1165.820 ; gain = 29.238
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:13 ; elapsed = 00:00:19 . Memory (MB): peak = 1163.629 ; gain = 26.938
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'output_state_reg' in module 'adc_czt'
 INFO: [Synth 8-3971] The signal "adc_czt_fft:/fft_bank[0].memory_reg" was recognized as a true dual port RAM template.
@@ -100,7 +100,7 @@ INFO: [Synth 8-3971] The signal "adc_czt_fft__parameterized0:/fft_bank[1].memory
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'output_state_reg' using encoding 'one-hot' in module 'adc_czt'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:25 . Memory (MB): peak = 1165.820 ; gain = 29.238
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:20 . Memory (MB): peak = 1163.629 ; gain = 26.938
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -120,14 +120,14 @@ Detailed RTL Component Info :
 	               80 Bit    Registers := 20    
 	               60 Bit    Registers := 1     
 	               48 Bit    Registers := 28    
-	               44 Bit    Registers := 1     
-	               43 Bit    Registers := 3     
+	               44 Bit    Registers := 2     
+	               43 Bit    Registers := 2     
 	               32 Bit    Registers := 2     
 	               11 Bit    Registers := 28    
 	                4 Bit    Registers := 4     
 	                3 Bit    Registers := 2     
 	                2 Bit    Registers := 6     
-	                1 Bit    Registers := 13    
+	                1 Bit    Registers := 15    
 +---Multipliers : 
 	              32x48  Multipliers := 20    
 +---RAMs : 
@@ -147,7 +147,7 @@ Detailed RTL Component Info :
 	   5 Input    3 Bit        Muxes := 2     
 	   3 Input    2 Bit        Muxes := 6     
 	   5 Input    1 Bit        Muxes := 12    
-	   2 Input    1 Bit        Muxes := 22    
+	   2 Input    1 Bit        Muxes := 23    
 	   4 Input    1 Bit        Muxes := 3     
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
@@ -589,7 +589,7 @@ INFO: [Synth 8-3971] The signal "inst/forward_fft/fft_bank[1].memory_reg" was re
 INFO: [Synth 8-3971] The signal "inst/inverse_fft/fft_bank[0].memory_reg" was recognized as a true dual port RAM template.
 INFO: [Synth 8-3971] The signal "inst/inverse_fft/fft_bank[1].memory_reg" was recognized as a true dual port RAM template.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:15 ; elapsed = 00:00:41 . Memory (MB): peak = 1165.820 ; gain = 29.238
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:23 ; elapsed = 00:00:34 . Memory (MB): peak = 1163.629 ; gain = 26.938
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -741,13 +741,13 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:23 ; elapsed = 00:00:57 . Memory (MB): peak = 1198.813 ; gain = 62.230
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:33 ; elapsed = 00:00:48 . Memory (MB): peak = 1204.570 ; gain = 67.879
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:23 ; elapsed = 00:00:57 . Memory (MB): peak = 1211.137 ; gain = 74.555
+Finished Timing Optimization : Time (s): cpu = 00:00:34 ; elapsed = 00:00:49 . Memory (MB): peak = 1216.668 ; gain = 79.977
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -794,8 +794,6 @@ INFO: [Synth 8-7052] The timing for the instance inst/forward_fft/fft_bank[1].me
 INFO: [Synth 8-7052] The timing for the instance inst/forward_fft/fft_bank[1].memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/forward_fft/fft_bank[1].memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/forward_fft/twiddle_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
-INFO: [Synth 8-7052] The timing for the instance inst/forward_fft/twiddle_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
-INFO: [Synth 8-7052] The timing for the instance inst/forward_fft/twiddle_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/forward_fft/twiddle_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/inverse_fft/fft_bank[0].memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/inverse_fft/fft_bank[0].memory_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
@@ -821,6 +819,8 @@ INFO: [Synth 8-7052] The timing for the instance inst/inverse_fft/fft_bank[1].me
 INFO: [Synth 8-7052] The timing for the instance inst/inverse_fft/fft_bank[1].memory_reg_4 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/inverse_fft/fft_bank[1].memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/inverse_fft/fft_bank[1].memory_reg_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/inverse_fft/twiddle_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/inverse_fft/twiddle_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/output_index_reg_rep_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/output_index_reg_rep_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/kernel_index_reg_rep_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
@@ -830,7 +830,7 @@ INFO: [Synth 8-7052] The timing for the instance inst/kernel_index_reg_rep_3 (im
 INFO: [Synth 8-7052] The timing for the instance inst/input_index_reg_rep_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/input_index_reg_rep_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:26 ; elapsed = 00:01:01 . Memory (MB): peak = 1258.621 ; gain = 122.039
+Finished Technology Mapping : Time (s): cpu = 00:00:36 ; elapsed = 00:00:52 . Memory (MB): peak = 1263.777 ; gain = 127.086
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -848,37 +848,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:29 ; elapsed = 00:01:06 . Memory (MB): peak = 1275.012 ; gain = 138.430
+Finished IO Insertion : Time (s): cpu = 00:00:40 ; elapsed = 00:00:57 . Memory (MB): peak = 1280.426 ; gain = 143.734
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:29 ; elapsed = 00:01:06 . Memory (MB): peak = 1275.012 ; gain = 138.430
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:40 ; elapsed = 00:00:57 . Memory (MB): peak = 1280.426 ; gain = 143.734
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:30 ; elapsed = 00:01:06 . Memory (MB): peak = 1275.012 ; gain = 138.430
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:40 ; elapsed = 00:00:58 . Memory (MB): peak = 1280.426 ; gain = 143.734
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:30 ; elapsed = 00:01:06 . Memory (MB): peak = 1275.012 ; gain = 138.430
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:40 ; elapsed = 00:00:58 . Memory (MB): peak = 1280.426 ; gain = 143.734
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:30 ; elapsed = 00:01:06 . Memory (MB): peak = 1276.039 ; gain = 139.457
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:40 ; elapsed = 00:00:58 . Memory (MB): peak = 1280.438 ; gain = 143.746
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:30 ; elapsed = 00:01:07 . Memory (MB): peak = 1276.039 ; gain = 139.457
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:40 ; elapsed = 00:00:58 . Memory (MB): peak = 1280.438 ; gain = 143.746
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -917,43 +917,43 @@ Report Cell Usage:
 +------+---------+------+
 |      |Cell     |Count |
 +------+---------+------+
-|1     |CARRY4   |   828|
+|1     |CARRY4   |   822|
 |2     |DSP48E1  |   120|
-|8     |LUT1     |   223|
+|8     |LUT1     |   203|
 |9     |LUT2     |  2120|
 |10    |LUT3     |  1080|
-|11    |LUT4     |   918|
+|11    |LUT4     |   920|
 |12    |LUT5     |   113|
-|13    |LUT6     |   715|
-|14    |RAMB18E1 |     7|
-|18    |RAMB36E1 |    27|
-|26    |SRL16E   |   238|
-|27    |FDRE     |  2618|
+|13    |LUT6     |   720|
+|14    |RAMB18E1 |     8|
+|19    |RAMB36E1 |    28|
+|28    |SRL16E   |   238|
+|29    |FDRE     |  2620|
 +------+---------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:30 ; elapsed = 00:01:07 . Memory (MB): peak = 1276.039 ; gain = 139.457
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:40 ; elapsed = 00:00:58 . Memory (MB): peak = 1280.438 ; gain = 143.746
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:24 ; elapsed = 00:01:02 . Memory (MB): peak = 1276.039 ; gain = 110.219
-Synthesis Optimization Complete : Time (s): cpu = 00:00:30 ; elapsed = 00:01:07 . Memory (MB): peak = 1276.039 ; gain = 139.457
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:32 ; elapsed = 00:00:54 . Memory (MB): peak = 1280.438 ; gain = 116.809
+Synthesis Optimization Complete : Time (s): cpu = 00:00:41 ; elapsed = 00:00:58 . Memory (MB): peak = 1280.438 ; gain = 143.746
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.176 . Memory (MB): peak = 1288.117 ; gain = 0.000
-INFO: [Netlist 29-17] Analyzing 982 Unisim elements for replacement
-INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.168 . Memory (MB): peak = 1280.438 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 978 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1292.789 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1280.438 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Synth Design complete, checksum: 53e5a90
+Synth Design complete, checksum: 4138ac32
 INFO: [Common 17-83] Releasing license: Synthesis
 105 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:35 ; elapsed = 00:01:17 . Memory (MB): peak = 1292.789 ; gain = 156.207
+synth_design: Time (s): cpu = 00:00:46 ; elapsed = 00:01:07 . Memory (MB): peak = 1280.438 ; gain = 143.746
 INFO: [Common 17-1381] The checkpoint 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_adc_czt_0_1_synth_1/system_adc_czt_0_1.dcp' has been generated.
-INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP system_adc_czt_0_1, cache-ID = 149e39d637b8c9b6
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP system_adc_czt_0_1, cache-ID = c4d7618be7947158
 INFO: [Coretcl 2-1174] Renamed 8 cell refs.
 INFO: [Common 17-1381] The checkpoint 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_adc_czt_0_1_synth_1/system_adc_czt_0_1.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file system_adc_czt_0_1_utilization_synth.rpt -pb system_adc_czt_0_1_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Tue Dec 15 16:34:48 2026...
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 16 13:30:41 2026...
