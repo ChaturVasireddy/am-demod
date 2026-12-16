@@ -136,16 +136,6 @@
 #define XPAR_AXI_AD9361_HIGHADDR 0x7902FFFF
 
 
-/* Peripheral Definitions for peripheral AXI_AD9361_ADC_DMA */
-#define XPAR_AXI_AD9361_ADC_DMA_BASEADDR 0x7C400000
-#define XPAR_AXI_AD9361_ADC_DMA_HIGHADDR 0x7C400FFF
-
-
-/* Peripheral Definitions for peripheral AXI_AD9361_DAC_DMA */
-#define XPAR_AXI_AD9361_DAC_DMA_BASEADDR 0x7C420000
-#define XPAR_AXI_AD9361_DAC_DMA_HIGHADDR 0x7C420FFF
-
-
 /* Peripheral Definitions for peripheral AXI_GPREG */
 #define XPAR_AXI_GPREG_BASEADDR 0x41200000
 #define XPAR_AXI_GPREG_HIGHADDR 0x4120FFFF
@@ -254,16 +244,6 @@
 /* Canonical Definitions for peripheral AXI_AD9361 */
 #define XPAR_AXI_AD9361_0_BASEADDR 0x79020000
 #define XPAR_AXI_AD9361_0_HIGHADDR 0x7902FFFF
-
-
-/* Canonical Definitions for peripheral AXI_AD9361_ADC_DMA */
-#define XPAR_AXI_DMAC_0_BASEADDR 0x7C400000
-#define XPAR_AXI_DMAC_0_HIGHADDR 0x7C400FFF
-
-
-/* Canonical Definitions for peripheral AXI_AD9361_DAC_DMA */
-#define XPAR_AXI_DMAC_1_BASEADDR 0x7C420000
-#define XPAR_AXI_DMAC_1_HIGHADDR 0x7C420FFF
 
 
 /* Canonical Definitions for peripheral AXI_GPREG */
@@ -380,9 +360,7 @@
 
 /* Definitions for Fabric interrupts connected to ps7_scugic_0 */
 #define XPAR_FABRIC_AXI_AD9361_GPS_PPS_IRQ_INTR 65U
-#define XPAR_FABRIC_AXI_AD9361_DAC_DMA_IRQ_INTR 64U
-#define XPAR_FABRIC_AXI_AD9361_ADC_DMA_IRQ_INTR 63U
-#define XPAR_FABRIC_AXI_IIC_MAIN_IIC2INTC_IRPT_INTR 62U
+#define XPAR_FABRIC_AXI_IIC_MAIN_IIC2INTC_IRPT_INTR 64U
 
 /******************************************************************/
 

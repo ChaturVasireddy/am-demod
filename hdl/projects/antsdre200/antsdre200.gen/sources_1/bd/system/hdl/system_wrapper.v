@@ -1,7 +1,7 @@
 //Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-//Date        : Wed Dec 16 13:16:55 2026
+//Date        : Wed Dec 16 18:48:19 2026
 //Host        : meow running 64-bit major release  (build 9200)
 //Command     : generate_target system_wrapper.bd
 //Design      : system_wrapper
@@ -48,7 +48,6 @@ module system_wrapper
     gp_out_1,
     gp_out_2,
     gp_out_3,
-    gpio_00,
     gpio_i,
     gpio_o,
     gpio_t,
@@ -130,7 +129,6 @@ module system_wrapper
   output [31:0]gp_out_1;
   output [31:0]gp_out_2;
   output [31:0]gp_out_3;
-  output gpio_00;
   input [63:0]gpio_i;
   output [63:0]gpio_o;
   output [63:0]gpio_t;
@@ -216,7 +214,6 @@ module system_wrapper
   wire [31:0]gp_out_1;
   wire [31:0]gp_out_2;
   wire [31:0]gp_out_3;
-  wire gpio_00;
   wire [63:0]gpio_i;
   wire [63:0]gpio_o;
   wire [63:0]gpio_t;
@@ -323,7 +320,6 @@ module system_wrapper
         .gp_out_1(gp_out_1),
         .gp_out_2(gp_out_2),
         .gp_out_3(gp_out_3),
-        .gpio_00(gpio_00),
         .gpio_i(gpio_i),
         .gpio_o(gpio_o),
         .gpio_t(gpio_t),

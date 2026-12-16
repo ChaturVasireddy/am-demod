@@ -155,5 +155,3 @@ set_property src_info {type:XDC file:1 line:98 export:INPUT save:INPUT read:READ
 set_property  -dict {PACKAGE_PIN  T16  IOSTANDARD LVDS_25}     [get_ports tx_data_out_p[0]]                  ;
 set_property src_info {type:XDC file:1 line:99 export:INPUT save:INPUT read:READ} [current_design]
 set_property  -dict {PACKAGE_PIN  U17  IOSTANDARD LVDS_25}     [get_ports tx_data_out_n[0]]                  ;
-set_property src_info {type:XDC file:1 line:106 export:INPUT save:INPUT read:READ} [current_design]
-set_property PACKAGE_PIN V5 [get_ports gpio_00]

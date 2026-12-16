@@ -2,8 +2,8 @@
 # Vivado v2021.1 (64-bit)
 # SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
 # IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
-# Start of session at: Wed Dec 16 13:30:45 2026
-# Process ID: 13944
+# Start of session at: Wed Dec 16 18:53:20 2026
+# Process ID: 13608
 # Current directory: C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1
 # Command line: vivado.exe -log system_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source system_top.tcl
 # Log file: C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/system_top.vds
@@ -15,7 +15,6 @@ INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/chatu/Documents/am-d
 WARNING: [IP_Flow 19-2248] Failed to load user IP repository 'c:/Users/chatu/Documents/am-demod/ghdl/library'; Can't find the specified path.
 If this directory should no longer be in your list of user repositories, go to the IP Settings dialog and remove it.
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2021.1/data/ip'.
-add_files: Time (s): cpu = 00:00:04 ; elapsed = 00:00:11 . Memory (MB): peak = 1137.504 ; gain = 0.000
 Command: synth_design -top system_top -part xc7z020clg400-2
 Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
@@ -23,9 +22,9 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020
 INFO: [Device 21-403] Loading part xc7z020clg400-2
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 12632
+INFO: [Synth 8-7075] Helper process launched with PID 3332
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:06 . Memory (MB): peak = 1137.504 ; gain = 0.000
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:06 . Memory (MB): peak = 1137.070 ; gain = 0.000
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'system_top' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system_top.v:38]
 INFO: [Synth 8-6157] synthesizing module 'ad_iobuf' [C:/Users/chatu/Documents/am-demod/hdl/library/common/ad_iobuf.v:38]
@@ -67,10 +66,10 @@ WARNING: [Synth 8-7071] port 'DI' of module 'PLLE2_ADV' is unconnected for insta
 WARNING: [Synth 8-7071] port 'DWE' of module 'PLLE2_ADV' is unconnected for instance 'clkgen' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/ppsloop.v:51]
 WARNING: [Synth 8-7023] instance 'clkgen' of module 'PLLE2_ADV' has 21 connections declared, but only 6 given [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/ppsloop.v:51]
 INFO: [Synth 8-6155] done synthesizing module 'ppsloop' (5#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/ppsloop.v:8]
-WARNING: [Synth 8-7071] port 'reset' of module 'ppsloop' is unconnected for instance 'u_ppsloop' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system_top.v:173]
-WARNING: [Synth 8-7071] port 'clk_int40' of module 'ppsloop' is unconnected for instance 'u_ppsloop' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system_top.v:173]
-WARNING: [Synth 8-7023] instance 'u_ppsloop' of module 'ppsloop' has 15 connections declared, but only 13 given [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system_top.v:173]
-INFO: [Synth 8-6157] synthesizing module 'system_wrapper' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/hdl/system_wrapper.v:12]
+WARNING: [Synth 8-7071] port 'reset' of module 'ppsloop' is unconnected for instance 'u_ppsloop' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system_top.v:172]
+WARNING: [Synth 8-7071] port 'clk_int40' of module 'ppsloop' is unconnected for instance 'u_ppsloop' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system_top.v:172]
+WARNING: [Synth 8-7023] instance 'u_ppsloop' of module 'ppsloop' has 15 connections declared, but only 13 given [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system_top.v:172]
+INFO: [Synth 8-6157] synthesizing module 'system_wrapper' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/hdl/system_wrapper.v:12]
 INFO: [Synth 8-6157] synthesizing module 'IOBUF' [C:/Xilinx/Vivado/2021.1/scripts/rt/data/unisim_comp.v:56188]
 INFO: [Synth 8-6155] done synthesizing module 'IOBUF' (6#1) [C:/Xilinx/Vivado/2021.1/scripts/rt/data/unisim_comp.v:56188]
 INFO: [Synth 8-6157] synthesizing module 'system' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1180]
@@ -78,189 +77,157 @@ INFO: [Synth 8-6157] synthesizing module 'system_GND_1_0' [c:/Users/chatu/Docume
 INFO: [Synth 8-6157] synthesizing module 'xlconstant_v1_1_7_xlconstant' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ipshared/fcfc/hdl/xlconstant_v1_1_vl_rfs.v:23]
 INFO: [Synth 8-6155] done synthesizing module 'xlconstant_v1_1_7_xlconstant' (7#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ipshared/fcfc/hdl/xlconstant_v1_1_vl_rfs.v:23]
 INFO: [Synth 8-6155] done synthesizing module 'system_GND_1_0' (8#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_GND_1_0/synth/system_GND_1_0.v:57]
-INFO: [Synth 8-6157] synthesizing module 'system_adc_czt_0_1' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_adc_czt_0_1_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_adc_czt_0_1' (9#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_adc_czt_0_1_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'system_axi_ad9361_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_ad9361_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_axi_ad9361_0' (10#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_ad9361_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'dac_sync_out' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1834]
-WARNING: [Synth 8-7071] port 'up_dac_gpio_out' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1834]
-WARNING: [Synth 8-7071] port 'up_adc_gpio_out' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1834]
-WARNING: [Synth 8-7023] instance 'axi_ad9361' of module 'system_axi_ad9361_0' has 79 connections declared, but only 76 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1834]
-INFO: [Synth 8-6157] synthesizing module 'system_axi_ad9361_adc_dma_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_ad9361_adc_dma_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_axi_ad9361_adc_dma_0' (11#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_ad9361_adc_dma_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'fifo_wr_xfer_req' of module 'system_axi_ad9361_adc_dma_0' is unconnected for instance 'axi_ad9361_adc_dma' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1911]
-WARNING: [Synth 8-7023] instance 'axi_ad9361_adc_dma' of module 'system_axi_ad9361_adc_dma_0' has 46 connections declared, but only 45 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1911]
-INFO: [Synth 8-6157] synthesizing module 'system_axi_ad9361_dac_dma_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_ad9361_dac_dma_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_axi_ad9361_dac_dma_0' (12#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_ad9361_dac_dma_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'm_axis_strb' of module 'system_axi_ad9361_dac_dma_0' is unconnected for instance 'axi_ad9361_dac_dma' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1957]
-WARNING: [Synth 8-7071] port 'm_axis_keep' of module 'system_axi_ad9361_dac_dma_0' is unconnected for instance 'axi_ad9361_dac_dma' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1957]
-WARNING: [Synth 8-7071] port 'm_axis_user' of module 'system_axi_ad9361_dac_dma_0' is unconnected for instance 'axi_ad9361_dac_dma' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1957]
-WARNING: [Synth 8-7071] port 'm_axis_id' of module 'system_axi_ad9361_dac_dma_0' is unconnected for instance 'axi_ad9361_dac_dma' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1957]
-WARNING: [Synth 8-7071] port 'm_axis_dest' of module 'system_axi_ad9361_dac_dma_0' is unconnected for instance 'axi_ad9361_dac_dma' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1957]
-WARNING: [Synth 8-7071] port 'm_axis_last' of module 'system_axi_ad9361_dac_dma_0' is unconnected for instance 'axi_ad9361_dac_dma' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1957]
-WARNING: [Synth 8-7071] port 'm_axis_xfer_req' of module 'system_axi_ad9361_dac_dma_0' is unconnected for instance 'axi_ad9361_dac_dma' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1957]
-WARNING: [Synth 8-7023] instance 'axi_ad9361_dac_dma' of module 'system_axi_ad9361_dac_dma_0' has 48 connections declared, but only 41 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1957]
-INFO: [Synth 8-6157] synthesizing module 'system_axi_ad9361_dac_fifo_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_ad9361_dac_fifo_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_axi_ad9361_dac_fifo_0' (13#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_ad9361_dac_fifo_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'din_valid_1' of module 'system_axi_ad9361_dac_fifo_0' is unconnected for instance 'axi_ad9361_dac_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1999]
-WARNING: [Synth 8-7071] port 'din_valid_2' of module 'system_axi_ad9361_dac_fifo_0' is unconnected for instance 'axi_ad9361_dac_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1999]
-WARNING: [Synth 8-7071] port 'din_valid_3' of module 'system_axi_ad9361_dac_fifo_0' is unconnected for instance 'axi_ad9361_dac_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1999]
-WARNING: [Synth 8-7071] port 'dout_valid_out_0' of module 'system_axi_ad9361_dac_fifo_0' is unconnected for instance 'axi_ad9361_dac_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1999]
-WARNING: [Synth 8-7071] port 'dout_valid_out_1' of module 'system_axi_ad9361_dac_fifo_0' is unconnected for instance 'axi_ad9361_dac_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1999]
-WARNING: [Synth 8-7071] port 'dout_valid_out_2' of module 'system_axi_ad9361_dac_fifo_0' is unconnected for instance 'axi_ad9361_dac_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1999]
-WARNING: [Synth 8-7071] port 'dout_valid_out_3' of module 'system_axi_ad9361_dac_fifo_0' is unconnected for instance 'axi_ad9361_dac_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1999]
-WARNING: [Synth 8-7023] instance 'axi_ad9361_dac_fifo' of module 'system_axi_ad9361_dac_fifo_0' has 38 connections declared, but only 31 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1999]
-INFO: [Synth 8-6157] synthesizing module 'system_axi_cpu_interconnect_0' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2669]
+INFO: [Synth 8-6157] synthesizing module 'system_axi_ad9361_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_axi_ad9361_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_axi_ad9361_0' (9#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_axi_ad9361_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'dac_sync_out' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'rst' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_enable_i0' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_valid_i0' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_data_i0' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_enable_q0' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_valid_q0' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_data_q0' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_enable_i1' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_valid_i1' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_data_i1' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_enable_q1' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_valid_q1' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_data_q1' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'adc_r1_mode' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'dac_enable_i0' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'dac_valid_i0' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'dac_enable_q0' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'dac_valid_q0' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'dac_enable_i1' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'dac_valid_i1' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'dac_enable_q1' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'dac_valid_q1' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'dac_r1_mode' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'up_dac_gpio_out' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7071] port 'up_adc_gpio_out' of module 'system_axi_ad9361_0' is unconnected for instance 'axi_ad9361' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+WARNING: [Synth 8-7023] instance 'axi_ad9361' of module 'system_axi_ad9361_0' has 79 connections declared, but only 53 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1652]
+INFO: [Synth 8-6157] synthesizing module 'system_axi_cpu_interconnect_0' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2166]
 INFO: [Synth 8-6157] synthesizing module 'm00_couplers_imp_I5GH1N' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:12]
-INFO: [Synth 8-6155] done synthesizing module 'm00_couplers_imp_I5GH1N' (14#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:12]
+INFO: [Synth 8-6155] done synthesizing module 'm00_couplers_imp_I5GH1N' (10#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:12]
 INFO: [Synth 8-6157] synthesizing module 'm01_couplers_imp_1UBGIXM' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:158]
-INFO: [Synth 8-6155] done synthesizing module 'm01_couplers_imp_1UBGIXM' (15#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:158]
+INFO: [Synth 8-6155] done synthesizing module 'm01_couplers_imp_1UBGIXM' (11#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:158]
 INFO: [Synth 8-6157] synthesizing module 'm02_couplers_imp_1J5P44O' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:290]
-INFO: [Synth 8-6155] done synthesizing module 'm02_couplers_imp_1J5P44O' (16#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:290]
+INFO: [Synth 8-6155] done synthesizing module 'm02_couplers_imp_1J5P44O' (12#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:290]
 INFO: [Synth 8-6157] synthesizing module 'm03_couplers_imp_T17W6X' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:436]
-INFO: [Synth 8-6155] done synthesizing module 'm03_couplers_imp_T17W6X' (17#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:436]
+INFO: [Synth 8-6155] done synthesizing module 'm03_couplers_imp_T17W6X' (13#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:436]
 INFO: [Synth 8-6157] synthesizing module 'm04_couplers_imp_15FU5SC' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:582]
-INFO: [Synth 8-6155] done synthesizing module 'm04_couplers_imp_15FU5SC' (18#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:582]
+INFO: [Synth 8-6155] done synthesizing module 'm04_couplers_imp_15FU5SC' (14#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:582]
 INFO: [Synth 8-6157] synthesizing module 'm05_couplers_imp_GFBASD' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:728]
-INFO: [Synth 8-6155] done synthesizing module 'm05_couplers_imp_GFBASD' (19#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:728]
+INFO: [Synth 8-6155] done synthesizing module 'm05_couplers_imp_GFBASD' (15#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:728]
 INFO: [Synth 8-6157] synthesizing module 's00_couplers_imp_WZLZH6' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:874]
-INFO: [Synth 8-6157] synthesizing module 'system_auto_pc_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_auto_pc_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_auto_pc_0' (20#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_auto_pc_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 's00_couplers_imp_WZLZH6' (21#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:874]
-INFO: [Synth 8-6157] synthesizing module 'system_xbar_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_xbar_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_xbar_0' (22#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_xbar_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_axi_cpu_interconnect_0' (23#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2669]
-INFO: [Synth 8-6157] synthesizing module 'system_axi_gpreg_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_gpreg_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_axi_gpreg_0' (24#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_gpreg_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'up_gp_ioenb_0' of module 'system_axi_gpreg_0' is unconnected for instance 'axi_gpreg' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2198]
-WARNING: [Synth 8-7071] port 'up_gp_ioenb_1' of module 'system_axi_gpreg_0' is unconnected for instance 'axi_gpreg' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2198]
-WARNING: [Synth 8-7071] port 'up_gp_ioenb_2' of module 'system_axi_gpreg_0' is unconnected for instance 'axi_gpreg' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2198]
-WARNING: [Synth 8-7071] port 'up_gp_ioenb_3' of module 'system_axi_gpreg_0' is unconnected for instance 'axi_gpreg' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2198]
-WARNING: [Synth 8-7023] instance 'axi_gpreg' of module 'system_axi_gpreg_0' has 33 connections declared, but only 29 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2198]
-INFO: [Synth 8-6157] synthesizing module 'system_axi_hp1_interconnect_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_hp1_interconnect_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_axi_hp1_interconnect_0' (25#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_hp1_interconnect_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'system_axi_hp2_interconnect_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_hp2_interconnect_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_axi_hp2_interconnect_0' (26#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_hp2_interconnect_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'system_axi_iic_main_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_iic_main_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_axi_iic_main_0' (27#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_iic_main_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'gpo' of module 'system_axi_iic_main_0' is unconnected for instance 'axi_iic_main' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2300]
-WARNING: [Synth 8-7023] instance 'axi_iic_main' of module 'system_axi_iic_main_0' has 27 connections declared, but only 26 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2300]
-INFO: [Synth 8-6157] synthesizing module 'system_axi_sysid_0_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_sysid_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_axi_sysid_0_0' (28#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_axi_sysid_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'system_rom_sys_0_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_rom_sys_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_rom_sys_0_0' (29#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_rom_sys_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'system_auto_pc_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_auto_pc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_auto_pc_0' (16#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_auto_pc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 's00_couplers_imp_WZLZH6' (17#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:874]
+INFO: [Synth 8-6157] synthesizing module 'system_xbar_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_xbar_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_xbar_0' (18#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_xbar_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_axi_cpu_interconnect_0' (19#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2166]
+WARNING: [Synth 8-7071] port 'M03_AXI_araddr' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M03_AXI_arprot' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M03_AXI_arvalid' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M03_AXI_awaddr' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M03_AXI_awprot' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M03_AXI_awvalid' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M03_AXI_bready' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M03_AXI_rready' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M03_AXI_wdata' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M03_AXI_wstrb' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M03_AXI_wvalid' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M04_AXI_araddr' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M04_AXI_arprot' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M04_AXI_arvalid' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M04_AXI_awaddr' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M04_AXI_awprot' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M04_AXI_awvalid' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M04_AXI_bready' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M04_AXI_rready' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M04_AXI_wdata' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M04_AXI_wstrb' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7071] port 'M04_AXI_wvalid' of module 'system_axi_cpu_interconnect_0' is unconnected for instance 'axi_cpu_interconnect' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+WARNING: [Synth 8-7023] instance 'axi_cpu_interconnect' of module 'system_axi_cpu_interconnect_0' has 166 connections declared, but only 144 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1706]
+INFO: [Synth 8-6157] synthesizing module 'system_axi_gpreg_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_axi_gpreg_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_axi_gpreg_0' (20#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_axi_gpreg_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'up_gp_ioenb_0' of module 'system_axi_gpreg_0' is unconnected for instance 'axi_gpreg' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1851]
+WARNING: [Synth 8-7071] port 'up_gp_ioenb_1' of module 'system_axi_gpreg_0' is unconnected for instance 'axi_gpreg' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1851]
+WARNING: [Synth 8-7071] port 'up_gp_ioenb_2' of module 'system_axi_gpreg_0' is unconnected for instance 'axi_gpreg' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1851]
+WARNING: [Synth 8-7071] port 'up_gp_ioenb_3' of module 'system_axi_gpreg_0' is unconnected for instance 'axi_gpreg' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1851]
+WARNING: [Synth 8-7023] instance 'axi_gpreg' of module 'system_axi_gpreg_0' has 33 connections declared, but only 29 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1851]
+INFO: [Synth 8-6157] synthesizing module 'system_axi_iic_main_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_axi_iic_main_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_axi_iic_main_0' (21#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_axi_iic_main_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'gpo' of module 'system_axi_iic_main_0' is unconnected for instance 'axi_iic_main' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1881]
+WARNING: [Synth 8-7023] instance 'axi_iic_main' of module 'system_axi_iic_main_0' has 27 connections declared, but only 26 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1881]
+INFO: [Synth 8-6157] synthesizing module 'system_axi_sysid_0_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_axi_sysid_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_axi_sysid_0_0' (22#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_axi_sysid_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'system_rom_sys_0_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_rom_sys_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_rom_sys_0_0' (23#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_rom_sys_0_0_stub.v:6]
 INFO: [Synth 8-6157] synthesizing module 'system_sys_concat_intc_0' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_sys_concat_intc_0/synth/system_sys_concat_intc_0.v:57]
 INFO: [Synth 8-6157] synthesizing module 'xlconcat_v2_1_4_xlconcat' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ipshared/4b67/hdl/xlconcat_v2_1_vl_rfs.v:14]
-INFO: [Synth 8-6155] done synthesizing module 'xlconcat_v2_1_4_xlconcat' (30#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ipshared/4b67/hdl/xlconcat_v2_1_vl_rfs.v:14]
-INFO: [Synth 8-6155] done synthesizing module 'system_sys_concat_intc_0' (31#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_sys_concat_intc_0/synth/system_sys_concat_intc_0.v:57]
-INFO: [Synth 8-6157] synthesizing module 'system_sys_logic_inv_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_sys_logic_inv_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_sys_logic_inv_0' (32#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_sys_logic_inv_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'system_sys_ps7_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_sys_ps7_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_sys_ps7_0' (33#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_sys_ps7_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'SPI0_SCLK_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'SPI0_MOSI_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'SPI0_MISO_O' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'SPI0_MISO_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'SPI0_SS_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'SPI1_SCLK_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'SPI1_MOSI_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'SPI1_MISO_O' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'SPI1_MISO_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'SPI1_SS_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'UART1_TX' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'USB0_PORT_INDCTL' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'USB0_VBUS_PWRSELECT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP1_ARREADY' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP1_RLAST' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP1_RVALID' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP1_RRESP' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP1_BID' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP1_RID' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP1_RDATA' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP1_RCOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP1_WCOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP1_RACOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP1_WACOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP2_AWREADY' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP2_BVALID' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP2_WREADY' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP2_BRESP' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP2_BID' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP2_RID' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP2_RCOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP2_WCOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP2_RACOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'S_AXI_HP2_WACOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'FCLK_RESET1_N' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7071] port 'FCLK_RESET2_N' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-WARNING: [Synth 8-7023] instance 'sys_ps7' of module 'system_sys_ps7_0' has 208 connections declared, but only 172 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2377]
-INFO: [Synth 8-6157] synthesizing module 'system_sys_rgmii_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_sys_rgmii_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_sys_rgmii_0' (34#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_sys_rgmii_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'ref_clk_out' of module 'system_sys_rgmii_0' is unconnected for instance 'sys_rgmii' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2550]
-WARNING: [Synth 8-7071] port 'mmcm_locked_out' of module 'system_sys_rgmii_0' is unconnected for instance 'sys_rgmii' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2550]
-WARNING: [Synth 8-7071] port 'gmii_clk_125m_out' of module 'system_sys_rgmii_0' is unconnected for instance 'sys_rgmii' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2550]
-WARNING: [Synth 8-7071] port 'gmii_clk_25m_out' of module 'system_sys_rgmii_0' is unconnected for instance 'sys_rgmii' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2550]
-WARNING: [Synth 8-7071] port 'gmii_clk_2_5m_out' of module 'system_sys_rgmii_0' is unconnected for instance 'sys_rgmii' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2550]
-WARNING: [Synth 8-7071] port 'speed_mode' of module 'system_sys_rgmii_0' is unconnected for instance 'sys_rgmii' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2550]
-WARNING: [Synth 8-7071] port 'link_status' of module 'system_sys_rgmii_0' is unconnected for instance 'sys_rgmii' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2550]
-WARNING: [Synth 8-7071] port 'clock_speed' of module 'system_sys_rgmii_0' is unconnected for instance 'sys_rgmii' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2550]
-WARNING: [Synth 8-7071] port 'duplex_status' of module 'system_sys_rgmii_0' is unconnected for instance 'sys_rgmii' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2550]
-WARNING: [Synth 8-7023] instance 'sys_rgmii' of module 'system_sys_rgmii_0' has 36 connections declared, but only 27 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2550]
-INFO: [Synth 8-6157] synthesizing module 'system_sys_rstgen_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_sys_rstgen_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_sys_rstgen_0' (35#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_sys_rstgen_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'mb_reset' of module 'system_sys_rstgen_0' is unconnected for instance 'sys_rstgen' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2578]
-WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'system_sys_rstgen_0' is unconnected for instance 'sys_rstgen' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2578]
-WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'system_sys_rstgen_0' is unconnected for instance 'sys_rstgen' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2578]
-WARNING: [Synth 8-7023] instance 'sys_rstgen' of module 'system_sys_rstgen_0' has 10 connections declared, but only 7 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2578]
-INFO: [Synth 8-6157] synthesizing module 'system_util_ad9361_adc_fifo_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_adc_fifo_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_util_ad9361_adc_fifo_0' (36#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_adc_fifo_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'dout_valid_0' of module 'system_util_ad9361_adc_fifo_0' is unconnected for instance 'util_ad9361_adc_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2586]
-WARNING: [Synth 8-7071] port 'dout_enable_1' of module 'system_util_ad9361_adc_fifo_0' is unconnected for instance 'util_ad9361_adc_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2586]
-WARNING: [Synth 8-7071] port 'dout_valid_1' of module 'system_util_ad9361_adc_fifo_0' is unconnected for instance 'util_ad9361_adc_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2586]
-WARNING: [Synth 8-7071] port 'dout_enable_2' of module 'system_util_ad9361_adc_fifo_0' is unconnected for instance 'util_ad9361_adc_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2586]
-WARNING: [Synth 8-7071] port 'dout_valid_2' of module 'system_util_ad9361_adc_fifo_0' is unconnected for instance 'util_ad9361_adc_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2586]
-WARNING: [Synth 8-7071] port 'dout_data_2' of module 'system_util_ad9361_adc_fifo_0' is unconnected for instance 'util_ad9361_adc_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2586]
-WARNING: [Synth 8-7071] port 'dout_enable_3' of module 'system_util_ad9361_adc_fifo_0' is unconnected for instance 'util_ad9361_adc_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2586]
-WARNING: [Synth 8-7071] port 'dout_valid_3' of module 'system_util_ad9361_adc_fifo_0' is unconnected for instance 'util_ad9361_adc_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2586]
-WARNING: [Synth 8-7071] port 'dout_data_3' of module 'system_util_ad9361_adc_fifo_0' is unconnected for instance 'util_ad9361_adc_fifo' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2586]
-WARNING: [Synth 8-7023] instance 'util_ad9361_adc_fifo' of module 'system_util_ad9361_adc_fifo_0' has 30 connections declared, but only 21 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2586]
-INFO: [Synth 8-6157] synthesizing module 'system_util_ad9361_adc_pack_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_adc_pack_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_util_ad9361_adc_pack_0' (37#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_adc_pack_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'system_util_ad9361_dac_upack_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_dac_upack_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_util_ad9361_dac_upack_0' (38#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_dac_upack_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'system_util_ad9361_divclk_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_divclk_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_util_ad9361_divclk_0' (39#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_divclk_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'system_util_ad9361_divclk_reset_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_divclk_reset_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_util_ad9361_divclk_reset_0' (40#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_divclk_reset_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'mb_reset' of module 'system_util_ad9361_divclk_reset_0' is unconnected for instance 'util_ad9361_divclk_reset' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2646]
-WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'system_util_ad9361_divclk_reset_0' is unconnected for instance 'util_ad9361_divclk_reset' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2646]
-WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'system_util_ad9361_divclk_reset_0' is unconnected for instance 'util_ad9361_divclk_reset' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2646]
+INFO: [Synth 8-6155] done synthesizing module 'xlconcat_v2_1_4_xlconcat' (24#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ipshared/4b67/hdl/xlconcat_v2_1_vl_rfs.v:14]
+INFO: [Synth 8-6155] done synthesizing module 'system_sys_concat_intc_0' (25#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_sys_concat_intc_0/synth/system_sys_concat_intc_0.v:57]
+INFO: [Synth 8-6157] synthesizing module 'system_sys_logic_inv_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_sys_logic_inv_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_sys_logic_inv_0' (26#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_sys_logic_inv_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'system_sys_ps7_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_sys_ps7_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_sys_ps7_0' (27#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_sys_ps7_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'SPI0_SCLK_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'SPI0_MOSI_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'SPI0_MISO_O' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'SPI0_MISO_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'SPI0_SS_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'SPI1_SCLK_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'SPI1_MOSI_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'SPI1_MISO_O' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'SPI1_MISO_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'SPI1_SS_T' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'UART1_TX' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'USB0_PORT_INDCTL' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'USB0_VBUS_PWRSELECT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_ARREADY' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_AWREADY' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_BVALID' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_RLAST' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_RVALID' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_WREADY' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_BRESP' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_RRESP' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_BID' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_RID' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_RDATA' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_RCOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_WCOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_RACOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP1_WACOUNT' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP2_ARREADY' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+WARNING: [Synth 8-7071] port 'S_AXI_HP2_AWREADY' of module 'system_sys_ps7_0' is unconnected for instance 'sys_ps7' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
 INFO: [Common 17-14] Message 'Synth 8-7071' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
-WARNING: [Synth 8-7023] instance 'util_ad9361_divclk_reset' of module 'system_util_ad9361_divclk_reset_0' has 10 connections declared, but only 7 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2646]
-INFO: [Synth 8-6157] synthesizing module 'system_util_ad9361_divclk_sel_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_divclk_sel_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_util_ad9361_divclk_sel_0' (41#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_divclk_sel_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'system_util_ad9361_divclk_sel_concat_0' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_divclk_sel_concat_0/synth/system_util_ad9361_divclk_sel_concat_0.v:57]
-INFO: [Synth 8-6157] synthesizing module 'xlconcat_v2_1_4_xlconcat__parameterized0' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ipshared/4b67/hdl/xlconcat_v2_1_vl_rfs.v:14]
-INFO: [Synth 8-6155] done synthesizing module 'xlconcat_v2_1_4_xlconcat__parameterized0' (41#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ipshared/4b67/hdl/xlconcat_v2_1_vl_rfs.v:14]
-INFO: [Synth 8-6155] done synthesizing module 'system_util_ad9361_divclk_sel_concat_0' (42#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_divclk_sel_concat_0/synth/system_util_ad9361_divclk_sel_concat_0.v:57]
-INFO: [Synth 8-6157] synthesizing module 'system_util_ad9361_tdd_sync_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_tdd_sync_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system_util_ad9361_tdd_sync_0' (43#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13944-meow/realtime/system_util_ad9361_tdd_sync_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'system' (44#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1180]
-INFO: [Synth 8-6155] done synthesizing module 'system_wrapper' (45#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/hdl/system_wrapper.v:12]
-INFO: [Synth 8-6155] done synthesizing module 'system_top' (46#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system_top.v:38]
+WARNING: [Synth 8-7023] instance 'sys_ps7' of module 'system_sys_ps7_0' has 208 connections declared, but only 163 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1958]
+INFO: [Synth 8-6157] synthesizing module 'system_sys_rgmii_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_sys_rgmii_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_sys_rgmii_0' (28#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_sys_rgmii_0_stub.v:6]
+WARNING: [Synth 8-7023] instance 'sys_rgmii' of module 'system_sys_rgmii_0' has 36 connections declared, but only 27 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2122]
+INFO: [Synth 8-6157] synthesizing module 'system_sys_rstgen_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_sys_rstgen_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_sys_rstgen_0' (29#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_sys_rstgen_0_stub.v:6]
+WARNING: [Synth 8-7023] instance 'sys_rstgen' of module 'system_sys_rstgen_0' has 10 connections declared, but only 7 given [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:2150]
+INFO: [Synth 8-6157] synthesizing module 'system_util_ad9361_tdd_sync_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_util_ad9361_tdd_sync_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system_util_ad9361_tdd_sync_0' (30#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/.Xil/Vivado-13608-meow/realtime/system_util_ad9361_tdd_sync_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'system' (31#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/synth/system.v:1180]
+INFO: [Synth 8-6155] done synthesizing module 'system_wrapper' (32#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/hdl/system_wrapper.v:12]
+INFO: [Synth 8-6155] done synthesizing module 'system_top' (33#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system_top.v:38]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 1137.504 ; gain = 0.000
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:08 . Memory (MB): peak = 1137.070 ; gain = 0.000
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:09 . Memory (MB): peak = 1137.504 ; gain = 0.000
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:09 . Memory (MB): peak = 1137.070 ; gain = 0.000
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:09 . Memory (MB): peak = 1137.504 ; gain = 0.000
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:09 . Memory (MB): peak = 1137.070 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.099 . Memory (MB): peak = 1137.504 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.078 . Memory (MB): peak = 1137.070 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 4 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
@@ -289,32 +256,8 @@ Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/ants
 Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_ad9361_0/system_axi_ad9361_0/system_axi_ad9361_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_ad9361'
 Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_tdd_sync_0/system_util_ad9361_tdd_sync_0/system_util_ad9361_tdd_sync_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_tdd_sync'
 Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_tdd_sync_0/system_util_ad9361_tdd_sync_0/system_util_ad9361_tdd_sync_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_tdd_sync'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_divclk_sel_0/system_util_ad9361_divclk_sel_0/system_util_ad9361_divclk_sel_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_divclk_sel'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_divclk_sel_0/system_util_ad9361_divclk_sel_0/system_util_ad9361_divclk_sel_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_divclk_sel'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_divclk_0/system_util_ad9361_divclk_0/system_util_ad9361_divclk_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_divclk'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_divclk_0/system_util_ad9361_divclk_0/system_util_ad9361_divclk_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_divclk'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_divclk_reset_0/system_util_ad9361_divclk_reset_0/system_util_ad9361_divclk_reset_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_divclk_reset'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_divclk_reset_0/system_util_ad9361_divclk_reset_0/system_util_ad9361_divclk_reset_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_divclk_reset'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_adc_fifo_0/system_util_ad9361_adc_fifo_0/system_util_ad9361_adc_fifo_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_adc_fifo'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_adc_fifo_0/system_util_ad9361_adc_fifo_0/system_util_ad9361_adc_fifo_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_adc_fifo'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_adc_pack_0/system_util_ad9361_adc_pack_0/system_util_ad9361_adc_pack_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_adc_pack'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_adc_pack_0/system_util_ad9361_adc_pack_0/system_util_ad9361_adc_pack_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_adc_pack'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_ad9361_adc_dma_0/system_axi_ad9361_adc_dma_0/system_axi_ad9361_adc_dma_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_ad9361_adc_dma'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_ad9361_adc_dma_0/system_axi_ad9361_adc_dma_0/system_axi_ad9361_adc_dma_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_ad9361_adc_dma'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_ad9361_dac_fifo_0/system_axi_ad9361_dac_fifo_0/system_axi_ad9361_dac_fifo_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_ad9361_dac_fifo'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_ad9361_dac_fifo_0/system_axi_ad9361_dac_fifo_0/system_axi_ad9361_dac_fifo_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_ad9361_dac_fifo'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_dac_upack_0/system_util_ad9361_dac_upack_0/system_util_ad9361_dac_upack_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_dac_upack'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_util_ad9361_dac_upack_0/system_util_ad9361_dac_upack_0/system_util_ad9361_dac_upack_0_in_context.xdc] for cell 'i_system_wrapper/system_i/util_ad9361_dac_upack'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_ad9361_dac_dma_0/system_axi_ad9361_dac_dma_0/system_axi_ad9361_dac_dma_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_ad9361_dac_dma'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_ad9361_dac_dma_0/system_axi_ad9361_dac_dma_0/system_axi_ad9361_dac_dma_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_ad9361_dac_dma'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_hp1_interconnect_0/system_axi_hp1_interconnect_0/system_axi_hp1_interconnect_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_hp1_interconnect'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_hp1_interconnect_0/system_axi_hp1_interconnect_0/system_axi_hp1_interconnect_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_hp1_interconnect'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_hp2_interconnect_0/system_axi_hp2_interconnect_0/system_axi_hp2_interconnect_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_hp2_interconnect'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_hp2_interconnect_0/system_axi_hp2_interconnect_0/system_axi_hp2_interconnect_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_hp2_interconnect'
 Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_gpreg_0/system_axi_gpreg_0/system_axi_gpreg_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_gpreg'
 Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_gpreg_0/system_axi_gpreg_0/system_axi_gpreg_0_in_context.xdc] for cell 'i_system_wrapper/system_i/axi_gpreg'
-Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_adc_czt_0_1/system_adc_czt_0_1/system_adc_czt_0_1_in_context.xdc] for cell 'i_system_wrapper/system_i/adc_czt_0'
-Finished Parsing XDC File [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_adc_czt_0_1/system_adc_czt_0_1/system_adc_czt_0_1_in_context.xdc] for cell 'i_system_wrapper/system_i/adc_czt_0'
 Parsing XDC File [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system.xdc]
 Finished Parsing XDC File [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system.xdc]
 INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/system.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/system_top_propImpl.xdc].
@@ -323,21 +266,21 @@ Parsing XDC File [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/ants
 Finished Parsing XDC File [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1224.961 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1185.695 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 3 instances were transformed.
   IOBUF => IOBUF (IBUF, OBUFT): 3 instances
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.025 . Memory (MB): peak = 1224.961 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 1185.695 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:14 ; elapsed = 00:00:19 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:18 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z020clg400-2
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:14 ; elapsed = 00:00:19 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:18 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -709,22 +652,9 @@ Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/axi_cpu
 Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/axi_cpu_interconnect. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/axi_ad9361. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/util_ad9361_tdd_sync. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/util_ad9361_divclk_sel_concat. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/util_ad9361_divclk_sel. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/util_ad9361_divclk. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/util_ad9361_divclk_reset. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/util_ad9361_adc_fifo. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/util_ad9361_adc_pack. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/axi_ad9361_adc_dma. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/axi_ad9361_dac_fifo. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/util_ad9361_dac_upack. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/axi_ad9361_dac_dma. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/axi_hp1_interconnect. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/axi_hp2_interconnect. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/axi_gpreg. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for i_system_wrapper/system_i/adc_czt_0. (constraint file  auto generated constraint).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:15 ; elapsed = 00:00:20 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:13 ; elapsed = 00:00:19 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'ltc2630_spi'
 INFO: [Synth 8-802] inferred FSM for state register 'sstate_reg' in module 'ppsloop'
@@ -759,7 +689,7 @@ INFO: [Synth 8-3354] encoded FSM with state register 'llstate_reg' using encodin
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'sstate_reg' using encoding 'sequential' in module 'ppsloop'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:21 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:20 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -817,25 +747,25 @@ Finished Part Resource Summary
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:25 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:16 ; elapsed = 00:00:24 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:25 ; elapsed = 00:00:33 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:23 ; elapsed = 00:00:32 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:25 ; elapsed = 00:00:34 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Timing Optimization : Time (s): cpu = 00:00:23 ; elapsed = 00:00:33 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:25 ; elapsed = 00:00:34 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Technology Mapping : Time (s): cpu = 00:00:23 ; elapsed = 00:00:33 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -853,137 +783,113 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:28 ; elapsed = 00:00:39 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished IO Insertion : Time (s): cpu = 00:00:26 ; elapsed = 00:00:38 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:28 ; elapsed = 00:00:39 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:26 ; elapsed = 00:00:38 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:28 ; elapsed = 00:00:39 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:26 ; elapsed = 00:00:38 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:28 ; elapsed = 00:00:39 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:26 ; elapsed = 00:00:38 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:28 ; elapsed = 00:00:39 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:26 ; elapsed = 00:00:38 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:28 ; elapsed = 00:00:39 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:26 ; elapsed = 00:00:38 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
 ---------------------------------------------------------------------------------
 
 Report BlackBoxes: 
-+------+----------------------------------+----------+
-|      |BlackBox name                     |Instances |
-+------+----------------------------------+----------+
-|1     |system_xbar_0                     |         1|
-|2     |system_auto_pc_0                  |         1|
-|3     |system_adc_czt_0_1                |         1|
-|4     |system_axi_ad9361_0               |         1|
-|5     |system_axi_ad9361_adc_dma_0       |         1|
-|6     |system_axi_ad9361_dac_dma_0       |         1|
-|7     |system_axi_ad9361_dac_fifo_0      |         1|
-|8     |system_axi_gpreg_0                |         1|
-|9     |system_axi_hp1_interconnect_0     |         1|
-|10    |system_axi_hp2_interconnect_0     |         1|
-|11    |system_axi_iic_main_0             |         1|
-|12    |system_axi_sysid_0_0              |         1|
-|13    |system_rom_sys_0_0                |         1|
-|14    |system_sys_logic_inv_0            |         1|
-|15    |system_sys_ps7_0                  |         1|
-|16    |system_sys_rgmii_0                |         1|
-|17    |system_sys_rstgen_0               |         1|
-|18    |system_util_ad9361_adc_fifo_0     |         1|
-|19    |system_util_ad9361_adc_pack_0     |         1|
-|20    |system_util_ad9361_dac_upack_0    |         1|
-|21    |system_util_ad9361_divclk_0       |         1|
-|22    |system_util_ad9361_divclk_reset_0 |         1|
-|23    |system_util_ad9361_divclk_sel_0   |         1|
-|24    |system_util_ad9361_tdd_sync_0     |         1|
-+------+----------------------------------+----------+
++------+------------------------------+----------+
+|      |BlackBox name                 |Instances |
++------+------------------------------+----------+
+|1     |system_xbar_0                 |         1|
+|2     |system_auto_pc_0              |         1|
+|3     |system_axi_ad9361_0           |         1|
+|4     |system_axi_gpreg_0            |         1|
+|5     |system_axi_iic_main_0         |         1|
+|6     |system_axi_sysid_0_0          |         1|
+|7     |system_rom_sys_0_0            |         1|
+|8     |system_sys_logic_inv_0        |         1|
+|9     |system_sys_ps7_0              |         1|
+|10    |system_sys_rgmii_0            |         1|
+|11    |system_sys_rstgen_0           |         1|
+|12    |system_util_ad9361_tdd_sync_0 |         1|
++------+------------------------------+----------+
 
 Report Cell Usage: 
-+------+--------------------------------+------+
-|      |Cell                            |Count |
-+------+--------------------------------+------+
-|1     |system_adc_czt_0                |     1|
-|2     |system_auto_pc                  |     1|
-|3     |system_axi_ad9361               |     1|
-|4     |system_axi_ad9361_adc_dma       |     1|
-|5     |system_axi_ad9361_dac_dma       |     1|
-|6     |system_axi_ad9361_dac_fifo      |     1|
-|7     |system_axi_gpreg                |     1|
-|8     |system_axi_hp1_interconnect     |     1|
-|9     |system_axi_hp2_interconnect     |     1|
-|10    |system_axi_iic_main             |     1|
-|11    |system_axi_sysid_0              |     1|
-|12    |system_rom_sys_0                |     1|
-|13    |system_sys_logic_inv            |     1|
-|14    |system_sys_ps7                  |     1|
-|15    |system_sys_rgmii                |     1|
-|16    |system_sys_rstgen               |     1|
-|17    |system_util_ad9361_adc_fifo     |     1|
-|18    |system_util_ad9361_adc_pack     |     1|
-|19    |system_util_ad9361_dac_upack    |     1|
-|20    |system_util_ad9361_divclk       |     1|
-|21    |system_util_ad9361_divclk_reset |     1|
-|22    |system_util_ad9361_divclk_sel   |     1|
-|23    |system_util_ad9361_tdd_sync     |     1|
-|24    |system_xbar                     |     1|
-|25    |BUFG                            |     1|
-|26    |CARRY4                          |    57|
-|27    |LUT1                            |    50|
-|28    |LUT2                            |   131|
-|29    |LUT3                            |    22|
-|30    |LUT4                            |    44|
-|31    |LUT5                            |    45|
-|32    |LUT6                            |   116|
-|33    |PLLE2_ADV                       |     1|
-|34    |FDRE                            |   304|
-|35    |FDSE                            |    17|
-|36    |IBUF                            |     4|
-|37    |IOBUF                           |    18|
-|38    |OBUF                            |    11|
-+------+--------------------------------+------+
++------+----------------------------+------+
+|      |Cell                        |Count |
++------+----------------------------+------+
+|1     |system_auto_pc              |     1|
+|2     |system_axi_ad9361           |     1|
+|3     |system_axi_gpreg            |     1|
+|4     |system_axi_iic_main         |     1|
+|5     |system_axi_sysid_0          |     1|
+|6     |system_rom_sys_0            |     1|
+|7     |system_sys_logic_inv        |     1|
+|8     |system_sys_ps7              |     1|
+|9     |system_sys_rgmii            |     1|
+|10    |system_sys_rstgen           |     1|
+|11    |system_util_ad9361_tdd_sync |     1|
+|12    |system_xbar                 |     1|
+|13    |BUFG                        |     1|
+|14    |CARRY4                      |    57|
+|15    |LUT1                        |    50|
+|16    |LUT2                        |   131|
+|17    |LUT3                        |    22|
+|18    |LUT4                        |    44|
+|19    |LUT5                        |    45|
+|20    |LUT6                        |   116|
+|21    |PLLE2_ADV                   |     1|
+|22    |FDRE                        |   304|
+|23    |FDSE                        |    17|
+|24    |IBUF                        |     4|
+|25    |IOBUF                       |    18|
+|26    |OBUF                        |    10|
++------+----------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:28 ; elapsed = 00:00:39 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:26 ; elapsed = 00:00:38 . Memory (MB): peak = 1185.695 ; gain = 48.625
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:19 ; elapsed = 00:00:34 . Memory (MB): peak = 1224.961 ; gain = 0.000
-Synthesis Optimization Complete : Time (s): cpu = 00:00:29 ; elapsed = 00:00:39 . Memory (MB): peak = 1224.961 ; gain = 87.457
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:18 ; elapsed = 00:00:34 . Memory (MB): peak = 1185.695 ; gain = 0.000
+Synthesis Optimization Complete : Time (s): cpu = 00:00:26 ; elapsed = 00:00:38 . Memory (MB): peak = 1185.695 ; gain = 48.625
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.068 . Memory (MB): peak = 1224.961 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.056 . Memory (MB): peak = 1185.695 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 76 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1225.129 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1201.512 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 18 instances were transformed.
   IOBUF => IOBUF (IBUF, OBUFT): 18 instances
 
-Synth Design complete, checksum: 79650c6d
+Synth Design complete, checksum: 92c0334d
 INFO: [Common 17-83] Releasing license: Synthesis
-124 Infos, 114 Warnings, 0 Critical Warnings and 0 Errors encountered.
+96 Infos, 110 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:33 ; elapsed = 00:00:46 . Memory (MB): peak = 1225.129 ; gain = 87.625
+synth_design: Time (s): cpu = 00:00:30 ; elapsed = 00:00:45 . Memory (MB): peak = 1201.512 ; gain = 64.441
 INFO: [Common 17-1381] The checkpoint 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/synth_1/system_top.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file system_top_utilization_synth.rpt -pb system_top_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Wed Dec 16 13:31:49 2026...
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 16 18:54:14 2026...

@@ -1,7 +1,7 @@
 //Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-//Date        : Wed Dec 16 13:16:54 2026
+//Date        : Wed Dec 16 18:48:18 2026
 //Host        : meow running 64-bit major release  (build 9200)
 //Command     : generate_target system.bd
 //Design      : system
@@ -478,104 +478,104 @@ module m03_couplers_imp_T17W6X
     S_AXI_wvalid);
   input M_ACLK;
   input M_ARESETN;
-  output [31:0]M_AXI_araddr;
-  output [2:0]M_AXI_arprot;
+  output M_AXI_araddr;
+  output M_AXI_arprot;
   input M_AXI_arready;
   output M_AXI_arvalid;
-  output [31:0]M_AXI_awaddr;
-  output [2:0]M_AXI_awprot;
+  output M_AXI_awaddr;
+  output M_AXI_awprot;
   input M_AXI_awready;
   output M_AXI_awvalid;
   output M_AXI_bready;
-  input [1:0]M_AXI_bresp;
+  input M_AXI_bresp;
   input M_AXI_bvalid;
-  input [31:0]M_AXI_rdata;
+  input M_AXI_rdata;
   output M_AXI_rready;
-  input [1:0]M_AXI_rresp;
+  input M_AXI_rresp;
   input M_AXI_rvalid;
-  output [31:0]M_AXI_wdata;
+  output M_AXI_wdata;
   input M_AXI_wready;
-  output [3:0]M_AXI_wstrb;
+  output M_AXI_wstrb;
   output M_AXI_wvalid;
   input S_ACLK;
   input S_ARESETN;
-  input [31:0]S_AXI_araddr;
-  input [2:0]S_AXI_arprot;
+  input S_AXI_araddr;
+  input S_AXI_arprot;
   output S_AXI_arready;
   input S_AXI_arvalid;
-  input [31:0]S_AXI_awaddr;
-  input [2:0]S_AXI_awprot;
+  input S_AXI_awaddr;
+  input S_AXI_awprot;
   output S_AXI_awready;
   input S_AXI_awvalid;
   input S_AXI_bready;
-  output [1:0]S_AXI_bresp;
+  output S_AXI_bresp;
   output S_AXI_bvalid;
-  output [31:0]S_AXI_rdata;
+  output S_AXI_rdata;
   input S_AXI_rready;
-  output [1:0]S_AXI_rresp;
+  output S_AXI_rresp;
   output S_AXI_rvalid;
-  input [31:0]S_AXI_wdata;
+  input S_AXI_wdata;
   output S_AXI_wready;
-  input [3:0]S_AXI_wstrb;
+  input S_AXI_wstrb;
   input S_AXI_wvalid;
 
-  wire [31:0]m03_couplers_to_m03_couplers_ARADDR;
-  wire [2:0]m03_couplers_to_m03_couplers_ARPROT;
+  wire m03_couplers_to_m03_couplers_ARADDR;
+  wire m03_couplers_to_m03_couplers_ARPROT;
   wire m03_couplers_to_m03_couplers_ARREADY;
   wire m03_couplers_to_m03_couplers_ARVALID;
-  wire [31:0]m03_couplers_to_m03_couplers_AWADDR;
-  wire [2:0]m03_couplers_to_m03_couplers_AWPROT;
+  wire m03_couplers_to_m03_couplers_AWADDR;
+  wire m03_couplers_to_m03_couplers_AWPROT;
   wire m03_couplers_to_m03_couplers_AWREADY;
   wire m03_couplers_to_m03_couplers_AWVALID;
   wire m03_couplers_to_m03_couplers_BREADY;
-  wire [1:0]m03_couplers_to_m03_couplers_BRESP;
+  wire m03_couplers_to_m03_couplers_BRESP;
   wire m03_couplers_to_m03_couplers_BVALID;
-  wire [31:0]m03_couplers_to_m03_couplers_RDATA;
+  wire m03_couplers_to_m03_couplers_RDATA;
   wire m03_couplers_to_m03_couplers_RREADY;
-  wire [1:0]m03_couplers_to_m03_couplers_RRESP;
+  wire m03_couplers_to_m03_couplers_RRESP;
   wire m03_couplers_to_m03_couplers_RVALID;
-  wire [31:0]m03_couplers_to_m03_couplers_WDATA;
+  wire m03_couplers_to_m03_couplers_WDATA;
   wire m03_couplers_to_m03_couplers_WREADY;
-  wire [3:0]m03_couplers_to_m03_couplers_WSTRB;
+  wire m03_couplers_to_m03_couplers_WSTRB;
   wire m03_couplers_to_m03_couplers_WVALID;
 
-  assign M_AXI_araddr[31:0] = m03_couplers_to_m03_couplers_ARADDR;
-  assign M_AXI_arprot[2:0] = m03_couplers_to_m03_couplers_ARPROT;
+  assign M_AXI_araddr = m03_couplers_to_m03_couplers_ARADDR;
+  assign M_AXI_arprot = m03_couplers_to_m03_couplers_ARPROT;
   assign M_AXI_arvalid = m03_couplers_to_m03_couplers_ARVALID;
-  assign M_AXI_awaddr[31:0] = m03_couplers_to_m03_couplers_AWADDR;
-  assign M_AXI_awprot[2:0] = m03_couplers_to_m03_couplers_AWPROT;
+  assign M_AXI_awaddr = m03_couplers_to_m03_couplers_AWADDR;
+  assign M_AXI_awprot = m03_couplers_to_m03_couplers_AWPROT;
   assign M_AXI_awvalid = m03_couplers_to_m03_couplers_AWVALID;
   assign M_AXI_bready = m03_couplers_to_m03_couplers_BREADY;
   assign M_AXI_rready = m03_couplers_to_m03_couplers_RREADY;
-  assign M_AXI_wdata[31:0] = m03_couplers_to_m03_couplers_WDATA;
-  assign M_AXI_wstrb[3:0] = m03_couplers_to_m03_couplers_WSTRB;
+  assign M_AXI_wdata = m03_couplers_to_m03_couplers_WDATA;
+  assign M_AXI_wstrb = m03_couplers_to_m03_couplers_WSTRB;
   assign M_AXI_wvalid = m03_couplers_to_m03_couplers_WVALID;
   assign S_AXI_arready = m03_couplers_to_m03_couplers_ARREADY;
   assign S_AXI_awready = m03_couplers_to_m03_couplers_AWREADY;
-  assign S_AXI_bresp[1:0] = m03_couplers_to_m03_couplers_BRESP;
+  assign S_AXI_bresp = m03_couplers_to_m03_couplers_BRESP;
   assign S_AXI_bvalid = m03_couplers_to_m03_couplers_BVALID;
-  assign S_AXI_rdata[31:0] = m03_couplers_to_m03_couplers_RDATA;
-  assign S_AXI_rresp[1:0] = m03_couplers_to_m03_couplers_RRESP;
+  assign S_AXI_rdata = m03_couplers_to_m03_couplers_RDATA;
+  assign S_AXI_rresp = m03_couplers_to_m03_couplers_RRESP;
   assign S_AXI_rvalid = m03_couplers_to_m03_couplers_RVALID;
   assign S_AXI_wready = m03_couplers_to_m03_couplers_WREADY;
-  assign m03_couplers_to_m03_couplers_ARADDR = S_AXI_araddr[31:0];
-  assign m03_couplers_to_m03_couplers_ARPROT = S_AXI_arprot[2:0];
+  assign m03_couplers_to_m03_couplers_ARADDR = S_AXI_araddr;
+  assign m03_couplers_to_m03_couplers_ARPROT = S_AXI_arprot;
   assign m03_couplers_to_m03_couplers_ARREADY = M_AXI_arready;
   assign m03_couplers_to_m03_couplers_ARVALID = S_AXI_arvalid;
-  assign m03_couplers_to_m03_couplers_AWADDR = S_AXI_awaddr[31:0];
-  assign m03_couplers_to_m03_couplers_AWPROT = S_AXI_awprot[2:0];
+  assign m03_couplers_to_m03_couplers_AWADDR = S_AXI_awaddr;
+  assign m03_couplers_to_m03_couplers_AWPROT = S_AXI_awprot;
   assign m03_couplers_to_m03_couplers_AWREADY = M_AXI_awready;
   assign m03_couplers_to_m03_couplers_AWVALID = S_AXI_awvalid;
   assign m03_couplers_to_m03_couplers_BREADY = S_AXI_bready;
-  assign m03_couplers_to_m03_couplers_BRESP = M_AXI_bresp[1:0];
+  assign m03_couplers_to_m03_couplers_BRESP = M_AXI_bresp;
   assign m03_couplers_to_m03_couplers_BVALID = M_AXI_bvalid;
-  assign m03_couplers_to_m03_couplers_RDATA = M_AXI_rdata[31:0];
+  assign m03_couplers_to_m03_couplers_RDATA = M_AXI_rdata;
   assign m03_couplers_to_m03_couplers_RREADY = S_AXI_rready;
-  assign m03_couplers_to_m03_couplers_RRESP = M_AXI_rresp[1:0];
+  assign m03_couplers_to_m03_couplers_RRESP = M_AXI_rresp;
   assign m03_couplers_to_m03_couplers_RVALID = M_AXI_rvalid;
-  assign m03_couplers_to_m03_couplers_WDATA = S_AXI_wdata[31:0];
+  assign m03_couplers_to_m03_couplers_WDATA = S_AXI_wdata;
   assign m03_couplers_to_m03_couplers_WREADY = M_AXI_wready;
-  assign m03_couplers_to_m03_couplers_WSTRB = S_AXI_wstrb[3:0];
+  assign m03_couplers_to_m03_couplers_WSTRB = S_AXI_wstrb;
   assign m03_couplers_to_m03_couplers_WVALID = S_AXI_wvalid;
 endmodule
 
@@ -624,104 +624,104 @@ module m04_couplers_imp_15FU5SC
     S_AXI_wvalid);
   input M_ACLK;
   input M_ARESETN;
-  output [31:0]M_AXI_araddr;
-  output [2:0]M_AXI_arprot;
+  output M_AXI_araddr;
+  output M_AXI_arprot;
   input M_AXI_arready;
   output M_AXI_arvalid;
-  output [31:0]M_AXI_awaddr;
-  output [2:0]M_AXI_awprot;
+  output M_AXI_awaddr;
+  output M_AXI_awprot;
   input M_AXI_awready;
   output M_AXI_awvalid;
   output M_AXI_bready;
-  input [1:0]M_AXI_bresp;
+  input M_AXI_bresp;
   input M_AXI_bvalid;
-  input [31:0]M_AXI_rdata;
+  input M_AXI_rdata;
   output M_AXI_rready;
-  input [1:0]M_AXI_rresp;
+  input M_AXI_rresp;
   input M_AXI_rvalid;
-  output [31:0]M_AXI_wdata;
+  output M_AXI_wdata;
   input M_AXI_wready;
-  output [3:0]M_AXI_wstrb;
+  output M_AXI_wstrb;
   output M_AXI_wvalid;
   input S_ACLK;
   input S_ARESETN;
-  input [31:0]S_AXI_araddr;
-  input [2:0]S_AXI_arprot;
+  input S_AXI_araddr;
+  input S_AXI_arprot;
   output S_AXI_arready;
   input S_AXI_arvalid;
-  input [31:0]S_AXI_awaddr;
-  input [2:0]S_AXI_awprot;
+  input S_AXI_awaddr;
+  input S_AXI_awprot;
   output S_AXI_awready;
   input S_AXI_awvalid;
   input S_AXI_bready;
-  output [1:0]S_AXI_bresp;
+  output S_AXI_bresp;
   output S_AXI_bvalid;
-  output [31:0]S_AXI_rdata;
+  output S_AXI_rdata;
   input S_AXI_rready;
-  output [1:0]S_AXI_rresp;
+  output S_AXI_rresp;
   output S_AXI_rvalid;
-  input [31:0]S_AXI_wdata;
+  input S_AXI_wdata;
   output S_AXI_wready;
-  input [3:0]S_AXI_wstrb;
+  input S_AXI_wstrb;
   input S_AXI_wvalid;
 
-  wire [31:0]m04_couplers_to_m04_couplers_ARADDR;
-  wire [2:0]m04_couplers_to_m04_couplers_ARPROT;
+  wire m04_couplers_to_m04_couplers_ARADDR;
+  wire m04_couplers_to_m04_couplers_ARPROT;
   wire m04_couplers_to_m04_couplers_ARREADY;
   wire m04_couplers_to_m04_couplers_ARVALID;
-  wire [31:0]m04_couplers_to_m04_couplers_AWADDR;
-  wire [2:0]m04_couplers_to_m04_couplers_AWPROT;
+  wire m04_couplers_to_m04_couplers_AWADDR;
+  wire m04_couplers_to_m04_couplers_AWPROT;
   wire m04_couplers_to_m04_couplers_AWREADY;
   wire m04_couplers_to_m04_couplers_AWVALID;
   wire m04_couplers_to_m04_couplers_BREADY;
-  wire [1:0]m04_couplers_to_m04_couplers_BRESP;
+  wire m04_couplers_to_m04_couplers_BRESP;
   wire m04_couplers_to_m04_couplers_BVALID;
-  wire [31:0]m04_couplers_to_m04_couplers_RDATA;
+  wire m04_couplers_to_m04_couplers_RDATA;
   wire m04_couplers_to_m04_couplers_RREADY;
-  wire [1:0]m04_couplers_to_m04_couplers_RRESP;
+  wire m04_couplers_to_m04_couplers_RRESP;
   wire m04_couplers_to_m04_couplers_RVALID;
-  wire [31:0]m04_couplers_to_m04_couplers_WDATA;
+  wire m04_couplers_to_m04_couplers_WDATA;
   wire m04_couplers_to_m04_couplers_WREADY;
-  wire [3:0]m04_couplers_to_m04_couplers_WSTRB;
+  wire m04_couplers_to_m04_couplers_WSTRB;
   wire m04_couplers_to_m04_couplers_WVALID;
 
-  assign M_AXI_araddr[31:0] = m04_couplers_to_m04_couplers_ARADDR;
-  assign M_AXI_arprot[2:0] = m04_couplers_to_m04_couplers_ARPROT;
+  assign M_AXI_araddr = m04_couplers_to_m04_couplers_ARADDR;
+  assign M_AXI_arprot = m04_couplers_to_m04_couplers_ARPROT;
   assign M_AXI_arvalid = m04_couplers_to_m04_couplers_ARVALID;
-  assign M_AXI_awaddr[31:0] = m04_couplers_to_m04_couplers_AWADDR;
-  assign M_AXI_awprot[2:0] = m04_couplers_to_m04_couplers_AWPROT;
+  assign M_AXI_awaddr = m04_couplers_to_m04_couplers_AWADDR;
+  assign M_AXI_awprot = m04_couplers_to_m04_couplers_AWPROT;
   assign M_AXI_awvalid = m04_couplers_to_m04_couplers_AWVALID;
   assign M_AXI_bready = m04_couplers_to_m04_couplers_BREADY;
   assign M_AXI_rready = m04_couplers_to_m04_couplers_RREADY;
-  assign M_AXI_wdata[31:0] = m04_couplers_to_m04_couplers_WDATA;
-  assign M_AXI_wstrb[3:0] = m04_couplers_to_m04_couplers_WSTRB;
+  assign M_AXI_wdata = m04_couplers_to_m04_couplers_WDATA;
+  assign M_AXI_wstrb = m04_couplers_to_m04_couplers_WSTRB;
   assign M_AXI_wvalid = m04_couplers_to_m04_couplers_WVALID;
   assign S_AXI_arready = m04_couplers_to_m04_couplers_ARREADY;
   assign S_AXI_awready = m04_couplers_to_m04_couplers_AWREADY;
-  assign S_AXI_bresp[1:0] = m04_couplers_to_m04_couplers_BRESP;
+  assign S_AXI_bresp = m04_couplers_to_m04_couplers_BRESP;
   assign S_AXI_bvalid = m04_couplers_to_m04_couplers_BVALID;
-  assign S_AXI_rdata[31:0] = m04_couplers_to_m04_couplers_RDATA;
-  assign S_AXI_rresp[1:0] = m04_couplers_to_m04_couplers_RRESP;
+  assign S_AXI_rdata = m04_couplers_to_m04_couplers_RDATA;
+  assign S_AXI_rresp = m04_couplers_to_m04_couplers_RRESP;
   assign S_AXI_rvalid = m04_couplers_to_m04_couplers_RVALID;
   assign S_AXI_wready = m04_couplers_to_m04_couplers_WREADY;
-  assign m04_couplers_to_m04_couplers_ARADDR = S_AXI_araddr[31:0];
-  assign m04_couplers_to_m04_couplers_ARPROT = S_AXI_arprot[2:0];
+  assign m04_couplers_to_m04_couplers_ARADDR = S_AXI_araddr;
+  assign m04_couplers_to_m04_couplers_ARPROT = S_AXI_arprot;
   assign m04_couplers_to_m04_couplers_ARREADY = M_AXI_arready;
   assign m04_couplers_to_m04_couplers_ARVALID = S_AXI_arvalid;
-  assign m04_couplers_to_m04_couplers_AWADDR = S_AXI_awaddr[31:0];
-  assign m04_couplers_to_m04_couplers_AWPROT = S_AXI_awprot[2:0];
+  assign m04_couplers_to_m04_couplers_AWADDR = S_AXI_awaddr;
+  assign m04_couplers_to_m04_couplers_AWPROT = S_AXI_awprot;
   assign m04_couplers_to_m04_couplers_AWREADY = M_AXI_awready;
   assign m04_couplers_to_m04_couplers_AWVALID = S_AXI_awvalid;
   assign m04_couplers_to_m04_couplers_BREADY = S_AXI_bready;
-  assign m04_couplers_to_m04_couplers_BRESP = M_AXI_bresp[1:0];
+  assign m04_couplers_to_m04_couplers_BRESP = M_AXI_bresp;
   assign m04_couplers_to_m04_couplers_BVALID = M_AXI_bvalid;
-  assign m04_couplers_to_m04_couplers_RDATA = M_AXI_rdata[31:0];
+  assign m04_couplers_to_m04_couplers_RDATA = M_AXI_rdata;
   assign m04_couplers_to_m04_couplers_RREADY = S_AXI_rready;
-  assign m04_couplers_to_m04_couplers_RRESP = M_AXI_rresp[1:0];
+  assign m04_couplers_to_m04_couplers_RRESP = M_AXI_rresp;
   assign m04_couplers_to_m04_couplers_RVALID = M_AXI_rvalid;
-  assign m04_couplers_to_m04_couplers_WDATA = S_AXI_wdata[31:0];
+  assign m04_couplers_to_m04_couplers_WDATA = S_AXI_wdata;
   assign m04_couplers_to_m04_couplers_WREADY = M_AXI_wready;
-  assign m04_couplers_to_m04_couplers_WSTRB = S_AXI_wstrb[3:0];
+  assign m04_couplers_to_m04_couplers_WSTRB = S_AXI_wstrb;
   assign m04_couplers_to_m04_couplers_WVALID = S_AXI_wvalid;
 endmodule
 
@@ -1176,7 +1176,7 @@ module s00_couplers_imp_WZLZH6
         .s_axi_wvalid(s00_couplers_to_auto_pc_WVALID));
 endmodule
 
-(* CORE_GENERATION_INFO = "system,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=system,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=35,numReposBlks=27,numNonXlnxBlks=12,numHierBlks=8,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "system.hwdef" *) 
+(* CORE_GENERATION_INFO = "system,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=system,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=22,numReposBlks=14,numNonXlnxBlks=5,numHierBlks=8,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "system.hwdef" *) 
 module system
    (MDIO_PHY_mdc,
     MDIO_PHY_mdio_i,
@@ -1218,7 +1218,6 @@ module system
     gp_out_1,
     gp_out_2,
     gp_out_3,
-    gpio_00,
     gpio_i,
     gpio_o,
     gpio_t,
@@ -1306,7 +1305,6 @@ module system
   output [31:0]gp_out_1;
   output [31:0]gp_out_2;
   output [31:0]gp_out_3;
-  output gpio_00;
   input [63:0]gpio_i;
   output [63:0]gpio_o;
   output [63:0]gpio_t;
@@ -1394,83 +1392,9 @@ module system
   wire S00_AXI_1_WREADY;
   wire [3:0]S00_AXI_1_WSTRB;
   wire S00_AXI_1_WVALID;
-  wire adc_czt_0_acquisition_busy;
-  wire adc_czt_0_bin_valid;
-  wire [15:0]adc_czt_0_fifo_wr_data_0;
-  wire [15:0]adc_czt_0_fifo_wr_data_1;
-  wire [15:0]adc_czt_0_fifo_wr_data_2;
-  wire [15:0]adc_czt_0_fifo_wr_data_3;
-  wire adc_czt_0_pack_enable;
-  wire [15:0]axi_ad9361_adc_data_i0;
-  wire [15:0]axi_ad9361_adc_data_i1;
-  wire [15:0]axi_ad9361_adc_data_q0;
-  wire [15:0]axi_ad9361_adc_data_q1;
-  wire axi_ad9361_adc_dma_irq;
-  wire [28:0]axi_ad9361_adc_dma_m_dest_axi_AWADDR;
-  wire [1:0]axi_ad9361_adc_dma_m_dest_axi_AWBURST;
-  wire [3:0]axi_ad9361_adc_dma_m_dest_axi_AWCACHE;
-  wire [3:0]axi_ad9361_adc_dma_m_dest_axi_AWLEN;
-  wire [2:0]axi_ad9361_adc_dma_m_dest_axi_AWPROT;
-  wire axi_ad9361_adc_dma_m_dest_axi_AWREADY;
-  wire [2:0]axi_ad9361_adc_dma_m_dest_axi_AWSIZE;
-  wire axi_ad9361_adc_dma_m_dest_axi_AWVALID;
-  wire axi_ad9361_adc_dma_m_dest_axi_BREADY;
-  wire [1:0]axi_ad9361_adc_dma_m_dest_axi_BRESP;
-  wire axi_ad9361_adc_dma_m_dest_axi_BVALID;
-  wire [63:0]axi_ad9361_adc_dma_m_dest_axi_WDATA;
-  wire axi_ad9361_adc_dma_m_dest_axi_WLAST;
-  wire axi_ad9361_adc_dma_m_dest_axi_WREADY;
-  wire [7:0]axi_ad9361_adc_dma_m_dest_axi_WSTRB;
-  wire axi_ad9361_adc_dma_m_dest_axi_WVALID;
-  wire axi_ad9361_adc_enable_i0;
-  wire axi_ad9361_adc_enable_i1;
-  wire axi_ad9361_adc_enable_q0;
-  wire axi_ad9361_adc_enable_q1;
-  wire axi_ad9361_adc_r1_mode;
-  wire axi_ad9361_adc_valid_i0;
-  wire axi_ad9361_adc_valid_i1;
-  wire axi_ad9361_adc_valid_q0;
-  wire axi_ad9361_adc_valid_q1;
-  wire axi_ad9361_dac_dma_irq;
-  wire [63:0]axi_ad9361_dac_dma_m_axis_TDATA;
-  wire axi_ad9361_dac_dma_m_axis_TREADY;
-  wire axi_ad9361_dac_dma_m_axis_TVALID;
-  wire [28:0]axi_ad9361_dac_dma_m_src_axi_ARADDR;
-  wire [1:0]axi_ad9361_dac_dma_m_src_axi_ARBURST;
-  wire [3:0]axi_ad9361_dac_dma_m_src_axi_ARCACHE;
-  wire [3:0]axi_ad9361_dac_dma_m_src_axi_ARLEN;
-  wire [2:0]axi_ad9361_dac_dma_m_src_axi_ARPROT;
-  wire axi_ad9361_dac_dma_m_src_axi_ARREADY;
-  wire [2:0]axi_ad9361_dac_dma_m_src_axi_ARSIZE;
-  wire axi_ad9361_dac_dma_m_src_axi_ARVALID;
-  wire [63:0]axi_ad9361_dac_dma_m_src_axi_RDATA;
-  wire axi_ad9361_dac_dma_m_src_axi_RLAST;
-  wire axi_ad9361_dac_dma_m_src_axi_RREADY;
-  wire [1:0]axi_ad9361_dac_dma_m_src_axi_RRESP;
-  wire axi_ad9361_dac_dma_m_src_axi_RVALID;
-  wire axi_ad9361_dac_enable_i0;
-  wire axi_ad9361_dac_enable_i1;
-  wire axi_ad9361_dac_enable_q0;
-  wire axi_ad9361_dac_enable_q1;
-  wire axi_ad9361_dac_fifo_din_enable_0;
-  wire axi_ad9361_dac_fifo_din_enable_1;
-  wire axi_ad9361_dac_fifo_din_enable_2;
-  wire axi_ad9361_dac_fifo_din_enable_3;
-  wire axi_ad9361_dac_fifo_din_valid_0;
-  wire [15:0]axi_ad9361_dac_fifo_dout_data_0;
-  wire [15:0]axi_ad9361_dac_fifo_dout_data_1;
-  wire [15:0]axi_ad9361_dac_fifo_dout_data_2;
-  wire [15:0]axi_ad9361_dac_fifo_dout_data_3;
-  wire axi_ad9361_dac_fifo_dout_unf;
-  wire axi_ad9361_dac_r1_mode;
-  wire axi_ad9361_dac_valid_i0;
-  wire axi_ad9361_dac_valid_i1;
-  wire axi_ad9361_dac_valid_q0;
-  wire axi_ad9361_dac_valid_q1;
   wire axi_ad9361_enable;
   wire axi_ad9361_gps_pps_irq;
   wire axi_ad9361_l_clk;
-  wire axi_ad9361_rst;
   wire axi_ad9361_tdd_sync_cntr;
   wire axi_ad9361_tx_clk_out_n;
   wire axi_ad9361_tx_clk_out_p;
@@ -1534,44 +1458,6 @@ module system
   wire axi_cpu_interconnect_M02_AXI_WREADY;
   wire [3:0]axi_cpu_interconnect_M02_AXI_WSTRB;
   wire axi_cpu_interconnect_M02_AXI_WVALID;
-  wire [31:0]axi_cpu_interconnect_M03_AXI_ARADDR;
-  wire [2:0]axi_cpu_interconnect_M03_AXI_ARPROT;
-  wire axi_cpu_interconnect_M03_AXI_ARREADY;
-  wire axi_cpu_interconnect_M03_AXI_ARVALID;
-  wire [31:0]axi_cpu_interconnect_M03_AXI_AWADDR;
-  wire [2:0]axi_cpu_interconnect_M03_AXI_AWPROT;
-  wire axi_cpu_interconnect_M03_AXI_AWREADY;
-  wire axi_cpu_interconnect_M03_AXI_AWVALID;
-  wire axi_cpu_interconnect_M03_AXI_BREADY;
-  wire [1:0]axi_cpu_interconnect_M03_AXI_BRESP;
-  wire axi_cpu_interconnect_M03_AXI_BVALID;
-  wire [31:0]axi_cpu_interconnect_M03_AXI_RDATA;
-  wire axi_cpu_interconnect_M03_AXI_RREADY;
-  wire [1:0]axi_cpu_interconnect_M03_AXI_RRESP;
-  wire axi_cpu_interconnect_M03_AXI_RVALID;
-  wire [31:0]axi_cpu_interconnect_M03_AXI_WDATA;
-  wire axi_cpu_interconnect_M03_AXI_WREADY;
-  wire [3:0]axi_cpu_interconnect_M03_AXI_WSTRB;
-  wire axi_cpu_interconnect_M03_AXI_WVALID;
-  wire [31:0]axi_cpu_interconnect_M04_AXI_ARADDR;
-  wire [2:0]axi_cpu_interconnect_M04_AXI_ARPROT;
-  wire axi_cpu_interconnect_M04_AXI_ARREADY;
-  wire axi_cpu_interconnect_M04_AXI_ARVALID;
-  wire [31:0]axi_cpu_interconnect_M04_AXI_AWADDR;
-  wire [2:0]axi_cpu_interconnect_M04_AXI_AWPROT;
-  wire axi_cpu_interconnect_M04_AXI_AWREADY;
-  wire axi_cpu_interconnect_M04_AXI_AWVALID;
-  wire axi_cpu_interconnect_M04_AXI_BREADY;
-  wire [1:0]axi_cpu_interconnect_M04_AXI_BRESP;
-  wire axi_cpu_interconnect_M04_AXI_BVALID;
-  wire [31:0]axi_cpu_interconnect_M04_AXI_RDATA;
-  wire axi_cpu_interconnect_M04_AXI_RREADY;
-  wire [1:0]axi_cpu_interconnect_M04_AXI_RRESP;
-  wire axi_cpu_interconnect_M04_AXI_RVALID;
-  wire [31:0]axi_cpu_interconnect_M04_AXI_WDATA;
-  wire axi_cpu_interconnect_M04_AXI_WREADY;
-  wire [3:0]axi_cpu_interconnect_M04_AXI_WSTRB;
-  wire axi_cpu_interconnect_M04_AXI_WVALID;
   wire [31:0]axi_cpu_interconnect_M05_AXI_ARADDR;
   wire [2:0]axi_cpu_interconnect_M05_AXI_ARPROT;
   wire axi_cpu_interconnect_M05_AXI_ARREADY;
@@ -1595,39 +1481,6 @@ module system
   wire [31:0]axi_gpreg_up_gp_out_1;
   wire [31:0]axi_gpreg_up_gp_out_2;
   wire [31:0]axi_gpreg_up_gp_out_3;
-  wire [31:0]axi_hp1_interconnect_M00_AXI_AWADDR;
-  wire [1:0]axi_hp1_interconnect_M00_AXI_AWBURST;
-  wire [3:0]axi_hp1_interconnect_M00_AXI_AWCACHE;
-  wire [3:0]axi_hp1_interconnect_M00_AXI_AWLEN;
-  wire [1:0]axi_hp1_interconnect_M00_AXI_AWLOCK;
-  wire [2:0]axi_hp1_interconnect_M00_AXI_AWPROT;
-  wire [3:0]axi_hp1_interconnect_M00_AXI_AWQOS;
-  wire axi_hp1_interconnect_M00_AXI_AWREADY;
-  wire [2:0]axi_hp1_interconnect_M00_AXI_AWSIZE;
-  wire axi_hp1_interconnect_M00_AXI_AWVALID;
-  wire axi_hp1_interconnect_M00_AXI_BREADY;
-  wire [1:0]axi_hp1_interconnect_M00_AXI_BRESP;
-  wire axi_hp1_interconnect_M00_AXI_BVALID;
-  wire [63:0]axi_hp1_interconnect_M00_AXI_WDATA;
-  wire axi_hp1_interconnect_M00_AXI_WLAST;
-  wire axi_hp1_interconnect_M00_AXI_WREADY;
-  wire [7:0]axi_hp1_interconnect_M00_AXI_WSTRB;
-  wire axi_hp1_interconnect_M00_AXI_WVALID;
-  wire [31:0]axi_hp2_interconnect_M00_AXI_ARADDR;
-  wire [1:0]axi_hp2_interconnect_M00_AXI_ARBURST;
-  wire [3:0]axi_hp2_interconnect_M00_AXI_ARCACHE;
-  wire [3:0]axi_hp2_interconnect_M00_AXI_ARLEN;
-  wire [1:0]axi_hp2_interconnect_M00_AXI_ARLOCK;
-  wire [2:0]axi_hp2_interconnect_M00_AXI_ARPROT;
-  wire [3:0]axi_hp2_interconnect_M00_AXI_ARQOS;
-  wire axi_hp2_interconnect_M00_AXI_ARREADY;
-  wire [2:0]axi_hp2_interconnect_M00_AXI_ARSIZE;
-  wire axi_hp2_interconnect_M00_AXI_ARVALID;
-  wire [63:0]axi_hp2_interconnect_M00_AXI_RDATA;
-  wire axi_hp2_interconnect_M00_AXI_RLAST;
-  wire axi_hp2_interconnect_M00_AXI_RREADY;
-  wire [1:0]axi_hp2_interconnect_M00_AXI_RRESP;
-  wire axi_hp2_interconnect_M00_AXI_RVALID;
   wire axi_iic_main_IIC_SCL_I;
   wire axi_iic_main_IIC_SCL_O;
   wire axi_iic_main_IIC_SCL_T;
@@ -1726,26 +1579,6 @@ module system
   wire tdd_sync_i_1;
   wire up_enable_1;
   wire up_txnrx_1;
-  wire util_ad9361_adc_fifo_din_ovf;
-  wire [15:0]util_ad9361_adc_fifo_dout_data_0;
-  wire [15:0]util_ad9361_adc_fifo_dout_data_1;
-  wire util_ad9361_adc_fifo_dout_enable_0;
-  wire util_ad9361_adc_pack_fifo_wr_overflow;
-  wire [63:0]util_ad9361_adc_pack_packed_fifo_wr_DATA;
-  wire util_ad9361_adc_pack_packed_fifo_wr_EN;
-  wire util_ad9361_adc_pack_packed_fifo_wr_OVERFLOW;
-  wire util_ad9361_adc_pack_packed_fifo_wr_SYNC;
-  wire [15:0]util_ad9361_dac_upack_fifo_rd_data_0;
-  wire [15:0]util_ad9361_dac_upack_fifo_rd_data_1;
-  wire [15:0]util_ad9361_dac_upack_fifo_rd_data_2;
-  wire [15:0]util_ad9361_dac_upack_fifo_rd_data_3;
-  wire util_ad9361_dac_upack_fifo_rd_underflow;
-  wire util_ad9361_dac_upack_fifo_rd_valid;
-  wire util_ad9361_divclk_clk_out;
-  wire [0:0]util_ad9361_divclk_reset_peripheral_aresetn;
-  wire [0:0]util_ad9361_divclk_reset_peripheral_reset;
-  wire util_ad9361_divclk_sel_Res;
-  wire [1:0]util_ad9361_divclk_sel_concat_dout;
   wire util_ad9361_tdd_sync_sync_out;
 
   assign MDIO_PHY_mdc = sys_rgmii_MDIO_PHY_MDC;
@@ -1765,7 +1598,6 @@ module system
   assign gp_out_1[31:0] = axi_gpreg_up_gp_out_1;
   assign gp_out_2[31:0] = axi_gpreg_up_gp_out_2;
   assign gp_out_3[31:0] = axi_gpreg_up_gp_out_3;
-  assign gpio_00 = adc_czt_0_acquisition_busy;
   assign gpio_i_1 = gpio_i[63:0];
   assign gpio_o[63:0] = sys_ps7_GPIO_O;
   assign gpio_t[63:0] = sys_ps7_GPIO_T;
@@ -1817,57 +1649,20 @@ module system
   assign up_txnrx_1 = up_txnrx;
   system_GND_1_0 GND_1
        (.dout(GND_1_dout));
-  system_adc_czt_0_1 adc_czt_0
-       (.acquisition_busy(adc_czt_0_acquisition_busy),
-        .bin_valid(adc_czt_0_bin_valid),
-        .clk(util_ad9361_divclk_clk_out),
-        .fifo_overflow(util_ad9361_adc_pack_fifo_wr_overflow),
-        .fifo_wr_data_0(adc_czt_0_fifo_wr_data_0),
-        .fifo_wr_data_1(adc_czt_0_fifo_wr_data_1),
-        .fifo_wr_data_2(adc_czt_0_fifo_wr_data_2),
-        .fifo_wr_data_3(adc_czt_0_fifo_wr_data_3),
-        .pack_enable(adc_czt_0_pack_enable),
-        .reset(util_ad9361_divclk_reset_peripheral_reset),
-        .sample_i(util_ad9361_adc_fifo_dout_data_0),
-        .sample_q(util_ad9361_adc_fifo_dout_data_1),
-        .sample_valid(util_ad9361_adc_fifo_dout_enable_0));
   system_axi_ad9361_0 axi_ad9361
-       (.adc_data_i0(axi_ad9361_adc_data_i0),
-        .adc_data_i1(axi_ad9361_adc_data_i1),
-        .adc_data_q0(axi_ad9361_adc_data_q0),
-        .adc_data_q1(axi_ad9361_adc_data_q1),
-        .adc_dovf(util_ad9361_adc_fifo_din_ovf),
-        .adc_enable_i0(axi_ad9361_adc_enable_i0),
-        .adc_enable_i1(axi_ad9361_adc_enable_i1),
-        .adc_enable_q0(axi_ad9361_adc_enable_q0),
-        .adc_enable_q1(axi_ad9361_adc_enable_q1),
-        .adc_r1_mode(axi_ad9361_adc_r1_mode),
-        .adc_valid_i0(axi_ad9361_adc_valid_i0),
-        .adc_valid_i1(axi_ad9361_adc_valid_i1),
-        .adc_valid_q0(axi_ad9361_adc_valid_q0),
-        .adc_valid_q1(axi_ad9361_adc_valid_q1),
+       (.adc_dovf(1'b0),
         .clk(axi_ad9361_l_clk),
-        .dac_data_i0(axi_ad9361_dac_fifo_dout_data_0),
-        .dac_data_i1(axi_ad9361_dac_fifo_dout_data_2),
-        .dac_data_q0(axi_ad9361_dac_fifo_dout_data_1),
-        .dac_data_q1(axi_ad9361_dac_fifo_dout_data_3),
-        .dac_dunf(axi_ad9361_dac_fifo_dout_unf),
-        .dac_enable_i0(axi_ad9361_dac_enable_i0),
-        .dac_enable_i1(axi_ad9361_dac_enable_i1),
-        .dac_enable_q0(axi_ad9361_dac_enable_q0),
-        .dac_enable_q1(axi_ad9361_dac_enable_q1),
-        .dac_r1_mode(axi_ad9361_dac_r1_mode),
+        .dac_data_i0({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .dac_data_i1({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .dac_data_q0({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .dac_data_q1({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .dac_dunf(1'b0),
         .dac_sync_in(1'b0),
-        .dac_valid_i0(axi_ad9361_dac_valid_i0),
-        .dac_valid_i1(axi_ad9361_dac_valid_i1),
-        .dac_valid_q0(axi_ad9361_dac_valid_q0),
-        .dac_valid_q1(axi_ad9361_dac_valid_q1),
         .delay_clk(sys_200m_clk),
         .enable(axi_ad9361_enable),
         .gps_pps(gps_pps_1),
         .gps_pps_irq(axi_ad9361_gps_pps_irq),
         .l_clk(axi_ad9361_l_clk),
-        .rst(axi_ad9361_rst),
         .rx_clk_in_n(rx_clk_in_n_1),
         .rx_clk_in_p(rx_clk_in_p_1),
         .rx_data_in_n(rx_data_in_n_1),
@@ -1908,126 +1703,6 @@ module system
         .up_dac_gpio_in({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .up_enable(up_enable_1),
         .up_txnrx(up_txnrx_1));
-  system_axi_ad9361_adc_dma_0 axi_ad9361_adc_dma
-       (.fifo_wr_clk(util_ad9361_divclk_clk_out),
-        .fifo_wr_din(util_ad9361_adc_pack_packed_fifo_wr_DATA),
-        .fifo_wr_en(util_ad9361_adc_pack_packed_fifo_wr_EN),
-        .fifo_wr_overflow(util_ad9361_adc_pack_packed_fifo_wr_OVERFLOW),
-        .fifo_wr_sync(util_ad9361_adc_pack_packed_fifo_wr_SYNC),
-        .irq(axi_ad9361_adc_dma_irq),
-        .m_dest_axi_aclk(sys_cpu_clk),
-        .m_dest_axi_aresetn(sys_cpu_resetn),
-        .m_dest_axi_awaddr(axi_ad9361_adc_dma_m_dest_axi_AWADDR),
-        .m_dest_axi_awburst(axi_ad9361_adc_dma_m_dest_axi_AWBURST),
-        .m_dest_axi_awcache(axi_ad9361_adc_dma_m_dest_axi_AWCACHE),
-        .m_dest_axi_awlen(axi_ad9361_adc_dma_m_dest_axi_AWLEN),
-        .m_dest_axi_awprot(axi_ad9361_adc_dma_m_dest_axi_AWPROT),
-        .m_dest_axi_awready(axi_ad9361_adc_dma_m_dest_axi_AWREADY),
-        .m_dest_axi_awsize(axi_ad9361_adc_dma_m_dest_axi_AWSIZE),
-        .m_dest_axi_awvalid(axi_ad9361_adc_dma_m_dest_axi_AWVALID),
-        .m_dest_axi_bready(axi_ad9361_adc_dma_m_dest_axi_BREADY),
-        .m_dest_axi_bresp(axi_ad9361_adc_dma_m_dest_axi_BRESP),
-        .m_dest_axi_bvalid(axi_ad9361_adc_dma_m_dest_axi_BVALID),
-        .m_dest_axi_wdata(axi_ad9361_adc_dma_m_dest_axi_WDATA),
-        .m_dest_axi_wlast(axi_ad9361_adc_dma_m_dest_axi_WLAST),
-        .m_dest_axi_wready(axi_ad9361_adc_dma_m_dest_axi_WREADY),
-        .m_dest_axi_wstrb(axi_ad9361_adc_dma_m_dest_axi_WSTRB),
-        .m_dest_axi_wvalid(axi_ad9361_adc_dma_m_dest_axi_WVALID),
-        .s_axi_aclk(sys_cpu_clk),
-        .s_axi_araddr(axi_cpu_interconnect_M03_AXI_ARADDR[10:0]),
-        .s_axi_aresetn(sys_cpu_resetn),
-        .s_axi_arprot(axi_cpu_interconnect_M03_AXI_ARPROT),
-        .s_axi_arready(axi_cpu_interconnect_M03_AXI_ARREADY),
-        .s_axi_arvalid(axi_cpu_interconnect_M03_AXI_ARVALID),
-        .s_axi_awaddr(axi_cpu_interconnect_M03_AXI_AWADDR[10:0]),
-        .s_axi_awprot(axi_cpu_interconnect_M03_AXI_AWPROT),
-        .s_axi_awready(axi_cpu_interconnect_M03_AXI_AWREADY),
-        .s_axi_awvalid(axi_cpu_interconnect_M03_AXI_AWVALID),
-        .s_axi_bready(axi_cpu_interconnect_M03_AXI_BREADY),
-        .s_axi_bresp(axi_cpu_interconnect_M03_AXI_BRESP),
-        .s_axi_bvalid(axi_cpu_interconnect_M03_AXI_BVALID),
-        .s_axi_rdata(axi_cpu_interconnect_M03_AXI_RDATA),
-        .s_axi_rready(axi_cpu_interconnect_M03_AXI_RREADY),
-        .s_axi_rresp(axi_cpu_interconnect_M03_AXI_RRESP),
-        .s_axi_rvalid(axi_cpu_interconnect_M03_AXI_RVALID),
-        .s_axi_wdata(axi_cpu_interconnect_M03_AXI_WDATA),
-        .s_axi_wready(axi_cpu_interconnect_M03_AXI_WREADY),
-        .s_axi_wstrb(axi_cpu_interconnect_M03_AXI_WSTRB),
-        .s_axi_wvalid(axi_cpu_interconnect_M03_AXI_WVALID));
-  system_axi_ad9361_dac_dma_0 axi_ad9361_dac_dma
-       (.irq(axi_ad9361_dac_dma_irq),
-        .m_axis_aclk(util_ad9361_divclk_clk_out),
-        .m_axis_data(axi_ad9361_dac_dma_m_axis_TDATA),
-        .m_axis_ready(axi_ad9361_dac_dma_m_axis_TREADY),
-        .m_axis_valid(axi_ad9361_dac_dma_m_axis_TVALID),
-        .m_src_axi_aclk(sys_cpu_clk),
-        .m_src_axi_araddr(axi_ad9361_dac_dma_m_src_axi_ARADDR),
-        .m_src_axi_arburst(axi_ad9361_dac_dma_m_src_axi_ARBURST),
-        .m_src_axi_arcache(axi_ad9361_dac_dma_m_src_axi_ARCACHE),
-        .m_src_axi_aresetn(sys_cpu_resetn),
-        .m_src_axi_arlen(axi_ad9361_dac_dma_m_src_axi_ARLEN),
-        .m_src_axi_arprot(axi_ad9361_dac_dma_m_src_axi_ARPROT),
-        .m_src_axi_arready(axi_ad9361_dac_dma_m_src_axi_ARREADY),
-        .m_src_axi_arsize(axi_ad9361_dac_dma_m_src_axi_ARSIZE),
-        .m_src_axi_arvalid(axi_ad9361_dac_dma_m_src_axi_ARVALID),
-        .m_src_axi_rdata(axi_ad9361_dac_dma_m_src_axi_RDATA),
-        .m_src_axi_rlast(axi_ad9361_dac_dma_m_src_axi_RLAST),
-        .m_src_axi_rready(axi_ad9361_dac_dma_m_src_axi_RREADY),
-        .m_src_axi_rresp(axi_ad9361_dac_dma_m_src_axi_RRESP),
-        .m_src_axi_rvalid(axi_ad9361_dac_dma_m_src_axi_RVALID),
-        .s_axi_aclk(sys_cpu_clk),
-        .s_axi_araddr(axi_cpu_interconnect_M04_AXI_ARADDR[10:0]),
-        .s_axi_aresetn(sys_cpu_resetn),
-        .s_axi_arprot(axi_cpu_interconnect_M04_AXI_ARPROT),
-        .s_axi_arready(axi_cpu_interconnect_M04_AXI_ARREADY),
-        .s_axi_arvalid(axi_cpu_interconnect_M04_AXI_ARVALID),
-        .s_axi_awaddr(axi_cpu_interconnect_M04_AXI_AWADDR[10:0]),
-        .s_axi_awprot(axi_cpu_interconnect_M04_AXI_AWPROT),
-        .s_axi_awready(axi_cpu_interconnect_M04_AXI_AWREADY),
-        .s_axi_awvalid(axi_cpu_interconnect_M04_AXI_AWVALID),
-        .s_axi_bready(axi_cpu_interconnect_M04_AXI_BREADY),
-        .s_axi_bresp(axi_cpu_interconnect_M04_AXI_BRESP),
-        .s_axi_bvalid(axi_cpu_interconnect_M04_AXI_BVALID),
-        .s_axi_rdata(axi_cpu_interconnect_M04_AXI_RDATA),
-        .s_axi_rready(axi_cpu_interconnect_M04_AXI_RREADY),
-        .s_axi_rresp(axi_cpu_interconnect_M04_AXI_RRESP),
-        .s_axi_rvalid(axi_cpu_interconnect_M04_AXI_RVALID),
-        .s_axi_wdata(axi_cpu_interconnect_M04_AXI_WDATA),
-        .s_axi_wready(axi_cpu_interconnect_M04_AXI_WREADY),
-        .s_axi_wstrb(axi_cpu_interconnect_M04_AXI_WSTRB),
-        .s_axi_wvalid(axi_cpu_interconnect_M04_AXI_WVALID));
-  system_axi_ad9361_dac_fifo_0 axi_ad9361_dac_fifo
-       (.din_clk(util_ad9361_divclk_clk_out),
-        .din_data_0(util_ad9361_dac_upack_fifo_rd_data_0),
-        .din_data_1(util_ad9361_dac_upack_fifo_rd_data_1),
-        .din_data_2(util_ad9361_dac_upack_fifo_rd_data_2),
-        .din_data_3(util_ad9361_dac_upack_fifo_rd_data_3),
-        .din_enable_0(axi_ad9361_dac_fifo_din_enable_0),
-        .din_enable_1(axi_ad9361_dac_fifo_din_enable_1),
-        .din_enable_2(axi_ad9361_dac_fifo_din_enable_2),
-        .din_enable_3(axi_ad9361_dac_fifo_din_enable_3),
-        .din_rstn(util_ad9361_divclk_reset_peripheral_aresetn),
-        .din_unf(util_ad9361_dac_upack_fifo_rd_underflow),
-        .din_valid_0(axi_ad9361_dac_fifo_din_valid_0),
-        .din_valid_in_0(util_ad9361_dac_upack_fifo_rd_valid),
-        .din_valid_in_1(util_ad9361_dac_upack_fifo_rd_valid),
-        .din_valid_in_2(util_ad9361_dac_upack_fifo_rd_valid),
-        .din_valid_in_3(util_ad9361_dac_upack_fifo_rd_valid),
-        .dout_clk(axi_ad9361_l_clk),
-        .dout_data_0(axi_ad9361_dac_fifo_dout_data_0),
-        .dout_data_1(axi_ad9361_dac_fifo_dout_data_1),
-        .dout_data_2(axi_ad9361_dac_fifo_dout_data_2),
-        .dout_data_3(axi_ad9361_dac_fifo_dout_data_3),
-        .dout_enable_0(axi_ad9361_dac_enable_i0),
-        .dout_enable_1(axi_ad9361_dac_enable_q0),
-        .dout_enable_2(axi_ad9361_dac_enable_i1),
-        .dout_enable_3(axi_ad9361_dac_enable_q1),
-        .dout_rst(axi_ad9361_rst),
-        .dout_unf(axi_ad9361_dac_fifo_dout_unf),
-        .dout_valid_0(axi_ad9361_dac_valid_i0),
-        .dout_valid_1(axi_ad9361_dac_valid_q0),
-        .dout_valid_2(axi_ad9361_dac_valid_i1),
-        .dout_valid_3(axi_ad9361_dac_valid_q1));
   system_axi_cpu_interconnect_0 axi_cpu_interconnect
        (.ACLK(sys_cpu_clk),
         .ARESETN(sys_cpu_resetn),
@@ -2094,46 +1769,24 @@ module system
         .M02_AXI_wvalid(axi_cpu_interconnect_M02_AXI_WVALID),
         .M03_ACLK(sys_cpu_clk),
         .M03_ARESETN(sys_cpu_resetn),
-        .M03_AXI_araddr(axi_cpu_interconnect_M03_AXI_ARADDR),
-        .M03_AXI_arprot(axi_cpu_interconnect_M03_AXI_ARPROT),
-        .M03_AXI_arready(axi_cpu_interconnect_M03_AXI_ARREADY),
-        .M03_AXI_arvalid(axi_cpu_interconnect_M03_AXI_ARVALID),
-        .M03_AXI_awaddr(axi_cpu_interconnect_M03_AXI_AWADDR),
-        .M03_AXI_awprot(axi_cpu_interconnect_M03_AXI_AWPROT),
-        .M03_AXI_awready(axi_cpu_interconnect_M03_AXI_AWREADY),
-        .M03_AXI_awvalid(axi_cpu_interconnect_M03_AXI_AWVALID),
-        .M03_AXI_bready(axi_cpu_interconnect_M03_AXI_BREADY),
-        .M03_AXI_bresp(axi_cpu_interconnect_M03_AXI_BRESP),
-        .M03_AXI_bvalid(axi_cpu_interconnect_M03_AXI_BVALID),
-        .M03_AXI_rdata(axi_cpu_interconnect_M03_AXI_RDATA),
-        .M03_AXI_rready(axi_cpu_interconnect_M03_AXI_RREADY),
-        .M03_AXI_rresp(axi_cpu_interconnect_M03_AXI_RRESP),
-        .M03_AXI_rvalid(axi_cpu_interconnect_M03_AXI_RVALID),
-        .M03_AXI_wdata(axi_cpu_interconnect_M03_AXI_WDATA),
-        .M03_AXI_wready(axi_cpu_interconnect_M03_AXI_WREADY),
-        .M03_AXI_wstrb(axi_cpu_interconnect_M03_AXI_WSTRB),
-        .M03_AXI_wvalid(axi_cpu_interconnect_M03_AXI_WVALID),
+        .M03_AXI_arready(1'b0),
+        .M03_AXI_awready(1'b0),
+        .M03_AXI_bresp(1'b0),
+        .M03_AXI_bvalid(1'b0),
+        .M03_AXI_rdata(1'b0),
+        .M03_AXI_rresp(1'b0),
+        .M03_AXI_rvalid(1'b0),
+        .M03_AXI_wready(1'b0),
         .M04_ACLK(sys_cpu_clk),
         .M04_ARESETN(sys_cpu_resetn),
-        .M04_AXI_araddr(axi_cpu_interconnect_M04_AXI_ARADDR),
-        .M04_AXI_arprot(axi_cpu_interconnect_M04_AXI_ARPROT),
-        .M04_AXI_arready(axi_cpu_interconnect_M04_AXI_ARREADY),
-        .M04_AXI_arvalid(axi_cpu_interconnect_M04_AXI_ARVALID),
-        .M04_AXI_awaddr(axi_cpu_interconnect_M04_AXI_AWADDR),
-        .M04_AXI_awprot(axi_cpu_interconnect_M04_AXI_AWPROT),
-        .M04_AXI_awready(axi_cpu_interconnect_M04_AXI_AWREADY),
-        .M04_AXI_awvalid(axi_cpu_interconnect_M04_AXI_AWVALID),
-        .M04_AXI_bready(axi_cpu_interconnect_M04_AXI_BREADY),
-        .M04_AXI_bresp(axi_cpu_interconnect_M04_AXI_BRESP),
-        .M04_AXI_bvalid(axi_cpu_interconnect_M04_AXI_BVALID),
-        .M04_AXI_rdata(axi_cpu_interconnect_M04_AXI_RDATA),
-        .M04_AXI_rready(axi_cpu_interconnect_M04_AXI_RREADY),
-        .M04_AXI_rresp(axi_cpu_interconnect_M04_AXI_RRESP),
-        .M04_AXI_rvalid(axi_cpu_interconnect_M04_AXI_RVALID),
-        .M04_AXI_wdata(axi_cpu_interconnect_M04_AXI_WDATA),
-        .M04_AXI_wready(axi_cpu_interconnect_M04_AXI_WREADY),
-        .M04_AXI_wstrb(axi_cpu_interconnect_M04_AXI_WSTRB),
-        .M04_AXI_wvalid(axi_cpu_interconnect_M04_AXI_WVALID),
+        .M04_AXI_arready(1'b0),
+        .M04_AXI_awready(1'b0),
+        .M04_AXI_bresp(1'b0),
+        .M04_AXI_bvalid(1'b0),
+        .M04_AXI_rdata(1'b0),
+        .M04_AXI_rresp(1'b0),
+        .M04_AXI_rvalid(1'b0),
+        .M04_AXI_wready(1'b0),
         .M05_ACLK(sys_cpu_clk),
         .M05_ARESETN(sys_cpu_resetn),
         .M05_AXI_araddr(axi_cpu_interconnect_M05_AXI_ARADDR),
@@ -2225,78 +1878,6 @@ module system
         .up_gp_out_1(axi_gpreg_up_gp_out_1),
         .up_gp_out_2(axi_gpreg_up_gp_out_2),
         .up_gp_out_3(axi_gpreg_up_gp_out_3));
-  system_axi_hp1_interconnect_0 axi_hp1_interconnect
-       (.M00_AXI_awaddr(axi_hp1_interconnect_M00_AXI_AWADDR),
-        .M00_AXI_awburst(axi_hp1_interconnect_M00_AXI_AWBURST),
-        .M00_AXI_awcache(axi_hp1_interconnect_M00_AXI_AWCACHE),
-        .M00_AXI_awlen(axi_hp1_interconnect_M00_AXI_AWLEN),
-        .M00_AXI_awlock(axi_hp1_interconnect_M00_AXI_AWLOCK),
-        .M00_AXI_awprot(axi_hp1_interconnect_M00_AXI_AWPROT),
-        .M00_AXI_awqos(axi_hp1_interconnect_M00_AXI_AWQOS),
-        .M00_AXI_awready(axi_hp1_interconnect_M00_AXI_AWREADY),
-        .M00_AXI_awsize(axi_hp1_interconnect_M00_AXI_AWSIZE),
-        .M00_AXI_awvalid(axi_hp1_interconnect_M00_AXI_AWVALID),
-        .M00_AXI_bready(axi_hp1_interconnect_M00_AXI_BREADY),
-        .M00_AXI_bresp(axi_hp1_interconnect_M00_AXI_BRESP),
-        .M00_AXI_bvalid(axi_hp1_interconnect_M00_AXI_BVALID),
-        .M00_AXI_wdata(axi_hp1_interconnect_M00_AXI_WDATA),
-        .M00_AXI_wlast(axi_hp1_interconnect_M00_AXI_WLAST),
-        .M00_AXI_wready(axi_hp1_interconnect_M00_AXI_WREADY),
-        .M00_AXI_wstrb(axi_hp1_interconnect_M00_AXI_WSTRB),
-        .M00_AXI_wvalid(axi_hp1_interconnect_M00_AXI_WVALID),
-        .S00_AXI_awaddr(axi_ad9361_adc_dma_m_dest_axi_AWADDR),
-        .S00_AXI_awburst(axi_ad9361_adc_dma_m_dest_axi_AWBURST),
-        .S00_AXI_awcache(axi_ad9361_adc_dma_m_dest_axi_AWCACHE),
-        .S00_AXI_awlen(axi_ad9361_adc_dma_m_dest_axi_AWLEN),
-        .S00_AXI_awlock({1'b0,1'b0}),
-        .S00_AXI_awprot(axi_ad9361_adc_dma_m_dest_axi_AWPROT),
-        .S00_AXI_awqos({1'b0,1'b0,1'b0,1'b0}),
-        .S00_AXI_awready(axi_ad9361_adc_dma_m_dest_axi_AWREADY),
-        .S00_AXI_awsize(axi_ad9361_adc_dma_m_dest_axi_AWSIZE),
-        .S00_AXI_awvalid(axi_ad9361_adc_dma_m_dest_axi_AWVALID),
-        .S00_AXI_bready(axi_ad9361_adc_dma_m_dest_axi_BREADY),
-        .S00_AXI_bresp(axi_ad9361_adc_dma_m_dest_axi_BRESP),
-        .S00_AXI_bvalid(axi_ad9361_adc_dma_m_dest_axi_BVALID),
-        .S00_AXI_wdata(axi_ad9361_adc_dma_m_dest_axi_WDATA),
-        .S00_AXI_wlast(axi_ad9361_adc_dma_m_dest_axi_WLAST),
-        .S00_AXI_wready(axi_ad9361_adc_dma_m_dest_axi_WREADY),
-        .S00_AXI_wstrb(axi_ad9361_adc_dma_m_dest_axi_WSTRB),
-        .S00_AXI_wvalid(axi_ad9361_adc_dma_m_dest_axi_WVALID),
-        .aclk(sys_cpu_clk),
-        .aresetn(sys_cpu_resetn));
-  system_axi_hp2_interconnect_0 axi_hp2_interconnect
-       (.M00_AXI_araddr(axi_hp2_interconnect_M00_AXI_ARADDR),
-        .M00_AXI_arburst(axi_hp2_interconnect_M00_AXI_ARBURST),
-        .M00_AXI_arcache(axi_hp2_interconnect_M00_AXI_ARCACHE),
-        .M00_AXI_arlen(axi_hp2_interconnect_M00_AXI_ARLEN),
-        .M00_AXI_arlock(axi_hp2_interconnect_M00_AXI_ARLOCK),
-        .M00_AXI_arprot(axi_hp2_interconnect_M00_AXI_ARPROT),
-        .M00_AXI_arqos(axi_hp2_interconnect_M00_AXI_ARQOS),
-        .M00_AXI_arready(axi_hp2_interconnect_M00_AXI_ARREADY),
-        .M00_AXI_arsize(axi_hp2_interconnect_M00_AXI_ARSIZE),
-        .M00_AXI_arvalid(axi_hp2_interconnect_M00_AXI_ARVALID),
-        .M00_AXI_rdata(axi_hp2_interconnect_M00_AXI_RDATA),
-        .M00_AXI_rlast(axi_hp2_interconnect_M00_AXI_RLAST),
-        .M00_AXI_rready(axi_hp2_interconnect_M00_AXI_RREADY),
-        .M00_AXI_rresp(axi_hp2_interconnect_M00_AXI_RRESP),
-        .M00_AXI_rvalid(axi_hp2_interconnect_M00_AXI_RVALID),
-        .S00_AXI_araddr(axi_ad9361_dac_dma_m_src_axi_ARADDR),
-        .S00_AXI_arburst(axi_ad9361_dac_dma_m_src_axi_ARBURST),
-        .S00_AXI_arcache(axi_ad9361_dac_dma_m_src_axi_ARCACHE),
-        .S00_AXI_arlen(axi_ad9361_dac_dma_m_src_axi_ARLEN),
-        .S00_AXI_arlock({1'b0,1'b0}),
-        .S00_AXI_arprot(axi_ad9361_dac_dma_m_src_axi_ARPROT),
-        .S00_AXI_arqos({1'b0,1'b0,1'b0,1'b0}),
-        .S00_AXI_arready(axi_ad9361_dac_dma_m_src_axi_ARREADY),
-        .S00_AXI_arsize(axi_ad9361_dac_dma_m_src_axi_ARSIZE),
-        .S00_AXI_arvalid(axi_ad9361_dac_dma_m_src_axi_ARVALID),
-        .S00_AXI_rdata(axi_ad9361_dac_dma_m_src_axi_RDATA),
-        .S00_AXI_rlast(axi_ad9361_dac_dma_m_src_axi_RLAST),
-        .S00_AXI_rready(axi_ad9361_dac_dma_m_src_axi_RREADY),
-        .S00_AXI_rresp(axi_ad9361_dac_dma_m_src_axi_RRESP),
-        .S00_AXI_rvalid(axi_ad9361_dac_dma_m_src_axi_RVALID),
-        .aclk(sys_cpu_clk),
-        .aresetn(sys_cpu_resetn));
   system_axi_iic_main_0 axi_iic_main
        (.iic2intc_irpt(axi_iic_main_iic2intc_irpt),
         .s_axi_aclk(sys_cpu_clk),
@@ -2358,8 +1939,8 @@ module system
         .In1(GND_1_dout),
         .In10(GND_1_dout),
         .In11(axi_ad9361_gps_pps_irq),
-        .In12(axi_ad9361_dac_dma_irq),
-        .In13(axi_ad9361_adc_dma_irq),
+        .In12(1'b0),
+        .In13(1'b0),
         .In14(axi_iic_main_iic2intc_irpt),
         .In15(GND_1_dout),
         .In2(GND_1_dout),
@@ -2487,41 +2068,36 @@ module system
         .S_AXI_HP1_ARQOS({1'b0,1'b0,1'b0,1'b0}),
         .S_AXI_HP1_ARSIZE({1'b0,1'b1,1'b1}),
         .S_AXI_HP1_ARVALID(1'b0),
-        .S_AXI_HP1_AWADDR(axi_hp1_interconnect_M00_AXI_AWADDR),
-        .S_AXI_HP1_AWBURST(axi_hp1_interconnect_M00_AXI_AWBURST),
-        .S_AXI_HP1_AWCACHE(axi_hp1_interconnect_M00_AXI_AWCACHE),
+        .S_AXI_HP1_AWADDR({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .S_AXI_HP1_AWBURST({1'b0,1'b1}),
+        .S_AXI_HP1_AWCACHE({1'b0,1'b0,1'b1,1'b1}),
         .S_AXI_HP1_AWID({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .S_AXI_HP1_AWLEN(axi_hp1_interconnect_M00_AXI_AWLEN),
-        .S_AXI_HP1_AWLOCK(axi_hp1_interconnect_M00_AXI_AWLOCK),
-        .S_AXI_HP1_AWPROT(axi_hp1_interconnect_M00_AXI_AWPROT),
-        .S_AXI_HP1_AWQOS(axi_hp1_interconnect_M00_AXI_AWQOS),
-        .S_AXI_HP1_AWREADY(axi_hp1_interconnect_M00_AXI_AWREADY),
-        .S_AXI_HP1_AWSIZE(axi_hp1_interconnect_M00_AXI_AWSIZE),
-        .S_AXI_HP1_AWVALID(axi_hp1_interconnect_M00_AXI_AWVALID),
-        .S_AXI_HP1_BREADY(axi_hp1_interconnect_M00_AXI_BREADY),
-        .S_AXI_HP1_BRESP(axi_hp1_interconnect_M00_AXI_BRESP),
-        .S_AXI_HP1_BVALID(axi_hp1_interconnect_M00_AXI_BVALID),
+        .S_AXI_HP1_AWLEN({1'b0,1'b0,1'b0,1'b0}),
+        .S_AXI_HP1_AWLOCK({1'b0,1'b0}),
+        .S_AXI_HP1_AWPROT({1'b0,1'b0,1'b0}),
+        .S_AXI_HP1_AWQOS({1'b0,1'b0,1'b0,1'b0}),
+        .S_AXI_HP1_AWSIZE({1'b0,1'b1,1'b1}),
+        .S_AXI_HP1_AWVALID(1'b0),
+        .S_AXI_HP1_BREADY(1'b0),
         .S_AXI_HP1_RDISSUECAP1_EN(1'b0),
         .S_AXI_HP1_RREADY(1'b0),
-        .S_AXI_HP1_WDATA(axi_hp1_interconnect_M00_AXI_WDATA),
+        .S_AXI_HP1_WDATA({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .S_AXI_HP1_WID({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .S_AXI_HP1_WLAST(axi_hp1_interconnect_M00_AXI_WLAST),
-        .S_AXI_HP1_WREADY(axi_hp1_interconnect_M00_AXI_WREADY),
+        .S_AXI_HP1_WLAST(1'b0),
         .S_AXI_HP1_WRISSUECAP1_EN(1'b0),
-        .S_AXI_HP1_WSTRB(axi_hp1_interconnect_M00_AXI_WSTRB),
-        .S_AXI_HP1_WVALID(axi_hp1_interconnect_M00_AXI_WVALID),
+        .S_AXI_HP1_WSTRB({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
+        .S_AXI_HP1_WVALID(1'b0),
         .S_AXI_HP2_ACLK(sys_cpu_clk),
-        .S_AXI_HP2_ARADDR(axi_hp2_interconnect_M00_AXI_ARADDR),
-        .S_AXI_HP2_ARBURST(axi_hp2_interconnect_M00_AXI_ARBURST),
-        .S_AXI_HP2_ARCACHE(axi_hp2_interconnect_M00_AXI_ARCACHE),
+        .S_AXI_HP2_ARADDR({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .S_AXI_HP2_ARBURST({1'b0,1'b1}),
+        .S_AXI_HP2_ARCACHE({1'b0,1'b0,1'b1,1'b1}),
         .S_AXI_HP2_ARID({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .S_AXI_HP2_ARLEN(axi_hp2_interconnect_M00_AXI_ARLEN),
-        .S_AXI_HP2_ARLOCK(axi_hp2_interconnect_M00_AXI_ARLOCK),
-        .S_AXI_HP2_ARPROT(axi_hp2_interconnect_M00_AXI_ARPROT),
-        .S_AXI_HP2_ARQOS(axi_hp2_interconnect_M00_AXI_ARQOS),
-        .S_AXI_HP2_ARREADY(axi_hp2_interconnect_M00_AXI_ARREADY),
-        .S_AXI_HP2_ARSIZE(axi_hp2_interconnect_M00_AXI_ARSIZE),
-        .S_AXI_HP2_ARVALID(axi_hp2_interconnect_M00_AXI_ARVALID),
+        .S_AXI_HP2_ARLEN({1'b0,1'b0,1'b0,1'b0}),
+        .S_AXI_HP2_ARLOCK({1'b0,1'b0}),
+        .S_AXI_HP2_ARPROT({1'b0,1'b0,1'b0}),
+        .S_AXI_HP2_ARQOS({1'b0,1'b0,1'b0,1'b0}),
+        .S_AXI_HP2_ARSIZE({1'b0,1'b1,1'b1}),
+        .S_AXI_HP2_ARVALID(1'b0),
         .S_AXI_HP2_AWADDR({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .S_AXI_HP2_AWBURST({1'b0,1'b1}),
         .S_AXI_HP2_AWCACHE({1'b0,1'b0,1'b1,1'b1}),
@@ -2533,12 +2109,8 @@ module system
         .S_AXI_HP2_AWSIZE({1'b0,1'b1,1'b1}),
         .S_AXI_HP2_AWVALID(1'b0),
         .S_AXI_HP2_BREADY(1'b0),
-        .S_AXI_HP2_RDATA(axi_hp2_interconnect_M00_AXI_RDATA),
         .S_AXI_HP2_RDISSUECAP1_EN(1'b0),
-        .S_AXI_HP2_RLAST(axi_hp2_interconnect_M00_AXI_RLAST),
-        .S_AXI_HP2_RREADY(axi_hp2_interconnect_M00_AXI_RREADY),
-        .S_AXI_HP2_RRESP(axi_hp2_interconnect_M00_AXI_RRESP),
-        .S_AXI_HP2_RVALID(axi_hp2_interconnect_M00_AXI_RVALID),
+        .S_AXI_HP2_RREADY(1'b0),
         .S_AXI_HP2_WDATA({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .S_AXI_HP2_WID({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .S_AXI_HP2_WLAST(1'b0),
@@ -2583,81 +2155,6 @@ module system
         .peripheral_aresetn(sys_cpu_resetn),
         .peripheral_reset(sys_cpu_reset),
         .slowest_sync_clk(sys_cpu_clk));
-  system_util_ad9361_adc_fifo_0 util_ad9361_adc_fifo
-       (.din_clk(axi_ad9361_l_clk),
-        .din_data_0(axi_ad9361_adc_data_i0),
-        .din_data_1(axi_ad9361_adc_data_q0),
-        .din_data_2(axi_ad9361_adc_data_i1),
-        .din_data_3(axi_ad9361_adc_data_q1),
-        .din_enable_0(axi_ad9361_adc_enable_i0),
-        .din_enable_1(axi_ad9361_adc_enable_q0),
-        .din_enable_2(axi_ad9361_adc_enable_i1),
-        .din_enable_3(axi_ad9361_adc_enable_q1),
-        .din_ovf(util_ad9361_adc_fifo_din_ovf),
-        .din_rst(axi_ad9361_rst),
-        .din_valid_0(axi_ad9361_adc_valid_i0),
-        .din_valid_1(axi_ad9361_adc_valid_q0),
-        .din_valid_2(axi_ad9361_adc_valid_i1),
-        .din_valid_3(axi_ad9361_adc_valid_q1),
-        .dout_clk(util_ad9361_divclk_clk_out),
-        .dout_data_0(util_ad9361_adc_fifo_dout_data_0),
-        .dout_data_1(util_ad9361_adc_fifo_dout_data_1),
-        .dout_enable_0(util_ad9361_adc_fifo_dout_enable_0),
-        .dout_ovf(util_ad9361_adc_pack_fifo_wr_overflow),
-        .dout_rstn(util_ad9361_divclk_reset_peripheral_aresetn));
-  system_util_ad9361_adc_pack_0 util_ad9361_adc_pack
-       (.clk(util_ad9361_divclk_clk_out),
-        .enable_0(adc_czt_0_pack_enable),
-        .enable_1(adc_czt_0_pack_enable),
-        .enable_2(adc_czt_0_pack_enable),
-        .enable_3(adc_czt_0_pack_enable),
-        .fifo_wr_data_0(adc_czt_0_fifo_wr_data_0),
-        .fifo_wr_data_1(adc_czt_0_fifo_wr_data_1),
-        .fifo_wr_data_2(adc_czt_0_fifo_wr_data_2),
-        .fifo_wr_data_3(adc_czt_0_fifo_wr_data_3),
-        .fifo_wr_en(adc_czt_0_bin_valid),
-        .fifo_wr_overflow(util_ad9361_adc_pack_fifo_wr_overflow),
-        .packed_fifo_wr_data(util_ad9361_adc_pack_packed_fifo_wr_DATA),
-        .packed_fifo_wr_en(util_ad9361_adc_pack_packed_fifo_wr_EN),
-        .packed_fifo_wr_overflow(util_ad9361_adc_pack_packed_fifo_wr_OVERFLOW),
-        .packed_fifo_wr_sync(util_ad9361_adc_pack_packed_fifo_wr_SYNC),
-        .reset(util_ad9361_divclk_reset_peripheral_reset));
-  system_util_ad9361_dac_upack_0 util_ad9361_dac_upack
-       (.clk(util_ad9361_divclk_clk_out),
-        .enable_0(axi_ad9361_dac_fifo_din_enable_0),
-        .enable_1(axi_ad9361_dac_fifo_din_enable_1),
-        .enable_2(axi_ad9361_dac_fifo_din_enable_2),
-        .enable_3(axi_ad9361_dac_fifo_din_enable_3),
-        .fifo_rd_data_0(util_ad9361_dac_upack_fifo_rd_data_0),
-        .fifo_rd_data_1(util_ad9361_dac_upack_fifo_rd_data_1),
-        .fifo_rd_data_2(util_ad9361_dac_upack_fifo_rd_data_2),
-        .fifo_rd_data_3(util_ad9361_dac_upack_fifo_rd_data_3),
-        .fifo_rd_en(axi_ad9361_dac_fifo_din_valid_0),
-        .fifo_rd_underflow(util_ad9361_dac_upack_fifo_rd_underflow),
-        .fifo_rd_valid(util_ad9361_dac_upack_fifo_rd_valid),
-        .reset(util_ad9361_divclk_reset_peripheral_reset),
-        .s_axis_data(axi_ad9361_dac_dma_m_axis_TDATA),
-        .s_axis_ready(axi_ad9361_dac_dma_m_axis_TREADY),
-        .s_axis_valid(axi_ad9361_dac_dma_m_axis_TVALID));
-  system_util_ad9361_divclk_0 util_ad9361_divclk
-       (.clk(axi_ad9361_l_clk),
-        .clk_out(util_ad9361_divclk_clk_out),
-        .clk_sel(util_ad9361_divclk_sel_Res));
-  system_util_ad9361_divclk_reset_0 util_ad9361_divclk_reset
-       (.aux_reset_in(1'b1),
-        .dcm_locked(1'b1),
-        .ext_reset_in(sys_cpu_resetn),
-        .mb_debug_sys_rst(1'b0),
-        .peripheral_aresetn(util_ad9361_divclk_reset_peripheral_aresetn),
-        .peripheral_reset(util_ad9361_divclk_reset_peripheral_reset),
-        .slowest_sync_clk(util_ad9361_divclk_clk_out));
-  system_util_ad9361_divclk_sel_0 util_ad9361_divclk_sel
-       (.Op1(util_ad9361_divclk_sel_concat_dout),
-        .Res(util_ad9361_divclk_sel_Res));
-  system_util_ad9361_divclk_sel_concat_0 util_ad9361_divclk_sel_concat
-       (.In0(axi_ad9361_adc_r1_mode),
-        .In1(axi_ad9361_dac_r1_mode),
-        .dout(util_ad9361_divclk_sel_concat_dout));
   system_util_ad9361_tdd_sync_0 util_ad9361_tdd_sync
        (.clk(sys_cpu_clk),
         .rstn(sys_cpu_resetn),
@@ -2898,45 +2395,45 @@ module system_axi_cpu_interconnect_0
   output M02_AXI_wvalid;
   input M03_ACLK;
   input M03_ARESETN;
-  output [31:0]M03_AXI_araddr;
-  output [2:0]M03_AXI_arprot;
+  output M03_AXI_araddr;
+  output M03_AXI_arprot;
   input M03_AXI_arready;
   output M03_AXI_arvalid;
-  output [31:0]M03_AXI_awaddr;
-  output [2:0]M03_AXI_awprot;
+  output M03_AXI_awaddr;
+  output M03_AXI_awprot;
   input M03_AXI_awready;
   output M03_AXI_awvalid;
   output M03_AXI_bready;
-  input [1:0]M03_AXI_bresp;
+  input M03_AXI_bresp;
   input M03_AXI_bvalid;
-  input [31:0]M03_AXI_rdata;
+  input M03_AXI_rdata;
   output M03_AXI_rready;
-  input [1:0]M03_AXI_rresp;
+  input M03_AXI_rresp;
   input M03_AXI_rvalid;
-  output [31:0]M03_AXI_wdata;
+  output M03_AXI_wdata;
   input M03_AXI_wready;
-  output [3:0]M03_AXI_wstrb;
+  output M03_AXI_wstrb;
   output M03_AXI_wvalid;
   input M04_ACLK;
   input M04_ARESETN;
-  output [31:0]M04_AXI_araddr;
-  output [2:0]M04_AXI_arprot;
+  output M04_AXI_araddr;
+  output M04_AXI_arprot;
   input M04_AXI_arready;
   output M04_AXI_arvalid;
-  output [31:0]M04_AXI_awaddr;
-  output [2:0]M04_AXI_awprot;
+  output M04_AXI_awaddr;
+  output M04_AXI_awprot;
   input M04_AXI_awready;
   output M04_AXI_awvalid;
   output M04_AXI_bready;
-  input [1:0]M04_AXI_bresp;
+  input M04_AXI_bresp;
   input M04_AXI_bvalid;
-  input [31:0]M04_AXI_rdata;
+  input M04_AXI_rdata;
   output M04_AXI_rready;
-  input [1:0]M04_AXI_rresp;
+  input M04_AXI_rresp;
   input M04_AXI_rvalid;
-  output [31:0]M04_AXI_wdata;
+  output M04_AXI_wdata;
   input M04_AXI_wready;
-  output [3:0]M04_AXI_wstrb;
+  output M04_AXI_wstrb;
   output M04_AXI_wvalid;
   input M05_ACLK;
   input M05_ARESETN;
@@ -3095,43 +2592,43 @@ module system_axi_cpu_interconnect_0
   wire m02_couplers_to_axi_cpu_interconnect_WREADY;
   wire [3:0]m02_couplers_to_axi_cpu_interconnect_WSTRB;
   wire m02_couplers_to_axi_cpu_interconnect_WVALID;
-  wire [31:0]m03_couplers_to_axi_cpu_interconnect_ARADDR;
-  wire [2:0]m03_couplers_to_axi_cpu_interconnect_ARPROT;
+  wire m03_couplers_to_axi_cpu_interconnect_ARADDR;
+  wire m03_couplers_to_axi_cpu_interconnect_ARPROT;
   wire m03_couplers_to_axi_cpu_interconnect_ARREADY;
   wire m03_couplers_to_axi_cpu_interconnect_ARVALID;
-  wire [31:0]m03_couplers_to_axi_cpu_interconnect_AWADDR;
-  wire [2:0]m03_couplers_to_axi_cpu_interconnect_AWPROT;
+  wire m03_couplers_to_axi_cpu_interconnect_AWADDR;
+  wire m03_couplers_to_axi_cpu_interconnect_AWPROT;
   wire m03_couplers_to_axi_cpu_interconnect_AWREADY;
   wire m03_couplers_to_axi_cpu_interconnect_AWVALID;
   wire m03_couplers_to_axi_cpu_interconnect_BREADY;
-  wire [1:0]m03_couplers_to_axi_cpu_interconnect_BRESP;
+  wire m03_couplers_to_axi_cpu_interconnect_BRESP;
   wire m03_couplers_to_axi_cpu_interconnect_BVALID;
-  wire [31:0]m03_couplers_to_axi_cpu_interconnect_RDATA;
+  wire m03_couplers_to_axi_cpu_interconnect_RDATA;
   wire m03_couplers_to_axi_cpu_interconnect_RREADY;
-  wire [1:0]m03_couplers_to_axi_cpu_interconnect_RRESP;
+  wire m03_couplers_to_axi_cpu_interconnect_RRESP;
   wire m03_couplers_to_axi_cpu_interconnect_RVALID;
-  wire [31:0]m03_couplers_to_axi_cpu_interconnect_WDATA;
+  wire m03_couplers_to_axi_cpu_interconnect_WDATA;
   wire m03_couplers_to_axi_cpu_interconnect_WREADY;
-  wire [3:0]m03_couplers_to_axi_cpu_interconnect_WSTRB;
+  wire m03_couplers_to_axi_cpu_interconnect_WSTRB;
   wire m03_couplers_to_axi_cpu_interconnect_WVALID;
-  wire [31:0]m04_couplers_to_axi_cpu_interconnect_ARADDR;
-  wire [2:0]m04_couplers_to_axi_cpu_interconnect_ARPROT;
+  wire m04_couplers_to_axi_cpu_interconnect_ARADDR;
+  wire m04_couplers_to_axi_cpu_interconnect_ARPROT;
   wire m04_couplers_to_axi_cpu_interconnect_ARREADY;
   wire m04_couplers_to_axi_cpu_interconnect_ARVALID;
-  wire [31:0]m04_couplers_to_axi_cpu_interconnect_AWADDR;
-  wire [2:0]m04_couplers_to_axi_cpu_interconnect_AWPROT;
+  wire m04_couplers_to_axi_cpu_interconnect_AWADDR;
+  wire m04_couplers_to_axi_cpu_interconnect_AWPROT;
   wire m04_couplers_to_axi_cpu_interconnect_AWREADY;
   wire m04_couplers_to_axi_cpu_interconnect_AWVALID;
   wire m04_couplers_to_axi_cpu_interconnect_BREADY;
-  wire [1:0]m04_couplers_to_axi_cpu_interconnect_BRESP;
+  wire m04_couplers_to_axi_cpu_interconnect_BRESP;
   wire m04_couplers_to_axi_cpu_interconnect_BVALID;
-  wire [31:0]m04_couplers_to_axi_cpu_interconnect_RDATA;
+  wire m04_couplers_to_axi_cpu_interconnect_RDATA;
   wire m04_couplers_to_axi_cpu_interconnect_RREADY;
-  wire [1:0]m04_couplers_to_axi_cpu_interconnect_RRESP;
+  wire m04_couplers_to_axi_cpu_interconnect_RRESP;
   wire m04_couplers_to_axi_cpu_interconnect_RVALID;
-  wire [31:0]m04_couplers_to_axi_cpu_interconnect_WDATA;
+  wire m04_couplers_to_axi_cpu_interconnect_WDATA;
   wire m04_couplers_to_axi_cpu_interconnect_WREADY;
-  wire [3:0]m04_couplers_to_axi_cpu_interconnect_WSTRB;
+  wire m04_couplers_to_axi_cpu_interconnect_WSTRB;
   wire m04_couplers_to_axi_cpu_interconnect_WVALID;
   wire [31:0]m05_couplers_to_axi_cpu_interconnect_ARADDR;
   wire [2:0]m05_couplers_to_axi_cpu_interconnect_ARPROT;
@@ -3235,11 +2732,11 @@ module system_axi_cpu_interconnect_0
   wire xbar_to_m03_couplers_AWREADY;
   wire [3:3]xbar_to_m03_couplers_AWVALID;
   wire [3:3]xbar_to_m03_couplers_BREADY;
-  wire [1:0]xbar_to_m03_couplers_BRESP;
+  wire xbar_to_m03_couplers_BRESP;
   wire xbar_to_m03_couplers_BVALID;
-  wire [31:0]xbar_to_m03_couplers_RDATA;
+  wire xbar_to_m03_couplers_RDATA;
   wire [3:3]xbar_to_m03_couplers_RREADY;
-  wire [1:0]xbar_to_m03_couplers_RRESP;
+  wire xbar_to_m03_couplers_RRESP;
   wire xbar_to_m03_couplers_RVALID;
   wire [127:96]xbar_to_m03_couplers_WDATA;
   wire xbar_to_m03_couplers_WREADY;
@@ -3254,11 +2751,11 @@ module system_axi_cpu_interconnect_0
   wire xbar_to_m04_couplers_AWREADY;
   wire [4:4]xbar_to_m04_couplers_AWVALID;
   wire [4:4]xbar_to_m04_couplers_BREADY;
-  wire [1:0]xbar_to_m04_couplers_BRESP;
+  wire xbar_to_m04_couplers_BRESP;
   wire xbar_to_m04_couplers_BVALID;
-  wire [31:0]xbar_to_m04_couplers_RDATA;
+  wire xbar_to_m04_couplers_RDATA;
   wire [4:4]xbar_to_m04_couplers_RREADY;
-  wire [1:0]xbar_to_m04_couplers_RRESP;
+  wire xbar_to_m04_couplers_RRESP;
   wire xbar_to_m04_couplers_RVALID;
   wire [159:128]xbar_to_m04_couplers_WDATA;
   wire xbar_to_m04_couplers_WREADY;
@@ -3317,27 +2814,27 @@ module system_axi_cpu_interconnect_0
   assign M02_AXI_wdata[31:0] = m02_couplers_to_axi_cpu_interconnect_WDATA;
   assign M02_AXI_wstrb[3:0] = m02_couplers_to_axi_cpu_interconnect_WSTRB;
   assign M02_AXI_wvalid = m02_couplers_to_axi_cpu_interconnect_WVALID;
-  assign M03_AXI_araddr[31:0] = m03_couplers_to_axi_cpu_interconnect_ARADDR;
-  assign M03_AXI_arprot[2:0] = m03_couplers_to_axi_cpu_interconnect_ARPROT;
+  assign M03_AXI_araddr = m03_couplers_to_axi_cpu_interconnect_ARADDR;
+  assign M03_AXI_arprot = m03_couplers_to_axi_cpu_interconnect_ARPROT;
   assign M03_AXI_arvalid = m03_couplers_to_axi_cpu_interconnect_ARVALID;
-  assign M03_AXI_awaddr[31:0] = m03_couplers_to_axi_cpu_interconnect_AWADDR;
-  assign M03_AXI_awprot[2:0] = m03_couplers_to_axi_cpu_interconnect_AWPROT;
+  assign M03_AXI_awaddr = m03_couplers_to_axi_cpu_interconnect_AWADDR;
+  assign M03_AXI_awprot = m03_couplers_to_axi_cpu_interconnect_AWPROT;
   assign M03_AXI_awvalid = m03_couplers_to_axi_cpu_interconnect_AWVALID;
   assign M03_AXI_bready = m03_couplers_to_axi_cpu_interconnect_BREADY;
   assign M03_AXI_rready = m03_couplers_to_axi_cpu_interconnect_RREADY;
-  assign M03_AXI_wdata[31:0] = m03_couplers_to_axi_cpu_interconnect_WDATA;
-  assign M03_AXI_wstrb[3:0] = m03_couplers_to_axi_cpu_interconnect_WSTRB;
+  assign M03_AXI_wdata = m03_couplers_to_axi_cpu_interconnect_WDATA;
+  assign M03_AXI_wstrb = m03_couplers_to_axi_cpu_interconnect_WSTRB;
   assign M03_AXI_wvalid = m03_couplers_to_axi_cpu_interconnect_WVALID;
-  assign M04_AXI_araddr[31:0] = m04_couplers_to_axi_cpu_interconnect_ARADDR;
-  assign M04_AXI_arprot[2:0] = m04_couplers_to_axi_cpu_interconnect_ARPROT;
+  assign M04_AXI_araddr = m04_couplers_to_axi_cpu_interconnect_ARADDR;
+  assign M04_AXI_arprot = m04_couplers_to_axi_cpu_interconnect_ARPROT;
   assign M04_AXI_arvalid = m04_couplers_to_axi_cpu_interconnect_ARVALID;
-  assign M04_AXI_awaddr[31:0] = m04_couplers_to_axi_cpu_interconnect_AWADDR;
-  assign M04_AXI_awprot[2:0] = m04_couplers_to_axi_cpu_interconnect_AWPROT;
+  assign M04_AXI_awaddr = m04_couplers_to_axi_cpu_interconnect_AWADDR;
+  assign M04_AXI_awprot = m04_couplers_to_axi_cpu_interconnect_AWPROT;
   assign M04_AXI_awvalid = m04_couplers_to_axi_cpu_interconnect_AWVALID;
   assign M04_AXI_bready = m04_couplers_to_axi_cpu_interconnect_BREADY;
   assign M04_AXI_rready = m04_couplers_to_axi_cpu_interconnect_RREADY;
-  assign M04_AXI_wdata[31:0] = m04_couplers_to_axi_cpu_interconnect_WDATA;
-  assign M04_AXI_wstrb[3:0] = m04_couplers_to_axi_cpu_interconnect_WSTRB;
+  assign M04_AXI_wdata = m04_couplers_to_axi_cpu_interconnect_WDATA;
+  assign M04_AXI_wstrb = m04_couplers_to_axi_cpu_interconnect_WSTRB;
   assign M04_AXI_wvalid = m04_couplers_to_axi_cpu_interconnect_WVALID;
   assign M05_AXI_araddr[31:0] = m05_couplers_to_axi_cpu_interconnect_ARADDR;
   assign M05_AXI_arprot[2:0] = m05_couplers_to_axi_cpu_interconnect_ARPROT;
@@ -3416,18 +2913,18 @@ module system_axi_cpu_interconnect_0
   assign m02_couplers_to_axi_cpu_interconnect_WREADY = M02_AXI_wready;
   assign m03_couplers_to_axi_cpu_interconnect_ARREADY = M03_AXI_arready;
   assign m03_couplers_to_axi_cpu_interconnect_AWREADY = M03_AXI_awready;
-  assign m03_couplers_to_axi_cpu_interconnect_BRESP = M03_AXI_bresp[1:0];
+  assign m03_couplers_to_axi_cpu_interconnect_BRESP = M03_AXI_bresp;
   assign m03_couplers_to_axi_cpu_interconnect_BVALID = M03_AXI_bvalid;
-  assign m03_couplers_to_axi_cpu_interconnect_RDATA = M03_AXI_rdata[31:0];
-  assign m03_couplers_to_axi_cpu_interconnect_RRESP = M03_AXI_rresp[1:0];
+  assign m03_couplers_to_axi_cpu_interconnect_RDATA = M03_AXI_rdata;
+  assign m03_couplers_to_axi_cpu_interconnect_RRESP = M03_AXI_rresp;
   assign m03_couplers_to_axi_cpu_interconnect_RVALID = M03_AXI_rvalid;
   assign m03_couplers_to_axi_cpu_interconnect_WREADY = M03_AXI_wready;
   assign m04_couplers_to_axi_cpu_interconnect_ARREADY = M04_AXI_arready;
   assign m04_couplers_to_axi_cpu_interconnect_AWREADY = M04_AXI_awready;
-  assign m04_couplers_to_axi_cpu_interconnect_BRESP = M04_AXI_bresp[1:0];
+  assign m04_couplers_to_axi_cpu_interconnect_BRESP = M04_AXI_bresp;
   assign m04_couplers_to_axi_cpu_interconnect_BVALID = M04_AXI_bvalid;
-  assign m04_couplers_to_axi_cpu_interconnect_RDATA = M04_AXI_rdata[31:0];
-  assign m04_couplers_to_axi_cpu_interconnect_RRESP = M04_AXI_rresp[1:0];
+  assign m04_couplers_to_axi_cpu_interconnect_RDATA = M04_AXI_rdata;
+  assign m04_couplers_to_axi_cpu_interconnect_RRESP = M04_AXI_rresp;
   assign m04_couplers_to_axi_cpu_interconnect_RVALID = M04_AXI_rvalid;
   assign m04_couplers_to_axi_cpu_interconnect_WREADY = M04_AXI_wready;
   assign m05_couplers_to_axi_cpu_interconnect_ARREADY = M05_AXI_arready;
@@ -3587,12 +3084,12 @@ module system_axi_cpu_interconnect_0
         .M_AXI_wvalid(m03_couplers_to_axi_cpu_interconnect_WVALID),
         .S_ACLK(axi_cpu_interconnect_ACLK_net),
         .S_ARESETN(axi_cpu_interconnect_ARESETN_net),
-        .S_AXI_araddr(xbar_to_m03_couplers_ARADDR),
-        .S_AXI_arprot(xbar_to_m03_couplers_ARPROT),
+        .S_AXI_araddr(xbar_to_m03_couplers_ARADDR[96]),
+        .S_AXI_arprot(xbar_to_m03_couplers_ARPROT[9]),
         .S_AXI_arready(xbar_to_m03_couplers_ARREADY),
         .S_AXI_arvalid(xbar_to_m03_couplers_ARVALID),
-        .S_AXI_awaddr(xbar_to_m03_couplers_AWADDR),
-        .S_AXI_awprot(xbar_to_m03_couplers_AWPROT),
+        .S_AXI_awaddr(xbar_to_m03_couplers_AWADDR[96]),
+        .S_AXI_awprot(xbar_to_m03_couplers_AWPROT[9]),
         .S_AXI_awready(xbar_to_m03_couplers_AWREADY),
         .S_AXI_awvalid(xbar_to_m03_couplers_AWVALID),
         .S_AXI_bready(xbar_to_m03_couplers_BREADY),
@@ -3602,9 +3099,9 @@ module system_axi_cpu_interconnect_0
         .S_AXI_rready(xbar_to_m03_couplers_RREADY),
         .S_AXI_rresp(xbar_to_m03_couplers_RRESP),
         .S_AXI_rvalid(xbar_to_m03_couplers_RVALID),
-        .S_AXI_wdata(xbar_to_m03_couplers_WDATA),
+        .S_AXI_wdata(xbar_to_m03_couplers_WDATA[96]),
         .S_AXI_wready(xbar_to_m03_couplers_WREADY),
-        .S_AXI_wstrb(xbar_to_m03_couplers_WSTRB),
+        .S_AXI_wstrb(xbar_to_m03_couplers_WSTRB[12]),
         .S_AXI_wvalid(xbar_to_m03_couplers_WVALID));
   m04_couplers_imp_15FU5SC m04_couplers
        (.M_ACLK(axi_cpu_interconnect_ACLK_net),
@@ -3630,12 +3127,12 @@ module system_axi_cpu_interconnect_0
         .M_AXI_wvalid(m04_couplers_to_axi_cpu_interconnect_WVALID),
         .S_ACLK(axi_cpu_interconnect_ACLK_net),
         .S_ARESETN(axi_cpu_interconnect_ARESETN_net),
-        .S_AXI_araddr(xbar_to_m04_couplers_ARADDR),
-        .S_AXI_arprot(xbar_to_m04_couplers_ARPROT),
+        .S_AXI_araddr(xbar_to_m04_couplers_ARADDR[128]),
+        .S_AXI_arprot(xbar_to_m04_couplers_ARPROT[12]),
         .S_AXI_arready(xbar_to_m04_couplers_ARREADY),
         .S_AXI_arvalid(xbar_to_m04_couplers_ARVALID),
-        .S_AXI_awaddr(xbar_to_m04_couplers_AWADDR),
-        .S_AXI_awprot(xbar_to_m04_couplers_AWPROT),
+        .S_AXI_awaddr(xbar_to_m04_couplers_AWADDR[128]),
+        .S_AXI_awprot(xbar_to_m04_couplers_AWPROT[12]),
         .S_AXI_awready(xbar_to_m04_couplers_AWREADY),
         .S_AXI_awvalid(xbar_to_m04_couplers_AWVALID),
         .S_AXI_bready(xbar_to_m04_couplers_BREADY),
@@ -3645,9 +3142,9 @@ module system_axi_cpu_interconnect_0
         .S_AXI_rready(xbar_to_m04_couplers_RREADY),
         .S_AXI_rresp(xbar_to_m04_couplers_RRESP),
         .S_AXI_rvalid(xbar_to_m04_couplers_RVALID),
-        .S_AXI_wdata(xbar_to_m04_couplers_WDATA),
+        .S_AXI_wdata(xbar_to_m04_couplers_WDATA[128]),
         .S_AXI_wready(xbar_to_m04_couplers_WREADY),
-        .S_AXI_wstrb(xbar_to_m04_couplers_WSTRB),
+        .S_AXI_wstrb(xbar_to_m04_couplers_WSTRB[16]),
         .S_AXI_wvalid(xbar_to_m04_couplers_WVALID));
   m05_couplers_imp_GFBASD m05_couplers
        (.M_ACLK(axi_cpu_interconnect_ACLK_net),
@@ -3766,11 +3263,11 @@ module system_axi_cpu_interconnect_0
         .m_axi_awready({xbar_to_m05_couplers_AWREADY,xbar_to_m04_couplers_AWREADY,xbar_to_m03_couplers_AWREADY,xbar_to_m02_couplers_AWREADY,xbar_to_m01_couplers_AWREADY,xbar_to_m00_couplers_AWREADY}),
         .m_axi_awvalid({xbar_to_m05_couplers_AWVALID,xbar_to_m04_couplers_AWVALID,xbar_to_m03_couplers_AWVALID,xbar_to_m02_couplers_AWVALID,xbar_to_m01_couplers_AWVALID,xbar_to_m00_couplers_AWVALID}),
         .m_axi_bready({xbar_to_m05_couplers_BREADY,xbar_to_m04_couplers_BREADY,xbar_to_m03_couplers_BREADY,xbar_to_m02_couplers_BREADY,xbar_to_m01_couplers_BREADY,xbar_to_m00_couplers_BREADY}),
-        .m_axi_bresp({xbar_to_m05_couplers_BRESP,xbar_to_m04_couplers_BRESP,xbar_to_m03_couplers_BRESP,xbar_to_m02_couplers_BRESP,xbar_to_m01_couplers_BRESP,xbar_to_m00_couplers_BRESP}),
+        .m_axi_bresp({xbar_to_m05_couplers_BRESP,xbar_to_m04_couplers_BRESP,xbar_to_m04_couplers_BRESP,xbar_to_m03_couplers_BRESP,xbar_to_m03_couplers_BRESP,xbar_to_m02_couplers_BRESP,xbar_to_m01_couplers_BRESP,xbar_to_m00_couplers_BRESP}),
         .m_axi_bvalid({xbar_to_m05_couplers_BVALID,xbar_to_m04_couplers_BVALID,xbar_to_m03_couplers_BVALID,xbar_to_m02_couplers_BVALID,xbar_to_m01_couplers_BVALID,xbar_to_m00_couplers_BVALID}),
-        .m_axi_rdata({xbar_to_m05_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m02_couplers_RDATA,xbar_to_m01_couplers_RDATA,xbar_to_m00_couplers_RDATA}),
+        .m_axi_rdata({xbar_to_m05_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m04_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m03_couplers_RDATA,xbar_to_m02_couplers_RDATA,xbar_to_m01_couplers_RDATA,xbar_to_m00_couplers_RDATA}),
         .m_axi_rready({xbar_to_m05_couplers_RREADY,xbar_to_m04_couplers_RREADY,xbar_to_m03_couplers_RREADY,xbar_to_m02_couplers_RREADY,xbar_to_m01_couplers_RREADY,xbar_to_m00_couplers_RREADY}),
-        .m_axi_rresp({xbar_to_m05_couplers_RRESP,xbar_to_m04_couplers_RRESP,xbar_to_m03_couplers_RRESP,xbar_to_m02_couplers_RRESP,xbar_to_m01_couplers_RRESP,xbar_to_m00_couplers_RRESP}),
+        .m_axi_rresp({xbar_to_m05_couplers_RRESP,xbar_to_m04_couplers_RRESP,xbar_to_m04_couplers_RRESP,xbar_to_m03_couplers_RRESP,xbar_to_m03_couplers_RRESP,xbar_to_m02_couplers_RRESP,xbar_to_m01_couplers_RRESP,xbar_to_m00_couplers_RRESP}),
         .m_axi_rvalid({xbar_to_m05_couplers_RVALID,xbar_to_m04_couplers_RVALID,xbar_to_m03_couplers_RVALID,xbar_to_m02_couplers_RVALID,xbar_to_m01_couplers_RVALID,xbar_to_m00_couplers_RVALID}),
         .m_axi_wdata({xbar_to_m05_couplers_WDATA,xbar_to_m04_couplers_WDATA,xbar_to_m03_couplers_WDATA,xbar_to_m02_couplers_WDATA,xbar_to_m01_couplers_WDATA,xbar_to_m00_couplers_WDATA}),
         .m_axi_wready({xbar_to_m05_couplers_WREADY,xbar_to_m04_couplers_WREADY,xbar_to_m03_couplers_WREADY,xbar_to_m02_couplers_WREADY,xbar_to_m01_couplers_WREADY,xbar_to_m00_couplers_WREADY}),

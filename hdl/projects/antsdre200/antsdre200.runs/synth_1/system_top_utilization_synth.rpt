@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date         : Wed Dec 16 13:31:49 2026
+| Date         : Wed Dec 16 18:54:14 2026
 | Host         : meow running 64-bit major release  (build 9200)
 | Command      : report_utilization -file system_top_utilization_synth.rpt -pb system_top_utilization_synth.pb
 | Design       : system_top
@@ -90,7 +90,7 @@ Table of Contents
 +-----------------------------+------+-------+------------+-----------+-------+
 |          Site Type          | Used | Fixed | Prohibited | Available | Util% |
 +-----------------------------+------+-------+------------+-----------+-------+
-| Bonded IOB                  |   33 |     0 |          0 |       125 | 26.40 |
+| Bonded IOB                  |   32 |     0 |          0 |       125 | 25.60 |
 | Bonded IPADs                |    0 |     0 |          0 |         2 |  0.00 |
 | Bonded IOPADs               |    0 |     0 |          0 |       130 |  0.00 |
 | PHY_CONTROL                 |    0 |     0 |          0 |         4 |  0.00 |
@@ -157,7 +157,7 @@ Table of Contents
 | IBUF      |   22 |                  IO |
 | OBUFT     |   18 |                  IO |
 | FDSE      |   17 |        Flop & Latch |
-| OBUF      |   11 |                  IO |
+| OBUF      |   10 |                  IO |
 | PLLE2_ADV |    1 |               Clock |
 | BUFG      |    1 |               Clock |
 +-----------+------+---------------------+
@@ -166,34 +166,22 @@ Table of Contents
 8. Black Boxes
 --------------
 
-+-----------------------------------+------+
-|              Ref Name             | Used |
-+-----------------------------------+------+
-| system_xbar_0                     |    1 |
-| system_util_ad9361_tdd_sync_0     |    1 |
-| system_util_ad9361_divclk_sel_0   |    1 |
-| system_util_ad9361_divclk_reset_0 |    1 |
-| system_util_ad9361_divclk_0       |    1 |
-| system_util_ad9361_dac_upack_0    |    1 |
-| system_util_ad9361_adc_pack_0     |    1 |
-| system_util_ad9361_adc_fifo_0     |    1 |
-| system_sys_rstgen_0               |    1 |
-| system_sys_rgmii_0                |    1 |
-| system_sys_ps7_0                  |    1 |
-| system_sys_logic_inv_0            |    1 |
-| system_rom_sys_0_0                |    1 |
-| system_axi_sysid_0_0              |    1 |
-| system_axi_iic_main_0             |    1 |
-| system_axi_hp2_interconnect_0     |    1 |
-| system_axi_hp1_interconnect_0     |    1 |
-| system_axi_gpreg_0                |    1 |
-| system_axi_ad9361_dac_fifo_0      |    1 |
-| system_axi_ad9361_dac_dma_0       |    1 |
-| system_axi_ad9361_adc_dma_0       |    1 |
-| system_axi_ad9361_0               |    1 |
-| system_auto_pc_0                  |    1 |
-| system_adc_czt_0_1                |    1 |
-+-----------------------------------+------+
++-------------------------------+------+
+|            Ref Name           | Used |
++-------------------------------+------+
+| system_xbar_0                 |    1 |
+| system_util_ad9361_tdd_sync_0 |    1 |
+| system_sys_rstgen_0           |    1 |
+| system_sys_rgmii_0            |    1 |
+| system_sys_ps7_0              |    1 |
+| system_sys_logic_inv_0        |    1 |
+| system_rom_sys_0_0            |    1 |
+| system_axi_sysid_0_0          |    1 |
+| system_axi_iic_main_0         |    1 |
+| system_axi_gpreg_0            |    1 |
+| system_axi_ad9361_0           |    1 |
+| system_auto_pc_0              |    1 |
++-------------------------------+------+
 
 
 9. Instantiated Netlists
