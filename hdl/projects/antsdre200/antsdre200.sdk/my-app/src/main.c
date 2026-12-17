@@ -42,6 +42,7 @@
 /******************************************************************************/
 #include <inttypes.h>
 #include <math.h>
+#include <stdio.h>
 #include "app_config.h"
 #include "ad9361_api.h"
 #include "parameters.h"
@@ -52,6 +53,7 @@
 #include <xparameters.h>
 #include <xtime_l.h>
 #include <xil_cache.h>
+#include <xil_io.h>
 #include "spi_extra.h"
 #include "gpio_extra.h"
 #include "no_os_irq.h"
@@ -61,11 +63,6 @@
 #include "axi_adc_core.h"
 #include "axi_dac_core.h"
 #include "no_os_error.h"
-
-#ifdef CONSOLE_COMMANDS
-#include "command.h"
-#include "console.h"
-#endif
 
 /******************************************************************************/
 /************************ Variables Definitions *******************************/
@@ -109,20 +106,6 @@ struct axi_dac_init tx_dac_init = {
 	TX_CORE_BASEADDR,
 	4,
 	NULL};
-
-#ifdef CONSOLE_COMMANDS
-extern command cmd_list[];
-extern char cmd_no;
-extern cmd_function cmd_functions[11];
-unsigned char cmd = 0;
-double param[5] = {0, 0, 0, 0, 0};
-char param_no = 0;
-int cmd_type = -1;
-char invalid_cmd = 0;
-char received_cmd[30] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-						 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-						 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-#endif
 
 AD9361_InitParam default_init_param = {
 	/* Device selection */
@@ -445,9 +428,52 @@ struct ad9361_rf_phy *ad9361_phy;
 struct ad9361_rf_phy *ad9361_phy_b;
 #endif
 
-/**
- * @brief main
- *******************************************************************************/
+#define CZT_BASEADDR     0x43C00000U
+#define CZT_CONTROL      (CZT_BASEADDR + 0x00U)
+#define CZT_STATUS       (CZT_BASEADDR + 0x04U)
+#define CZT_FREQUENCY    (CZT_BASEADDR + 0x08U)
+#define CZT_AMPLITUDE    (CZT_BASEADDR + 0x0CU)
+#define CZT_CORE_ID      (CZT_BASEADDR + 0x18U)
+#define CZT_BUSY         (1U << 0)
+#define CZT_DONE         (1U << 1)
+#define CZT_RESULT_VALID (1U << 3)
+
+static int czt_print_peak(void)
+{
+	uint32_t status = Xil_In32(CZT_STATUS);
+
+	if (status & CZT_BUSY) {
+		printf("CZT busy (status 0x%08" PRIx32 ")\r\n", status);
+		return 1;
+	}
+
+	Xil_Out32(CZT_CONTROL, 1U);
+	for (unsigned int ms = 0; ms < 100; ++ms) {
+		status = Xil_In32(CZT_STATUS);
+		if (status & CZT_DONE)
+			break;
+		no_os_mdelay(1);
+	}
+
+	if (!(status & CZT_DONE)) {
+		printf("CZT capture timed out (status 0x%08" PRIx32 ")\r\n", status);
+		return 1;
+	}
+	if (!(status & CZT_RESULT_VALID)) {
+		printf("No peak in this capture\r\n");
+		return 0;
+	}
+
+	const uint32_t freq_millihz = Xil_In32(CZT_FREQUENCY);
+	const uint32_t amp_q8 = Xil_In32(CZT_AMPLITUDE);
+	const uint32_t amp_fraction = ((amp_q8 % 256U) * 1000U + 128U) / 256U;
+
+	printf("Frequency %" PRIu32 ".%03" PRIu32 " Hz (baseband), "
+	       "amplitude %" PRIu32 ".%03" PRIu32 " ADC counts\r\n",
+	       freq_millihz / 1000U, freq_millihz % 1000U, amp_q8 / 256U, amp_fraction);
+	return 0;
+}
+
 int main(void)
 {
 	const uint64_t rf_freq = 1000000000ULL;
@@ -495,7 +521,11 @@ int main(void)
 
 	default_init_param.xo_disable_use_ext_refclk_enable = 1;
 
-	ad9361_init(&ad9361_phy, &default_init_param);
+	status = ad9361_init(&ad9361_phy, &default_init_param);
+	if (status < 0) {
+		printf("AD9361 init failed: %" PRIi32 "\r\n", status);
+		return 1;
+	}
 
 	status = ad9361_set_rx_lo_freq(ad9361_phy, lo_freq);
 	if (status < 0)
@@ -507,32 +537,12 @@ int main(void)
 	status = ad9361_set_rx_rf_bandwidth(ad9361_phy, 2000000);
 	if (status < 0)
 	{
-		printf("Failed to set RX RF bandwidth to 1MHz: %" PRIi32 "\n", status);
+		printf("Failed to set RX RF bandwidth to 2 MHz: %" PRIi32 "\n", status);
 		return status;
 	}
 	else
 	{
-		printf("bandwidth set to 1Mhz\n");
-	}
-
-	status = ad9361_set_rx_sampling_freq(ad9361_phy, RX_SAMPLING_RATE_HZ);
-	if (status < 0)
-	{
-		printf("Failed to set RX sampling frequency %" PRIi32 "\n", status);
-	}
-	else
-	{
-		uint32_t rx_sampling_freq_hz;
-		status = ad9361_get_rx_sampling_freq(ad9361_phy,
-											 &rx_sampling_freq_hz);
-		if (status < 0)
-		{
-			printf("RX sampling frequency set, but readback failed: %" PRIi32 "\n", status);
-		}
-		else
-		{
-			printf("RX sampling frequency: %" PRIu32 " Hz\n", rx_sampling_freq_hz);
-		}
+		printf("RX RF bandwidth set to 2 MHz\n");
 	}
 
 	uint8_t rx_lo_power;
@@ -662,6 +672,30 @@ int main(void)
 
 	Xil_DCacheFlush();
 
+	status = ad9361_set_rx_sampling_freq(ad9361_phy, RX_SAMPLING_RATE_HZ);
+	if (status < 0) {
+		printf("Failed to set RX sample rate: %" PRIi32 "\r\n", status);
+		return 1;
+	}
+
+	uint32_t rx_sample_rate;
+	status = ad9361_get_rx_sampling_freq(ad9361_phy, &rx_sample_rate);
+	if (status < 0) {
+		printf("Failed to read RX sample rate: %" PRIi32 "\r\n", status);
+		return 1;
+	}
+	if (rx_sample_rate != RX_SAMPLING_RATE_HZ) {
+		printf("Unexpected RX sample rate %" PRIu32 " Hz (expected %" PRIu32 " Hz)\r\n",
+		       rx_sample_rate, (uint32_t)RX_SAMPLING_RATE_HZ);
+		return 1;
+	}
+
+	const uint32_t core_id = Xil_In32(CZT_CORE_ID);
+	if (core_id != 0x435A5401U) {
+		printf("Unexpected CZT core ID 0x%08" PRIx32 "\r\n", core_id);
+		return 1;
+	}
+
 	for (;;)
 	{
 		struct rf_rssi rx1_rssi = {0};
@@ -679,41 +713,9 @@ int main(void)
 			int64_t temperature_abs = temperature_millidegrees_c < 0 ? -(int64_t)temperature_millidegrees_c : temperature_millidegrees_c;
 			printf("temp %s%" PRIi64 ".%03" PRIi64 " C\n", temperature_millidegrees_c < 0 ? "-" : "", temperature_abs / 1000, temperature_abs % 1000);
 		}
+		czt_print_peak();
 		no_os_mdelay(7);
 	}
 
-#ifdef CONSOLE_COMMANDS
-	get_help(NULL, 0);
-	while (1)
-	{
-		console_get_command(received_cmd);
-		invalid_cmd = 0;
-		for (cmd = 0; cmd < cmd_no; cmd++)
-		{
-			param_no = 0;
-			cmd_type = console_check_commands(received_cmd, cmd_list[cmd].name,
-											  param, &param_no);
-			if (cmd_type == UNKNOWN_CMD)
-			{
-				invalid_cmd++;
-			}
-			else
-			{
-				cmd_list[cmd].function(param, param_no);
-			}
-		}
-		if (invalid_cmd == cmd_no)
-		{
-			console_print("Invalid command!\n");
-		}
-	}
-	printf("Done.\n");
-#endif
-
-	ad9361_remove(ad9361_phy);
-
-	Xil_DCacheDisable();
-	Xil_ICacheDisable();
-
-	return 0;
+	return 1;
 }
