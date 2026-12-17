@@ -76,140 +76,174 @@ module iq_czt_fft2048 (
     input wire clk, reset,
     input wire start, mode_dif, mode_unscaled,
     output reg done,
-    input wire clear_we,
-    input wire [4:0] clear_row,
-    input wire sample_we,
-    input wire [10:0] sample_addr,
-    input wire [49:0] sample_data,
     input wire host_re,
     input wire [9:0] host_read_group,
-    output wire [49:0] host_q0, host_q1,
-    input wire host_we,
+    output reg [49:0] host_q0, host_q1,
+    input wire host_we, host_write_reversed,
     input wire [9:0] host_write_group,
     input wire [49:0] host_d0, host_d1
 );
     reg running, dif, unscaled;
     reg [3:0] stage, pass;
-    reg [4:0] batch;
-    reg [5:0] select_stage;
+    reg [5:0] batch;
+    reg [4:0] select_stage;
     reg [7:0] valid, last;
     wire issue = running && !(|last);
     wire scale = !unscaled && pass < 10;
+    // The first forward stage always pairs a loaded value with a pad zero.
+    // Coarse DIT reads even/odd addresses. Fine DIF pairs the two frame halves.
+    wire pad_b = !unscaled && pass == 0;
 
-    // The low six logical bits select the bank, except logical bit 5 XORs
-    // the row parity. Stages 0..5 use one row across all 64 banks. Stages
-    // 6..10 pair two rows of opposite parity using opposite bank halves.
-    reg [4:0] row_a, row_b;
-    reg [6:0] twiddle_addr;
-    wire [4:0] upper_batch = {1'b0, batch[4:1]};
+    // 32 banks, 64 rows. XOR the row parity into logical bank bit 4.
+    // Stages 0..4 take both operands from one row. At later stages the
+    // two rows have opposite parity, so each operand uses a different
+    // physical bank half even though the logical bank bits are equal.
+    reg [5:0] row_a, row_b;
+    reg [7:0] twiddle_addr;
+    wire [4:0] upper_batch = batch[5:1];
     always @* begin
         row_a = batch;
         row_b = batch;
-        twiddle_addr = {3'b000, stage};
+        twiddle_addr = {4'b0, stage};
         case (stage)
+            5: begin
+                row_a = {upper_batch, 1'b0};
+                row_b = row_a | 6'b000001;
+                twiddle_addr = 8'd5 + {7'b0, batch[0]};
+            end
             6: begin
-                row_a = {upper_batch[3:0], 1'b0};
-                row_b = row_a | 5'b00001;
-                twiddle_addr = 7'd6 + {6'b0, batch[0]};
+                row_a = {upper_batch[4:1], 1'b0, upper_batch[0]};
+                row_b = row_a | 6'b000010;
+                twiddle_addr = 8'd7 + {6'b0, batch[1:0]};
             end
             7: begin
-                row_a = {upper_batch[3:1], 1'b0, upper_batch[0]};
-                row_b = row_a | 5'b00010;
-                twiddle_addr = 7'd8 + {5'b0, batch[1:0]};
+                row_a = {upper_batch[4:2], 1'b0, upper_batch[1:0]};
+                row_b = row_a | 6'b000100;
+                twiddle_addr = 8'd11 + {5'b0, batch[2:0]};
             end
             8: begin
-                row_a = {upper_batch[3:2], 1'b0, upper_batch[1:0]};
-                row_b = row_a | 5'b00100;
-                twiddle_addr = 7'd12 + {4'b0, batch[2:0]};
+                row_a = {upper_batch[4:3], 1'b0, upper_batch[2:0]};
+                row_b = row_a | 6'b001000;
+                twiddle_addr = 8'd19 + {4'b0, batch[3:0]};
             end
             9: begin
-                row_a = {upper_batch[3], 1'b0, upper_batch[2:0]};
-                row_b = row_a | 5'b01000;
-                twiddle_addr = 7'd20 + {3'b0, batch[3:0]};
+                row_a = {upper_batch[4], 1'b0, upper_batch[3:0]};
+                row_b = row_a | 6'b010000;
+                twiddle_addr = 8'd35 + {3'b0, batch[4:0]};
             end
             10: begin
-                row_a = upper_batch;
-                row_b = row_a | 5'b10000;
-                twiddle_addr = 7'd36 + {2'b0, batch};
+                row_a = {1'b0, upper_batch};
+                row_b = row_a | 6'b100000;
+                twiddle_addr = 8'd67 + {2'b0, batch};
             end
             default: begin end
         endcase
     end
 
-    wire high_a = (stage >= 5) && ((^row_a) ^ ((stage > 5) && batch[0]));
-    wire [4:0] row_lo = high_a ? row_b : row_a;
-    wire [4:0] row_hi = high_a ? row_a : row_b;
+    wire high_a = (stage >= 4) && ((^row_a) ^ ((stage > 4) && batch[0]));
+    wire [5:0] row_lo = high_a ? row_b : row_a;
+    wire [5:0] row_hi = high_a ? row_a : row_b;
     reg [7:0] high_pipe;
-    reg [4:0] row_lo_pipe [0:7], row_hi_pipe [0:7];
-    reg [4:0] host_select;
-    wire [5:0] sample_bank = sample_addr[5:0] ^ {^sample_addr[10:6], 5'b0};
-    wire [4:0] host_rd_bank = host_read_group[4:0] ^ {^host_read_group[9:5], 4'b0};
-    wire [4:0] host_wr_bank = host_write_group[4:0] ^ {^host_write_group[9:5], 4'b0};
+    reg [5:0] row_lo_pipe [0:7], row_hi_pipe [0:7];
+    reg [3:0] host_select;
+    reg host_read_pending;
+    wire [3:0] host_rd_bank = host_read_group[3:0] ^ {^host_read_group[9:4], 3'b0};
+    wire [3:0] host_wr_bank = host_write_group[3:0] ^ {^host_write_group[9:4], 3'b0};
 
-    wire [49:0] bank_q [0:63];
-    wire [49:0] y0 [0:31], y1 [0:31];
-    wire [1151:0] twiddles;
+    // A coarse load writes a pair at bitreverse(2*n) and bitreverse(2*n+1).
+    // Their logical addresses differ in bit 10, which changes both the
+    // row MSB and the physical bank half. The other host writes are adjacent.
+    wire [9:0] reversed_addr;
+    genvar bit_index;
+    generate
+        for (bit_index = 1; bit_index < 10; bit_index = bit_index + 1) begin : reverse_group
+            assign reversed_addr[bit_index] = host_write_group[9-bit_index];
+        end
+    endgenerate
+    assign reversed_addr[0] = 1'b0;
+    wire reversed_high_a = reversed_addr[4] ^ (^reversed_addr[9:5]);
+    wire [5:0] host_row_lo = host_write_reversed ?
+        {reversed_high_a, reversed_addr[9:5]} : host_write_group[9:4];
+    wire [5:0] host_row_hi = host_write_reversed ?
+        {!reversed_high_a, reversed_addr[9:5]} : host_write_group[9:4];
+    wire [49:0] reversed_lo_data = reversed_high_a ? host_d1 : host_d0;
+    wire [49:0] reversed_hi_data = reversed_high_a ? host_d0 : host_d1;
+
+    wire [49:0] bank_q [0:31];
+    wire [49:0] y0 [0:15], y1 [0:15];
+    wire [575:0] twiddles;
     iq_czt_lane_roms fft_twiddles (clk, issue, twiddle_addr, twiddles);
 
-    // Each lane's two banks are static for a given stage. Swap logical
-    // bit 5 with the axis bit at stages 0..4 to select the pair.
+    // Use static pairs for each stage, with bit 4 exchanged with the
+    // butterfly axis at stages 0..3. Later stages pair the bank halves.
+    wire [4:0] select_b = select_stage & {5{!pad_b}};
     genvar lane, axis, bank;
     generate
-        for (lane = 0; lane < 32; lane = lane + 1) begin : lanes
-            wire [49:0] a0 [0:4], b0 [0:4];
-            for (axis = 0; axis < 5; axis = axis + 1) begin : pairs
+        for (lane = 0; lane < 16; lane = lane + 1) begin : lanes
+            wire [49:0] a0 [0:3], b0 [0:3];
+            for (axis = 0; axis < 4; axis = axis + 1) begin : pairs
                 localparam integer MASK = 1 << axis;
-                localparam integer LOW = (lane & ~MASK) | ((lane & MASK) != 0 ? 32 : 0);
+                localparam integer LOW = (lane & ~MASK) | ((lane & MASK) != 0 ? 16 : 0);
                 assign a0[axis] = bank_q[LOW] & {50{select_stage[axis]}};
-                assign b0[axis] = bank_q[LOW | MASK] & {50{select_stage[axis]}};
+                assign b0[axis] = bank_q[LOW | MASK] & {50{select_b[axis]}};
             end
             reg [49:0] a, b;
             reg [35:0] twiddle;
             always @(posedge clk) if (running) begin
-                a <= a0[0] | a0[1] | a0[2] | a0[3] | a0[4] |
-                    ((high_pipe[0] ? bank_q[lane+32] : bank_q[lane]) & {50{select_stage[5]}});
-                b <= b0[0] | b0[1] | b0[2] | b0[3] | b0[4] |
-                    ((high_pipe[0] ? bank_q[lane] : bank_q[lane+32]) & {50{select_stage[5]}});
+                a <= a0[0] | a0[1] | a0[2] | a0[3] |
+                    ((high_pipe[0] ? bank_q[lane+16] : bank_q[lane]) & {50{select_stage[4]}});
+                b <= b0[0] | b0[1] | b0[2] | b0[3] |
+                    ((high_pipe[0] ? bank_q[lane] : bank_q[lane+16]) & {50{select_b[4]}});
                 twiddle <= twiddles[36*lane +: 36];
             end
             iq_czt_butterfly butterfly (clk, running, dif, scale, a, b, twiddle, y0[lane], y1[lane]);
         end
-        for (bank = 0; bank < 64; bank = bank + 1) begin : banks
-            wire [49:0] permuted [0:4];
-            for (axis = 0; axis < 5; axis = axis + 1) begin : writes
+        for (bank = 0; bank < 32; bank = bank + 1) begin : banks
+            wire [49:0] permuted [0:3];
+            for (axis = 0; axis < 4; axis = axis + 1) begin : writes
                 localparam integer MASK = 1 << axis;
-                localparam integer LANE = (bank & (31 ^ MASK)) | (bank >= 32 ? MASK : 0);
+                localparam integer LANE = (bank & (15 ^ MASK)) | (bank >= 16 ? MASK : 0);
                 assign permuted[axis] =
                     ((bank & MASK) != 0 ? y1[LANE] : y0[LANE]) & {50{select_stage[axis]}};
             end
             reg [49:0] fft_d;
             always @(posedge clk) if (running) begin
-                fft_d <= permuted[0] | permuted[1] | permuted[2] | permuted[3] | permuted[4] |
-                    (((bank >= 32) ^ high_pipe[6] ? y1[bank % 32] : y0[bank % 32]) &
-                     {50{select_stage[5]}});
+                fft_d <= permuted[0] | permuted[1] | permuted[2] | permuted[3] |
+                    (((bank >= 16) ^ high_pipe[6] ? y1[bank % 16] : y0[bank % 16]) &
+                     {50{select_stage[4]}});
             end
 
-            wire sample_hit = sample_we && sample_bank == bank;
-            wire host_hit = host_we && host_wr_bank == bank/2;
-            wire write_en = valid[7] || clear_we || sample_hit || host_hit;
-            wire [4:0] waddr = valid[7] ? (bank >= 32 ? row_hi_pipe[7] : row_lo_pipe[7]) :
-                clear_we ? clear_row : sample_hit ? sample_addr[10:6] : host_write_group[9:5];
-            wire [49:0] wdata = valid[7] ? fft_d : clear_we ? 50'b0 :
-                sample_hit ? sample_data : bank % 2 ? host_d1 : host_d0;
-            wire [4:0] raddr = running ? (bank >= 32 ? row_hi : row_lo) : host_read_group[9:5];
+            wire host_hit = host_we && (host_write_reversed ?
+                reversed_addr[3:0] == bank % 16 : host_wr_bank == bank/2);
+            wire [5:0] waddr = valid[7] ? (bank >= 16 ? row_hi_pipe[7] : row_lo_pipe[7]) :
+                (bank >= 16 ? host_row_hi : host_row_lo);
+            wire [49:0] host_data = host_write_reversed ?
+                (bank >= 16 ? reversed_hi_data : reversed_lo_data) : (bank % 2 ? host_d1 : host_d0);
+            wire [49:0] wdata = valid[7] ? fft_d : host_data;
+            wire [5:0] raddr = running ? (bank >= 16 ? row_hi : row_lo) : host_read_group[9:4];
+            wire read_en = issue || (host_re && host_rd_bank == bank/2);
 
-            (* ram_style = "distributed" *) reg [49:0] mem [0:31];
+            // Each stage visits each bank row once and drains before advancing.
+            // The host kernel pass also reads each address before writing it.
+            (* ram_style = "block", rw_addr_collision = "no" *) reg [49:0] mem [0:63];
             reg [49:0] q;
             always @(posedge clk) begin
-                if (write_en) mem[waddr] <= wdata;
-                if (issue || host_re) q <= mem[raddr];
+                if (valid[7] || host_hit) mem[waddr] <= wdata;
+                if (read_en) q <= mem[raddr];
             end
             assign bank_q[bank] = q;
         end
     endgenerate
 
-    assign host_q0 = bank_q[{host_select, 1'b0}];
-    assign host_q1 = bank_q[{host_select, 1'b1}];
+    // Register the bank selection before the magnitude and kernel DSP paths.
+    always @(posedge clk) begin
+        host_read_pending <= !reset && host_re;
+        if (host_re) host_select <= host_rd_bank;
+        if (host_read_pending) begin
+            host_q0 <= bank_q[{host_select, 1'b0}];
+            host_q1 <= bank_q[{host_select, 1'b1}];
+        end
+    end
     wire [3:0] next_stage = dif ? stage - 1'b1 : stage + 1'b1;
 
     integer p;
@@ -224,18 +258,17 @@ module iq_czt_fft2048 (
             stage <= 0;
             pass <= 0;
             batch <= 0;
-            select_stage <= 6'b000001;
+            select_stage <= 5'b00001;
         end else begin
             done <= 0;
             valid <= {valid[6:0], issue};
-            last <= {last[6:0], issue && batch == 31};
-            if (host_re) host_select <= host_rd_bank;
+            last <= {last[6:0], issue && batch == 6'd63};
             if (start) begin
                 running <= 1;
                 dif <= mode_dif;
                 unscaled <= mode_unscaled;
                 stage <= mode_dif ? 4'd10 : 4'd0;
-                select_stage <= mode_dif ? 6'b100000 : 6'b000001;
+                select_stage <= mode_dif ? 5'b10000 : 5'b00001;
                 pass <= 0;
                 batch <= 0;
             end else if (issue) begin
@@ -246,7 +279,7 @@ module iq_czt_fft2048 (
                     done <= 1;
                 end else begin
                     stage <= next_stage;
-                    select_stage <= next_stage >= 5 ? 6'b100000 : (6'b000001 << next_stage);
+                    select_stage <= next_stage >= 4 ? 5'b10000 : (5'b00001 << next_stage);
                     pass <= pass + 1'b1;
                 end
             end

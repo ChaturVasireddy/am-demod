@@ -25,6 +25,16 @@ module tb_iq_fft_czt_axi;
         .s_axi_rdata(rdata), .s_axi_rresp(rresp), .s_axi_rvalid(rvalid), .s_axi_rready(rready)
     );
 
+    // The block RAM banks rely on collision-free scheduling.
+    for (genvar bank = 0; bank < 32; bank++) begin : check_bank
+        always @(posedge clk) begin
+            if (rst_n && dut.transform.banks[bank].read_en &&
+                (dut.transform.valid[7] || dut.transform.banks[bank].host_hit) &&
+                dut.transform.banks[bank].raddr == dut.transform.banks[bank].waddr)
+                $fatal(1, "FFT RAM read/write collision in bank %0d", bank);
+        end
+    end
+
     task automatic axi_write(
         input [5:0] address, input [31:0] data, input [3:0] strobe,
         input [1:0] expected, input bit data_first
@@ -82,7 +92,19 @@ module tb_iq_fft_czt_axi;
             @(negedge adc_clk);
             vq = 0;
             for (n = 0; n < 1024; n = n + 1) begin
-                repeat (9) @(negedge adc_clk);
+                // Invalid beats between the two samples of a packed pair
+                // must leave the first sample and the frame index intact.
+                @(negedge adc_clk);
+                if (n % 32 == 1 || n % 32 == 3) begin
+                    i_data = 16'h8000;
+                    q_data = 16'h7fff;
+                    vi = n % 32 == 1;
+                    vq = n % 32 == 3;
+                end
+                @(negedge adc_clk);
+                vi = 0;
+                vq = 0;
+                repeat (7) @(negedge adc_clk);
                 phase = 6.283185307179586 * hz * n / 4000000.0 + 0.23;
                 v_i = $rtoi((level + mirror) * $cos(phase));
                 v_q = $rtoi((level - mirror) * $sin(phase));
@@ -149,6 +171,7 @@ module tb_iq_fft_czt_axi;
         run_tone(499013.6, 12000, 0, 6.0);
         run_tone(200032.7, 8000, 0, 6.0);
         run_tone(1799976.3, 11000, 0, 6.0);
+        // A stronger negative-frequency image stays outside the search band.
         run_tone(1021370.1, 6000, 13000, 6.0);
         run_tone(1267164.2, 32000, 0, 6.0);
         run_tone(0.0, 0, 0, 0.0);

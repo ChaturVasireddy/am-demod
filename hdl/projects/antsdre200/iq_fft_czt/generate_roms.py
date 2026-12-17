@@ -49,12 +49,12 @@ endmodule
 
 
 def lane_twiddle(lane, stage, batch):
-    if stage < 6:
+    if stage < 5:
         j = lane & ((1 << stage) - 1)
     else:
         # The zero-side row omits the butterfly stage bit.
-        row_low = (batch >> 1) & ((1 << (stage - 6)) - 1)
-        j = (row_low << 6) | ((batch & 1) << 5) | lane
+        row_low = (batch >> 1) & ((1 << (stage - 5)) - 1)
+        j = (row_low << 5) | ((batch & 1) << 4) | lane
     return encode(twiddle(j << (10 - stage)))
 
 
@@ -66,7 +66,10 @@ def main():
     # The lower half of the carrier table and the fixed pre-chirp share an
     # address clock, but have independent addresses.
     chunks.append(rom("iq_czt_carrier_rom", [encode(twiddle(k)) for k in range(1024)], 10, 36))
-    chunks.append(rom("iq_czt_chirp_rom", [encode(x.conjugate()) for x in chirp], 10, 36))
+    chunks.append(rom("iq_czt_chirp_rom", [
+        (encode(chirp[k].conjugate()) << 36) | encode(chirp[k + 1].conjugate())
+        for k in range(0, M, 2)
+    ], 9, 72))
     chunks.append(rom("iq_czt_kernel_rom", [
         (encode(kernel[bit_reverse[k]] / N) << 36) |
         encode(kernel[bit_reverse[k + 1]] / N)
@@ -74,20 +77,20 @@ def main():
     ], 10, 72))
     chunks.append("""module iq_czt_lane_roms (
     input wire clk, en,
-    input wire [6:0] addr,
-    output wire [1151:0] data
+    input wire [7:0] addr,
+    output wire [575:0] data
 );
 """)
-    for lane in range(32):
+    for lane in range(16):
         chunks.append(f"    iq_czt_twiddle_{lane} lane_{lane} (clk, en, addr, data[{36*lane} +: 36]);\n")
     chunks.append("endmodule\n\n")
-    for lane in range(32):
-        # Stages 0..5 use one value each. The other stages have
-        # 2, 4, 8, 16 and 32 distinct values respectively.
-        words = [lane_twiddle(lane, stage, 0) for stage in range(6)]
-        for stage in range(6, 11):
-            words += [lane_twiddle(lane, stage, b) for b in range(1 << (stage - 5))]
-        chunks.append(rom(f"iq_czt_twiddle_{lane}", words, 7, 36))
+    for lane in range(16):
+        # Stages 0..4 use one value each. Each later stage doubles
+        # the number of entries through 64 values at stage 10.
+        words = [lane_twiddle(lane, stage, 0) for stage in range(5)]
+        for stage in range(5, 11):
+            words += [lane_twiddle(lane, stage, b) for b in range(1 << (stage - 4))]
+        chunks.append(rom(f"iq_czt_twiddle_{lane}", words, 8, 36))
     (Path(__file__).resolve().parent / "iq_fft_czt_roms.v").write_text("".join(chunks))
 
 
