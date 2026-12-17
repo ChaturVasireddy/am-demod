@@ -15,7 +15,7 @@ The bit-reversed DIF output matches the inverse DIT input. The kernel ROM uses t
 
 The forward transforms load samples multiplied by 256 and divide by two in ten stages, giving a net transform scale of 1/4. The kernel ROM includes 1/2048 scaling and the inverse engine is unnormalized. Thus the fine convolution magnitude is the tone magnitude in counts multiplied by 256. Internal data are signed 25-bit complex components with signed 18-bit coefficient components. The FFT lanes implement 64 real 25×18 multiplies and the carrier, chirp and kernel implement another 24. Magnitude and frequency arithmetic add further DSP use.
 
-RTL simulation measured **5,403 processing cycles**, or **36.02 µs at 150 MHz**, from the synchronized capture-complete indication to DONE. The previous design took 5,432 cycles in the same test. The regression checks ADC valid gating, frequency and amplitude, repeat captures, and simultaneous accesses to each FFT RAM bank. The cycle count excludes acquisition and AXI transaction overhead. The updated design still requires Vivado synthesis and full-system routing to measure resource use and verify setup and hold timing.
+RTL simulation measured **5,404 processing cycles**, or **36.03 µs at 150 MHz**, from the synchronized capture-complete indication to DONE. This includes a pipeline stage that separates the carrier sign adjustment from the DSP multiply, addressing the capture RAM to multiplier path reported by Vivado. The regression checks ADC valid gating, frequency and amplitude, repeat captures, and simultaneous accesses to each FFT RAM bank. The cycle count excludes acquisition and AXI transaction overhead. Rebuild and route the updated design to verify setup and hold timing.
 
 ## Rebuild the existing AntSDR project
 

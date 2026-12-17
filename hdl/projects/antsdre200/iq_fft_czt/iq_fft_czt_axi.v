@@ -199,8 +199,8 @@ module iq_fft_czt_axi (
     reg [10:0] phase_even, phase_odd, zoom_start;
     reg [63:0] raw_pair;
     reg [1:0] phase_sign;
-    reg [6:0] load_valid;
-    reg [8:0] load_tag [0:6];
+    reg [7:0] load_valid;
+    reg [8:0] load_tag [0:7];
     wire loading_coarse = state == LOAD_COARSE;
     wire loading_fine = state == LOAD_FINE;
     wire load_issue = (loading_coarse || loading_fine) && !load_count[9];
@@ -218,29 +218,35 @@ module iq_fft_czt_axi (
             localparam integer SAMPLE_MSB = 63 - 32 * sample_lane;
             wire [9:0] phase_addr = sample_lane == 0 ? phase_even[9:0] : phase_odd[9:0];
             wire [35:0] carrier;
-            reg [35:0] chirp_pipe [0:2];
+            reg [35:0] chirp_pipe [0:3];
             wire [24:0] raw_i = {raw_pair[SAMPLE_MSB], raw_pair[SAMPLE_MSB -: 16], 8'b0};
             wire [24:0] raw_q = {raw_pair[SAMPLE_MSB-16], raw_pair[SAMPLE_MSB-16 -: 16], 8'b0};
-            wire [24:0] carrier_i = phase_sign[sample_lane] ? -raw_i : raw_i;
-            wire [24:0] carrier_q = phase_sign[sample_lane] ? -raw_q : raw_q;
+            reg [24:0] carrier_i, carrier_q;
+            reg [35:0] carrier_coeff;
             wire [49:0] carrier_product;
 
             assign raw_iq[sample_lane] = {raw_i, raw_q};
             iq_czt_carrier_rom carrier_lut (clk, pre_issue, phase_addr, carrier);
-            iq_czt_cmul shift_to_zoom (clk, loading_fine, {carrier_i, carrier_q}, carrier, carrier_product);
-            iq_czt_cmul apply_input_chirp (clk, loading_fine, carrier_product, chirp_pipe[2],
+            iq_czt_cmul shift_to_zoom (clk, loading_fine, {carrier_i, carrier_q}, carrier_coeff,
+                                      carrier_product);
+            iq_czt_cmul apply_input_chirp (clk, loading_fine, carrier_product, chirp_pipe[3],
                                           pre_product[sample_lane]);
 
             always @(posedge clk) if (loading_fine) begin
+                // Separate the block RAM read and sign correction from the DSP multiply.
+                carrier_i <= phase_sign[sample_lane] ? -raw_i : raw_i;
+                carrier_q <= phase_sign[sample_lane] ? -raw_q : raw_q;
+                carrier_coeff <= carrier;
                 chirp_pipe[0] <= chirps[71 - 36 * sample_lane -: 36];
                 chirp_pipe[1] <= chirp_pipe[0];
                 chirp_pipe[2] <= chirp_pipe[1];
+                chirp_pipe[3] <= chirp_pipe[2];
             end
         end
     endgenerate
 
     wire coarse_write = loading_coarse && load_valid[0];
-    wire fine_write = loading_fine && load_valid[6];
+    wire fine_write = loading_fine && load_valid[7];
 
     // DIF output and inverse DIT input use the same bit-reversed layout.
     // The constant kernel ROM follows that layout, so multiplication can
@@ -275,7 +281,7 @@ module iq_fft_czt_axi (
         .host_we(coarse_write || fine_write || (kernel_pass && host_valid[4])),
         .host_write_reversed(loading_coarse),
         .host_write_group(loading_coarse ? {1'b0, load_tag[0]} :
-                          loading_fine ? {1'b0, load_tag[6]} : host_tag[4]),
+                          loading_fine ? {1'b0, load_tag[7]} : host_tag[4]),
         .host_d0(loading_coarse ? raw_iq[0] :
                  loading_fine ? pre_product[0] : {kernel_product0[49:25], inverse_im0}),
         .host_d1(loading_coarse ? raw_iq[1] :
@@ -319,14 +325,14 @@ module iq_fft_czt_axi (
             host_valid <= 0;
             pair_valid <= 0;
         end else begin
-            load_valid <= {load_valid[5:0], load_issue};
+            load_valid <= {load_valid[6:0], load_issue};
             host_valid <= {host_valid[3:0], host_issue};
             if (load_issue) begin
                 raw_pair <= input_frame[load_count[8:0]];
                 phase_sign <= {phase_odd[10], phase_even[10]};
             end
             load_tag[0] <= load_count[8:0];
-            for (p = 1; p < 7; p = p + 1) load_tag[p] <= load_tag[p-1];
+            for (p = 1; p < 8; p = p + 1) load_tag[p] <= load_tag[p-1];
             host_tag[0] <= host_count[9:0];
             for (p = 1; p < 5; p = p + 1) host_tag[p] <= host_tag[p-1];
 
@@ -395,7 +401,7 @@ module iq_fft_czt_axi (
                     phase_odd <= peak_bin - 1'b1;
                     state <= LOAD_FINE;
                 end
-                LOAD_FINE: if (fine_write && load_tag[6] == 511) state <= START_FINE;
+                LOAD_FINE: if (fine_write && load_tag[7] == 511) state <= START_FINE;
                 START_FINE: state <= FFT_FINE;
                 FFT_FINE: if (fft_done) begin
                     host_count <= 0;
