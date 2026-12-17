@@ -18,7 +18,7 @@ RTL simulation measured **5,432 processing cycles**, or **36.21 µs at 150 MHz**
 ## Add the RTL in Vivado
 
 1. Open the Zynq-7020 project and choose **Add Sources → Add or Create Design Sources**. Add `iq_fft_czt_axi.v`, `iq_czt_fft2048.v` and `iq_fft_czt_roms.v`. Keep the board's existing system wrapper as the design top.
-2. Open the **system** block design. Right-click the canvas, select **Add Module**, and choose `iq_fft_czt_axi`. Vivado should show an AXI4-Lite interface named `S_AXI`. [AMD's Module Reference interface guide](https://docs.amd.com/r/2026.1-English/ug994-vivado-ip-subsystems/Inferring-Control-Signals-in-a-RTL-Module?contentId=SaeFlG34OA4KqYUqj4VzOQ)
+2. Open the **system** block design. Right-click the canvas, select **Add Module**, and choose `iq_fft_czt_axi`. If the module is already on the canvas, right-click the instance and select **Refresh Module** to pick up the source changes. Vivado should show an AXI4-Lite interface named `S_AXI`, with the RX0 data exposed as two 16-bit buses. [AMD's Module Reference interface guide](https://docs.amd.com/r/2026.1-English/ug994-vivado-ip-subsystems/Inferring-Control-Signals-in-a-RTL-Module?contentId=SaeFlG34OA4KqYUqj4VzOQ)
 3. Connect the RX0 ports below to the AD9361 block. The clock pin is spelled `l_clk` (lowercase L). It can fan out to the new block alongside its existing connection to the AD9361 core's `clk` input. Capture accepts a pair only on cycles when both valid signals are high. [Analog Devices AXI AD9361 port reference](https://developer.analog.com/docs/hdl/library/axi_ad9361/index.html)
 
    | New block pin | AD9361 pin |

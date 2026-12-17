@@ -7,8 +7,15 @@ module iq_fft_czt_axi (
     (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 adc_rst RST" *)
     (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME adc_rst, POLARITY ACTIVE_HIGH" *)
     input wire adc_rst,
-    input wire adc_valid_i0, adc_valid_q0,
-    input wire [15:0] adc_data_i0, adc_data_q0,
+    // Expose RX0 as raw pins and vectors in IP Integrator.
+    (* X_INTERFACE_IGNORE = "true" *)
+    input wire adc_valid_i0,
+    (* X_INTERFACE_IGNORE = "true" *)
+    input wire adc_valid_q0,
+    (* X_INTERFACE_IGNORE = "true" *)
+    input wire [15:0] adc_data_i0,
+    (* X_INTERFACE_IGNORE = "true" *)
+    input wire [15:0] adc_data_q0,
 
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 s_axi_aclk CLK" *)
     (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axi_aclk, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 150000000" *)
