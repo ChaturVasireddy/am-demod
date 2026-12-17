@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date         : Thu Dec 17 17:02:16 2026
+| Date         : Thu Dec 17 18:25:38 2026
 | Host         : meow running 64-bit major release  (build 9200)
 | Command      : report_clock_utilization -file system_top_clock_utilization_routed.rpt
 | Design       : system_top
@@ -59,14 +59,14 @@ Table of Contents
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+-----------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Global Id | Source Id | Driver Type/Pin | Constraint | Site           | Clock Region | Load Clock Region | Clock Loads | Non-Clock Loads | Clock Period | Clock                       | Driver Pin                                                                                                                                                   | Net                                                                                                                                                          |
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+-----------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| g0        | src0      | BUFG/O          | None       | BUFGCTRL_X0Y0  | n/a          |                 5 |       10072 |               0 |        6.667 | clk_out1_system_clk_wiz_0_0 | i_system_wrapper/system_i/clk_wiz_0/inst/clkout1_buf/O                                                                                                       | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1                                                                                                            |
-| g1        | src1      | BUFG/O          | None       | BUFGCTRL_X0Y18 | n/a          |                 6 |        9162 |               0 |        4.000 | rx_clk                      | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/i_clk_gbuf/O                                                                                        | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk                                                                                                 |
-| g2        | src2      | BUFG/O          | None       | BUFGCTRL_X0Y19 | n/a          |                 6 |        6814 |               0 |       10.000 | clk_fpga_0                  | i_system_wrapper/system_i/sys_ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O                                                                                   | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0                                                                                                             |
-| g3        | src3      | BUFG/O          | None       | BUFGCTRL_X0Y23 | n/a          |                 2 |         296 |               0 |              |                             | u_ppsloop/x_clk_gen/O                                                                                                                                        | u_ppsloop/clk                                                                                                                                                |
+| g0        | src0      | BUFG/O          | None       | BUFGCTRL_X0Y0  | n/a          |                 5 |       11514 |               0 |        6.667 | clk_out1_system_clk_wiz_0_0 | i_system_wrapper/system_i/clk_wiz_0/inst/clkout1_buf/O                                                                                                       | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1                                                                                                            |
+| g1        | src1      | BUFG/O          | None       | BUFGCTRL_X0Y18 | n/a          |                 6 |        9161 |               0 |        4.000 | rx_clk                      | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/i_clk_gbuf/O                                                                                        | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk                                                                                                 |
+| g2        | src2      | BUFG/O          | None       | BUFGCTRL_X0Y19 | n/a          |                 5 |        6814 |               0 |       10.000 | clk_fpga_0                  | i_system_wrapper/system_i/sys_ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O                                                                                   | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0                                                                                                             |
+| g3        | src3      | BUFG/O          | None       | BUFGCTRL_X0Y23 | n/a          |                 1 |         296 |               0 |              |                             | u_ppsloop/x_clk_gen/O                                                                                                                                        | u_ppsloop/clk                                                                                                                                                |
 | g4        | src4      | BUFG/O          | None       | BUFGCTRL_X0Y20 | n/a          |                 1 |         207 |               0 |        5.000 | clk_fpga_2                  | i_system_wrapper/system_i/sys_rgmii/U0/i_system_sys_rgmii_0_clocking/i_bufg_clk_in/O                                                                         | i_system_wrapper/system_i/sys_rgmii/U0/i_system_sys_rgmii_0_clocking/clkin_out                                                                               |
 | g5        | src5      | BUFGCTRL/O      | None       | BUFGCTRL_X0Y16 | n/a          |                 2 |          47 |               0 |        8.000 | gmii_clk_125m_out           | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/i_bufgmux_gmii_clk/O                                                                            | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/gmii_tx_clk                                                                                     |
 | g6        | src7      | BUFG/O          | None       | BUFGCTRL_X0Y21 | n/a          |                 2 |          13 |               0 |        8.000 | RGMII_rxc                   | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/system_sys_rgmii_0_core/i_gmii_to_rgmii/i_gmii_to_rgmii/gen_rgmii_rx_clk_zq.bufg_rgmii_rx_clk/O | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/system_sys_rgmii_0_core/i_gmii_to_rgmii/i_gmii_to_rgmii/gen_rgmii_rx_clk_zq.bufg_rgmii_rx_clk_0 |
-| g7        | src8      | BUFG/O          | None       | BUFGCTRL_X0Y22 | n/a          |                 2 |           6 |               0 |        5.000 | clk_fpga_1                  | i_system_wrapper/system_i/sys_ps7/inst/buffer_fclk_clk_1.FCLK_CLK_1_BUFG/O                                                                                   | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK1                                                                                                             |
+| g7        | src8      | BUFG/O          | None       | BUFGCTRL_X0Y22 | n/a          |                 1 |           6 |               0 |        5.000 | clk_fpga_1                  | i_system_wrapper/system_i/sys_ps7/inst/buffer_fclk_clk_1.FCLK_CLK_1_BUFG/O                                                                                   | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK1                                                                                                             |
 | g8        | src9      | BUFG/O          | None       | BUFGCTRL_X0Y1  | n/a          |                 1 |           1 |               0 |       20.000 | clkfbout_system_clk_wiz_0_0 | i_system_wrapper/system_i/clk_wiz_0/inst/clkf_buf/O                                                                                                          | i_system_wrapper/system_i/clk_wiz_0/inst/clkfbout_buf_system_clk_wiz_0_0                                                                                     |
 | g9        | src10     | BUFGCTRL/O      | None       | BUFGCTRL_X0Y17 | n/a          |                 1 |           1 |               0 |       40.000 | gmii_clk_2_5m_out           | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/i_bufgmux_gmii_clk_25m_2_5m/O                                                                   | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/gmii_clk_25m_or_2_5m                                                                            |
 | g10       | src12     | BUFR/O          | None       | BUFR_X1Y9      | X1Y2         |                 1 |           1 |               0 |      400.000 | gmii_clk_2_5m_out           | i_system_wrapper/system_i/sys_rgmii/U0/i_system_sys_rgmii_0_clocking/clk10_div_buf/O                                                                         | i_system_wrapper/system_i/sys_rgmii/U0/i_system_sys_rgmii_0_clocking/gmii_clk_2_5m_out                                                                       |
@@ -107,12 +107,12 @@ Table of Contents
 +-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
 | Clock Region Name | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail |
 +-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
-| X0Y0              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 3175 |  2500 | 1660 |  1000 |    0 |    60 |   24 |    30 |   36 |    60 |
-| X1Y0              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 3603 |  3200 | 1563 |   850 |    1 |    60 |   13 |    30 |   35 |    40 |
-| X0Y1              |    3 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 | 2610 |  1200 | 1020 |   400 |    0 |    20 |    0 |    10 |   19 |    20 |
-| X1Y1              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    7 |    50 |   10 |    50 | 6926 |  2600 | 2862 |   850 |    0 |    60 |    0 |    30 |   23 |    40 |
-| X0Y2              |    6 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 | 1893 |  1200 |  777 |   400 |    0 |    20 |    0 |    10 |    0 |    20 |
-| X1Y2              |    7 |    12 |    1 |     4 |    0 |     2 |    1 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    5 |    50 |    6 |    50 | 6716 |  2600 | 2739 |   850 |    0 |    60 |    0 |    30 |    8 |    40 |
+| X0Y0              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 2482 |  2500 | 1170 |  1000 |    0 |    60 |    9 |    30 |   48 |    60 |
+| X1Y0              |    2 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 3507 |  3200 | 1624 |   850 |    2 |    60 |   16 |    30 |   24 |    40 |
+| X0Y1              |    3 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 | 2774 |  1200 | 1161 |   400 |    0 |    20 |    3 |    10 |   13 |    20 |
+| X1Y1              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    7 |    50 |   10 |    50 | 6073 |  2600 | 2396 |   850 |    0 |    60 |    9 |    30 |   19 |    40 |
+| X0Y2              |    6 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 | 3649 |  1200 | 1667 |   400 |    0 |    20 |    0 |    10 |    5 |    20 |
+| X1Y2              |    6 |    12 |    1 |     4 |    0 |     2 |    1 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    5 |    50 |    6 |    50 | 7884 |  2600 | 2996 |   850 |    0 |    60 |    0 |    30 |    8 |    40 |
 +-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
 * Global Clock column represents track count; while other columns represents cell counts
 
@@ -124,9 +124,9 @@ All Modules
 +----+----+----+
 |    | X0 | X1 |
 +----+----+----+
-| Y2 |  6 |  7 |
+| Y2 |  6 |  6 |
 | Y1 |  3 |  4 |
-| Y0 |  4 |  4 |
+| Y0 |  4 |  2 |
 +----+----+----+
 
 
@@ -136,7 +136,7 @@ All Modules
 +-----------+-----------------+-------------------+-----------------------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------+
 | Global Id | Driver Type/Pin | Driver Region (D) | Clock                       | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                               |
 +-----------+-----------------+-------------------+-----------------------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------+
-| g0        | BUFG/O          | n/a               | clk_out1_system_clk_wiz_0_0 |       6.667 | {0.000 3.333} |       10022 |        0 |              0 |        0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1 |
+| g0        | BUFG/O          | n/a               | clk_out1_system_clk_wiz_0_0 |       6.667 | {0.000 3.333} |       11464 |        0 |              0 |        0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1 |
 +-----------+-----------------+-------------------+-----------------------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
@@ -147,9 +147,9 @@ All Modules
 +----+-------+-------+-----------------------+
 |    | X0    | X1    | HORIZONTAL PROG DELAY |
 +----+-------+-------+-----------------------+
-| Y2 |    57 |     0 |                     0 |
-| Y1 |  1214 |  1433 |                     0 |
-| Y0 |  3397 |  3921 |                     0 |
+| Y2 |    42 |     0 |                     0 |
+| Y1 |  1950 |  2901 |                     0 |
+| Y0 |  2696 |  3875 |                     0 |
 +----+-------+-------+-----------------------+
 
 
@@ -159,7 +159,7 @@ All Modules
 +-----------+-----------------+-------------------+--------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------------+
 | Global Id | Driver Type/Pin | Driver Region (D) | Clock  | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                          |
 +-----------+-----------------+-------------------+--------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------------+
-| g1        | BUFG/O          | n/a               | rx_clk |       4.000 | {0.000 2.000} |        9162 |        0 |              0 |        0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk |
+| g1        | BUFG/O          | n/a               | rx_clk |       4.000 | {0.000 2.000} |        9161 |        0 |              0 |        0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk |
 +-----------+-----------------+-------------------+--------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
@@ -167,13 +167,13 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+------+-------+-----------------------+
-|    | X0   | X1    | HORIZONTAL PROG DELAY |
-+----+------+-------+-----------------------+
-| Y2 |  438 |  4619 |                     0 |
-| Y1 |  471 |  3491 |                     0 |
-| Y0 |   16 |   127 |                     0 |
-+----+------+-------+-----------------------+
++----+-------+-------+-----------------------+
+|    | X0    | X1    | HORIZONTAL PROG DELAY |
++----+-------+-------+-----------------------+
+| Y2 |  1058 |  5477 |                     0 |
+| Y1 |   428 |  2152 |                     0 |
+| Y0 |    13 |    33 |                     0 |
++----+-------+-------+-----------------------+
 
 
 8. Device Cell Placement Summary for Global Clock g2
@@ -193,9 +193,9 @@ All Modules
 +----+-------+-------+-----------------------+
 |    | X0    | X1    | HORIZONTAL PROG DELAY |
 +----+-------+-------+-----------------------+
-| Y2 |  1261 |  2127 |                     0 |
-| Y1 |  1105 |  2315 |                     0 |
-| Y0 |     1 |     3 |                     0 |
+| Y2 |  2505 |  2395 |                     0 |
+| Y1 |   633 |  1276 |                     0 |
+| Y0 |     3 |     0 |                     0 |
 +----+-------+-------+-----------------------+
 
 
@@ -213,13 +213,13 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+------+-----+-----------------------+
-|    | X0   | X1  | HORIZONTAL PROG DELAY |
-+----+------+-----+-----------------------+
-| Y2 |  269 |  27 |                     0 |
-| Y1 |    0 |   0 |                     0 |
-| Y0 |    0 |   0 |                     0 |
-+----+------+-----+-----------------------+
++----+------+----+-----------------------+
+|    | X0   | X1 | HORIZONTAL PROG DELAY |
++----+------+----+-----------------------+
+| Y2 |  296 |  0 |                     0 |
+| Y1 |    0 |  0 |                     0 |
+| Y0 |    0 |  0 |                     0 |
++----+------+----+-----------------------+
 
 
 10. Device Cell Placement Summary for Global Clock g4
@@ -259,13 +259,13 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+----+-----+-----------------------+
-|    | X0 | X1  | HORIZONTAL PROG DELAY |
-+----+----+-----+-----------------------+
-| Y2 |  1 |  46 |                     0 |
-| Y1 |  0 |   0 |                     0 |
-| Y0 |  0 |   0 |                     0 |
-+----+----+-----+-----------------------+
++----+-----+-----+-----------------------+
+|    | X0  | X1  | HORIZONTAL PROG DELAY |
++----+-----+-----+-----------------------+
+| Y2 |  11 |  36 |                     0 |
+| Y1 |   0 |   0 |                     0 |
+| Y0 |   0 |   0 |                     0 |
++----+-----+-----+-----------------------+
 
 
 12. Device Cell Placement Summary for Global Clock g6
@@ -285,7 +285,7 @@ All Modules
 +----+----+-----+-----------------------+
 |    | X0 | X1  | HORIZONTAL PROG DELAY |
 +----+----+-----+-----------------------+
-| Y2 |  1 |  12 |                     0 |
+| Y2 |  3 |  10 |                     0 |
 | Y1 |  0 |   0 |                     0 |
 | Y0 |  0 |   0 |                     0 |
 +----+----+-----+-----------------------+
@@ -309,8 +309,8 @@ All Modules
 |    | X0 | X1 | HORIZONTAL PROG DELAY |
 +----+----+----+-----------------------+
 | Y2 |  0 |  0 |                     0 |
-| Y1 |  0 |  1 |                     0 |
-| Y0 |  0 |  5 |                     0 |
+| Y1 |  0 |  6 |                     0 |
+| Y0 |  0 |  0 |                     0 |
 +----+----+----+-----------------------+
 
 
@@ -389,9 +389,9 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                      |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        3397 |               0 | 3159 |    177 |   24 |  36 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1                        |
-| g1        | n/a   | BUFG/O          | None       |          16 |               0 |   16 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk             |
-| g2        | n/a   | BUFG/O          | None       |           1 |               0 |    0 |      0 |    0 |   0 |  0 |    1 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0                         |
+| g0        | n/a   | BUFG/O          | None       |        2696 |               0 | 2467 |    165 |    9 |  48 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1                        |
+| g1        | n/a   | BUFG/O          | None       |          13 |               0 |   13 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk             |
+| g2        | n/a   | BUFG/O          | None       |           3 |               0 |    2 |      0 |    0 |   0 |  0 |    1 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0                         |
 | g8        | n/a   | BUFG/O          | None       |           1 |               0 |    0 |      0 |    0 |   0 |  0 |    1 |   0 |       0 | i_system_wrapper/system_i/clk_wiz_0/inst/clkfbout_buf_system_clk_wiz_0_0 |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
@@ -405,10 +405,8 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                          |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        3921 |               0 | 3469 |    396 |   14 |  35 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1            |
-| g1        | n/a   | BUFG/O          | None       |         127 |               0 |  126 |      0 |    1 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk |
-| g2        | n/a   | BUFG/O          | None       |           3 |               0 |    3 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0             |
-| g7        | n/a   | BUFG/O          | None       |           5 |               0 |    5 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK1             |
+| g0        | n/a   | BUFG/O          | None       |        3875 |               0 | 3475 |    353 |   18 |  24 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1            |
+| g1        | n/a   | BUFG/O          | None       |          33 |               0 |   32 |      0 |    1 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
 ** Non-Clock Loads column represents the non-clock pin loads (pin count)
@@ -421,9 +419,9 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                          |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        1214 |               0 | 1127 |     69 |    0 |  15 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1            |
-| g1        | n/a   | BUFG/O          | None       |         471 |               0 |  451 |     16 |    0 |   4 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk |
-| g2        | n/a   | BUFG/O          | None       |        1105 |               0 | 1032 |     73 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0             |
+| g0        | n/a   | BUFG/O          | None       |        1950 |               0 | 1791 |    147 |    3 |   9 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1            |
+| g1        | n/a   | BUFG/O          | None       |         428 |               0 |  392 |     32 |    0 |   4 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk |
+| g2        | n/a   | BUFG/O          | None       |         633 |               0 |  591 |     42 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0             |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
 ** Non-Clock Loads column represents the non-clock pin loads (pin count)
@@ -436,10 +434,10 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                          |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        1433 |               0 | 1222 |    194 |    0 |  13 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1            |
-| g1        | n/a   | BUFG/O          | None       |        3491 |               0 | 3396 |     68 |    0 |  10 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk |
-| g2        | n/a   | BUFG/O          | None       |        2315 |               0 | 2308 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0             |
-| g7        | n/a   | BUFG/O          | None       |           1 |               0 |    0 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK1             |
+| g0        | n/a   | BUFG/O          | None       |        2901 |               0 | 2708 |    170 |    9 |  12 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1            |
+| g1        | n/a   | BUFG/O          | None       |        2152 |               0 | 2091 |     37 |    0 |   7 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk |
+| g2        | n/a   | BUFG/O          | None       |        1276 |               0 | 1269 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0             |
+| g7        | n/a   | BUFG/O          | None       |           6 |               0 |    5 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK1             |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
 ** Non-Clock Loads column represents the non-clock pin loads (pin count)
@@ -452,12 +450,12 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                                          |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |          57 |               0 |   57 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1                                                                                                            |
-| g1        | n/a   | BUFG/O          | None       |         438 |               0 |  318 |    120 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk                                                                                                 |
-| g2        | n/a   | BUFG/O          | None       |        1261 |               0 | 1249 |     11 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0                                                                                                             |
-| g3        | n/a   | BUFG/O          | None       |         269 |               0 |  269 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | u_ppsloop/clk                                                                                                                                                |
-| g5        | n/a   | BUFGCTRL/O      | None       |           1 |               0 |    0 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/gmii_tx_clk                                                                                     |
-| g6        | n/a   | BUFG/O          | None       |           1 |               0 |    0 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/system_sys_rgmii_0_core/i_gmii_to_rgmii/i_gmii_to_rgmii/gen_rgmii_rx_clk_zq.bufg_rgmii_rx_clk_0 |
+| g0        | n/a   | BUFG/O          | None       |          42 |               0 |   40 |      0 |    0 |   2 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1                                                                                                            |
+| g1        | n/a   | BUFG/O          | None       |        1058 |               0 |  839 |    216 |    0 |   3 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk                                                                                                 |
+| g2        | n/a   | BUFG/O          | None       |        2505 |               0 | 2462 |     42 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0                                                                                                             |
+| g3        | n/a   | BUFG/O          | None       |         296 |               0 |  296 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | u_ppsloop/clk                                                                                                                                                |
+| g5        | n/a   | BUFGCTRL/O      | None       |          11 |               0 |   10 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/gmii_tx_clk                                                                                     |
+| g6        | n/a   | BUFG/O          | None       |           3 |               0 |    2 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/system_sys_rgmii_0_core/i_gmii_to_rgmii/i_gmii_to_rgmii/gen_rgmii_rx_clk_zq.bufg_rgmii_rx_clk_0 |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
 ** Non-Clock Loads column represents the non-clock pin loads (pin count)
@@ -470,12 +468,11 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                                                                          |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| g1        | n/a   | BUFG/O          | None       |        4619 |               0 | 4305 |    306 |    0 |   8 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk                                                                                                 |
-| g2        | n/a   | BUFG/O          | None       |        2127 |               0 | 2127 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0                                                                                                             |
-| g3        | n/a   | BUFG/O          | None       |          27 |               0 |   27 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | u_ppsloop/clk                                                                                                                                                |
+| g1        | n/a   | BUFG/O          | None       |        5477 |               0 | 5244 |    225 |    0 |   8 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/axi_ad9361/inst/i_dev_if/i_clk/clk                                                                                                 |
+| g2        | n/a   | BUFG/O          | None       |        2395 |               0 | 2395 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0                                                                                                             |
 | g4        | n/a   | BUFG/O          | None       |         207 |               0 |  205 |      0 |    0 |   0 |  0 |    1 |   0 |       0 | i_system_wrapper/system_i/sys_rgmii/U0/i_system_sys_rgmii_0_clocking/clkin_out                                                                               |
-| g5        | n/a   | BUFGCTRL/O      | None       |          46 |               0 |   40 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/gmii_tx_clk                                                                                     |
-| g6        | n/a   | BUFG/O          | None       |          12 |               0 |   12 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/system_sys_rgmii_0_core/i_gmii_to_rgmii/i_gmii_to_rgmii/gen_rgmii_rx_clk_zq.bufg_rgmii_rx_clk_0 |
+| g5        | n/a   | BUFGCTRL/O      | None       |          36 |               0 |   30 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/gmii_tx_clk                                                                                     |
+| g6        | n/a   | BUFG/O          | None       |          10 |               0 |   10 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_to_rgmii_block/system_sys_rgmii_0_core/i_gmii_to_rgmii/i_gmii_to_rgmii/gen_rgmii_rx_clk_zq.bufg_rgmii_rx_clk_0 |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+--------+------+-----+----+------+-----+---------+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
 ** Non-Clock Loads column represents the non-clock pin loads (pin count)
@@ -513,7 +510,7 @@ set_property LOC IOB_X1Y72 [get_ports rx_clk_in_p]
 #startgroup
 create_pblock {CLKAG_u_ppsloop/clk}
 add_cells_to_pblock [get_pblocks  {CLKAG_u_ppsloop/clk}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="u_ppsloop/clk"}]]]
-resize_pblock [get_pblocks {CLKAG_u_ppsloop/clk}] -add {CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2}
+resize_pblock [get_pblocks {CLKAG_u_ppsloop/clk}] -add {CLOCKREGION_X0Y2:CLOCKREGION_X0Y2}
 #endgroup
 
 # Clock net "i_system_wrapper/system_i/sys_rgmii/U0/i_system_sys_rgmii_0_clocking/clkin_out" driven by instance "i_system_wrapper/system_i/sys_rgmii/U0/i_system_sys_rgmii_0_clocking/i_bufg_clk_in" located at site "BUFGCTRL_X0Y20"
@@ -541,14 +538,14 @@ resize_pblock [get_pblocks {CLKAG_i_system_wrapper/system_i/sys_rgmii/U0/i_gmii_
 #startgroup
 create_pblock {CLKAG_i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK1}
 add_cells_to_pblock [get_pblocks  {CLKAG_i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK1}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK1"}]]]
-resize_pblock [get_pblocks {CLKAG_i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK1}] -add {CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1}
+resize_pblock [get_pblocks {CLKAG_i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK1}] -add {CLOCKREGION_X1Y1:CLOCKREGION_X1Y1}
 #endgroup
 
 # Clock net "i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0" driven by instance "i_system_wrapper/system_i/sys_ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG" located at site "BUFGCTRL_X0Y19"
 #startgroup
 create_pblock {CLKAG_i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0}
 add_cells_to_pblock [get_pblocks  {CLKAG_i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL && NAME!=i_system_wrapper/system_i/clk_wiz_0/inst/mmcm_adv_inst} -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0"}]]]
-resize_pblock [get_pblocks {CLKAG_i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0}] -add {CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2}
+resize_pblock [get_pblocks {CLKAG_i_system_wrapper/system_i/sys_ps7/inst/FCLK_CLK0}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2}
 #endgroup
 
 # Clock net "i_system_wrapper/system_i/clk_wiz_0/inst/clk_out1" driven by instance "i_system_wrapper/system_i/clk_wiz_0/inst/clkout1_buf" located at site "BUFGCTRL_X0Y0"

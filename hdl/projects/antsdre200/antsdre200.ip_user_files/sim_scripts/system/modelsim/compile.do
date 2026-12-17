@@ -22,7 +22,8 @@ vlib modelsim_lib/msim/axi_register_slice_v2_1_24
 vlib modelsim_lib/msim/fifo_generator_v13_2_5
 vlib modelsim_lib/msim/axi_data_fifo_v2_1_23
 vlib modelsim_lib/msim/axi_crossbar_v2_1_25
-vlib modelsim_lib/msim/util_reduced_logic_v2_0_4
+vlib modelsim_lib/msim/axi_protocol_converter_v2_1_24
+vlib modelsim_lib/msim/axi_clock_converter_v2_1_23
 
 vmap xilinx_vip modelsim_lib/msim/xilinx_vip
 vmap xpm modelsim_lib/msim/xpm
@@ -45,9 +46,10 @@ vmap axi_register_slice_v2_1_24 modelsim_lib/msim/axi_register_slice_v2_1_24
 vmap fifo_generator_v13_2_5 modelsim_lib/msim/fifo_generator_v13_2_5
 vmap axi_data_fifo_v2_1_23 modelsim_lib/msim/axi_data_fifo_v2_1_23
 vmap axi_crossbar_v2_1_25 modelsim_lib/msim/axi_crossbar_v2_1_25
-vmap util_reduced_logic_v2_0_4 modelsim_lib/msim/util_reduced_logic_v2_0_4
+vmap axi_protocol_converter_v2_1_24 modelsim_lib/msim/axi_protocol_converter_v2_1_24
+vmap axi_clock_converter_v2_1_23 modelsim_lib/msim/axi_clock_converter_v2_1_23
 
-vlog -work xilinx_vip  -incr -mfcu -sv -L axi_vip_v1_1_10 -L smartconnect_v1_0 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xilinx_vip  -incr -mfcu -sv -L axi_vip_v1_1_10 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "C:/Xilinx/Vivado/2021.1/data/xilinx_vip/hdl/axi4stream_vip_axi4streampc.sv" \
 "C:/Xilinx/Vivado/2021.1/data/xilinx_vip/hdl/axi_vip_axi4pc.sv" \
 "C:/Xilinx/Vivado/2021.1/data/xilinx_vip/hdl/xil_common_vip_pkg.sv" \
@@ -58,24 +60,23 @@ vlog -work xilinx_vip  -incr -mfcu -sv -L axi_vip_v1_1_10 -L smartconnect_v1_0 -
 "C:/Xilinx/Vivado/2021.1/data/xilinx_vip/hdl/clk_vip_if.sv" \
 "C:/Xilinx/Vivado/2021.1/data/xilinx_vip/hdl/rst_vip_if.sv" \
 
-vlog -work xpm  -incr -mfcu -sv -L axi_vip_v1_1_10 -L smartconnect_v1_0 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xpm  -incr -mfcu -sv -L axi_vip_v1_1_10 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "C:/Xilinx/Vivado/2021.1/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv" \
-"C:/Xilinx/Vivado/2021.1/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv" \
 "C:/Xilinx/Vivado/2021.1/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv" \
 
 vcom -work xpm  -93 \
 "C:/Xilinx/Vivado/2021.1/data/ip/xpm/xpm_VCOMP.vhd" \
 
-vlog -work axi_infrastructure_v1_1_0  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work axi_infrastructure_v1_1_0  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v" \
 
-vlog -work axi_vip_v1_1_10  -incr -mfcu -sv -L axi_vip_v1_1_10 -L smartconnect_v1_0 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work axi_vip_v1_1_10  -incr -mfcu -sv -L axi_vip_v1_1_10 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/0980/hdl/axi_vip_v1_1_vl_rfs.sv" \
 
-vlog -work processing_system7_vip_v1_0_12  -incr -mfcu -sv -L axi_vip_v1_1_10 -L smartconnect_v1_0 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work processing_system7_vip_v1_0_12  -incr -mfcu -sv -L axi_vip_v1_1_10 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl/processing_system7_vip_v1_0_vl_rfs.sv" \
 
-vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../bd/system/ip/system_sys_ps7_0/sim/system_sys_ps7_0.v" \
 
 vcom -work lib_pkg_v1_0_2  -93 \
@@ -96,10 +97,10 @@ vcom -work axi_iic_v2_1_0  -93 \
 vcom -work xil_defaultlib  -93 \
 "../../../bd/system/ip/system_axi_iic_main_0/sim/system_axi_iic_main_0.vhd" \
 
-vlog -work xlconcat_v2_1_4  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xlconcat_v2_1_4  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/4b67/hdl/xlconcat_v2_1_vl_rfs.v" \
 
-vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../bd/system/ip/system_sys_concat_intc_0/sim/system_sys_concat_intc_0.v" \
 
 vcom -work proc_sys_reset_v5_0_13  -93 \
@@ -108,10 +109,10 @@ vcom -work proc_sys_reset_v5_0_13  -93 \
 vcom -work xil_defaultlib  -93 \
 "../../../bd/system/ip/system_sys_rstgen_0/sim/system_sys_rstgen_0.vhd" \
 
-vlog -work util_vector_logic_v2_0_1  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work util_vector_logic_v2_0_1  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/3f90/hdl/util_vector_logic_v2_0_vl_rfs.v" \
 
-vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../bd/system/ip/system_sys_logic_inv_0/sim/system_sys_logic_inv_0.v" \
 
 vcom -work xil_defaultlib  -93 \
@@ -128,41 +129,41 @@ vcom -work gmii_to_rgmii_v4_1_2  -93 \
 vcom -work xil_defaultlib  -93 \
 "../../../bd/system/ip/system_sys_rgmii_0/synth/system_sys_rgmii_0.vhd" \
 
-vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../bd/system/ipshared/common/up_axi.v" \
 "../../../bd/system/ipshared/96f6/axi_sysid.v" \
 "../../../bd/system/ip/system_axi_sysid_0_0/sim/system_axi_sysid_0_0.v" \
 "../../../bd/system/ipshared/51ce/sysid_rom.v" \
 "../../../bd/system/ip/system_rom_sys_0_0/sim/system_rom_sys_0_0.v" \
 
-vlog -work xlconstant_v1_1_7  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xlconstant_v1_1_7  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/fcfc/hdl/xlconstant_v1_1_vl_rfs.v" \
 
-vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../bd/system/ip/system_GND_1_0/sim/system_GND_1_0.v" \
 
-vlog -work generic_baseblocks_v2_1_0  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work generic_baseblocks_v2_1_0  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/b752/hdl/generic_baseblocks_v2_1_vl_rfs.v" \
 
-vlog -work axi_register_slice_v2_1_24  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work axi_register_slice_v2_1_24  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/8f68/hdl/axi_register_slice_v2_1_vl_rfs.v" \
 
-vlog -work fifo_generator_v13_2_5  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work fifo_generator_v13_2_5  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/276e/simulation/fifo_generator_vlog_beh.v" \
 
 vcom -work fifo_generator_v13_2_5  -93 \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/276e/hdl/fifo_generator_v13_2_rfs.vhd" \
 
-vlog -work fifo_generator_v13_2_5  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work fifo_generator_v13_2_5  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/276e/hdl/fifo_generator_v13_2_rfs.v" \
 
-vlog -work axi_data_fifo_v2_1_23  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work axi_data_fifo_v2_1_23  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/94ec/hdl/axi_data_fifo_v2_1_vl_rfs.v" \
 
-vlog -work axi_crossbar_v2_1_25  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work axi_crossbar_v2_1_25  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../../antsdre200.gen/sources_1/bd/system/ipshared/3917/hdl/axi_crossbar_v2_1_vl_rfs.v" \
 
-vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../bd/system/ip/system_xbar_0/sim/system_xbar_0.v" \
 "../../../bd/system/ipshared/common/ad_addsub.v" \
 "../../../bd/system/ipshared/xilinx/common/ad_data_clk.v" \
@@ -205,91 +206,35 @@ vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sourc
 "../../../bd/system/ipshared/common/util_pulse_gen.v" \
 "../../../bd/system/ipshared/d3f6/util_tdd_sync.v" \
 "../../../bd/system/ip/system_util_ad9361_tdd_sync_0/sim/system_util_ad9361_tdd_sync_0.v" \
-"../../../bd/system/ip/system_util_ad9361_divclk_sel_concat_0/sim/system_util_ad9361_divclk_sel_concat_0.v" \
-
-vlog -work util_reduced_logic_v2_0_4  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
-"../../../../antsdre200.gen/sources_1/bd/system/ipshared/4c94/hdl/util_reduced_logic_v2_0_vl_rfs.v" \
-
-vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
-"../../../bd/system/ip/system_util_ad9361_divclk_sel_0/sim/system_util_ad9361_divclk_sel_0.v" \
-"../../../bd/system/ipshared/067c/util_clkdiv.v" \
-"../../../bd/system/ip/system_util_ad9361_divclk_0/sim/system_util_ad9361_divclk_0.v" \
-
-vcom -work xil_defaultlib  -93 \
-"../../../bd/system/ip/system_util_ad9361_divclk_reset_0/sim/system_util_ad9361_divclk_reset_0.vhd" \
-
-vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
-"../../../bd/system/ipshared/common/ad_mem.v" \
-"../../../bd/system/ipshared/d170/util_wfifo.v" \
-"../../../bd/system/ip/system_util_ad9361_adc_fifo_0/sim/system_util_ad9361_adc_fifo_0.v" \
-"../../../bd/system/common/ad_perfect_shuffle.v" \
-"../../../bd/system/ipshared/util_pack_common/pack_ctrl.v" \
-"../../../bd/system/ipshared/util_pack_common/pack_interconnect.v" \
-"../../../bd/system/ipshared/util_pack_common/pack_network.v" \
-"../../../bd/system/ipshared/util_pack_common/pack_shell.v" \
-"../../../bd/system/ipshared/a685/util_cpack2_impl.v" \
-"../../../bd/system/ipshared/a685/util_cpack2.v" \
-"../../../bd/system/ip/system_util_ad9361_adc_pack_0/sim/system_util_ad9361_adc_pack_0.v" \
-"../../../bd/system/ipshared/b8ee/sync_bits.v" \
-"../../../bd/system/ipshared/b8ee/sync_data.v" \
-"../../../bd/system/ipshared/b8ee/sync_event.v" \
-"../../../bd/system/ipshared/b8ee/sync_gray.v" \
-"../../../bd/system/ipshared/0f02/util_axis_fifo_address_generator.v" \
-"../../../bd/system/ipshared/0f02/util_axis_fifo.v" \
-
-vlog -work xil_defaultlib  -incr -mfcu -sv -L axi_vip_v1_1_10 -L smartconnect_v1_0 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
-"../../../bd/system/ip/system_axi_ad9361_adc_dma_0/sim/system_axi_ad9361_adc_dma_0_pkg.sv" \
-
-vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
-"../../../bd/system/ipshared/common/ad_mem_asym.v" \
-"../../../bd/system/ipshared/68d1/address_generator.v" \
-"../../../bd/system/ipshared/68d1/axi_dmac_burst_memory.v" \
-"../../../bd/system/ipshared/68d1/axi_dmac_regmap.v" \
-"../../../bd/system/ipshared/68d1/axi_dmac_regmap_request.v" \
-"../../../bd/system/ipshared/68d1/axi_dmac_reset_manager.v" \
-"../../../bd/system/ipshared/68d1/axi_dmac_resize_dest.v" \
-"../../../bd/system/ipshared/68d1/axi_dmac_resize_src.v" \
-"../../../bd/system/ipshared/68d1/axi_dmac_response_manager.v" \
-"../../../bd/system/ipshared/68d1/axi_dmac_transfer.v" \
-"../../../bd/system/ipshared/68d1/axi_register_slice.v" \
-"../../../bd/system/ipshared/68d1/data_mover.v" \
-"../../../bd/system/ipshared/68d1/dest_axi_mm.v" \
-"../../../bd/system/ipshared/68d1/dest_axi_stream.v" \
-"../../../bd/system/ipshared/68d1/dest_fifo_inf.v" \
-"../../../bd/system/ipshared/68d1/dmac_2d_transfer.v" \
-"../../../bd/system/ipshared/68d1/request_arb.v" \
-"../../../bd/system/ipshared/68d1/request_generator.v" \
-"../../../bd/system/ipshared/68d1/response_generator.v" \
-"../../../bd/system/ipshared/68d1/response_handler.v" \
-"../../../bd/system/ipshared/68d1/splitter.v" \
-"../../../bd/system/ipshared/68d1/src_axi_mm.v" \
-"../../../bd/system/ipshared/68d1/src_axi_stream.v" \
-"../../../bd/system/ipshared/68d1/src_fifo_inf.v" \
-"../../../bd/system/ipshared/68d1/axi_dmac.v" \
-"../../../bd/system/ip/system_axi_ad9361_adc_dma_0/sim/system_axi_ad9361_adc_dma_0.v" \
-"../../../bd/system/ipshared/4463/util_rfifo.v" \
-"../../../bd/system/ip/system_axi_ad9361_dac_fifo_0/sim/system_axi_ad9361_dac_fifo_0.v" \
-"../../../bd/system/ipshared/7b43/util_upack2_impl.v" \
-"../../../bd/system/ipshared/7b43/util_upack2.v" \
-"../../../bd/system/ip/system_util_ad9361_dac_upack_0/sim/system_util_ad9361_dac_upack_0.v" \
-
-vlog -work xil_defaultlib  -incr -mfcu -sv -L axi_vip_v1_1_10 -L smartconnect_v1_0 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
-"../../../bd/system/ip/system_axi_ad9361_dac_dma_0/sim/system_axi_ad9361_dac_dma_0_pkg.sv" \
-
-vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
-"../../../bd/system/ip/system_axi_ad9361_dac_dma_0/sim/system_axi_ad9361_dac_dma_0.v" \
-"c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_hp1_interconnect_0/system_axi_hp1_interconnect_0_sim_netlist.v" \
-"c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_axi_hp2_interconnect_0/system_axi_hp2_interconnect_0_sim_netlist.v" \
 "../../../bd/system/ipshared/b2c9/axi_gpreg_clock_mon.v" \
 "../../../bd/system/ipshared/b2c9/axi_gpreg_io.v" \
 
-vlog -work xil_defaultlib  -incr -mfcu -sv -L axi_vip_v1_1_10 -L smartconnect_v1_0 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xil_defaultlib  -incr -mfcu -sv -L axi_vip_v1_1_10 -L processing_system7_vip_v1_0_12 -L xilinx_vip "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../bd/system/ipshared/b2c9/axi_gpreg.v" \
 
-vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/68d1" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/80cc/hdl/verilog" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/22b9/hdl/verilog" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
 "../../../bd/system/ip/system_axi_gpreg_0/sim/system_axi_gpreg_0.v" \
-"c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_adc_czt_0_1/system_adc_czt_0_1_sim_netlist.v" \
-"../../../bd/system/ip/system_auto_pc_0/system_auto_pc_0_sim_netlist.v" \
+"../../../bd/system/ip/system_clk_wiz_0_0/system_clk_wiz_0_0_clk_wiz.v" \
+"../../../bd/system/ip/system_clk_wiz_0_0/system_clk_wiz_0_0.v" \
+
+vcom -work xil_defaultlib  -93 \
+"../../../bd/system/ip/system_proc_sys_reset_0_0/sim/system_proc_sys_reset_0_0.vhd" \
+
+vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+"../../../bd/system/ip/system_iq_fft_czt_axi_0_0/sim/system_iq_fft_czt_axi_0_0.v" \
+
+vlog -work axi_protocol_converter_v2_1_24  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+"../../../../antsdre200.gen/sources_1/bd/system/ipshared/6e0d/hdl/axi_protocol_converter_v2_1_vl_rfs.v" \
+
+vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+"../../../bd/system/ip/system_auto_pc_0/sim/system_auto_pc_0.v" \
+
+vlog -work axi_clock_converter_v2_1_23  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+"../../../../antsdre200.gen/sources_1/bd/system/ipshared/7ee4/hdl/axi_clock_converter_v2_1_vl_rfs.v" \
+
+vlog -work xil_defaultlib  -incr -mfcu "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/ec67/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/f42d/hdl" "+incdir+../../../../antsdre200.gen/sources_1/bd/system/ipshared/6dcf" "+incdir+C:/Xilinx/Vivado/2021.1/data/xilinx_vip/include" \
+"../../../bd/system/ip/system_auto_cc_0/sim/system_auto_cc_0.v" \
+"../../../bd/system/sim/system.v" \
 
 vlog -work xil_defaultlib \
 "glbl.v"

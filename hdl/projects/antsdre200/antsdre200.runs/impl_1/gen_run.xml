@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7z020clg400-2" LaunchTime="1797506324">
+<GenRun Id="impl_1" LaunchPart="xc7z020clg400-2" LaunchTime="1797511141">
   <File Type="ROUTE-PWR" Name="system_top_power_routed.rpt"/>
   <File Type="PA-TCL" Name="system_top.tcl"/>
   <File Type="BITSTR-MMI" Name="system_top.mmi"/>
@@ -150,6 +150,11 @@
     <File Path="$PPRDIR/system.xdc">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/iq_fft_czt/capture_cdc.xdc">
+      <FileInfo>
         <Attr Name="UsedIn" Val="implementation"/>
       </FileInfo>
     </File>

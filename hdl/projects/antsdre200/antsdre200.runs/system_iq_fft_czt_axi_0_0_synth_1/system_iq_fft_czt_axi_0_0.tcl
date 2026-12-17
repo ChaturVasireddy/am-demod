@@ -112,7 +112,7 @@ read_verilog -library xil_defaultlib {
   C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v
   C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_axi.v
 }
-read_ip -quiet c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.srcs/sources_1/bd/system/ip/system_iq_fft_czt_axi_0_0/system_iq_fft_czt_axi_0_0.xci
+read_ip -quiet C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.srcs/sources_1/bd/system/ip/system_iq_fft_czt_axi_0_0/system_iq_fft_czt_axi_0_0.xci
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being

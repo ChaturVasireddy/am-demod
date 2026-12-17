@@ -8,6 +8,6 @@ vhdl xil_defaultlib  \
 "../../../bd/system/ip/system_sys_rgmii_0/synth/system_sys_rgmii_0_block.vhd" \
 "../../../bd/system/ip/system_sys_rgmii_0/system_sys_rgmii_0/simulation/demo_tb.vhd" \
 "../../../bd/system/ip/system_sys_rgmii_0/synth/system_sys_rgmii_0.vhd" \
-"../../../bd/system/ip/system_util_ad9361_divclk_reset_0/sim/system_util_ad9361_divclk_reset_0.vhd" \
+"../../../bd/system/ip/system_proc_sys_reset_0_0/sim/system_proc_sys_reset_0_0.vhd" \
 
 nosort
