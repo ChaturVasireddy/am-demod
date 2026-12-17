@@ -1,0 +1,163 @@
+`timescale 1ns/1ps
+
+module tb_iq_fft_czt_axi;
+    reg clk = 0, adc_clk = 0, rst_n = 0, adc_rst = 1;
+    always #3.333 clk = ~clk;
+    always #12.5 adc_clk = ~adc_clk;
+
+    reg vi = 0, vq = 0;
+    reg [15:0] i_data = 0, q_data = 0;
+    reg [5:0] awaddr = 0, araddr = 0;
+    reg awvalid = 0, wvalid = 0, arvalid = 0, bready = 0, rready = 0;
+    reg [31:0] wdata = 0;
+    reg [3:0] wstrb = 0;
+    wire awready, wready, bvalid, arready, rvalid;
+    wire [31:0] rdata;
+    wire [1:0] bresp, rresp;
+
+    iq_fft_czt_axi dut (
+        .s_axi_aclk(clk), .s_axi_aresetn(rst_n), .adc_clk(adc_clk), .adc_rst(adc_rst),
+        .adc_valid_i0(vi), .adc_valid_q0(vq), .adc_data_i0(i_data), .adc_data_q0(q_data),
+        .s_axi_awaddr(awaddr), .s_axi_awprot(3'b0), .s_axi_awvalid(awvalid), .s_axi_awready(awready),
+        .s_axi_wdata(wdata), .s_axi_wstrb(wstrb), .s_axi_wvalid(wvalid), .s_axi_wready(wready),
+        .s_axi_bresp(bresp), .s_axi_bvalid(bvalid), .s_axi_bready(bready),
+        .s_axi_araddr(araddr), .s_axi_arprot(3'b0), .s_axi_arvalid(arvalid), .s_axi_arready(arready),
+        .s_axi_rdata(rdata), .s_axi_rresp(rresp), .s_axi_rvalid(rvalid), .s_axi_rready(rready)
+    );
+
+    task automatic axi_write(
+        input [5:0] address, input [31:0] data, input [3:0] strobe,
+        input [1:0] expected, input bit data_first
+    );
+        fork
+            begin
+                repeat (data_first ? 4 : 1) @(negedge clk);
+                awaddr = address;
+                awvalid = 1;
+                do @(posedge clk); while (!awready);
+                @(negedge clk);
+                awvalid = 0;
+            end
+            begin
+                repeat (data_first ? 1 : 4) @(negedge clk);
+                wdata = data;
+                wstrb = strobe;
+                wvalid = 1;
+                do @(posedge clk); while (!wready);
+                @(negedge clk);
+                wvalid = 0;
+            end
+        join
+        repeat (3) @(negedge clk);
+        if (!bvalid || bresp !== expected) $fatal(1, "write %h response %b", address, bresp);
+        bready = 1;
+        @(negedge clk);
+        bready = 0;
+    endtask
+
+    task automatic axi_read(input [5:0] address, input [1:0] expected, output [31:0] data);
+        @(negedge clk);
+        araddr = address;
+        arvalid = 1;
+        do @(posedge clk); while (!arready);
+        @(negedge clk);
+        arvalid = 0;
+        repeat (3) @(negedge clk);
+        if (!rvalid || rresp !== expected) $fatal(1, "read %h response %b", address, rresp);
+        data = rdata;
+        rready = 1;
+        @(negedge clk);
+        rready = 0;
+    endtask
+
+    task automatic frame(input real hz, input integer level, input integer mirror);
+        real phase;
+        integer n, v_i, v_q;
+        begin
+            // The first beat has only Q valid and must be ignored.
+            @(negedge adc_clk);
+            i_data = 16'h7fff;
+            q_data = 16'h7fff;
+            vq = 1;
+            @(negedge adc_clk);
+            vq = 0;
+            for (n = 0; n < 1024; n = n + 1) begin
+                repeat (9) @(negedge adc_clk);
+                phase = 6.283185307179586 * hz * n / 4000000.0 + 0.23;
+                v_i = $rtoi((level + mirror) * $cos(phase));
+                v_q = $rtoi((level - mirror) * $sin(phase));
+                i_data = v_i[15:0];
+                q_data = v_q[15:0];
+                vi = 1;
+                vq = 1;
+                @(negedge adc_clk);
+                vi = 0;
+                vq = 0;
+            end
+        end
+    endtask
+
+    task automatic run_tone(input real hz, input integer level, input integer mirror,
+                            input real max_error);
+        reg [31:0] status, frequency, amplitude, bin_word, cycles;
+        real freq_error, amp_error;
+        begin
+            axi_write(0, 1, 4'hf, 0, 1);
+            axi_read(4, 0, status);
+            if (status !== 5) $fatal(1, "expected BUSY and ACQUIRING, got %h", status);
+            axi_write(0, 1, 4'hf, 2, 0);
+            frame(hz, level, mirror);
+            wait (!dut.capture_request);
+            axi_read(4, 0, status);
+            if (status !== 1) $fatal(1, "expected BUSY during processing, got %h", status);
+            wait (dut.result_done);
+            axi_read(4, 0, status);
+            axi_read(8, 0, frequency);
+            axi_read(12, 0, amplitude);
+            axi_read(16, 0, bin_word);
+            axi_read(20, 0, cycles);
+            $display("input %.3f Hz, result %.3f Hz, magnitude %.3f counts, bins %0d/%0d, cycles %0d",
+                hz, frequency / 1000.0, amplitude / 256.0, bin_word[10:0], bin_word[25:16], cycles);
+            if (cycles == 0 || cycles >= 7500) $fatal(1, "processing exceeded cycle budget");
+            if (level != 0) begin
+                freq_error = frequency / 1000.0 - hz;
+                amp_error = amplitude / 256.0 - level;
+                if (status !== 10 || freq_error > max_error || freq_error < -max_error ||
+                    amp_error < -10.0 || amp_error > 10.0)
+                    $fatal(1, "incorrect tone result");
+            end else if (status !== 2 || frequency !== 0 || amplitude !== 0) begin
+                $fatal(1, "incorrect result for a zero frame");
+            end
+            axi_write(0, 2, 4'h1, 0, 0);
+            axi_read(4, 0, status);
+            if (status[1:0] !== 0) $fatal(1, "DONE did not clear");
+        end
+    endtask
+
+    reg [31:0] data;
+    initial begin
+        repeat (5) @(negedge adc_clk);
+        rst_n = 1;
+        adc_rst = 0;
+        axi_read(24, 0, data);
+        if (data !== 32'h435a5401) $fatal(1, "incorrect core ID");
+        axi_read(28, 2, data);
+        axi_write(4, 0, 4'hf, 2, 0);
+        axi_write(0, 1, 4'h0, 0, 0);
+        axi_read(4, 0, data);
+        if (data !== 0) $fatal(1, "START with disabled strobe changed the state");
+        run_tone(499013.6, 12000, 0, 6.0);
+        run_tone(200032.7, 8000, 0, 6.0);
+        run_tone(1799976.3, 11000, 0, 6.0);
+        run_tone(1021370.1, 6000, 13000, 6.0);
+        run_tone(1267164.2, 32000, 0, 6.0);
+        run_tone(0.0, 0, 0, 0.0);
+        $display("PASS");
+        $finish;
+    end
+
+    initial begin
+        #2000000;
+        $fatal(1, "simulation timeout");
+    end
+endmodule

@@ -450,6 +450,10 @@ struct ad9361_rf_phy *ad9361_phy_b;
  *******************************************************************************/
 int main(void)
 {
+	const uint64_t rf_freq = 1000000000ULL;
+	const uint64_t baseband_freq = 1000000ULL;
+	const uint64_t lo_freq = rf_freq - baseband_freq;
+
 	int32_t status;
 
 	struct no_os_gpio_desc *led_gpio;
@@ -493,7 +497,7 @@ int main(void)
 
 	ad9361_init(&ad9361_phy, &default_init_param);
 
-	status = ad9361_set_rx_lo_freq(ad9361_phy, 999500000ULL);
+	status = ad9361_set_rx_lo_freq(ad9361_phy, lo_freq);
 	if (status < 0)
 	{
 		printf("Failed to set RX LO frequency %" PRIi32 "\n", status);
