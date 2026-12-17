@@ -1,0 +1,787 @@
+
+*** Running vivado
+    with args -log system_iq_fft_czt_axi_0_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source system_iq_fft_czt_axi_0_0.tcl
+
+
+
+****** Vivado v2021.1 (64-bit)
+  **** SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+  **** IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+    ** Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
+
+source system_iq_fft_czt_axi_0_0.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/chatu/Documents/am-demod/hdl/library'.
+WARNING: [IP_Flow 19-2248] Failed to load user IP repository 'c:/Users/chatu/Documents/am-demod/ghdl/library'; Can't find the specified path.
+If this directory should no longer be in your list of user repositories, go to the IP Settings dialog and remove it.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2021.1/data/ip'.
+Command: synth_design -top system_iq_fft_czt_axi_0_0 -part xc7z020clg400-2 -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 8676
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:07 . Memory (MB): peak = 1136.910 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'system_iq_fft_czt_axi_0_0' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_iq_fft_czt_axi_0_0/synth/system_iq_fft_czt_axi_0_0.v:58]
+INFO: [Synth 8-6157] synthesizing module 'iq_fft_czt_axi' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_axi.v:3]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_carrier_rom' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_carrier_rom' (1#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_chirp_rom' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:1040]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_chirp_rom' (2#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:1040]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_cmul' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_cmul' (3#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:5]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_kernel_rom' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:2076]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_kernel_rom' (4#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:2076]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_fft2048' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:75]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_butterfly' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:30]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_butterfly' (5#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:30]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_lane_roms' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3112]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3151]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_0' (6#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3151]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_1' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3231]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_1' (7#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3231]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_2' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3311]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_2' (8#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3311]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_3' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3391]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_3' (9#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3391]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_4' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3471]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_4' (10#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3471]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_5' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3551]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_5' (11#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3551]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_6' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3631]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_6' (12#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3631]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_7' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3711]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_7' (13#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3711]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_8' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3791]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_8' (14#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3791]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_9' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3871]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_9' (15#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3871]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_10' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3951]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_10' (16#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3951]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_11' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4031]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_11' (17#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4031]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_12' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4111]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_12' (18#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4111]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_13' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4191]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_13' (19#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4191]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_14' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4271]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_14' (20#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4271]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_15' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4351]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_15' (21#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4351]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_16' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4431]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_16' (22#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4431]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_17' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4511]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_17' (23#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4511]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_18' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4591]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_18' (24#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4591]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_19' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4671]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_19' (25#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4671]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_20' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4751]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_20' (26#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4751]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_21' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4831]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_21' (27#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4831]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_22' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4911]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_22' (28#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4911]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_23' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4991]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_23' (29#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4991]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_24' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5071]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_24' (30#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5071]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_25' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5151]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_25' (31#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5151]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_26' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5231]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_26' (32#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5231]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_27' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5311]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_27' (33#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5311]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_28' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5391]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_28' (34#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5391]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_29' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5471]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_29' (35#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5471]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_30' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5551]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_30' (36#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5551]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_31' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5631]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_31' (37#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:5631]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_lane_roms' (38#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3112]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_fft2048' (39#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:75]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_power' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_axi.v:424]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_power' (40#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_axi.v:424]
+INFO: [Synth 8-6155] done synthesizing module 'iq_fft_czt_axi' (41#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_axi.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'system_iq_fft_czt_axi_0_0' (42#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_iq_fft_czt_axi_0_0/synth/system_iq_fft_czt_axi_0_0.v:58]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:09 ; elapsed = 00:00:13 . Memory (MB): peak = 1136.910 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:10 ; elapsed = 00:00:15 . Memory (MB): peak = 1136.910 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:15 . Memory (MB): peak = 1136.910 ; gain = 0.000
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1136.910 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 1377.883 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1417.480 ; gain = 39.598
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:29 ; elapsed = 00:00:38 . Memory (MB): peak = 1417.480 ; gain = 280.570
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-2
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:29 ; elapsed = 00:00:38 . Memory (MB): peak = 1417.480 ; gain = 280.570
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:36 ; elapsed = 00:00:48 . Memory (MB): peak = 1417.480 ; gain = 280.570
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   50 Bit       Adders := 2     
+	   2 Input   44 Bit       Adders := 36    
+	   3 Input   44 Bit       Adders := 36    
+	   2 Input   38 Bit       Adders := 1     
+	   2 Input   32 Bit       Adders := 2     
+	   3 Input   27 Bit       Adders := 1     
+	   2 Input   26 Bit       Adders := 128   
+	   3 Input   26 Bit       Adders := 128   
+	   2 Input   25 Bit       Adders := 330   
+	   2 Input   11 Bit       Adders := 4     
+	   2 Input   10 Bit       Adders := 1     
+	   2 Input    7 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 4     
+	   2 Input    4 Bit       Adders := 2     
++---XORs : 
+	   2 Input      6 Bit         XORs := 1     
+	   2 Input      5 Bit         XORs := 2     
+	   2 Input      1 Bit         XORs := 2     
++---XORs : 
+	                5 Bit    Wide XORs := 4     
++---Registers : 
+	               64 Bit    Registers := 1     
+	               50 Bit    Registers := 457   
+	               48 Bit    Registers := 8     
+	               44 Bit    Registers := 72    
+	               38 Bit    Registers := 1     
+	               36 Bit    Registers := 101   
+	               32 Bit    Registers := 6     
+	               27 Bit    Registers := 1     
+	               25 Bit    Registers := 2     
+	               11 Bit    Registers := 11    
+	               10 Bit    Registers := 13    
+	                8 Bit    Registers := 2     
+	                7 Bit    Registers := 2     
+	                6 Bit    Registers := 2     
+	                5 Bit    Registers := 21    
+	                4 Bit    Registers := 3     
+	                2 Bit    Registers := 6     
+	                1 Bit    Registers := 14    
++---RAMs : 
+	              32K Bit	(1024 X 32 bit)          RAMs := 1     
++---ROMs : 
+	                    ROMs := 35    
++---Muxes : 
+	   2 Input   50 Bit        Muxes := 450   
+	  19 Input   32 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 3     
+	   7 Input   32 Bit        Muxes := 1     
+	  19 Input   27 Bit        Muxes := 1     
+	   2 Input   27 Bit        Muxes := 1     
+	   2 Input   25 Bit        Muxes := 258   
+	  19 Input   25 Bit        Muxes := 1     
+	   2 Input   11 Bit        Muxes := 5     
+	   3 Input   11 Bit        Muxes := 1     
+	   2 Input   10 Bit        Muxes := 1     
+	   3 Input   10 Bit        Muxes := 2     
+	   3 Input    8 Bit        Muxes := 1     
+	   6 Input    7 Bit        Muxes := 1     
+	   3 Input    6 Bit        Muxes := 1     
+	   2 Input    6 Bit        Muxes := 2     
+	   2 Input    5 Bit        Muxes := 196   
+	   6 Input    5 Bit        Muxes := 1     
+	  19 Input    5 Bit        Muxes := 2     
+	  20 Input    5 Bit        Muxes := 1     
+	   3 Input    4 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 1     
+	   8 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 2     
+	  19 Input    2 Bit        Muxes := 2     
+	   8 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 24    
+	  19 Input    1 Bit        Muxes := 8     
+	   3 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+DSP Report: Generating DSP bc_reg, operation Mode is: (A*B)'.
+DSP Report: register bc_reg is absorbed into DSP bc_reg.
+DSP Report: operator bc0 is absorbed into DSP bc_reg.
+DSP Report: Generating DSP ad_reg, operation Mode is: (A*B)'.
+DSP Report: register ad_reg is absorbed into DSP ad_reg.
+DSP Report: operator ad0 is absorbed into DSP ad_reg.
+DSP Report: Generating DSP bd_reg, operation Mode is: (A*B)'.
+DSP Report: register bd_reg is absorbed into DSP bd_reg.
+DSP Report: operator bd0 is absorbed into DSP bd_reg.
+DSP Report: Generating DSP ac_reg, operation Mode is: (A*B)'.
+DSP Report: register ac_reg is absorbed into DSP ac_reg.
+DSP Report: operator ac0 is absorbed into DSP ac_reg.
+DSP Report: Generating DSP bc_reg, operation Mode is: (A*B)'.
+DSP Report: register bc_reg is absorbed into DSP bc_reg.
+DSP Report: operator bc0 is absorbed into DSP bc_reg.
+DSP Report: Generating DSP ad_reg, operation Mode is: (A*B)'.
+DSP Report: register ad_reg is absorbed into DSP ad_reg.
+DSP Report: operator ad0 is absorbed into DSP ad_reg.
+DSP Report: Generating DSP bd_reg, operation Mode is: (A*B)'.
+DSP Report: register bd_reg is absorbed into DSP bd_reg.
+DSP Report: operator bd0 is absorbed into DSP bd_reg.
+DSP Report: Generating DSP ac_reg, operation Mode is: (A*B)'.
+DSP Report: register ac_reg is absorbed into DSP ac_reg.
+DSP Report: operator ac0 is absorbed into DSP ac_reg.
+DSP Report: Generating DSP bc_reg, operation Mode is: (A*B)'.
+DSP Report: register bc_reg is absorbed into DSP bc_reg.
+DSP Report: operator bc0 is absorbed into DSP bc_reg.
+DSP Report: Generating DSP ad_reg, operation Mode is: (A*B)'.
+DSP Report: register ad_reg is absorbed into DSP ad_reg.
+DSP Report: operator ad0 is absorbed into DSP ad_reg.
+DSP Report: Generating DSP bd_reg, operation Mode is: (A*B)'.
+DSP Report: register bd_reg is absorbed into DSP bd_reg.
+DSP Report: operator bd0 is absorbed into DSP bd_reg.
+DSP Report: Generating DSP ac_reg, operation Mode is: (A*B)'.
+DSP Report: register ac_reg is absorbed into DSP ac_reg.
+DSP Report: operator ac0 is absorbed into DSP ac_reg.
+DSP Report: Generating DSP bc_reg, operation Mode is: (A*B)'.
+DSP Report: register bc_reg is absorbed into DSP bc_reg.
+DSP Report: operator bc0 is absorbed into DSP bc_reg.
+DSP Report: Generating DSP ad_reg, operation Mode is: (A*B)'.
+DSP Report: register ad_reg is absorbed into DSP ad_reg.
+DSP Report: operator ad0 is absorbed into DSP ad_reg.
+DSP Report: Generating DSP bd_reg, operation Mode is: (A*B)'.
+DSP Report: register bd_reg is absorbed into DSP bd_reg.
+DSP Report: operator bd0 is absorbed into DSP bd_reg.
+DSP Report: Generating DSP ac_reg, operation Mode is: (A*B)'.
+DSP Report: register ac_reg is absorbed into DSP ac_reg.
+DSP Report: operator ac0 is absorbed into DSP ac_reg.
+DSP Report: Generating DSP im20, operation Mode is: A*B.
+DSP Report: operator im20 is absorbed into DSP im20.
+DSP Report: operator im20 is absorbed into DSP im20.
+DSP Report: Generating DSP im2_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register im2_reg is absorbed into DSP im2_reg.
+DSP Report: operator im20 is absorbed into DSP im2_reg.
+DSP Report: operator im20 is absorbed into DSP im2_reg.
+DSP Report: Generating DSP re20, operation Mode is: A*B.
+DSP Report: operator re20 is absorbed into DSP re20.
+DSP Report: operator re20 is absorbed into DSP re20.
+DSP Report: Generating DSP re2_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register re2_reg is absorbed into DSP re2_reg.
+DSP Report: operator re20 is absorbed into DSP re2_reg.
+DSP Report: operator re20 is absorbed into DSP re2_reg.
+DSP Report: Generating DSP im20, operation Mode is: A*B.
+DSP Report: operator im20 is absorbed into DSP im20.
+DSP Report: operator im20 is absorbed into DSP im20.
+DSP Report: Generating DSP im2_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register im2_reg is absorbed into DSP im2_reg.
+DSP Report: operator im20 is absorbed into DSP im2_reg.
+DSP Report: operator im20 is absorbed into DSP im2_reg.
+DSP Report: Generating DSP re20, operation Mode is: A*B.
+DSP Report: operator re20 is absorbed into DSP re20.
+DSP Report: operator re20 is absorbed into DSP re20.
+DSP Report: Generating DSP re2_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register re2_reg is absorbed into DSP re2_reg.
+DSP Report: operator re20 is absorbed into DSP re2_reg.
+DSP Report: operator re20 is absorbed into DSP re2_reg.
+DSP Report: Generating DSP fine_millihz_q160, operation Mode is: (A:0xea6d1b)*B2.
+DSP Report: register fine_millihz_q160 is absorbed into DSP fine_millihz_q160.
+DSP Report: operator fine_millihz_q160 is absorbed into DSP fine_millihz_q160.
+DSP Report: operator fine_millihz_q160 is absorbed into DSP fine_millihz_q160.
+DSP Report: Generating DSP fine_millihz_q160, operation Mode is: C+A2*(B:0xe).
+DSP Report: register fine_millihz_q160 is absorbed into DSP fine_millihz_q160.
+DSP Report: operator fine_millihz_q160 is absorbed into DSP fine_millihz_q160.
+DSP Report: operator fine_millihz_q160 is absorbed into DSP fine_millihz_q160.
+DSP Report: Generating DSP frequency_millihz1, operation Mode is: C+((A:0x1dcd65)*B2)'.
+DSP Report: register zoom_start_reg is absorbed into DSP frequency_millihz1.
+DSP Report: register coarse_millihz_reg is absorbed into DSP frequency_millihz1.
+DSP Report: operator coarse_millihz0 is absorbed into DSP frequency_millihz1.
+DSP Report: operator frequency_millihz1 is absorbed into DSP frequency_millihz1.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:17 ; elapsed = 00:02:09 . Memory (MB): peak = 1485.227 ; gain = 348.316
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++--------------------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name               | RTL Object      | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++--------------------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|system_iq_fft_czt_axi_0_0 | input_frame_reg | 1 K x 32(NO_CHANGE)    | W |   | 1 K x 32(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
++--------------------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++--------------------------+-------------------+----------------+----------------------+-------------+
+|Module Name               | RTL Object        | Inference      | Size (Depth x Width) | Primitives  | 
++--------------------------+-------------------+----------------+----------------------+-------------+
+|system_iq_fft_czt_axi_0_0 | banks[50].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[16].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[17].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[51].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[18].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[13].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[19].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[12].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[20].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[11].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[21].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[10].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[49].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[52].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[8].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[48].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[24].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[7].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[25].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[26].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[53].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[47].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[54].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[28].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[4].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[55].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[45].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[31].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[2].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[43].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[56].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[1].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[32].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[0].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[58].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[34].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[59].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[60].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[39].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[61].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[62].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[37].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[38].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[36].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[35].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[41].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[6].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[44].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[5].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[14].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[46].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[22].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[3].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[63].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[57].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[42].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[40].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[9].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[33].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[30].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[29].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[27].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[23].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[15].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
++--------------------------+-------------------+----------------+----------------------+-------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+
+DSP: Preliminary Mapping Report (see note below)
++--------------------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name               | DSP Mapping          | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|iq_czt_butterfly          | (A2*B2)'             | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'             | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'             | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'             | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'               | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_power              | A*B                  | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|iq_czt_power              | (PCIN>>17)+A*B       | 25     | 8      | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|iq_czt_power              | A*B                  | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|iq_czt_power              | (PCIN>>17)+A*B       | 25     | 8      | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|iq_czt_power              | A*B                  | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|iq_czt_power              | (PCIN>>17)+A*B       | 25     | 8      | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|iq_czt_power              | A*B                  | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|iq_czt_power              | (PCIN>>17)+A*B       | 25     | 8      | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|system_iq_fft_czt_axi_0_0 | (A:0xea6d1b)*B2      | 25     | 11     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|system_iq_fft_czt_axi_0_0 | C+A2*(B:0xe)         | 11     | 5      | 14     | -      | 14     | 1    | 0    | 0    | -    | -     | 0    | 0    | 
+|iq_fft_czt_axi            | C+((A:0x1dcd65)*B2)' | 21     | 11     | 22     | -      | 32     | 0    | 1    | 0    | -    | -     | 1    | 0    | 
++--------------------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:29 ; elapsed = 00:02:26 . Memory (MB): peak = 1485.227 ; gain = 348.316
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:29 ; elapsed = 00:02:26 . Memory (MB): peak = 1485.227 ; gain = 348.316
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++--------------------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name               | RTL Object      | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++--------------------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|system_iq_fft_czt_axi_0_0 | input_frame_reg | 1 K x 32(NO_CHANGE)    | W |   | 1 K x 32(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
++--------------------------+-----------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+
+Distributed RAM: Final Mapping Report
++--------------------------+-------------------+----------------+----------------------+-------------+
+|Module Name               | RTL Object        | Inference      | Size (Depth x Width) | Primitives  | 
++--------------------------+-------------------+----------------+----------------------+-------------+
+|system_iq_fft_czt_axi_0_0 | banks[50].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[16].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[17].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[51].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[18].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[13].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[19].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[12].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[20].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[11].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[21].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[10].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[49].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[52].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[8].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[48].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[24].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[7].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[25].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[26].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[53].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[47].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[54].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[28].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[4].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[55].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[45].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[31].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[2].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[43].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[56].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[1].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[32].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[0].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[58].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[34].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[59].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[60].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[39].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[61].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[62].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[37].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[38].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[36].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[35].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[41].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[6].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[44].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[5].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[14].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[46].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[22].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[3].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[63].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[57].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[42].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[40].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[9].mem_reg  | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[33].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[30].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[29].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[27].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[23].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
+|system_iq_fft_czt_axi_0_0 | banks[15].mem_reg | User Attribute | 32 x 50              | RAM32M x 9  | 
++--------------------------+-------------------+----------------+----------------------+-------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_0/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_0/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_1/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_1/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_2/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_2/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_3/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_3/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_4/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_4/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_5/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_5/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_6/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_6/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_7/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_7/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_8/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_8/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_9/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_9/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_10/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_10/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_11/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_11/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_12/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_12/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_13/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_13/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_14/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_14/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_15/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_15/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_16/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_16/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_17/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_17/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_18/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_18/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_19/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_19/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_20/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_20/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_21/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_21/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_22/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_22/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_23/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_23/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_24/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_24/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_25/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_25/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_26/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_26/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_27/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_27/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_28/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_28/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_29/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_29/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_30/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_30/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_31/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/transform/fft_twiddles/lane_31/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/carrier_lut/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/kernel_lut/data_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/kernel_lut/data_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/input_frame_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:41 ; elapsed = 00:02:43 . Memory (MB): peak = 1631.027 ; gain = 494.117
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:49 ; elapsed = 00:02:54 . Memory (MB): peak = 1631.027 ; gain = 494.117
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:50 ; elapsed = 00:02:55 . Memory (MB): peak = 1631.027 ; gain = 494.117
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:54 ; elapsed = 00:03:01 . Memory (MB): peak = 1631.027 ; gain = 494.117
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:55 ; elapsed = 00:03:01 . Memory (MB): peak = 1631.027 ; gain = 494.117
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:57 ; elapsed = 00:03:04 . Memory (MB): peak = 1631.027 ; gain = 494.117
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:57 ; elapsed = 00:03:04 . Memory (MB): peak = 1631.027 ; gain = 494.117
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Static Shift Register Report:
++--------------------------+-----------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|Module Name               | RTL Name                                            | Length | Width | Reset Signal | Pull out first Reg | Pull out last Reg | SRL16E | SRLC32E | 
++--------------------------+-----------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|system_iq_fft_czt_axi_0_0 | inst/transform/lanes[0].butterfly/bypass_reg[3][49] | 4      | 1600  | NO           | NO                 | YES               | 1600   | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/transform/high_pipe_reg[6]                     | 6      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/transform/row_hi_pipe_reg[7][4]                | 8      | 5     | NO           | NO                 | YES               | 5      | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/transform/row_lo_pipe_reg[7][4]                | 8      | 5     | NO           | NO                 | YES               | 5      | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/host_tag_reg[2][9]                             | 3      | 10    | NO           | NO                 | YES               | 10     | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/load_tag_reg[6][9]                             | 6      | 10    | NO           | NO                 | YES               | 10     | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/transform/valid_reg[7]                         | 8      | 1     | YES          | NO                 | YES               | 1      | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/load_valid_reg[6]                              | 6      | 1     | YES          | NO                 | YES               | 1      | 0       | 
++--------------------------+-----------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |  4982|
+|2     |DSP48E1  |   155|
+|9     |LUT1     |   223|
+|10    |LUT2     | 10679|
+|11    |LUT3     |   463|
+|12    |LUT4     |  4637|
+|13    |LUT5     |  9802|
+|14    |LUT6     | 14142|
+|15    |MUXF7    |   400|
+|16    |RAM32M   |   512|
+|17    |RAM32X1D |   128|
+|18    |RAMB18E1 |    32|
+|50    |RAMB36E1 |     5|
+|55    |SRL16E   |  1633|
+|56    |FDPE     |     2|
+|57    |FDRE     | 18878|
+|58    |FDSE     |    16|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:57 ; elapsed = 00:03:05 . Memory (MB): peak = 1631.027 ; gain = 494.117
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:32 ; elapsed = 00:02:50 . Memory (MB): peak = 1631.027 ; gain = 213.547
+Synthesis Optimization Complete : Time (s): cpu = 00:01:57 ; elapsed = 00:03:06 . Memory (MB): peak = 1631.027 ; gain = 494.117
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 1631.027 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 6214 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 1631.027 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 640 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 512 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 128 instances
+
+Synth Design complete, checksum: 6384c6b8
+INFO: [Common 17-83] Releasing license: Synthesis
+169 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:02:15 ; elapsed = 00:03:32 . Memory (MB): peak = 1631.027 ; gain = 494.117
+INFO: [Common 17-1381] The checkpoint 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_iq_fft_czt_axi_0_0_synth_1/system_iq_fft_czt_axi_0_0.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1631.027 ; gain = 0.000
+write_vhdl: Time (s): cpu = 00:00:06 ; elapsed = 00:00:09 . Memory (MB): peak = 1631.027 ; gain = 0.000
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP system_iq_fft_czt_axi_0_0, cache-ID = 00627a4a145e7885
+INFO: [Coretcl 2-1174] Renamed 108 cell refs.
+INFO: [Common 17-1381] The checkpoint 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_iq_fft_czt_axi_0_0_synth_1/system_iq_fft_czt_axi_0_0.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1631.027 ; gain = 0.000
+INFO: [runtcl-4] Executing : report_utilization -file system_iq_fft_czt_axi_0_0_utilization_synth.rpt -pb system_iq_fft_czt_axi_0_0_utilization_synth.pb
+write_vhdl: Time (s): cpu = 00:00:06 ; elapsed = 00:00:09 . Memory (MB): peak = 1631.027 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 17 13:47:43 2026...
