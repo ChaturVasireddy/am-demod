@@ -143,7 +143,7 @@ module iq_czt_fft2048 (
     wire high_a = (stage >= 4) && ((^row_a) ^ ((stage > 4) && batch[0]));
     wire [5:0] row_lo = high_a ? row_b : row_a;
     wire [5:0] row_hi = high_a ? row_a : row_b;
-    reg [7:0] high_pipe;
+    reg [5:0] high_write_pipe;
     reg [5:0] row_lo_pipe [0:7], row_hi_pipe [0:7];
     reg [3:0] host_select;
     reg host_read_pending;
@@ -180,37 +180,60 @@ module iq_czt_fft2048 (
     genvar lane, axis, bank;
     generate
         for (lane = 0; lane < 16; lane = lane + 1) begin : lanes
+            // The first batch reaches the mux a clock after the stage starts.
+            // Keep control copies near each lane instead of driving the
+            // input muxes and butterfly mode from the controller directly.
+            (* keep = "true", max_fanout = 32 *) reg [4:0] read_select, read_select_b;
+            (* keep = "true", max_fanout = 32 *) reg lane_dif, lane_scale;
+            (* keep = "true", max_fanout = 32 *) reg read_high;
+            always @(posedge clk) begin
+                read_select <= select_stage;
+                read_select_b <= select_b;
+                lane_dif <= dif;
+                lane_scale <= scale;
+                read_high <= high_a;
+            end
+
             wire [49:0] a0 [0:3], b0 [0:3];
             for (axis = 0; axis < 4; axis = axis + 1) begin : pairs
                 localparam integer MASK = 1 << axis;
                 localparam integer LOW = (lane & ~MASK) | ((lane & MASK) != 0 ? 16 : 0);
-                assign a0[axis] = bank_q[LOW] & {50{select_stage[axis]}};
-                assign b0[axis] = bank_q[LOW | MASK] & {50{select_b[axis]}};
+                assign a0[axis] = bank_q[LOW] & {50{read_select[axis]}};
+                assign b0[axis] = bank_q[LOW | MASK] & {50{read_select_b[axis]}};
             end
             reg [49:0] a, b;
             reg [35:0] twiddle;
             always @(posedge clk) if (running) begin
                 a <= a0[0] | a0[1] | a0[2] | a0[3] |
-                    ((high_pipe[0] ? bank_q[lane+16] : bank_q[lane]) & {50{select_stage[4]}});
+                    ((read_high ? bank_q[lane+16] : bank_q[lane]) & {50{read_select[4]}});
                 b <= b0[0] | b0[1] | b0[2] | b0[3] |
-                    ((high_pipe[0] ? bank_q[lane] : bank_q[lane+16]) & {50{select_b[4]}});
+                    ((read_high ? bank_q[lane] : bank_q[lane+16]) & {50{read_select_b[4]}});
                 twiddle <= twiddles[36*lane +: 36];
             end
-            iq_czt_butterfly butterfly (clk, running, dif, scale, a, b, twiddle, y0[lane], y1[lane]);
+            iq_czt_butterfly butterfly (clk, running, lane_dif, lane_scale, a, b, twiddle,
+                                        y0[lane], y1[lane]);
         end
         for (bank = 0; bank < 32; bank = bank + 1) begin : banks
+            // Decode the bank-half swap one clock before writing fft_d.
+            // Each registered select only drives this bank's data mux.
+            wire use_y1 = (bank >= 16) ^ high_write_pipe[5];
+            (* keep = "true", max_fanout = 32 *) reg [5:0] write_select;
+            always @(posedge clk)
+                write_select <= {select_stage[4] && use_y1, select_stage[4] && !use_y1,
+                                 select_stage[3:0]};
+
             wire [49:0] permuted [0:3];
             for (axis = 0; axis < 4; axis = axis + 1) begin : writes
                 localparam integer MASK = 1 << axis;
                 localparam integer LANE = (bank & (15 ^ MASK)) | (bank >= 16 ? MASK : 0);
                 assign permuted[axis] =
-                    ((bank & MASK) != 0 ? y1[LANE] : y0[LANE]) & {50{select_stage[axis]}};
+                    ((bank & MASK) != 0 ? y1[LANE] : y0[LANE]) & {50{write_select[axis]}};
             end
             reg [49:0] fft_d;
             always @(posedge clk) if (running) begin
                 fft_d <= permuted[0] | permuted[1] | permuted[2] | permuted[3] |
-                    (((bank >= 16) ^ high_pipe[6] ? y1[bank % 16] : y0[bank % 16]) &
-                     {50{select_stage[4]}});
+                    (y0[bank % 16] & {50{write_select[4]}}) |
+                    (y1[bank % 16] & {50{write_select[5]}});
             end
 
             wire host_hit = host_we && (host_write_reversed ?
@@ -284,7 +307,7 @@ module iq_czt_fft2048 (
                 end
             end
         end
-        high_pipe <= {high_pipe[6:0], high_a};
+        high_write_pipe <= {high_write_pipe[4:0], high_a};
         row_lo_pipe[0] <= row_lo;
         row_hi_pipe[0] <= row_hi;
         for (p = 1; p < 8; p = p + 1) begin

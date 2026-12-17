@@ -22,7 +22,7 @@ RTL simulation measured **5,404 processing cycles**, or **36.03 µs at 150 MHz**
 1. Open `antsdre200.xpr` and its **system** block design. The project already references the three RTL source files and has `iq_fft_czt_axi_0` connected to the RX0 stream, the 150 MHz Clocking Wizard output and the PS AXI fabric. The existing register base address is `0x43C00000` in **Address Editor**.
 2. Right-click `iq_fft_czt_axi_0` and select **Refresh Module**. Validate and save the block design, then **Generate Output Products**. [Vivado 2021.1 module-reference guide](https://docs.amd.com/r/2021.1-English/ug994-vivado-ip-subsystems/Editing-the-RTL-Module-After-Instantiation)
 3. In **Design Runs**, reset the old `system_iq_fft_czt_axi_0_0_synth_1` run and the top-level synthesis and implementation runs. Select **Generate Bitstream** to rebuild with the new netlist.
-4. Check **Report Utilization** for the FFT banks in block RAM. In the routed **Timing Summary**, verify nonnegative setup and hold slack at the 150 MHz clock, and review **Report CDC** for the ADC capture crossing.
+4. Check **Report Utilization** for the FFT banks in block RAM. In the routed **Timing Summary**, verify nonnegative setup and hold slack at the 150 MHz clock. Review **Report CDC** and **Report Exceptions** to confirm that `system.xdc` matches the first stage of each capture synchronizer and that the second stages remain timed.
 
 ## Add the RTL in Vivado
 
@@ -41,7 +41,7 @@ RTL simulation measured **5,404 processing cycles**, or **36.03 µs at 150 MHz**
 
 4. Configure the AD9361 RX stream for **4 MS/s**. This is the rate of valid IQ pairs, which can differ from the frequency of `l_clk`. The frequency grid assumes this exact sample rate. START waits in ACQUIRING for a complete valid frame. If the valid signals stop, capture waits until they resume or the peripheral is reset.
 5. Connect `s_axi_aclk` to a **150 MHz** fabric clock and `s_axi_aresetn` to an active-low peripheral reset synchronized to it. One option is a Clocking Wizard driven by the existing fabric clock, with a Processor System Reset block driven by the 150 MHz output and qualified by the wizard's `locked` signal. Connect `S_AXI` to the PS GP0 AXI fabric. If the GP0 fabric remains at 100 MHz, put an AXI Clock Converter between the 100 MHz interconnect output and the new 150 MHz slave, with each side's own clock/reset.
-6. In **Address Editor**, assign an unused base address to the new slave and record it for Vitis. Validate the design, generate output products, synthesize and implement. Check 150 MHz setup/hold slack, resource use and **Report CDC** at system level. The two clock domains use two-flop request/acknowledge crossings and a dual-clock capture RAM; add asynchronous constraints for the actual domains or targeted exceptions to the first synchronizer stages according to the system clock constraints.
+6. In **Address Editor**, assign an unused base address to the new slave and record it for Vitis. Validate the design, generate output products, synthesize and implement. Check 150 MHz setup and hold slack, resource use and **Report CDC** at system level. The two clock domains use two-flop request and acknowledge crossings and a dual-clock capture RAM. For a new instance, adapt the first-stage synchronizer exceptions in `system.xdc` to its synthesized hierarchy.
 
 ## AXI4-Lite register map
 
