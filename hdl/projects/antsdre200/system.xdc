@@ -101,11 +101,3 @@ set_property  -dict {PACKAGE_PIN  U17  IOSTANDARD LVDS_25}     [get_ports tx_dat
 # clocks
 
 create_clock -name rx_clk       -period  4 [get_ports rx_clk_in_p]
-
-# The capture handshake crosses between the AD9361 clock and the AXI clock.
-# Only the data inputs of the first synchronizer stages are asynchronous.
-set czt_cdc_first_stage [get_pins -quiet -hierarchical -regexp \
-    {^.*/iq_fft_czt_axi_0/inst/(adc_request_sync_reg|capture_ack_sync_reg)\[0\]/D$}]
-if {[llength $czt_cdc_first_stage] != 0} {
-    set_false_path -to $czt_cdc_first_stage
-}

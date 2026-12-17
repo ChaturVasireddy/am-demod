@@ -29,7 +29,7 @@ module tb_iq_fft_czt_axi;
     for (genvar bank = 0; bank < 32; bank++) begin : check_bank
         always @(posedge clk) begin
             if (rst_n && dut.transform.banks[bank].read_en &&
-                (dut.transform.valid[7] || dut.transform.banks[bank].host_hit) &&
+                (dut.transform.valid[8] || dut.transform.banks[bank].host_hit) &&
                 dut.transform.banks[bank].raddr == dut.transform.banks[bank].waddr)
                 $fatal(1, "FFT RAM read/write collision in bank %0d", bank);
         end

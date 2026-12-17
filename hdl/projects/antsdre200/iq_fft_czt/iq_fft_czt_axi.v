@@ -253,8 +253,8 @@ module iq_fft_czt_axi (
     // overwrite the bins in place. Conjugation permits an ordinary DIT FFT
     // to implement the inverse; its conjugated output has the same magnitude.
     reg [10:0] host_count;
-    reg [4:0] host_valid;
-    reg [9:0] host_tag [0:4];
+    reg [6:0] host_valid;
+    reg [9:0] host_tag [0:6];
     wire scanning = state == SCAN_COARSE || state == SCAN_FINE;
     wire kernel_pass = state == APPLY_KERNEL;
     wire [9:0] host_stop = state == SCAN_COARSE ? 10'd460 :
@@ -262,7 +262,7 @@ module iq_fft_czt_axi (
     wire host_issue = (scanning || kernel_pass) && host_count <= {1'b0, host_stop};
     wire [49:0] fft_q0, fft_q1;
     wire [71:0] kernel_rom_data;
-    reg [71:0] kernel_coeff;
+    reg [71:0] kernel_d1, kernel_d2, kernel_coeff;
     wire [49:0] kernel_product0, kernel_product1;
     wire [24:0] inverse_im0 = -kernel_product0[24:0];
     wire [24:0] inverse_im1 = -kernel_product1[24:0];
@@ -270,18 +270,21 @@ module iq_fft_czt_axi (
     wire fft_start = state == START_COARSE || state == START_FINE || state == START_INVERSE;
 
     iq_czt_kernel_rom kernel_lut (clk, kernel_pass && host_issue, host_count[9:0], kernel_rom_data);
-    always @(posedge clk)
-        if (kernel_pass) kernel_coeff <= kernel_rom_data;
+    always @(posedge clk) if (kernel_pass) begin
+        kernel_d1 <= kernel_rom_data;
+        kernel_d2 <= kernel_d1;
+        kernel_coeff <= kernel_d2;
+    end
     iq_czt_cmul apply_kernel0 (clk, kernel_pass, fft_q0, kernel_coeff[71:36], kernel_product0);
     iq_czt_cmul apply_kernel1 (clk, kernel_pass, fft_q1, kernel_coeff[35:0], kernel_product1);
     iq_czt_fft2048 transform (
         .clk(clk), .reset(reset), .start(fft_start), .mode_dif(state == START_FINE),
         .mode_unscaled(state == START_INVERSE), .done(fft_done),
         .host_re(host_issue), .host_read_group(host_count[9:0]), .host_q0(fft_q0), .host_q1(fft_q1),
-        .host_we(coarse_write || fine_write || (kernel_pass && host_valid[4])),
+        .host_we(coarse_write || fine_write || (kernel_pass && host_valid[6])),
         .host_write_reversed(loading_coarse),
         .host_write_group(loading_coarse ? {1'b0, load_tag[0]} :
-                          loading_fine ? {1'b0, load_tag[7]} : host_tag[4]),
+                          loading_fine ? {1'b0, load_tag[7]} : host_tag[6]),
         .host_d0(loading_coarse ? raw_iq[0] :
                  loading_fine ? pre_product[0] : {kernel_product0[49:25], inverse_im0}),
         .host_d1(loading_coarse ? raw_iq[1] :
@@ -291,8 +294,8 @@ module iq_fft_czt_axi (
     wire [49:0] power0, power1;
     iq_czt_power power_lane0 (clk, scanning, fft_q0, power0);
     iq_czt_power power_lane1 (clk, scanning, fft_q1, power1);
-    wire [10:0] index0 = {host_tag[3], 1'b0};
-    wire [10:0] index1 = {host_tag[3], 1'b1};
+    wire [10:0] index0 = {host_tag[5], 1'b0};
+    wire [10:0] index1 = {host_tag[5], 1'b1};
     // At either band edge the CZT grid crosses the requested passband.
     // Restrict the peak comparison to points inside 200 kHz..1.8 MHz.
     wire [10:0] scan_min = state == SCAN_COARSE ? 11'd103 :
@@ -326,7 +329,7 @@ module iq_fft_czt_axi (
             pair_valid <= 0;
         end else begin
             load_valid <= {load_valid[6:0], load_issue};
-            host_valid <= {host_valid[3:0], host_issue};
+            host_valid <= {host_valid[5:0], host_issue};
             if (load_issue) begin
                 raw_pair <= input_frame[load_count[8:0]];
                 phase_sign <= {phase_odd[10], phase_even[10]};
@@ -334,9 +337,9 @@ module iq_fft_czt_axi (
             load_tag[0] <= load_count[8:0];
             for (p = 1; p < 8; p = p + 1) load_tag[p] <= load_tag[p-1];
             host_tag[0] <= host_count[9:0];
-            for (p = 1; p < 5; p = p + 1) host_tag[p] <= host_tag[p-1];
+            for (p = 1; p < 7; p = p + 1) host_tag[p] <= host_tag[p-1];
 
-            pair_valid <= scanning && host_valid[3] && (accept0 || accept1);
+            pair_valid <= scanning && host_valid[5] && (accept0 || accept1);
             if (accept1 && (!accept0 || power1 > power0)) begin
                 pair_power <= power1;
                 pair_bin <= index1;
@@ -392,7 +395,7 @@ module iq_fft_czt_axi (
                     peak_power <= 0;
                     state <= SCAN_COARSE;
                 end
-                SCAN_COARSE: if (host_valid[4] && host_tag[4] == host_stop) state <= PICK_COARSE;
+                SCAN_COARSE: if (host_valid[6] && host_tag[6] == host_stop) state <= PICK_COARSE;
                 PICK_COARSE: begin
                     coarse_peak <= peak_bin;
                     zoom_start <= peak_bin - 1'b1;
@@ -407,7 +410,7 @@ module iq_fft_czt_axi (
                     host_count <= 0;
                     state <= APPLY_KERNEL;
                 end
-                APPLY_KERNEL: if (host_valid[4] && host_tag[4] == host_stop) state <= START_INVERSE;
+                APPLY_KERNEL: if (host_valid[6] && host_tag[6] == host_stop) state <= START_INVERSE;
                 START_INVERSE: state <= IFFT;
                 IFFT: if (fft_done) begin
                     host_count <= 0;
@@ -415,7 +418,7 @@ module iq_fft_czt_axi (
                     peak_power <= 0;
                     state <= SCAN_FINE;
                 end
-                SCAN_FINE: if (host_valid[4] && host_tag[4] == host_stop) state <= PREP_RESULT;
+                SCAN_FINE: if (host_valid[6] && host_tag[6] == host_stop) state <= PREP_RESULT;
                 PREP_RESULT: begin
                     sqrt_input <= peak_power;
                     sqrt_step <= 0;
