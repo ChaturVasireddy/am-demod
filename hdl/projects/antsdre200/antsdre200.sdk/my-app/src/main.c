@@ -469,7 +469,7 @@ static int czt_print_peak(void)
 	const uint32_t amp_fraction = ((amp_q8 % 256U) * 1000U + 128U) / 256U;
 
 	printf("Frequency %" PRIu32 ".%03" PRIu32 " Hz (baseband), "
-	       "amplitude %" PRIu32 ".%03" PRIu32 " ADC counts\r\n",
+	       "amplitude %" PRIu32 ".%03" PRIu32 " ADC counts		",
 	       freq_millihz / 1000U, freq_millihz % 1000U, amp_q8 / 256U, amp_fraction);
 	return 0;
 }
@@ -534,15 +534,15 @@ int main(void)
 		return status;
 	}
 
-	status = ad9361_set_rx_rf_bandwidth(ad9361_phy, 2000000);
+	status = ad9361_set_rx_rf_bandwidth(ad9361_phy, 4000000);
 	if (status < 0)
 	{
-		printf("Failed to set RX RF bandwidth to 2 MHz: %" PRIi32 "\n", status);
+		printf("Failed to set RX RF bandwidth to 4 MHz: %" PRIi32 "\n", status);
 		return status;
 	}
 	else
 	{
-		printf("RX RF bandwidth set to 2 MHz\n");
+		printf("RX RF bandwidth set to 4 MHz\n");
 	}
 
 	uint8_t rx_lo_power;

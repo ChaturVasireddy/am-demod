@@ -380,3 +380,11 @@ timestamp=[2026-12-16 20:29:42], mode=PLATFORM_GENERATION, duration=0:00:18.622,
 timestamp=[2026-12-16 20:29:42], mode=BUILD, duration=0:00:00.351, duration_ms=351, data={name=my-app, configuration=Debug, clean_build=true}
 timestamp=[2026-12-16 20:29:52], mode=BUILD, duration=0:00:10.029, duration_ms=10029, data={name=my-app, configuration=Debug, clean_build=false}
 timestamp=[2026-12-17 00:16:57], mode=BUILD, duration=0:00:01.181, duration_ms=1181, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-17 16:47:52], mode=WORKBENCH_START, duration=0:00:18.954, duration_ms=18954, data={}
+timestamp=[2026-12-17 16:47:53], mode=WORKBENCH_UI_INIT, duration=0:00:01.532, duration_ms=1532, data={editors_count=5, platform_editors_count=0, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,my-app,my-app_system,system_top}
+timestamp=[2026-12-17 16:47:59], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.225, duration_ms=225, data={}
+timestamp=[2026-12-17 17:00:45], mode=PLATFORM_GENERATION, duration=0:00:09.039, duration_ms=9039, data={name=system_top}
+timestamp=[2026-12-17 17:00:55], mode=BUILD, duration=0:00:05.667, duration_ms=5667, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-17 17:01:32], mode=BUILD, duration=0:00:01.112, duration_ms=1112, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-17 17:03:14], mode=BUILD, duration=0:00:03.104, duration_ms=3104, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-17 17:10:08], mode=BUILD, duration=0:00:02.035, duration_ms=2035, data={name=my-app, configuration=Debug, clean_build=false}

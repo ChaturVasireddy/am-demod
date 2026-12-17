@@ -1,7 +1,7 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"0.544092",
-   "Default View_TopLeft":"-360,553",
+   "Default View_ScaleFactor":"1.25",
+   "Default View_TopLeft":"1054,166",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
 #  -string -flagsOSRD
@@ -73,9 +73,9 @@ preplace inst axi_cpu_interconnect -pg 1 -lvl 4 -x 1150 -y 930 -defaultsOSRD
 preplace inst axi_ad9361 -pg 1 -lvl 5 -x 1600 -y 420 -defaultsOSRD
 preplace inst util_ad9361_tdd_sync -pg 1 -lvl 5 -x 1600 -y 1580 -defaultsOSRD
 preplace inst axi_gpreg -pg 1 -lvl 5 -x 1600 -y 1140 -defaultsOSRD
-preplace inst iq_fft_czt_axi_0 -pg 1 -lvl 6 -x 2140 -y 360 -defaultsOSRD
 preplace inst clk_wiz_0 -pg 1 -lvl 6 -x 2140 -y 710 -defaultsOSRD
 preplace inst rst_czt_150m -pg 1 -lvl 7 -x 2680 -y 700 -defaultsOSRD
+preplace inst iq_fft_czt_axi_0 -pg 1 -lvl 6 -x 2140 -y 360 -defaultsOSRD
 preplace netloc GND_1_dout 1 1 1 -80 1250n
 preplace netloc axi_ad9361_enable 1 5 3 NJ 180 NJ 180 2880
 preplace netloc axi_ad9361_gps_pps_irq 1 1 5 -70 1610 220J 1430 990J 1450 NJ 1450 1790

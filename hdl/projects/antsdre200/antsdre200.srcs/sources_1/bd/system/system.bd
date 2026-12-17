@@ -37,9 +37,9 @@
       "axi_ad9361": "",
       "util_ad9361_tdd_sync": "",
       "axi_gpreg": "",
-      "iq_fft_czt_axi_0": "",
       "clk_wiz_0": "",
-      "rst_czt_150m": ""
+      "rst_czt_150m": "",
+      "iq_fft_czt_axi_0": ""
     },
     "interface_ports": {
       "ddr": {
@@ -2399,6 +2399,47 @@
           }
         }
       },
+      "clk_wiz_0": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "xci_name": "system_clk_wiz_0_0",
+        "xci_path": "ip\\system_clk_wiz_0_0\\system_clk_wiz_0_0.xci",
+        "inst_hier_path": "clk_wiz_0",
+        "parameters": {
+          "CLKOUT1_JITTER": {
+            "value": "143.858"
+          },
+          "CLKOUT1_PHASE_ERROR": {
+            "value": "157.402"
+          },
+          "CLKOUT1_REQUESTED_OUT_FREQ": {
+            "value": "150.000"
+          },
+          "MMCM_CLKFBOUT_MULT_F": {
+            "value": "19.875"
+          },
+          "MMCM_CLKOUT0_DIVIDE_F": {
+            "value": "6.625"
+          },
+          "MMCM_DIVCLK_DIVIDE": {
+            "value": "2"
+          },
+          "PRIM_SOURCE": {
+            "value": "No_buffer"
+          },
+          "RESET_PORT": {
+            "value": "reset"
+          },
+          "RESET_TYPE": {
+            "value": "ACTIVE_HIGH"
+          }
+        }
+      },
+      "rst_czt_150m": {
+        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
+        "xci_name": "system_proc_sys_reset_0_0",
+        "xci_path": "ip\\system_proc_sys_reset_0_0\\system_proc_sys_reset_0_0.xci",
+        "inst_hier_path": "rst_czt_150m"
+      },
       "iq_fft_czt_axi_0": {
         "vlnv": "xilinx.com:module_ref:iq_fft_czt_axi:1.0",
         "xci_name": "system_iq_fft_czt_axi_0_0",
@@ -2696,47 +2737,6 @@
             }
           }
         }
-      },
-      "clk_wiz_0": {
-        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
-        "xci_name": "system_clk_wiz_0_0",
-        "xci_path": "ip\\system_clk_wiz_0_0\\system_clk_wiz_0_0.xci",
-        "inst_hier_path": "clk_wiz_0",
-        "parameters": {
-          "CLKOUT1_JITTER": {
-            "value": "143.858"
-          },
-          "CLKOUT1_PHASE_ERROR": {
-            "value": "157.402"
-          },
-          "CLKOUT1_REQUESTED_OUT_FREQ": {
-            "value": "150.000"
-          },
-          "MMCM_CLKFBOUT_MULT_F": {
-            "value": "19.875"
-          },
-          "MMCM_CLKOUT0_DIVIDE_F": {
-            "value": "6.625"
-          },
-          "MMCM_DIVCLK_DIVIDE": {
-            "value": "2"
-          },
-          "PRIM_SOURCE": {
-            "value": "No_buffer"
-          },
-          "RESET_PORT": {
-            "value": "reset"
-          },
-          "RESET_TYPE": {
-            "value": "ACTIVE_HIGH"
-          }
-        }
-      },
-      "rst_czt_150m": {
-        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
-        "xci_name": "system_proc_sys_reset_0_0",
-        "xci_path": "ip\\system_proc_sys_reset_0_0\\system_proc_sys_reset_0_0.xci",
-        "inst_hier_path": "rst_czt_150m"
       }
     },
     "interface_nets": {
@@ -2975,8 +2975,8 @@
         "ports": [
           "clk_wiz_0/clk_out1",
           "rst_czt_150m/slowest_sync_clk",
-          "iq_fft_czt_axi_0/s_axi_aclk",
-          "axi_cpu_interconnect/M03_ACLK"
+          "axi_cpu_interconnect/M03_ACLK",
+          "iq_fft_czt_axi_0/s_axi_aclk"
         ]
       },
       "clk_wiz_0_locked": {
@@ -3036,8 +3036,8 @@
       "rst_czt_150m_peripheral_aresetn": {
         "ports": [
           "rst_czt_150m/peripheral_aresetn",
-          "iq_fft_czt_axi_0/s_axi_aresetn",
-          "axi_cpu_interconnect/M03_ARESETN"
+          "axi_cpu_interconnect/M03_ARESETN",
+          "iq_fft_czt_axi_0/s_axi_aresetn"
         ]
       },
       "rx_clk_in_n_1": {

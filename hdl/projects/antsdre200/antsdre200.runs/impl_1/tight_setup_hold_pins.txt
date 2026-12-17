@@ -1,0 +1,7 @@
++--------------------------+--------------------------+----------------------------------------------------------------------------------------------------------+
+|       Launch Clock       |      Capture Clock       |                                                 Pin                                                      |
++--------------------------+--------------------------+----------------------------------------------------------------------------------------------------------+
+| clk_out1_system_clk_wiz_0_0 |                   rx_clk |                                 i_system_wrapper/system_i/iq_fft_czt_axi_0/inst/adc_request_sync_reg[0]/D|
+| clk_out1_system_clk_wiz_0_0 |clk_out1_system_clk_wiz_0_0 |                     i_system_wrapper/system_i/iq_fft_czt_axi_0/inst/transform/banks[24].mem_reg/DIADI[13]|
+| clk_out1_system_clk_wiz_0_0 |clk_out1_system_clk_wiz_0_0 |                     i_system_wrapper/system_i/iq_fft_czt_axi_0/inst/transform/banks[24].mem_reg/DIBDI[13]|
++--------------------------+--------------------------+----------------------------------------------------------------------------------------------------------+
