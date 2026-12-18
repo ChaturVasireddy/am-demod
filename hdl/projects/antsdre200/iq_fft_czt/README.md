@@ -1,6 +1,6 @@
 # AD9361 IQ peak estimator for Zynq-7020
 
-`iq_fft_czt_axi` captures one frame on each 1 kHz rising edge while idle or on an accepted software START and publishes one peak through AXI4-Lite. Add the three Verilog source files in this folder to Vivado. The ROMs are part of the Verilog sources, so the build needs no coefficient files on a separate search path.
+`iq_fft_czt_axi` captures one frame per software START and publishes one peak through AXI4-Lite. Add the three Verilog source files in this folder to Vivado. The ROMs are part of the Verilog sources, so the build needs no coefficient files on a separate search path.
 
 ## Algorithm and timing
 
@@ -31,8 +31,6 @@ Run this in the Vivado Tcl Console with `antsdre200.xpr` open before rebuilding 
 ```tcl
 source [file join [get_property DIRECTORY [current_project]] iq_fft_czt connect_scope.tcl]
 ```
-
-Probe **J30 pin 4 (FPGA U7)** with respect to board ground for the **1 kHz, 50% duty-cycle** trigger. The first rising edge occurs 500 µs after reset releases. Each rising edge requests a frame when the block is idle. Capture starts on the first valid IQ pair after the request crosses into the ADC domain, and processing starts after all 1,024 pairs arrive. The trigger keeps running while busy, and edges that arrive while busy are skipped. Software START remains available while idle.
 
 Probe J30 pin 3 (FPGA V5) with respect to board ground and trigger on the rising edge. The signal rises within about three 150 MHz clocks of the first accepted IQ sample and falls on the clock that publishes DONE. The high pulse covers acquisition and processing, roughly **292 µs** at 4 MS/s with the 150 MHz processing clock. Read the processing cycle register at offset `0x14` for the processing-only interval.
 
