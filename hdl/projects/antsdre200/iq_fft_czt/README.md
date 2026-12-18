@@ -1,6 +1,6 @@
 # AD9361 IQ peak estimator for Zynq-7020
 
-`iq_fft_czt_axi` captures one frame per software START and publishes one peak through AXI4-Lite. Add the three Verilog source files in this folder to Vivado. The ROMs are part of the Verilog sources, so the build needs no coefficient files on a separate search path.
+`iq_fft_czt_axi` captures one frame per accepted hardware trigger or software START and publishes one peak through AXI4-Lite. Add the three Verilog source files in this folder to Vivado. The ROMs are part of the Verilog sources, so the build needs no coefficient files on a separate search path.
 
 ## Algorithm and timing
 
@@ -20,7 +20,7 @@ RTL simulation measured **5,443 processing cycles**, or **36.29 µs at 150 MHz**
 ## Rebuild the existing AntSDR project
 
 1. Open `antsdre200.xpr` and its **system** block design. If Vivado was open before the project update, close and reopen the project so it loads the new implementation constraints. The project references the three RTL files and `capture_cdc.xdc`, and has `iq_fft_czt_axi_0` connected to RX0, the 150 MHz Clocking Wizard output and the PS AXI fabric. The existing register base address is `0x43C00000` in **Address Editor**.
-2. Run the scope wiring command below to refresh the module, connect the external port, and regenerate the HDL wrapper. [Vivado 2021.1 module-reference guide](https://docs.amd.com/r/2021.1-English/ug994-vivado-ip-subsystems/Editing-the-RTL-Module-After-Instantiation)
+2. Run the wiring command below to refresh the CZT module, add the separate trigger generator, connect the external ports, and regenerate the HDL wrapper. [Vivado 2021.1 module-reference guide](https://docs.amd.com/r/2021.1-English/ug994-vivado-ip-subsystems/Editing-the-RTL-Module-After-Instantiation)
 3. In **Design Runs**, reset the old `system_iq_fft_czt_axi_0_0_synth_1` run and the top-level synthesis and implementation runs. Select **Generate Bitstream** to rebuild with the new netlist.
 4. Check **Report Utilization** for the FFT banks in block RAM. In the routed **Timing Summary**, verify nonnegative setup and hold slack at the 150 MHz clock. Review **Report Exceptions** to confirm that `capture_cdc.xdc` matches the request, acknowledge, and capture-start synchronizers' first-stage D pins and the ADC reset synchronizer's two PRE pins. The synchronizers' Q-to-D paths remain timed.
 
@@ -31,6 +31,8 @@ Run this in the Vivado Tcl Console with `antsdre200.xpr` open before rebuilding 
 ```tcl
 source [file join [get_property DIRECTORY [current_project]] iq_fft_czt connect_scope.tcl]
 ```
+
+Probe **J30 pin 4 (FPGA U7)** for the 1 kHz square wave. The `czt_trigger_1khz_0` block toggles every 75,000 cycles of the shared 150 MHz clock, yielding 500 µs high and 500 µs low. Each rising edge requests a 1,024-sample frame while the CZT is idle. The ADC handshake starts capture on the next valid I/Q pair after the request reaches the ADC clock domain. Edges that arrive while the CZT is busy are skipped. Acquisition and processing take about 292 µs at 4 MS/s.
 
 Probe J30 pin 3 (FPGA V5) with respect to board ground and trigger on the rising edge. The signal rises within about three 150 MHz clocks of the first accepted IQ sample and falls on the clock that publishes DONE. The high pulse covers acquisition and processing, roughly **292 µs** at 4 MS/s with the 150 MHz processing clock. Read the processing cycle register at offset `0x14` for the processing-only interval.
 
@@ -67,7 +69,7 @@ Offsets are byte offsets from the base address assigned in Vivado. Use aligned 3
 | `0x14` | PROCESSING_CYCLES | Clock cycles at `s_axi_aclk` for the completed frame after capture. |
 | `0x18` | CORE_ID | `0x435A5401` for this register map. |
 
-The PS flow is to wait for BUSY to clear, write 1 to CONTROL, poll DONE, then read STATUS and the result registers before starting another frame. The result registers update together on completion. Vitis application changes are outside this block.
+With periodic triggering, the PS can poll DONE and read STATUS and the result registers before the next accepted trigger clears DONE. For software-triggered operation with the trigger input held low, wait for BUSY to clear, write 1 to CONTROL, and poll DONE. The result registers update together on completion. Vitis application changes are outside this block.
 
 ## Reproduce the checks
 
@@ -75,7 +77,7 @@ Run the RTL test from the `iq_fft_czt` directory with Icarus Verilog.
 
 ```sh
 iverilog -g2012 -Wall -s tb_iq_fft_czt_axi -o /tmp/tb_iq_fft_czt \
-  iq_fft_czt_axi.v iq_czt_fft2048.v iq_fft_czt_roms.v sim/tb_iq_fft_czt_axi.sv
+  iq_fft_czt_axi.v iq_czt_fft2048.v iq_fft_czt_roms.v czt_trigger_1khz.v sim/tb_iq_fft_czt_axi.sv
 vvp /tmp/tb_iq_fft_czt
 ```
 

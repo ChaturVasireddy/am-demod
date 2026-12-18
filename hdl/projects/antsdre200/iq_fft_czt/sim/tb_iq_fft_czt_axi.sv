@@ -14,13 +14,17 @@ module tb_iq_fft_czt_axi;
     wire awready, wready, bvalid, arready, rvalid;
     wire [31:0] rdata;
     wire [1:0] bresp, rresp;
-    wire czt_scope;
+    wire czt_scope, trigger_in;
+    reg trigger_resetn = 0;
+    czt_trigger_1khz trigger_generator (
+        .clk(clk), .resetn(trigger_resetn), .trigger_out(trigger_in)
+    );
     realtime first_sample_ns, scope_rise_ns, scope_fall_ns;
 
     iq_fft_czt_axi dut (
         .s_axi_aclk(clk), .s_axi_aresetn(rst_n), .adc_clk(adc_clk), .adc_rst(adc_rst),
         .adc_valid_i0(vi), .adc_valid_q0(vq), .adc_data_i0(i_data), .adc_data_q0(q_data),
-        .czt_scope(czt_scope),
+        .czt_scope(czt_scope), .trigger_in(trigger_in),
         .s_axi_awaddr(awaddr), .s_axi_awprot(3'b0), .s_axi_awvalid(awvalid), .s_axi_awready(awready),
         .s_axi_wdata(wdata), .s_axi_wstrb(wstrb), .s_axi_wvalid(wvalid), .s_axi_wready(wready),
         .s_axi_bresp(bresp), .s_axi_bvalid(bvalid), .s_axi_bready(bready),
@@ -134,14 +138,19 @@ module tb_iq_fft_czt_axi;
     endtask
 
     task automatic run_tone(input real hz, input integer level, input integer mirror,
-                            input real max_error);
+                            input real max_error, input bit hardware_start);
         reg [31:0] status, frequency, amplitude, bin_word, cycles;
         real freq_error, amp_error;
         begin
             first_sample_ns = 0;
             scope_rise_ns = 0;
             scope_fall_ns = 0;
-            axi_write(0, 1, 4'hf, 0, 1);
+            if (hardware_start) begin
+                @(posedge trigger_in);
+                wait (dut.capture_request);
+            end else begin
+                axi_write(0, 1, 4'hf, 0, 1);
+            end
             axi_read(4, 0, status);
             if (status !== 5) $fatal(1, "expected BUSY and ACQUIRING, got %h", status);
             if (czt_scope !== 0) $fatal(1, "Scope marker rose before the first sample");
@@ -179,6 +188,19 @@ module tb_iq_fft_czt_axi;
         end
     endtask
 
+    integer clock_cycles = 0;
+    integer last_transition;
+    always @(posedge clk)
+        clock_cycles = clock_cycles + 1;
+    always @(negedge clk)
+        if (!trigger_resetn) last_transition = clock_cycles;
+    always @(trigger_in)
+        if (trigger_resetn) begin
+            if (clock_cycles - last_transition != 75000)
+                $fatal(1, "Incorrect trigger half period");
+            last_transition = clock_cycles;
+        end
+
     reg [31:0] data;
     initial begin
         repeat (5) @(negedge adc_clk);
@@ -191,19 +213,31 @@ module tb_iq_fft_czt_axi;
         axi_write(0, 1, 4'h0, 0, 0);
         axi_read(4, 0, data);
         if (data !== 0) $fatal(1, "START with disabled strobe changed the state");
-        run_tone(499013.6, 12000, 0, 6.0);
-        run_tone(200032.7, 8000, 0, 6.0);
-        run_tone(1799976.3, 11000, 0, 6.0);
+        run_tone(499013.6, 12000, 0, 6.0, 0);
+        run_tone(200032.7, 8000, 0, 6.0, 0);
+        run_tone(1799976.3, 11000, 0, 6.0, 0);
         // A stronger negative-frequency image stays outside the search band.
-        run_tone(1021370.1, 6000, 13000, 6.0);
-        run_tone(1267164.2, 32000, 0, 6.0);
-        run_tone(0.0, 0, 0, 0.0);
+        run_tone(1021370.1, 6000, 13000, 6.0, 0);
+        run_tone(1267164.2, 32000, 0, 6.0, 0);
+        run_tone(0.0, 0, 0, 0.0, 0);
+        @(negedge clk);
+        #1 trigger_resetn = 1;
+        run_tone(499013.6, 12000, 0, 6.0, 1);
+        repeat (10) @(negedge clk);
+        if (!trigger_in || dut.busy)
+            $fatal(1, "A held-high trigger started a second frame");
+        @(negedge trigger_in);
+        repeat (10) @(negedge clk);
+        if (dut.busy) $fatal(1, "A falling trigger started a frame");
+        @(posedge trigger_in);
+        repeat (2) @(negedge clk);
+        if (!dut.capture_request) $fatal(1, "The next rising edge did not start a frame");
         $display("PASS");
         $finish;
     end
 
     initial begin
-        #2000000;
+        #4000000;
         $fatal(1, "simulation timeout");
     end
 endmodule

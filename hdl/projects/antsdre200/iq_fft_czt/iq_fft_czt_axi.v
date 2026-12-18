@@ -18,6 +18,9 @@ module iq_fft_czt_axi (
     input wire [15:0] adc_data_q0,
     (* X_INTERFACE_IGNORE = "true" *)
     output reg czt_scope,
+    // Driven by the divider in the s_axi_aclk domain.
+    (* X_INTERFACE_IGNORE = "true" *)
+    input wire trigger_in,
 
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 s_axi_aclk CLK" *)
     (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axi_aclk, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 150000000" *)
@@ -154,7 +157,14 @@ module iq_fft_czt_axi (
     reg [5:0] write_address;
     reg [1:0] command;
     wire commit = aw_pending && w_pending && !s_axi_bvalid;
-    wire start = commit && write_address == CONTROL && command_strobed && command[0] && !busy;
+    reg trigger_previous;
+    always @(posedge clk)
+        if (reset) trigger_previous <= 0;
+        else trigger_previous <= trigger_in;
+
+    wire software_start = commit && write_address == CONTROL && command_strobed && command[0];
+    wire trigger_rising = trigger_in && !trigger_previous;
+    wire start = !busy && (software_start || trigger_rising);
     wire clear_done = commit && write_address == CONTROL && command_strobed && command[1];
 
     assign s_axi_awready = !reset && !aw_pending && !s_axi_bvalid;

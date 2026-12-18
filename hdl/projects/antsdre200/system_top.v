@@ -37,6 +37,7 @@
 
 module system_top (
   output          czt_scope,
+  output          czt_trigger,
   output          MDIO_PHY_mdc,
   inout           MDIO_PHY_mdio_io,
   input [3:0]     RGMII_rd,
@@ -192,6 +193,7 @@ module system_top (
 
   system_wrapper i_system_wrapper (
     .czt_scope(czt_scope),
+    .czt_trigger(czt_trigger),
     .MDIO_PHY_mdc(MDIO_PHY_mdc),
     .MDIO_PHY_mdio_io(MDIO_PHY_mdio_io),
     .RGMII_rd(RGMII_rd),
