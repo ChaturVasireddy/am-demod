@@ -467,7 +467,7 @@ static int czt_print_peak(void)
 	const uint32_t amp_fraction = ((amp_q8 % 256U) * 1000U + 128U) / 256U;
 
 	printf("Frequency %" PRIu32 ".%03" PRIu32 " Hz (baseband), "
-	       "amplitude %" PRIu32 ".%03" PRIu32 " ADC counts		",
+	       "amplitude %" PRIu32 ".%03" PRIu32 " ADC counts	 gain 50	",
 	       freq_millihz / 1000U, freq_millihz % 1000U, amp_q8 / 256U, amp_fraction);
 	return 0;
 }
@@ -577,10 +577,10 @@ int main(void)
 			return status;
 		}
 
-		status = ad9361_set_rx_rf_gain(ad9361_phy, rx_channel, 0);
+		status = ad9361_set_rx_rf_gain(ad9361_phy, rx_channel, 50);
 		if (status < 0)
 		{
-			printf("Failed to set RX%u gain to 0 dB: %" PRIi32 "\n",
+			printf("Failed to set RX%u gain to 50 dB: %" PRIi32 "\n",
 				   rx_channel + 1, status);
 			return status;
 		}
@@ -712,7 +712,7 @@ int main(void)
 			printf("temp %s%" PRIi64 ".%03" PRIi64 " C\n", temperature_millidegrees_c < 0 ? "-" : "", temperature_abs / 1000, temperature_abs % 1000);
 		}
 		czt_print_peak();
-		no_os_mdelay(7);
+		// no_os_mdelay(7);
 	}
 
 	return 1;

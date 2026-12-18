@@ -403,3 +403,34 @@ timestamp=[2026-12-17 18:30:14], mode=WORKBENCH_UI_INIT, duration=0:00:01.607, d
 timestamp=[2026-12-17 18:30:19], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.189, duration_ms=189, data={}
 timestamp=[2026-12-17 18:30:48], mode=PLATFORM_GENERATION, duration=0:00:23.653, duration_ms=23653, data={name=system_top}
 timestamp=[2026-12-17 18:30:52], mode=BUILD, duration=0:00:00.917, duration_ms=917, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 11:56:10], mode=WORKBENCH_START, duration=0:00:14.517, duration_ms=14517, data={}
+timestamp=[2026-12-18 11:56:13], mode=WORKBENCH_UI_INIT, duration=0:00:03.230, duration_ms=3230, data={editors_count=5, platform_editors_count=0, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,my-app,my-app_system,system_top}
+timestamp=[2026-12-18 11:56:16], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.345, duration_ms=345, data={}
+timestamp=[2026-12-18 11:57:17], mode=PLATFORM_GENERATION, duration=0:00:24.673, duration_ms=24673, data={name=system_top}
+timestamp=[2026-12-18 11:57:22], mode=BUILD, duration=0:00:00.919, duration_ms=919, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 11:57:33], mode=BUILD, duration=0:00:00.933, duration_ms=933, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 12:38:13], mode=WORKBENCH_START, duration=0:00:11.647, duration_ms=11647, data={}
+timestamp=[2026-12-18 12:38:15], mode=WORKBENCH_UI_INIT, duration=0:00:02.019, duration_ms=2019, data={editors_count=5, platform_editors_count=0, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,my-app,my-app_system,system_top}
+timestamp=[2026-12-18 12:38:19], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.425, duration_ms=425, data={}
+timestamp=[2026-12-18 12:38:57], mode=PLATFORM_GENERATION, duration=0:00:07.544, duration_ms=7544, data={name=system_top}
+timestamp=[2026-12-18 12:39:06], mode=BUILD, duration=0:00:05.411, duration_ms=5411, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 12:39:14], mode=BUILD, duration=0:00:01.113, duration_ms=1113, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 12:41:17], mode=BUILD, duration=0:00:02.127, duration_ms=2127, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 12:56:38], mode=BUILD, duration=0:00:04.751, duration_ms=4751, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 13:24:38], mode=BUILD, duration=0:00:03.423, duration_ms=3423, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 13:41:31], mode=BUILD, duration=0:00:02.557, duration_ms=2557, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 13:56:55], mode=BUILD, duration=0:00:04.320, duration_ms=4320, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 14:14:20], mode=BUILD, duration=0:00:04.191, duration_ms=4191, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 15:21:13], mode=BUILD, duration=0:00:02.152, duration_ms=2152, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 15:21:51], mode=BUILD, duration=0:00:02.029, duration_ms=2029, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 15:24:39], mode=BUILD, duration=0:00:02.086, duration_ms=2086, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 15:27:31], mode=BUILD, duration=0:00:02.036, duration_ms=2036, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 15:29:18], mode=BUILD, duration=0:00:02.035, duration_ms=2035, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 15:42:26], mode=BUILD, duration=0:00:02.580, duration_ms=2580, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 15:49:02], mode=BUILD, duration=0:00:02.062, duration_ms=2062, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 15:49:54], mode=BUILD, duration=0:00:01.948, duration_ms=1948, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 16:01:00], mode=BUILD, duration=0:00:02.097, duration_ms=2097, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 16:03:41], mode=BUILD, duration=0:00:02.055, duration_ms=2055, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 16:05:08], mode=BUILD, duration=0:00:02.037, duration_ms=2037, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 16:07:15], mode=BUILD, duration=0:00:01.917, duration_ms=1917, data={name=my-app, configuration=Debug, clean_build=false}
+timestamp=[2026-12-18 16:15:55], mode=BUILD, duration=0:00:01.981, duration_ms=1981, data={name=my-app, configuration=Debug, clean_build=false}

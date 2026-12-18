@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7z020clg400-2" LaunchTime="1797511141" LaunchIncrCheckpoint="$PPRDIR/../../../../../../../Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.srcs/utils_1/imports/synth_1/system_top.dcp" LaunchWriteIncrSynthDcp="true">
+<GenRun Id="synth_1" LaunchPart="xc7z020clg400-2" LaunchTime="1797579189" LaunchIncrCheckpoint="$PPRDIR/../../../../../../../Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.srcs/utils_1/imports/synth_1/system_top.dcp" LaunchWriteIncrSynthDcp="true">
   <File Type="PA-TCL" Name="system_top.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="system_top_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="system_top_reports.tcl"/>
@@ -26,6 +26,13 @@
       </FileInfo>
     </File>
     <File Path="$PPRDIR/iq_fft_czt/iq_fft_czt_axi.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/iq_fft_czt/czt_trigger_1khz.v">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -106,6 +113,14 @@
         <Attr Name="AutoDcp" Val="1"/>
       </FileInfo>
     </File>
+    <File Path="$PPRDIR/../../../../../../../Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.srcs/utils_1/imports/impl_1/system_top_routed.dcp">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedInSteps" Val="impl_1"/>
+        <Attr Name="AutoDcp" Val="1"/>
+      </FileInfo>
+    </File>
     <Config>
       <Option Name="TopAutoSet" Val="TRUE"/>
     </Config>
@@ -127,5 +142,6 @@
   <BlockFileSet Type="BlockSrcs" Name="system_util_ad9361_tdd_sync_0"/>
   <BlockFileSet Type="BlockSrcs" Name="system_axi_gpreg_0"/>
   <BlockFileSet Type="BlockSrcs" Name="system_clk_wiz_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="system_czt_trigger_1khz_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="system_iq_fft_czt_axi_0_0"/>
 </GenRun>

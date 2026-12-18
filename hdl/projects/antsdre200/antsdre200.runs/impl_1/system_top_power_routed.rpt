@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date             : Thu Dec 17 18:25:33 2026
+| Date             : Fri Dec 18 13:21:48 2026
 | Host             : meow running 64-bit major release  (build 9200)
 | Command          : report_power -file system_top_power_routed.rpt -pb system_top_power_summary_routed.pb -rpx system_top_power_routed.rpx
 | Design           : system_top
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 3.569        |
+| Total On-Chip Power (W)  | 3.575        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 3.340        |
+| Dynamic (W)              | 3.346        |
 | Device Static (W)        | 0.229        |
 | Effective TJA (C/W)      | 11.5         |
 | Max Ambient (C)          | 43.8         |
@@ -53,23 +53,23 @@ Table of Contents
 | On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
 +-------------------------+-----------+----------+-----------+-----------------+
 | Clocks                  |     0.201 |       16 |       --- |             --- |
-| Slice Logic             |     0.319 |    62207 |       --- |             --- |
-|   LUT as Logic          |     0.254 |    27389 |     53200 |           51.48 |
-|   CARRY4                |     0.042 |     4205 |     13300 |           31.62 |
-|   Register              |     0.020 |    26394 |    106400 |           24.81 |
+| Slice Logic             |     0.320 |    62261 |       --- |             --- |
+|   LUT as Logic          |     0.255 |    27419 |     53200 |           51.54 |
+|   CARRY4                |     0.042 |     4209 |     13300 |           31.65 |
+|   Register              |     0.020 |    26417 |    106400 |           24.83 |
 |   LUT as Shift Register |     0.003 |      781 |     17400 |            4.49 |
 |   F7/F8 Muxes           |    <0.001 |       67 |     53200 |            0.13 |
 |   BUFG                  |    <0.001 |        1 |        32 |            3.13 |
-|   Others                |     0.000 |     1103 |       --- |             --- |
-| Signals                 |     0.474 |    54269 |       --- |             --- |
+|   Others                |     0.000 |     1105 |       --- |             --- |
+| Signals                 |     0.479 |    54318 |       --- |             --- |
 | Block RAM               |     0.168 |       45 |       140 |           32.14 |
 | MMCM                    |     0.229 |        2 |         4 |           50.00 |
 | PLL                     |     0.074 |        1 |         4 |           25.00 |
 | DSPs                    |     0.190 |      121 |       220 |           55.00 |
-| I/O                     |     0.403 |       78 |       125 |           62.40 |
+| I/O                     |     0.403 |       80 |       125 |           64.00 |
 | PS7                     |     1.282 |        1 |       --- |             --- |
 | Static Power            |     0.229 |          |           |                 |
-| Total                   |     3.569 |          |           |                 |
+| Total                   |     3.575 |          |           |                 |
 +-------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -79,7 +79,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     1.397 |       1.357 |      0.040 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     1.403 |       1.363 |      0.040 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.214 |       0.189 |      0.025 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.138 |       0.137 |      0.001 |       NA    | Unspecified | NA         |
@@ -92,7 +92,7 @@ Table of Contents
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTVccaux |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccpint   |       1.000 |     0.733 |       0.671 |      0.062 |       NA    | Unspecified | NA         |
+| Vccpint   |       1.000 |     0.733 |       0.671 |      0.063 |       NA    | Unspecified | NA         |
 | Vccpaux   |       1.800 |     0.036 |       0.026 |      0.010 |       NA    | Unspecified | NA         |
 | Vccpll    |       1.800 |     0.017 |       0.014 |      0.003 |       NA    | Unspecified | NA         |
 | Vcco_ddr  |       1.500 |     0.356 |       0.354 |      0.002 |       NA    | Unspecified | NA         |
@@ -166,7 +166,7 @@ Table of Contents
 +-----------------------------+-----------+
 | Name                        | Power (W) |
 +-----------------------------+-----------+
-| system_top                  |     3.340 |
+| system_top                  |     3.346 |
 |   gpio_ctl_IOBUF[0]_inst    |     0.001 |
 |   gpio_ctl_IOBUF[1]_inst    |     0.001 |
 |   gpio_ctl_IOBUF[2]_inst    |     0.001 |
@@ -179,15 +179,15 @@ Table of Contents
 |   gpio_status_IOBUF[5]_inst |     0.001 |
 |   gpio_status_IOBUF[7]_inst |     0.001 |
 |   gpio_sync_IOBUF_inst      |     0.001 |
-|   i_system_wrapper          |     3.240 |
-|     system_i                |     3.239 |
+|   i_system_wrapper          |     3.246 |
+|     system_i                |     3.245 |
 |       axi_ad9361            |     0.848 |
 |       axi_cpu_interconnect  |     0.005 |
 |       axi_gpreg             |     0.003 |
 |       axi_iic_main          |     0.002 |
 |       axi_sysid_0           |     0.001 |
 |       clk_wiz_0             |     0.122 |
-|       iq_fft_czt_axi_0      |     0.843 |
+|       iq_fft_czt_axi_0      |     0.848 |
 |       sys_ps7               |     1.286 |
 |       sys_rgmii             |     0.127 |
 |       util_ad9361_tdd_sync  |     0.001 |

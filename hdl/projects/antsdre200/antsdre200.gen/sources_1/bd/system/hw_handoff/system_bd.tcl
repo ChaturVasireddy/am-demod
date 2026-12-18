@@ -40,7 +40,7 @@ if { [string first $scripts_vivado_version $current_vivado_version] == -1 } {
 
 # The design that will be created by this Tcl script contains the following 
 # module references:
-# iq_fft_czt_axi
+# czt_trigger_1khz, iq_fft_czt_axi
 
 # Please add the sources of those modules before sourcing this Tcl script.
 
@@ -174,6 +174,8 @@ proc create_root_design { parentCell } {
 
 
   # Create ports
+  set czt_scope [ create_bd_port -dir O czt_scope ]
+  set czt_trigger [ create_bd_port -dir O czt_trigger ]
   set enable [ create_bd_port -dir O enable ]
   set gp_in_0 [ create_bd_port -dir I -from 31 -to 0 gp_in_0 ]
   set gp_in_1 [ create_bd_port -dir I -from 31 -to 0 gp_in_1 ]
@@ -292,6 +294,17 @@ proc create_root_design { parentCell } {
    CONFIG.RESET_TYPE {ACTIVE_HIGH} \
  ] $clk_wiz_0
 
+  # Create instance: czt_trigger_1khz_0, and set properties
+  set block_name czt_trigger_1khz
+  set block_cell_name czt_trigger_1khz_0
+  if { [catch {set czt_trigger_1khz_0 [create_bd_cell -type module -reference $block_name $block_cell_name] } errmsg] } {
+     catch {common::send_gid_msg -ssname BD::TCL -id 2095 -severity "ERROR" "Unable to add referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+     return 1
+   } elseif { $czt_trigger_1khz_0 eq "" } {
+     catch {common::send_gid_msg -ssname BD::TCL -id 2096 -severity "ERROR" "Unable to referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+     return 1
+   }
+  
   # Create instance: iq_fft_czt_axi_0, and set properties
   set block_name iq_fft_czt_axi
   set block_cell_name iq_fft_czt_axi_0
@@ -815,17 +828,19 @@ Flash#Quad SPI Flash#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#GPIO#UART 0#UART\
   connect_bd_net -net axi_gpreg_up_gp_out_3 [get_bd_ports gp_out_3] [get_bd_pins axi_gpreg/up_gp_out_3]
   connect_bd_net -net axi_iic_main_iic2intc_irpt [get_bd_pins axi_iic_main/iic2intc_irpt] [get_bd_pins sys_concat_intc/In14]
   connect_bd_net -net axi_sysid_0_rom_addr [get_bd_pins axi_sysid_0/rom_addr] [get_bd_pins rom_sys_0/rom_addr]
-  connect_bd_net -net clk_wiz_0_clk_out1 [get_bd_pins axi_cpu_interconnect/M03_ACLK] [get_bd_pins clk_wiz_0/clk_out1] [get_bd_pins iq_fft_czt_axi_0/s_axi_aclk] [get_bd_pins rst_czt_150m/slowest_sync_clk]
+  connect_bd_net -net clk_wiz_0_clk_out1 [get_bd_pins axi_cpu_interconnect/M03_ACLK] [get_bd_pins clk_wiz_0/clk_out1] [get_bd_pins czt_trigger_1khz_0/clk] [get_bd_pins iq_fft_czt_axi_0/s_axi_aclk] [get_bd_pins rst_czt_150m/slowest_sync_clk]
   connect_bd_net -net clk_wiz_0_locked [get_bd_pins clk_wiz_0/locked] [get_bd_pins rst_czt_150m/dcm_locked]
+  connect_bd_net -net czt_trigger_1khz_0_trigger_out [get_bd_ports czt_trigger] [get_bd_pins czt_trigger_1khz_0/trigger_out] [get_bd_pins iq_fft_czt_axi_0/trigger_in]
   connect_bd_net -net gp_in_0_1 [get_bd_ports gp_in_0] [get_bd_pins axi_gpreg/up_gp_in_0]
   connect_bd_net -net gp_in_1_1 [get_bd_ports gp_in_1] [get_bd_pins axi_gpreg/up_gp_in_1]
   connect_bd_net -net gp_in_2_1 [get_bd_ports gp_in_2] [get_bd_pins axi_gpreg/up_gp_in_2]
   connect_bd_net -net gp_in_3_1 [get_bd_ports gp_in_3] [get_bd_pins axi_gpreg/up_gp_in_3]
   connect_bd_net -net gpio_i_1 [get_bd_ports gpio_i] [get_bd_pins sys_ps7/GPIO_I]
   connect_bd_net -net gps_pps_1 [get_bd_ports gps_pps] [get_bd_pins axi_ad9361/gps_pps]
+  connect_bd_net -net iq_fft_czt_axi_0_czt_scope [get_bd_ports czt_scope] [get_bd_pins iq_fft_czt_axi_0/czt_scope]
   connect_bd_net -net otg_vbusoc_1 [get_bd_ports otg_vbusoc] [get_bd_pins sys_logic_inv/Op1]
   connect_bd_net -net rom_sys_0_rom_data [get_bd_pins axi_sysid_0/sys_rom_data] [get_bd_pins rom_sys_0/rom_data]
-  connect_bd_net -net rst_czt_150m_peripheral_aresetn [get_bd_pins axi_cpu_interconnect/M03_ARESETN] [get_bd_pins iq_fft_czt_axi_0/s_axi_aresetn] [get_bd_pins rst_czt_150m/peripheral_aresetn]
+  connect_bd_net -net rst_czt_150m_peripheral_aresetn [get_bd_pins axi_cpu_interconnect/M03_ARESETN] [get_bd_pins czt_trigger_1khz_0/resetn] [get_bd_pins iq_fft_czt_axi_0/s_axi_aresetn] [get_bd_pins rst_czt_150m/peripheral_aresetn]
   connect_bd_net -net rx_clk_in_n_1 [get_bd_ports rx_clk_in_n] [get_bd_pins axi_ad9361/rx_clk_in_n]
   connect_bd_net -net rx_clk_in_p_1 [get_bd_ports rx_clk_in_p] [get_bd_pins axi_ad9361/rx_clk_in_p]
   connect_bd_net -net rx_data_in_n_1 [get_bd_ports rx_data_in_n] [get_bd_pins axi_ad9361/rx_data_in_n]

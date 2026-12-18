@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date         : Thu Dec 17 18:25:11 2026
+| Date         : Fri Dec 18 13:21:25 2026
 | Host         : meow running 64-bit major release  (build 9200)
 | Command      : report_methodology -file system_top_methodology_drc_routed.rpt -pb system_top_methodology_drc_routed.pb -rpx system_top_methodology_drc_routed.rpx
 | Design       : system_top
@@ -23,7 +23,7 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max violations: <unlimited>
-             Violations found: 390
+             Violations found: 391
 +-----------+------------------+-------------------------------------------------------------------+------------+
 | Rule      | Severity         | Description                                                       | Violations |
 +-----------+------------------+-------------------------------------------------------------------+------------+
@@ -33,6 +33,7 @@ Table of Contents
 | LUTAR-1   | Warning          | LUT drives async reset alert                                      | 3          |
 | PDRC-190  | Warning          | Suboptimally placed synchronized register chain                   | 5          |
 | TIMING-9  | Warning          | Unknown CDC Logic                                                 | 1          |
+| TIMING-16 | Warning          | Large setup violation                                             | 1          |
 | TIMING-18 | Warning          | Missing input or output delay                                     | 40         |
 | TIMING-47 | Warning          | False path or asynchronous clock group between synchronous clocks | 8          |
 | XDCB-5    | Warning          | Runtime inefficient way to find pin objects                       | 1          |
@@ -1743,6 +1744,11 @@ Related violations: <none>
 TIMING-9#1 Warning
 Unknown CDC Logic  
 One or more asynchronous Clock Domain Crossing has been detected between 2 clock domains through a set_false_path or a set_clock_groups or set_max_delay -datapath_only constraint but no double-registers logic synchronizer has been found on the side of the capture clock. It is recommended to run report_cdc for a complete and detailed CDC coverage. Please consider using XPM_CDC to avoid Critical severities
+Related violations: <none>
+
+TIMING-16#1 Warning
+Large setup violation  
+There is a large setup violation of -2.455 ns between i_system_wrapper/system_i/iq_fft_czt_axi_0/inst/transform/banks[15].mem_reg/CLKARDCLK (clocked by clk_out1_system_clk_wiz_0_0) and i_system_wrapper/system_i/iq_fft_czt_axi_0/inst/transform/host_mux[1].host_low1_reg[1][14]/D (clocked by clk_out1_system_clk_wiz_0_0). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
 Related violations: <none>
 
 TIMING-18#1 Warning

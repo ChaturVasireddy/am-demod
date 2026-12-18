@@ -1,7 +1,7 @@
 -- Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
--- Date        : Thu Dec 17 18:12:05 2026
+-- Date        : Fri Dec 18 13:07:07 2026
 -- Host        : meow running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode synth_stub
 --               c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_iq_fft_czt_axi_0_0/system_iq_fft_czt_axi_0_0_stub.vhdl
@@ -20,6 +20,8 @@ entity system_iq_fft_czt_axi_0_0 is
     adc_valid_q0 : in STD_LOGIC;
     adc_data_i0 : in STD_LOGIC_VECTOR ( 15 downto 0 );
     adc_data_q0 : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    czt_scope : out STD_LOGIC;
+    trigger_in : in STD_LOGIC;
     s_axi_aclk : in STD_LOGIC;
     s_axi_aresetn : in STD_LOGIC;
     s_axi_awaddr : in STD_LOGIC_VECTOR ( 5 downto 0 );
@@ -49,7 +51,7 @@ architecture stub of system_iq_fft_czt_axi_0_0 is
 attribute syn_black_box : boolean;
 attribute black_box_pad_pin : string;
 attribute syn_black_box of stub : architecture is true;
-attribute black_box_pad_pin of stub : architecture is "adc_clk,adc_rst,adc_valid_i0,adc_valid_q0,adc_data_i0[15:0],adc_data_q0[15:0],s_axi_aclk,s_axi_aresetn,s_axi_awaddr[5:0],s_axi_awprot[2:0],s_axi_awvalid,s_axi_awready,s_axi_wdata[31:0],s_axi_wstrb[3:0],s_axi_wvalid,s_axi_wready,s_axi_bresp[1:0],s_axi_bvalid,s_axi_bready,s_axi_araddr[5:0],s_axi_arprot[2:0],s_axi_arvalid,s_axi_arready,s_axi_rdata[31:0],s_axi_rresp[1:0],s_axi_rvalid,s_axi_rready";
+attribute black_box_pad_pin of stub : architecture is "adc_clk,adc_rst,adc_valid_i0,adc_valid_q0,adc_data_i0[15:0],adc_data_q0[15:0],czt_scope,trigger_in,s_axi_aclk,s_axi_aresetn,s_axi_awaddr[5:0],s_axi_awprot[2:0],s_axi_awvalid,s_axi_awready,s_axi_wdata[31:0],s_axi_wstrb[3:0],s_axi_wvalid,s_axi_wready,s_axi_bresp[1:0],s_axi_bvalid,s_axi_bready,s_axi_araddr[5:0],s_axi_arprot[2:0],s_axi_arvalid,s_axi_arready,s_axi_rdata[31:0],s_axi_rresp[1:0],s_axi_rvalid,s_axi_rready";
 attribute X_CORE_INFO : string;
 attribute X_CORE_INFO of stub : architecture is "iq_fft_czt_axi,Vivado 2021.1";
 begin

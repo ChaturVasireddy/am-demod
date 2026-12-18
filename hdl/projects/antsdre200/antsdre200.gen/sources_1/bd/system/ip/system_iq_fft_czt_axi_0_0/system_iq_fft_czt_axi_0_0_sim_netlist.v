@@ -1,7 +1,7 @@
 // Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-// Date        : Thu Dec 17 18:12:05 2026
+// Date        : Fri Dec 18 13:07:07 2026
 // Host        : meow running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_iq_fft_czt_axi_0_0/system_iq_fft_czt_axi_0_0_sim_netlist.v
@@ -22,6 +22,8 @@ module system_iq_fft_czt_axi_0_0
     adc_valid_q0,
     adc_data_i0,
     adc_data_q0,
+    czt_scope,
+    trigger_in,
     s_axi_aclk,
     s_axi_aresetn,
     s_axi_awaddr,
@@ -49,6 +51,8 @@ module system_iq_fft_czt_axi_0_0
   (* X_INTERFACE_IGNORE = "true" *) input adc_valid_q0;
   (* X_INTERFACE_IGNORE = "true" *) input [15:0]adc_data_i0;
   (* X_INTERFACE_IGNORE = "true" *) input [15:0]adc_data_q0;
+  output czt_scope;
+  (* X_INTERFACE_IGNORE = "true" *) input trigger_in;
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 s_axi_aclk CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axi_aclk, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 150000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN system_sys_ps7_0_FCLK_CLK0, INSERT_VIP 0" *) input s_axi_aclk;
   (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 s_axi_aresetn RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axi_aresetn, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input s_axi_aresetn;
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI AWADDR" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME S_AXI, PROTOCOL AXI4LITE, DATA_WIDTH 32, ADDR_WIDTH 6, FREQ_HZ 150000000, READ_WRITE_MODE READ_WRITE" *) input [5:0]s_axi_awaddr;
@@ -354,6 +358,7 @@ module system_iq_fft_czt_axi_0_0
   wire \apply_kernel1/result_reg[7]_i_1_n_5 ;
   wire \apply_kernel1/result_reg[7]_i_1_n_6 ;
   wire \apply_kernel1/result_reg[7]_i_1_n_7 ;
+  wire czt_scope;
   wire inst_n_0;
   wire inst_n_1;
   wire inst_n_10;
@@ -407,9 +412,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_1042;
   wire inst_n_1043;
   wire inst_n_1044;
+  wire inst_n_1045;
   wire inst_n_105;
   wire inst_n_106;
-  wire inst_n_1069;
   wire inst_n_107;
   wire inst_n_1070;
   wire inst_n_1071;
@@ -483,9 +488,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_1132;
   wire inst_n_1133;
   wire inst_n_1134;
+  wire inst_n_1135;
   wire inst_n_114;
   wire inst_n_115;
-  wire inst_n_1159;
   wire inst_n_116;
   wire inst_n_1160;
   wire inst_n_1161;
@@ -559,9 +564,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_1222;
   wire inst_n_1223;
   wire inst_n_1224;
+  wire inst_n_1225;
   wire inst_n_123;
   wire inst_n_124;
-  wire inst_n_1249;
   wire inst_n_125;
   wire inst_n_1250;
   wire inst_n_1251;
@@ -635,9 +640,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_1312;
   wire inst_n_1313;
   wire inst_n_1314;
+  wire inst_n_1315;
   wire inst_n_132;
   wire inst_n_133;
-  wire inst_n_1339;
   wire inst_n_134;
   wire inst_n_1340;
   wire inst_n_1341;
@@ -711,9 +716,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_1402;
   wire inst_n_1403;
   wire inst_n_1404;
+  wire inst_n_1405;
   wire inst_n_141;
   wire inst_n_142;
-  wire inst_n_1429;
   wire inst_n_143;
   wire inst_n_1430;
   wire inst_n_1431;
@@ -786,10 +791,10 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_1492;
   wire inst_n_1493;
   wire inst_n_1494;
+  wire inst_n_1495;
   wire inst_n_15;
   wire inst_n_150;
   wire inst_n_151;
-  wire inst_n_1519;
   wire inst_n_152;
   wire inst_n_1520;
   wire inst_n_1521;
@@ -862,10 +867,10 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_1582;
   wire inst_n_1583;
   wire inst_n_1584;
+  wire inst_n_1585;
   wire inst_n_159;
   wire inst_n_16;
   wire inst_n_160;
-  wire inst_n_1609;
   wire inst_n_161;
   wire inst_n_1610;
   wire inst_n_1611;
@@ -938,9 +943,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_1672;
   wire inst_n_1673;
   wire inst_n_1674;
+  wire inst_n_1675;
   wire inst_n_168;
   wire inst_n_169;
-  wire inst_n_1699;
   wire inst_n_17;
   wire inst_n_170;
   wire inst_n_1700;
@@ -1014,9 +1019,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_1762;
   wire inst_n_1763;
   wire inst_n_1764;
+  wire inst_n_1765;
   wire inst_n_177;
   wire inst_n_178;
-  wire inst_n_1789;
   wire inst_n_179;
   wire inst_n_1790;
   wire inst_n_1791;
@@ -1090,9 +1095,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_1852;
   wire inst_n_1853;
   wire inst_n_1854;
+  wire inst_n_1855;
   wire inst_n_186;
   wire inst_n_187;
-  wire inst_n_1879;
   wire inst_n_188;
   wire inst_n_1880;
   wire inst_n_1881;
@@ -1166,9 +1171,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_1942;
   wire inst_n_1943;
   wire inst_n_1944;
+  wire inst_n_1945;
   wire inst_n_195;
   wire inst_n_196;
-  wire inst_n_1969;
   wire inst_n_197;
   wire inst_n_1970;
   wire inst_n_1971;
@@ -1243,9 +1248,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_2032;
   wire inst_n_2033;
   wire inst_n_2034;
+  wire inst_n_2035;
   wire inst_n_204;
   wire inst_n_205;
-  wire inst_n_2059;
   wire inst_n_206;
   wire inst_n_2060;
   wire inst_n_2061;
@@ -1319,9 +1324,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_2122;
   wire inst_n_2123;
   wire inst_n_2124;
+  wire inst_n_2125;
   wire inst_n_213;
   wire inst_n_214;
-  wire inst_n_2149;
   wire inst_n_215;
   wire inst_n_2150;
   wire inst_n_2151;
@@ -1395,9 +1400,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_2212;
   wire inst_n_2213;
   wire inst_n_2214;
+  wire inst_n_2215;
   wire inst_n_222;
   wire inst_n_223;
-  wire inst_n_2239;
   wire inst_n_224;
   wire inst_n_2240;
   wire inst_n_2241;
@@ -1471,9 +1476,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_2302;
   wire inst_n_2303;
   wire inst_n_2304;
+  wire inst_n_2305;
   wire inst_n_231;
   wire inst_n_232;
-  wire inst_n_2329;
   wire inst_n_233;
   wire inst_n_2330;
   wire inst_n_2331;
@@ -1546,10 +1551,10 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_2392;
   wire inst_n_2393;
   wire inst_n_2394;
+  wire inst_n_2395;
   wire inst_n_24;
   wire inst_n_240;
   wire inst_n_241;
-  wire inst_n_2419;
   wire inst_n_242;
   wire inst_n_2420;
   wire inst_n_2421;
@@ -1722,9 +1727,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_2572;
   wire inst_n_2573;
   wire inst_n_2574;
+  wire inst_n_2575;
   wire inst_n_258;
   wire inst_n_259;
-  wire inst_n_2599;
   wire inst_n_26;
   wire inst_n_260;
   wire inst_n_2600;
@@ -1905,9 +1910,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_2759;
   wire inst_n_276;
   wire inst_n_2760;
+  wire inst_n_2761;
   wire inst_n_277;
   wire inst_n_278;
-  wire inst_n_2785;
   wire inst_n_2786;
   wire inst_n_2787;
   wire inst_n_2788;
@@ -1981,9 +1986,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_2849;
   wire inst_n_285;
   wire inst_n_2850;
+  wire inst_n_2851;
   wire inst_n_286;
   wire inst_n_287;
-  wire inst_n_2875;
   wire inst_n_2876;
   wire inst_n_2877;
   wire inst_n_2878;
@@ -2057,9 +2062,9 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_2939;
   wire inst_n_294;
   wire inst_n_2940;
+  wire inst_n_2941;
   wire inst_n_295;
   wire inst_n_296;
-  wire inst_n_2965;
   wire inst_n_2966;
   wire inst_n_2967;
   wire inst_n_2968;
@@ -2134,9 +2139,10 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_3029;
   wire inst_n_303;
   wire inst_n_3030;
+  wire inst_n_3031;
   wire inst_n_304;
   wire inst_n_305;
-  wire inst_n_3055;
+  wire inst_n_3056;
   wire inst_n_306;
   wire inst_n_307;
   wire inst_n_308;
@@ -2785,7 +2791,6 @@ module system_iq_fft_czt_axi_0_0
   wire inst_n_96;
   wire inst_n_97;
   wire inst_n_98;
-  wire inst_n_980;
   wire inst_n_981;
   wire inst_n_982;
   wire inst_n_983;
@@ -5707,6 +5712,7 @@ module system_iq_fft_czt_axi_0_0
   wire [23:0]\transform/lanes[9].butterfly/result0 ;
   wire [40:17]\transform/re ;
   wire [23:0]\transform/result0 ;
+  wire trigger_in;
   wire [3:0]\NLW_apply_kernel0/im_reg[19]_i_12_O_UNCONNECTED ;
   wire [3:0]\NLW_apply_kernel0/im_reg[19]_i_17_O_UNCONNECTED ;
   wire [3:0]\NLW_apply_kernel0/im_reg[19]_i_2_O_UNCONNECTED ;
@@ -5809,7 +5815,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_820,inst_n_821,inst_n_822,inst_n_823}),
         .O({\apply_kernel0/im_reg[19]_i_1_n_4 ,\apply_kernel0/im_reg[19]_i_1_n_5 ,\apply_kernel0/im_reg[19]_i_1_n_6 ,\apply_kernel0/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_996,inst_n_997,inst_n_998,inst_n_999}));
+        .S({inst_n_997,inst_n_998,inst_n_999,inst_n_1000}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/im_reg[19]_i_12 
        (.CI(\apply_kernel0/im_reg[19]_i_17_n_0 ),
@@ -5817,7 +5823,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_832,inst_n_833,inst_n_834,inst_n_835}),
         .O(\NLW_apply_kernel0/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_984,inst_n_985,inst_n_986,inst_n_987}));
+        .S({inst_n_985,inst_n_986,inst_n_987,inst_n_988}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -5825,7 +5831,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_836,inst_n_837,inst_n_838,inst_n_839}),
         .O(\NLW_apply_kernel0/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_980,inst_n_981,inst_n_982,inst_n_983}));
+        .S({inst_n_981,inst_n_982,inst_n_983,inst_n_984}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/im_reg[19]_i_2 
        (.CI(\apply_kernel0/im_reg[19]_i_7_n_0 ),
@@ -5833,7 +5839,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_824,inst_n_825,inst_n_826,inst_n_827}),
         .O(\NLW_apply_kernel0/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_992,inst_n_993,inst_n_994,inst_n_995}));
+        .S({inst_n_993,inst_n_994,inst_n_995,inst_n_996}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/im_reg[19]_i_7 
        (.CI(\apply_kernel0/im_reg[19]_i_12_n_0 ),
@@ -5841,7 +5847,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_828,inst_n_829,inst_n_830,inst_n_831}),
         .O(\NLW_apply_kernel0/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_988,inst_n_989,inst_n_990,inst_n_991}));
+        .S({inst_n_989,inst_n_990,inst_n_991,inst_n_992}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/im_reg[23]_i_1 
        (.CI(\apply_kernel0/im_reg[19]_i_1_n_0 ),
@@ -5849,7 +5855,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_816,inst_n_817,inst_n_818,inst_n_819}),
         .O({\apply_kernel0/im_reg[23]_i_1_n_4 ,\apply_kernel0/im_reg[23]_i_1_n_5 ,\apply_kernel0/im_reg[23]_i_1_n_6 ,\apply_kernel0/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1000,inst_n_1001,inst_n_1002,inst_n_1003}));
+        .S({inst_n_1001,inst_n_1002,inst_n_1003,inst_n_1004}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/im_reg[27]_i_1 
        (.CI(\apply_kernel0/im_reg[23]_i_1_n_0 ),
@@ -5857,7 +5863,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_812,inst_n_813,inst_n_814,inst_n_815}),
         .O({\apply_kernel0/im_reg[27]_i_1_n_4 ,\apply_kernel0/im_reg[27]_i_1_n_5 ,\apply_kernel0/im_reg[27]_i_1_n_6 ,\apply_kernel0/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1004,inst_n_1005,inst_n_1006,inst_n_1007}));
+        .S({inst_n_1005,inst_n_1006,inst_n_1007,inst_n_1008}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/im_reg[31]_i_1 
        (.CI(\apply_kernel0/im_reg[27]_i_1_n_0 ),
@@ -5865,7 +5871,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_808,inst_n_809,inst_n_810,inst_n_811}),
         .O({\apply_kernel0/im_reg[31]_i_1_n_4 ,\apply_kernel0/im_reg[31]_i_1_n_5 ,\apply_kernel0/im_reg[31]_i_1_n_6 ,\apply_kernel0/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1008,inst_n_1009,inst_n_1010,inst_n_1011}));
+        .S({inst_n_1009,inst_n_1010,inst_n_1011,inst_n_1012}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/im_reg[35]_i_1 
        (.CI(\apply_kernel0/im_reg[31]_i_1_n_0 ),
@@ -5873,7 +5879,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_804,inst_n_805,inst_n_806,inst_n_807}),
         .O({\apply_kernel0/im_reg[35]_i_1_n_4 ,\apply_kernel0/im_reg[35]_i_1_n_5 ,\apply_kernel0/im_reg[35]_i_1_n_6 ,\apply_kernel0/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_1012,inst_n_1013,inst_n_1014,inst_n_1015}));
+        .S({inst_n_1013,inst_n_1014,inst_n_1015,inst_n_1016}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/im_reg[39]_i_1 
        (.CI(\apply_kernel0/im_reg[35]_i_1_n_0 ),
@@ -5881,7 +5887,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_800,inst_n_801,inst_n_802,inst_n_803}),
         .O({\apply_kernel0/im_reg[39]_i_1_n_4 ,\apply_kernel0/im_reg[39]_i_1_n_5 ,\apply_kernel0/im_reg[39]_i_1_n_6 ,\apply_kernel0/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_1016,inst_n_1017,inst_n_1018,inst_n_1019}));
+        .S({inst_n_1017,inst_n_1018,inst_n_1019,inst_n_1020}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/result_reg[11]_i_1 
        (.CI(\apply_kernel0/result_reg[7]_i_1_n_0 ),
@@ -5889,7 +5895,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\apply_kernel0/result_reg[11]_i_1_n_4 ,\apply_kernel0/result_reg[11]_i_1_n_5 ,\apply_kernel0/result_reg[11]_i_1_n_6 ,\apply_kernel0/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_1036,inst_n_1037,inst_n_1038,inst_n_1039}));
+        .S({inst_n_1037,inst_n_1038,inst_n_1039,inst_n_1040}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/result_reg[15]_i_1 
        (.CI(\apply_kernel0/result_reg[11]_i_1_n_0 ),
@@ -5897,7 +5903,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\apply_kernel0/result_reg[15]_i_1_n_4 ,\apply_kernel0/result_reg[15]_i_1_n_5 ,\apply_kernel0/result_reg[15]_i_1_n_6 ,\apply_kernel0/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_1032,inst_n_1033,inst_n_1034,inst_n_1035}));
+        .S({inst_n_1033,inst_n_1034,inst_n_1035,inst_n_1036}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/result_reg[19]_i_1 
        (.CI(\apply_kernel0/result_reg[15]_i_1_n_0 ),
@@ -5905,7 +5911,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\apply_kernel0/result_reg[19]_i_1_n_4 ,\apply_kernel0/result_reg[19]_i_1_n_5 ,\apply_kernel0/result_reg[19]_i_1_n_6 ,\apply_kernel0/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_1028,inst_n_1029,inst_n_1030,inst_n_1031}));
+        .S({inst_n_1029,inst_n_1030,inst_n_1031,inst_n_1032}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/result_reg[23]_i_1 
        (.CI(\apply_kernel0/result_reg[19]_i_1_n_0 ),
@@ -5913,7 +5919,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\apply_kernel0/result_reg[23]_i_1_n_4 ,\apply_kernel0/result_reg[23]_i_1_n_5 ,\apply_kernel0/result_reg[23]_i_1_n_6 ,\apply_kernel0/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_1024,inst_n_1025,inst_n_1026,inst_n_1027}));
+        .S({inst_n_1025,inst_n_1026,inst_n_1027,inst_n_1028}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -5921,7 +5927,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\apply_kernel0/re [17]}),
         .O(\apply_kernel0/result0 [3:0]),
-        .S({\apply_kernel0/re [20:18],inst_n_1069}));
+        .S({\apply_kernel0/re [20:18],inst_n_1070}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/result_reg[32]_i_1 
        (.CI(\apply_kernel0/result_reg[28]_i_1_n_0 ),
@@ -5943,9 +5949,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\apply_kernel0/result_reg[3]_i_1_n_0 ,\apply_kernel0/result_reg[3]_i_1_n_1 ,\apply_kernel0/result_reg[3]_i_1_n_2 ,\apply_kernel0/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_1044}),
+        .DI({1'b0,1'b0,1'b0,inst_n_1045}),
         .O({\apply_kernel0/result_reg[3]_i_1_n_4 ,\apply_kernel0/result_reg[3]_i_1_n_5 ,\apply_kernel0/result_reg[3]_i_1_n_6 ,\apply_kernel0/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_1020,inst_n_1021,inst_n_1022,inst_n_1023}));
+        .S({inst_n_1021,inst_n_1022,inst_n_1023,inst_n_1024}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel0/result_reg[40]_i_1 
        (.CI(\apply_kernel0/result_reg[36]_i_1_n_0 ),
@@ -5977,7 +5983,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\apply_kernel0/result_reg[7]_i_1_n_4 ,\apply_kernel0/result_reg[7]_i_1_n_5 ,\apply_kernel0/result_reg[7]_i_1_n_6 ,\apply_kernel0/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_1040,inst_n_1041,inst_n_1042,inst_n_1043}));
+        .S({inst_n_1041,inst_n_1042,inst_n_1043,inst_n_1044}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/im_reg[19]_i_1 
        (.CI(\apply_kernel1/im_reg[19]_i_2_n_0 ),
@@ -5985,7 +5991,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_860,inst_n_861,inst_n_862,inst_n_863}),
         .O({\apply_kernel1/im_reg[19]_i_1_n_4 ,\apply_kernel1/im_reg[19]_i_1_n_5 ,\apply_kernel1/im_reg[19]_i_1_n_6 ,\apply_kernel1/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_1086,inst_n_1087,inst_n_1088,inst_n_1089}));
+        .S({inst_n_1087,inst_n_1088,inst_n_1089,inst_n_1090}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/im_reg[19]_i_12 
        (.CI(\apply_kernel1/im_reg[19]_i_17_n_0 ),
@@ -5993,7 +5999,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_872,inst_n_873,inst_n_874,inst_n_875}),
         .O(\NLW_apply_kernel1/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_1074,inst_n_1075,inst_n_1076,inst_n_1077}));
+        .S({inst_n_1075,inst_n_1076,inst_n_1077,inst_n_1078}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -6001,7 +6007,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_876,inst_n_877,inst_n_878,inst_n_879}),
         .O(\NLW_apply_kernel1/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_1070,inst_n_1071,inst_n_1072,inst_n_1073}));
+        .S({inst_n_1071,inst_n_1072,inst_n_1073,inst_n_1074}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/im_reg[19]_i_2 
        (.CI(\apply_kernel1/im_reg[19]_i_7_n_0 ),
@@ -6009,7 +6015,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_864,inst_n_865,inst_n_866,inst_n_867}),
         .O(\NLW_apply_kernel1/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_1082,inst_n_1083,inst_n_1084,inst_n_1085}));
+        .S({inst_n_1083,inst_n_1084,inst_n_1085,inst_n_1086}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/im_reg[19]_i_7 
        (.CI(\apply_kernel1/im_reg[19]_i_12_n_0 ),
@@ -6017,7 +6023,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_868,inst_n_869,inst_n_870,inst_n_871}),
         .O(\NLW_apply_kernel1/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_1078,inst_n_1079,inst_n_1080,inst_n_1081}));
+        .S({inst_n_1079,inst_n_1080,inst_n_1081,inst_n_1082}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/im_reg[23]_i_1 
        (.CI(\apply_kernel1/im_reg[19]_i_1_n_0 ),
@@ -6025,7 +6031,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_856,inst_n_857,inst_n_858,inst_n_859}),
         .O({\apply_kernel1/im_reg[23]_i_1_n_4 ,\apply_kernel1/im_reg[23]_i_1_n_5 ,\apply_kernel1/im_reg[23]_i_1_n_6 ,\apply_kernel1/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1090,inst_n_1091,inst_n_1092,inst_n_1093}));
+        .S({inst_n_1091,inst_n_1092,inst_n_1093,inst_n_1094}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/im_reg[27]_i_1 
        (.CI(\apply_kernel1/im_reg[23]_i_1_n_0 ),
@@ -6033,7 +6039,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_852,inst_n_853,inst_n_854,inst_n_855}),
         .O({\apply_kernel1/im_reg[27]_i_1_n_4 ,\apply_kernel1/im_reg[27]_i_1_n_5 ,\apply_kernel1/im_reg[27]_i_1_n_6 ,\apply_kernel1/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1094,inst_n_1095,inst_n_1096,inst_n_1097}));
+        .S({inst_n_1095,inst_n_1096,inst_n_1097,inst_n_1098}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/im_reg[31]_i_1 
        (.CI(\apply_kernel1/im_reg[27]_i_1_n_0 ),
@@ -6041,7 +6047,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_848,inst_n_849,inst_n_850,inst_n_851}),
         .O({\apply_kernel1/im_reg[31]_i_1_n_4 ,\apply_kernel1/im_reg[31]_i_1_n_5 ,\apply_kernel1/im_reg[31]_i_1_n_6 ,\apply_kernel1/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1098,inst_n_1099,inst_n_1100,inst_n_1101}));
+        .S({inst_n_1099,inst_n_1100,inst_n_1101,inst_n_1102}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/im_reg[35]_i_1 
        (.CI(\apply_kernel1/im_reg[31]_i_1_n_0 ),
@@ -6049,7 +6055,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_844,inst_n_845,inst_n_846,inst_n_847}),
         .O({\apply_kernel1/im_reg[35]_i_1_n_4 ,\apply_kernel1/im_reg[35]_i_1_n_5 ,\apply_kernel1/im_reg[35]_i_1_n_6 ,\apply_kernel1/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_1102,inst_n_1103,inst_n_1104,inst_n_1105}));
+        .S({inst_n_1103,inst_n_1104,inst_n_1105,inst_n_1106}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/im_reg[39]_i_1 
        (.CI(\apply_kernel1/im_reg[35]_i_1_n_0 ),
@@ -6057,7 +6063,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_840,inst_n_841,inst_n_842,inst_n_843}),
         .O({\apply_kernel1/im_reg[39]_i_1_n_4 ,\apply_kernel1/im_reg[39]_i_1_n_5 ,\apply_kernel1/im_reg[39]_i_1_n_6 ,\apply_kernel1/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_1106,inst_n_1107,inst_n_1108,inst_n_1109}));
+        .S({inst_n_1107,inst_n_1108,inst_n_1109,inst_n_1110}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/result_reg[11]_i_1 
        (.CI(\apply_kernel1/result_reg[7]_i_1_n_0 ),
@@ -6065,7 +6071,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\apply_kernel1/result_reg[11]_i_1_n_4 ,\apply_kernel1/result_reg[11]_i_1_n_5 ,\apply_kernel1/result_reg[11]_i_1_n_6 ,\apply_kernel1/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_1126,inst_n_1127,inst_n_1128,inst_n_1129}));
+        .S({inst_n_1127,inst_n_1128,inst_n_1129,inst_n_1130}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/result_reg[15]_i_1 
        (.CI(\apply_kernel1/result_reg[11]_i_1_n_0 ),
@@ -6073,7 +6079,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\apply_kernel1/result_reg[15]_i_1_n_4 ,\apply_kernel1/result_reg[15]_i_1_n_5 ,\apply_kernel1/result_reg[15]_i_1_n_6 ,\apply_kernel1/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_1122,inst_n_1123,inst_n_1124,inst_n_1125}));
+        .S({inst_n_1123,inst_n_1124,inst_n_1125,inst_n_1126}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/result_reg[19]_i_1 
        (.CI(\apply_kernel1/result_reg[15]_i_1_n_0 ),
@@ -6081,7 +6087,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\apply_kernel1/result_reg[19]_i_1_n_4 ,\apply_kernel1/result_reg[19]_i_1_n_5 ,\apply_kernel1/result_reg[19]_i_1_n_6 ,\apply_kernel1/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_1118,inst_n_1119,inst_n_1120,inst_n_1121}));
+        .S({inst_n_1119,inst_n_1120,inst_n_1121,inst_n_1122}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/result_reg[23]_i_1 
        (.CI(\apply_kernel1/result_reg[19]_i_1_n_0 ),
@@ -6089,7 +6095,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\apply_kernel1/result_reg[23]_i_1_n_4 ,\apply_kernel1/result_reg[23]_i_1_n_5 ,\apply_kernel1/result_reg[23]_i_1_n_6 ,\apply_kernel1/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_1114,inst_n_1115,inst_n_1116,inst_n_1117}));
+        .S({inst_n_1115,inst_n_1116,inst_n_1117,inst_n_1118}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -6097,7 +6103,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\apply_kernel1/re [17]}),
         .O(\apply_kernel1/result0 [3:0]),
-        .S({\apply_kernel1/re [20:18],inst_n_1159}));
+        .S({\apply_kernel1/re [20:18],inst_n_1160}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/result_reg[32]_i_1 
        (.CI(\apply_kernel1/result_reg[28]_i_1_n_0 ),
@@ -6119,9 +6125,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\apply_kernel1/result_reg[3]_i_1_n_0 ,\apply_kernel1/result_reg[3]_i_1_n_1 ,\apply_kernel1/result_reg[3]_i_1_n_2 ,\apply_kernel1/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_1134}),
+        .DI({1'b0,1'b0,1'b0,inst_n_1135}),
         .O({\apply_kernel1/result_reg[3]_i_1_n_4 ,\apply_kernel1/result_reg[3]_i_1_n_5 ,\apply_kernel1/result_reg[3]_i_1_n_6 ,\apply_kernel1/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_1110,inst_n_1111,inst_n_1112,inst_n_1113}));
+        .S({inst_n_1111,inst_n_1112,inst_n_1113,inst_n_1114}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \apply_kernel1/result_reg[40]_i_1 
        (.CI(\apply_kernel1/result_reg[36]_i_1_n_0 ),
@@ -6153,258 +6159,258 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\apply_kernel1/result_reg[7]_i_1_n_4 ,\apply_kernel1/result_reg[7]_i_1_n_5 ,\apply_kernel1/result_reg[7]_i_1_n_6 ,\apply_kernel1/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_1130,inst_n_1131,inst_n_1132,inst_n_1133}));
+        .S({inst_n_1131,inst_n_1132,inst_n_1133,inst_n_1134}));
   system_iq_fft_czt_axi_0_0_iq_fft_czt_axi inst
        (.A({\pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_7 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_7 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_7 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_7 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_7 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_7 }),
         .CO(\apply_kernel0/im_reg[39]_i_1_n_0 ),
         .D({adc_data_i0,adc_data_q0}),
         .P({inst_n_0,inst_n_1,inst_n_2,inst_n_3,inst_n_4,inst_n_5,inst_n_6,inst_n_7,inst_n_8,inst_n_9,inst_n_10,inst_n_11,inst_n_12,inst_n_13,inst_n_14,inst_n_15,inst_n_16,inst_n_17,inst_n_18,inst_n_19,inst_n_20,inst_n_21,inst_n_22,inst_n_23,inst_n_24,inst_n_25,inst_n_26,inst_n_27,inst_n_28,inst_n_29,inst_n_30,inst_n_31,inst_n_32,inst_n_33,inst_n_34,inst_n_35,inst_n_36,inst_n_37,inst_n_38,inst_n_39}),
-        .Q({inst_n_1024,inst_n_1025,inst_n_1026,inst_n_1027,inst_n_1028,inst_n_1029,inst_n_1030,inst_n_1031,inst_n_1032,inst_n_1033,inst_n_1034,inst_n_1035,inst_n_1036,inst_n_1037,inst_n_1038,inst_n_1039,inst_n_1040,inst_n_1041,inst_n_1042,inst_n_1043,inst_n_1044}),
-        .S({inst_n_980,inst_n_981,inst_n_982,inst_n_983}),
+        .Q({inst_n_1025,inst_n_1026,inst_n_1027,inst_n_1028,inst_n_1029,inst_n_1030,inst_n_1031,inst_n_1032,inst_n_1033,inst_n_1034,inst_n_1035,inst_n_1036,inst_n_1037,inst_n_1038,inst_n_1039,inst_n_1040,inst_n_1041,inst_n_1042,inst_n_1043,inst_n_1044,inst_n_1045}),
+        .S({inst_n_981,inst_n_982,inst_n_983,inst_n_984}),
         .ac_reg(\pre_chirp[0].shift_to_zoom/result0 ),
         .ac_reg_0(\pre_chirp[1].shift_to_zoom/result0 ),
         .ad_reg({inst_n_40,inst_n_41,inst_n_42,inst_n_43,inst_n_44,inst_n_45,inst_n_46,inst_n_47,inst_n_48,inst_n_49,inst_n_50,inst_n_51,inst_n_52,inst_n_53,inst_n_54,inst_n_55,inst_n_56,inst_n_57,inst_n_58,inst_n_59,inst_n_60,inst_n_61,inst_n_62,inst_n_63,inst_n_64,inst_n_65,inst_n_66,inst_n_67,inst_n_68,inst_n_69,inst_n_70,inst_n_71,inst_n_72,inst_n_73,inst_n_74,inst_n_75,inst_n_76,inst_n_77,inst_n_78,inst_n_79}),
         .ad_reg_0({inst_n_80,inst_n_81,inst_n_82,inst_n_83,inst_n_84,inst_n_85,inst_n_86,inst_n_87,inst_n_88,inst_n_89,inst_n_90,inst_n_91,inst_n_92,inst_n_93,inst_n_94,inst_n_95,inst_n_96,inst_n_97,inst_n_98,inst_n_99,inst_n_100,inst_n_101,inst_n_102,inst_n_103,inst_n_104,inst_n_105,inst_n_106,inst_n_107,inst_n_108,inst_n_109,inst_n_110,inst_n_111,inst_n_112,inst_n_113,inst_n_114,inst_n_115,inst_n_116,inst_n_117,inst_n_118,inst_n_119}),
         .ad_reg_1({inst_n_120,inst_n_121,inst_n_122,inst_n_123,inst_n_124,inst_n_125,inst_n_126,inst_n_127,inst_n_128,inst_n_129,inst_n_130,inst_n_131,inst_n_132,inst_n_133,inst_n_134,inst_n_135,inst_n_136,inst_n_137,inst_n_138,inst_n_139,inst_n_140,inst_n_141,inst_n_142,inst_n_143,inst_n_144,inst_n_145,inst_n_146,inst_n_147,inst_n_148,inst_n_149,inst_n_150,inst_n_151,inst_n_152,inst_n_153,inst_n_154,inst_n_155,inst_n_156,inst_n_157,inst_n_158,inst_n_159}),
         .ad_reg_10({inst_n_480,inst_n_481,inst_n_482,inst_n_483,inst_n_484,inst_n_485,inst_n_486,inst_n_487,inst_n_488,inst_n_489,inst_n_490,inst_n_491,inst_n_492,inst_n_493,inst_n_494,inst_n_495,inst_n_496,inst_n_497,inst_n_498,inst_n_499,inst_n_500,inst_n_501,inst_n_502,inst_n_503,inst_n_504,inst_n_505,inst_n_506,inst_n_507,inst_n_508,inst_n_509,inst_n_510,inst_n_511,inst_n_512,inst_n_513,inst_n_514,inst_n_515,inst_n_516,inst_n_517,inst_n_518,inst_n_519}),
-        .ad_reg_100({inst_n_1704,inst_n_1705,inst_n_1706,inst_n_1707}),
-        .ad_reg_101({inst_n_1708,inst_n_1709,inst_n_1710,inst_n_1711}),
-        .ad_reg_102({inst_n_1712,inst_n_1713,inst_n_1714,inst_n_1715}),
-        .ad_reg_103({inst_n_1716,inst_n_1717,inst_n_1718,inst_n_1719}),
-        .ad_reg_104({inst_n_1720,inst_n_1721,inst_n_1722,inst_n_1723}),
-        .ad_reg_105({inst_n_1724,inst_n_1725,inst_n_1726,inst_n_1727}),
-        .ad_reg_106({inst_n_1728,inst_n_1729,inst_n_1730,inst_n_1731}),
-        .ad_reg_107({inst_n_1732,inst_n_1733,inst_n_1734,inst_n_1735}),
-        .ad_reg_108({inst_n_1736,inst_n_1737,inst_n_1738,inst_n_1739}),
-        .ad_reg_109({inst_n_1790,inst_n_1791,inst_n_1792,inst_n_1793}),
+        .ad_reg_100({inst_n_1705,inst_n_1706,inst_n_1707,inst_n_1708}),
+        .ad_reg_101({inst_n_1709,inst_n_1710,inst_n_1711,inst_n_1712}),
+        .ad_reg_102({inst_n_1713,inst_n_1714,inst_n_1715,inst_n_1716}),
+        .ad_reg_103({inst_n_1717,inst_n_1718,inst_n_1719,inst_n_1720}),
+        .ad_reg_104({inst_n_1721,inst_n_1722,inst_n_1723,inst_n_1724}),
+        .ad_reg_105({inst_n_1725,inst_n_1726,inst_n_1727,inst_n_1728}),
+        .ad_reg_106({inst_n_1729,inst_n_1730,inst_n_1731,inst_n_1732}),
+        .ad_reg_107({inst_n_1733,inst_n_1734,inst_n_1735,inst_n_1736}),
+        .ad_reg_108({inst_n_1737,inst_n_1738,inst_n_1739,inst_n_1740}),
+        .ad_reg_109({inst_n_1791,inst_n_1792,inst_n_1793,inst_n_1794}),
         .ad_reg_11({inst_n_520,inst_n_521,inst_n_522,inst_n_523,inst_n_524,inst_n_525,inst_n_526,inst_n_527,inst_n_528,inst_n_529,inst_n_530,inst_n_531,inst_n_532,inst_n_533,inst_n_534,inst_n_535,inst_n_536,inst_n_537,inst_n_538,inst_n_539,inst_n_540,inst_n_541,inst_n_542,inst_n_543,inst_n_544,inst_n_545,inst_n_546,inst_n_547,inst_n_548,inst_n_549,inst_n_550,inst_n_551,inst_n_552,inst_n_553,inst_n_554,inst_n_555,inst_n_556,inst_n_557,inst_n_558,inst_n_559}),
-        .ad_reg_110({inst_n_1794,inst_n_1795,inst_n_1796,inst_n_1797}),
-        .ad_reg_111({inst_n_1798,inst_n_1799,inst_n_1800,inst_n_1801}),
-        .ad_reg_112({inst_n_1802,inst_n_1803,inst_n_1804,inst_n_1805}),
-        .ad_reg_113({inst_n_1806,inst_n_1807,inst_n_1808,inst_n_1809}),
-        .ad_reg_114({inst_n_1810,inst_n_1811,inst_n_1812,inst_n_1813}),
-        .ad_reg_115({inst_n_1814,inst_n_1815,inst_n_1816,inst_n_1817}),
-        .ad_reg_116({inst_n_1818,inst_n_1819,inst_n_1820,inst_n_1821}),
-        .ad_reg_117({inst_n_1822,inst_n_1823,inst_n_1824,inst_n_1825}),
-        .ad_reg_118({inst_n_1826,inst_n_1827,inst_n_1828,inst_n_1829}),
-        .ad_reg_119({inst_n_1880,inst_n_1881,inst_n_1882,inst_n_1883}),
+        .ad_reg_110({inst_n_1795,inst_n_1796,inst_n_1797,inst_n_1798}),
+        .ad_reg_111({inst_n_1799,inst_n_1800,inst_n_1801,inst_n_1802}),
+        .ad_reg_112({inst_n_1803,inst_n_1804,inst_n_1805,inst_n_1806}),
+        .ad_reg_113({inst_n_1807,inst_n_1808,inst_n_1809,inst_n_1810}),
+        .ad_reg_114({inst_n_1811,inst_n_1812,inst_n_1813,inst_n_1814}),
+        .ad_reg_115({inst_n_1815,inst_n_1816,inst_n_1817,inst_n_1818}),
+        .ad_reg_116({inst_n_1819,inst_n_1820,inst_n_1821,inst_n_1822}),
+        .ad_reg_117({inst_n_1823,inst_n_1824,inst_n_1825,inst_n_1826}),
+        .ad_reg_118({inst_n_1827,inst_n_1828,inst_n_1829,inst_n_1830}),
+        .ad_reg_119({inst_n_1881,inst_n_1882,inst_n_1883,inst_n_1884}),
         .ad_reg_12({inst_n_560,inst_n_561,inst_n_562,inst_n_563,inst_n_564,inst_n_565,inst_n_566,inst_n_567,inst_n_568,inst_n_569,inst_n_570,inst_n_571,inst_n_572,inst_n_573,inst_n_574,inst_n_575,inst_n_576,inst_n_577,inst_n_578,inst_n_579,inst_n_580,inst_n_581,inst_n_582,inst_n_583,inst_n_584,inst_n_585,inst_n_586,inst_n_587,inst_n_588,inst_n_589,inst_n_590,inst_n_591,inst_n_592,inst_n_593,inst_n_594,inst_n_595,inst_n_596,inst_n_597,inst_n_598,inst_n_599}),
-        .ad_reg_120({inst_n_1884,inst_n_1885,inst_n_1886,inst_n_1887}),
-        .ad_reg_121({inst_n_1888,inst_n_1889,inst_n_1890,inst_n_1891}),
-        .ad_reg_122({inst_n_1892,inst_n_1893,inst_n_1894,inst_n_1895}),
-        .ad_reg_123({inst_n_1896,inst_n_1897,inst_n_1898,inst_n_1899}),
-        .ad_reg_124({inst_n_1900,inst_n_1901,inst_n_1902,inst_n_1903}),
-        .ad_reg_125({inst_n_1904,inst_n_1905,inst_n_1906,inst_n_1907}),
-        .ad_reg_126({inst_n_1908,inst_n_1909,inst_n_1910,inst_n_1911}),
-        .ad_reg_127({inst_n_1912,inst_n_1913,inst_n_1914,inst_n_1915}),
-        .ad_reg_128({inst_n_1916,inst_n_1917,inst_n_1918,inst_n_1919}),
-        .ad_reg_129({inst_n_1970,inst_n_1971,inst_n_1972,inst_n_1973}),
+        .ad_reg_120({inst_n_1885,inst_n_1886,inst_n_1887,inst_n_1888}),
+        .ad_reg_121({inst_n_1889,inst_n_1890,inst_n_1891,inst_n_1892}),
+        .ad_reg_122({inst_n_1893,inst_n_1894,inst_n_1895,inst_n_1896}),
+        .ad_reg_123({inst_n_1897,inst_n_1898,inst_n_1899,inst_n_1900}),
+        .ad_reg_124({inst_n_1901,inst_n_1902,inst_n_1903,inst_n_1904}),
+        .ad_reg_125({inst_n_1905,inst_n_1906,inst_n_1907,inst_n_1908}),
+        .ad_reg_126({inst_n_1909,inst_n_1910,inst_n_1911,inst_n_1912}),
+        .ad_reg_127({inst_n_1913,inst_n_1914,inst_n_1915,inst_n_1916}),
+        .ad_reg_128({inst_n_1917,inst_n_1918,inst_n_1919,inst_n_1920}),
+        .ad_reg_129({inst_n_1971,inst_n_1972,inst_n_1973,inst_n_1974}),
         .ad_reg_13({inst_n_600,inst_n_601,inst_n_602,inst_n_603,inst_n_604,inst_n_605,inst_n_606,inst_n_607,inst_n_608,inst_n_609,inst_n_610,inst_n_611,inst_n_612,inst_n_613,inst_n_614,inst_n_615,inst_n_616,inst_n_617,inst_n_618,inst_n_619,inst_n_620,inst_n_621,inst_n_622,inst_n_623,inst_n_624,inst_n_625,inst_n_626,inst_n_627,inst_n_628,inst_n_629,inst_n_630,inst_n_631,inst_n_632,inst_n_633,inst_n_634,inst_n_635,inst_n_636,inst_n_637,inst_n_638,inst_n_639}),
-        .ad_reg_130({inst_n_1974,inst_n_1975,inst_n_1976,inst_n_1977}),
-        .ad_reg_131({inst_n_1978,inst_n_1979,inst_n_1980,inst_n_1981}),
-        .ad_reg_132({inst_n_1982,inst_n_1983,inst_n_1984,inst_n_1985}),
-        .ad_reg_133({inst_n_1986,inst_n_1987,inst_n_1988,inst_n_1989}),
-        .ad_reg_134({inst_n_1990,inst_n_1991,inst_n_1992,inst_n_1993}),
-        .ad_reg_135({inst_n_1994,inst_n_1995,inst_n_1996,inst_n_1997}),
-        .ad_reg_136({inst_n_1998,inst_n_1999,inst_n_2000,inst_n_2001}),
-        .ad_reg_137({inst_n_2002,inst_n_2003,inst_n_2004,inst_n_2005}),
-        .ad_reg_138({inst_n_2006,inst_n_2007,inst_n_2008,inst_n_2009}),
-        .ad_reg_139({inst_n_2060,inst_n_2061,inst_n_2062,inst_n_2063}),
+        .ad_reg_130({inst_n_1975,inst_n_1976,inst_n_1977,inst_n_1978}),
+        .ad_reg_131({inst_n_1979,inst_n_1980,inst_n_1981,inst_n_1982}),
+        .ad_reg_132({inst_n_1983,inst_n_1984,inst_n_1985,inst_n_1986}),
+        .ad_reg_133({inst_n_1987,inst_n_1988,inst_n_1989,inst_n_1990}),
+        .ad_reg_134({inst_n_1991,inst_n_1992,inst_n_1993,inst_n_1994}),
+        .ad_reg_135({inst_n_1995,inst_n_1996,inst_n_1997,inst_n_1998}),
+        .ad_reg_136({inst_n_1999,inst_n_2000,inst_n_2001,inst_n_2002}),
+        .ad_reg_137({inst_n_2003,inst_n_2004,inst_n_2005,inst_n_2006}),
+        .ad_reg_138({inst_n_2007,inst_n_2008,inst_n_2009,inst_n_2010}),
+        .ad_reg_139({inst_n_2061,inst_n_2062,inst_n_2063,inst_n_2064}),
         .ad_reg_14({inst_n_640,inst_n_641,inst_n_642,inst_n_643,inst_n_644,inst_n_645,inst_n_646,inst_n_647,inst_n_648,inst_n_649,inst_n_650,inst_n_651,inst_n_652,inst_n_653,inst_n_654,inst_n_655,inst_n_656,inst_n_657,inst_n_658,inst_n_659,inst_n_660,inst_n_661,inst_n_662,inst_n_663,inst_n_664,inst_n_665,inst_n_666,inst_n_667,inst_n_668,inst_n_669,inst_n_670,inst_n_671,inst_n_672,inst_n_673,inst_n_674,inst_n_675,inst_n_676,inst_n_677,inst_n_678,inst_n_679}),
-        .ad_reg_140({inst_n_2064,inst_n_2065,inst_n_2066,inst_n_2067}),
-        .ad_reg_141({inst_n_2068,inst_n_2069,inst_n_2070,inst_n_2071}),
-        .ad_reg_142({inst_n_2072,inst_n_2073,inst_n_2074,inst_n_2075}),
-        .ad_reg_143({inst_n_2076,inst_n_2077,inst_n_2078,inst_n_2079}),
-        .ad_reg_144({inst_n_2080,inst_n_2081,inst_n_2082,inst_n_2083}),
-        .ad_reg_145({inst_n_2084,inst_n_2085,inst_n_2086,inst_n_2087}),
-        .ad_reg_146({inst_n_2088,inst_n_2089,inst_n_2090,inst_n_2091}),
-        .ad_reg_147({inst_n_2092,inst_n_2093,inst_n_2094,inst_n_2095}),
-        .ad_reg_148({inst_n_2096,inst_n_2097,inst_n_2098,inst_n_2099}),
-        .ad_reg_149({inst_n_2150,inst_n_2151,inst_n_2152,inst_n_2153}),
+        .ad_reg_140({inst_n_2065,inst_n_2066,inst_n_2067,inst_n_2068}),
+        .ad_reg_141({inst_n_2069,inst_n_2070,inst_n_2071,inst_n_2072}),
+        .ad_reg_142({inst_n_2073,inst_n_2074,inst_n_2075,inst_n_2076}),
+        .ad_reg_143({inst_n_2077,inst_n_2078,inst_n_2079,inst_n_2080}),
+        .ad_reg_144({inst_n_2081,inst_n_2082,inst_n_2083,inst_n_2084}),
+        .ad_reg_145({inst_n_2085,inst_n_2086,inst_n_2087,inst_n_2088}),
+        .ad_reg_146({inst_n_2089,inst_n_2090,inst_n_2091,inst_n_2092}),
+        .ad_reg_147({inst_n_2093,inst_n_2094,inst_n_2095,inst_n_2096}),
+        .ad_reg_148({inst_n_2097,inst_n_2098,inst_n_2099,inst_n_2100}),
+        .ad_reg_149({inst_n_2151,inst_n_2152,inst_n_2153,inst_n_2154}),
         .ad_reg_15({inst_n_680,inst_n_681,inst_n_682,inst_n_683,inst_n_684,inst_n_685,inst_n_686,inst_n_687,inst_n_688,inst_n_689,inst_n_690,inst_n_691,inst_n_692,inst_n_693,inst_n_694,inst_n_695,inst_n_696,inst_n_697,inst_n_698,inst_n_699,inst_n_700,inst_n_701,inst_n_702,inst_n_703,inst_n_704,inst_n_705,inst_n_706,inst_n_707,inst_n_708,inst_n_709,inst_n_710,inst_n_711,inst_n_712,inst_n_713,inst_n_714,inst_n_715,inst_n_716,inst_n_717,inst_n_718,inst_n_719}),
-        .ad_reg_150({inst_n_2154,inst_n_2155,inst_n_2156,inst_n_2157}),
-        .ad_reg_151({inst_n_2158,inst_n_2159,inst_n_2160,inst_n_2161}),
-        .ad_reg_152({inst_n_2162,inst_n_2163,inst_n_2164,inst_n_2165}),
-        .ad_reg_153({inst_n_2166,inst_n_2167,inst_n_2168,inst_n_2169}),
-        .ad_reg_154({inst_n_2170,inst_n_2171,inst_n_2172,inst_n_2173}),
-        .ad_reg_155({inst_n_2174,inst_n_2175,inst_n_2176,inst_n_2177}),
-        .ad_reg_156({inst_n_2178,inst_n_2179,inst_n_2180,inst_n_2181}),
-        .ad_reg_157({inst_n_2182,inst_n_2183,inst_n_2184,inst_n_2185}),
-        .ad_reg_158({inst_n_2186,inst_n_2187,inst_n_2188,inst_n_2189}),
-        .ad_reg_159({inst_n_2240,inst_n_2241,inst_n_2242,inst_n_2243}),
+        .ad_reg_150({inst_n_2155,inst_n_2156,inst_n_2157,inst_n_2158}),
+        .ad_reg_151({inst_n_2159,inst_n_2160,inst_n_2161,inst_n_2162}),
+        .ad_reg_152({inst_n_2163,inst_n_2164,inst_n_2165,inst_n_2166}),
+        .ad_reg_153({inst_n_2167,inst_n_2168,inst_n_2169,inst_n_2170}),
+        .ad_reg_154({inst_n_2171,inst_n_2172,inst_n_2173,inst_n_2174}),
+        .ad_reg_155({inst_n_2175,inst_n_2176,inst_n_2177,inst_n_2178}),
+        .ad_reg_156({inst_n_2179,inst_n_2180,inst_n_2181,inst_n_2182}),
+        .ad_reg_157({inst_n_2183,inst_n_2184,inst_n_2185,inst_n_2186}),
+        .ad_reg_158({inst_n_2187,inst_n_2188,inst_n_2189,inst_n_2190}),
+        .ad_reg_159({inst_n_2241,inst_n_2242,inst_n_2243,inst_n_2244}),
         .ad_reg_16({inst_n_720,inst_n_721,inst_n_722,inst_n_723,inst_n_724,inst_n_725,inst_n_726,inst_n_727,inst_n_728,inst_n_729,inst_n_730,inst_n_731,inst_n_732,inst_n_733,inst_n_734,inst_n_735,inst_n_736,inst_n_737,inst_n_738,inst_n_739,inst_n_740,inst_n_741,inst_n_742,inst_n_743,inst_n_744,inst_n_745,inst_n_746,inst_n_747,inst_n_748,inst_n_749,inst_n_750,inst_n_751,inst_n_752,inst_n_753,inst_n_754,inst_n_755,inst_n_756,inst_n_757,inst_n_758,inst_n_759}),
-        .ad_reg_160({inst_n_2244,inst_n_2245,inst_n_2246,inst_n_2247}),
-        .ad_reg_161({inst_n_2248,inst_n_2249,inst_n_2250,inst_n_2251}),
-        .ad_reg_162({inst_n_2252,inst_n_2253,inst_n_2254,inst_n_2255}),
-        .ad_reg_163({inst_n_2256,inst_n_2257,inst_n_2258,inst_n_2259}),
-        .ad_reg_164({inst_n_2260,inst_n_2261,inst_n_2262,inst_n_2263}),
-        .ad_reg_165({inst_n_2264,inst_n_2265,inst_n_2266,inst_n_2267}),
-        .ad_reg_166({inst_n_2268,inst_n_2269,inst_n_2270,inst_n_2271}),
-        .ad_reg_167({inst_n_2272,inst_n_2273,inst_n_2274,inst_n_2275}),
-        .ad_reg_168({inst_n_2276,inst_n_2277,inst_n_2278,inst_n_2279}),
-        .ad_reg_169({inst_n_2330,inst_n_2331,inst_n_2332,inst_n_2333}),
+        .ad_reg_160({inst_n_2245,inst_n_2246,inst_n_2247,inst_n_2248}),
+        .ad_reg_161({inst_n_2249,inst_n_2250,inst_n_2251,inst_n_2252}),
+        .ad_reg_162({inst_n_2253,inst_n_2254,inst_n_2255,inst_n_2256}),
+        .ad_reg_163({inst_n_2257,inst_n_2258,inst_n_2259,inst_n_2260}),
+        .ad_reg_164({inst_n_2261,inst_n_2262,inst_n_2263,inst_n_2264}),
+        .ad_reg_165({inst_n_2265,inst_n_2266,inst_n_2267,inst_n_2268}),
+        .ad_reg_166({inst_n_2269,inst_n_2270,inst_n_2271,inst_n_2272}),
+        .ad_reg_167({inst_n_2273,inst_n_2274,inst_n_2275,inst_n_2276}),
+        .ad_reg_168({inst_n_2277,inst_n_2278,inst_n_2279,inst_n_2280}),
+        .ad_reg_169({inst_n_2331,inst_n_2332,inst_n_2333,inst_n_2334}),
         .ad_reg_17({inst_n_760,inst_n_761,inst_n_762,inst_n_763,inst_n_764,inst_n_765,inst_n_766,inst_n_767,inst_n_768,inst_n_769,inst_n_770,inst_n_771,inst_n_772,inst_n_773,inst_n_774,inst_n_775,inst_n_776,inst_n_777,inst_n_778,inst_n_779,inst_n_780,inst_n_781,inst_n_782,inst_n_783,inst_n_784,inst_n_785,inst_n_786,inst_n_787,inst_n_788,inst_n_789,inst_n_790,inst_n_791,inst_n_792,inst_n_793,inst_n_794,inst_n_795,inst_n_796,inst_n_797,inst_n_798,inst_n_799}),
-        .ad_reg_170({inst_n_2334,inst_n_2335,inst_n_2336,inst_n_2337}),
-        .ad_reg_171({inst_n_2338,inst_n_2339,inst_n_2340,inst_n_2341}),
-        .ad_reg_172({inst_n_2342,inst_n_2343,inst_n_2344,inst_n_2345}),
-        .ad_reg_173({inst_n_2346,inst_n_2347,inst_n_2348,inst_n_2349}),
-        .ad_reg_174({inst_n_2350,inst_n_2351,inst_n_2352,inst_n_2353}),
-        .ad_reg_175({inst_n_2354,inst_n_2355,inst_n_2356,inst_n_2357}),
-        .ad_reg_176({inst_n_2358,inst_n_2359,inst_n_2360,inst_n_2361}),
-        .ad_reg_177({inst_n_2362,inst_n_2363,inst_n_2364,inst_n_2365}),
-        .ad_reg_178({inst_n_2366,inst_n_2367,inst_n_2368,inst_n_2369}),
-        .ad_reg_179({inst_n_2420,inst_n_2421,inst_n_2422,inst_n_2423}),
+        .ad_reg_170({inst_n_2335,inst_n_2336,inst_n_2337,inst_n_2338}),
+        .ad_reg_171({inst_n_2339,inst_n_2340,inst_n_2341,inst_n_2342}),
+        .ad_reg_172({inst_n_2343,inst_n_2344,inst_n_2345,inst_n_2346}),
+        .ad_reg_173({inst_n_2347,inst_n_2348,inst_n_2349,inst_n_2350}),
+        .ad_reg_174({inst_n_2351,inst_n_2352,inst_n_2353,inst_n_2354}),
+        .ad_reg_175({inst_n_2355,inst_n_2356,inst_n_2357,inst_n_2358}),
+        .ad_reg_176({inst_n_2359,inst_n_2360,inst_n_2361,inst_n_2362}),
+        .ad_reg_177({inst_n_2363,inst_n_2364,inst_n_2365,inst_n_2366}),
+        .ad_reg_178({inst_n_2367,inst_n_2368,inst_n_2369,inst_n_2370}),
+        .ad_reg_179({inst_n_2421,inst_n_2422,inst_n_2423,inst_n_2424}),
         .ad_reg_18({inst_n_800,inst_n_801,inst_n_802,inst_n_803,inst_n_804,inst_n_805,inst_n_806,inst_n_807,inst_n_808,inst_n_809,inst_n_810,inst_n_811,inst_n_812,inst_n_813,inst_n_814,inst_n_815,inst_n_816,inst_n_817,inst_n_818,inst_n_819,inst_n_820,inst_n_821,inst_n_822,inst_n_823,inst_n_824,inst_n_825,inst_n_826,inst_n_827,inst_n_828,inst_n_829,inst_n_830,inst_n_831,inst_n_832,inst_n_833,inst_n_834,inst_n_835,inst_n_836,inst_n_837,inst_n_838,inst_n_839}),
-        .ad_reg_180({inst_n_2424,inst_n_2425,inst_n_2426,inst_n_2427}),
-        .ad_reg_181({inst_n_2428,inst_n_2429,inst_n_2430,inst_n_2431}),
-        .ad_reg_182({inst_n_2432,inst_n_2433,inst_n_2434,inst_n_2435}),
-        .ad_reg_183({inst_n_2436,inst_n_2437,inst_n_2438,inst_n_2439}),
-        .ad_reg_184({inst_n_2440,inst_n_2441,inst_n_2442,inst_n_2443}),
-        .ad_reg_185({inst_n_2444,inst_n_2445,inst_n_2446,inst_n_2447}),
-        .ad_reg_186({inst_n_2448,inst_n_2449,inst_n_2450,inst_n_2451}),
-        .ad_reg_187({inst_n_2452,inst_n_2453,inst_n_2454,inst_n_2455}),
-        .ad_reg_188({inst_n_2456,inst_n_2457,inst_n_2458,inst_n_2459}),
-        .ad_reg_189({inst_n_2510,inst_n_2511,inst_n_2512,inst_n_2513}),
+        .ad_reg_180({inst_n_2425,inst_n_2426,inst_n_2427,inst_n_2428}),
+        .ad_reg_181({inst_n_2429,inst_n_2430,inst_n_2431,inst_n_2432}),
+        .ad_reg_182({inst_n_2433,inst_n_2434,inst_n_2435,inst_n_2436}),
+        .ad_reg_183({inst_n_2437,inst_n_2438,inst_n_2439,inst_n_2440}),
+        .ad_reg_184({inst_n_2441,inst_n_2442,inst_n_2443,inst_n_2444}),
+        .ad_reg_185({inst_n_2445,inst_n_2446,inst_n_2447,inst_n_2448}),
+        .ad_reg_186({inst_n_2449,inst_n_2450,inst_n_2451,inst_n_2452}),
+        .ad_reg_187({inst_n_2453,inst_n_2454,inst_n_2455,inst_n_2456}),
+        .ad_reg_188({inst_n_2457,inst_n_2458,inst_n_2459,inst_n_2460}),
+        .ad_reg_189({inst_n_2511,inst_n_2512,inst_n_2513,inst_n_2514}),
         .ad_reg_19({inst_n_840,inst_n_841,inst_n_842,inst_n_843,inst_n_844,inst_n_845,inst_n_846,inst_n_847,inst_n_848,inst_n_849,inst_n_850,inst_n_851,inst_n_852,inst_n_853,inst_n_854,inst_n_855,inst_n_856,inst_n_857,inst_n_858,inst_n_859,inst_n_860,inst_n_861,inst_n_862,inst_n_863,inst_n_864,inst_n_865,inst_n_866,inst_n_867,inst_n_868,inst_n_869,inst_n_870,inst_n_871,inst_n_872,inst_n_873,inst_n_874,inst_n_875,inst_n_876,inst_n_877,inst_n_878,inst_n_879}),
-        .ad_reg_190({inst_n_2514,inst_n_2515,inst_n_2516,inst_n_2517}),
-        .ad_reg_191({inst_n_2518,inst_n_2519,inst_n_2520,inst_n_2521}),
-        .ad_reg_192({inst_n_2522,inst_n_2523,inst_n_2524,inst_n_2525}),
-        .ad_reg_193({inst_n_2526,inst_n_2527,inst_n_2528,inst_n_2529}),
-        .ad_reg_194({inst_n_2530,inst_n_2531,inst_n_2532,inst_n_2533}),
-        .ad_reg_195({inst_n_2534,inst_n_2535,inst_n_2536,inst_n_2537}),
-        .ad_reg_196({inst_n_2538,inst_n_2539,inst_n_2540,inst_n_2541}),
-        .ad_reg_197({inst_n_2542,inst_n_2543,inst_n_2544,inst_n_2545}),
-        .ad_reg_198({inst_n_2546,inst_n_2547,inst_n_2548,inst_n_2549}),
-        .ad_reg_199({inst_n_2696,inst_n_2697,inst_n_2698,inst_n_2699}),
+        .ad_reg_190({inst_n_2515,inst_n_2516,inst_n_2517,inst_n_2518}),
+        .ad_reg_191({inst_n_2519,inst_n_2520,inst_n_2521,inst_n_2522}),
+        .ad_reg_192({inst_n_2523,inst_n_2524,inst_n_2525,inst_n_2526}),
+        .ad_reg_193({inst_n_2527,inst_n_2528,inst_n_2529,inst_n_2530}),
+        .ad_reg_194({inst_n_2531,inst_n_2532,inst_n_2533,inst_n_2534}),
+        .ad_reg_195({inst_n_2535,inst_n_2536,inst_n_2537,inst_n_2538}),
+        .ad_reg_196({inst_n_2539,inst_n_2540,inst_n_2541,inst_n_2542}),
+        .ad_reg_197({inst_n_2543,inst_n_2544,inst_n_2545,inst_n_2546}),
+        .ad_reg_198({inst_n_2547,inst_n_2548,inst_n_2549,inst_n_2550}),
+        .ad_reg_199({inst_n_2697,inst_n_2698,inst_n_2699,inst_n_2700}),
         .ad_reg_2({inst_n_160,inst_n_161,inst_n_162,inst_n_163,inst_n_164,inst_n_165,inst_n_166,inst_n_167,inst_n_168,inst_n_169,inst_n_170,inst_n_171,inst_n_172,inst_n_173,inst_n_174,inst_n_175,inst_n_176,inst_n_177,inst_n_178,inst_n_179,inst_n_180,inst_n_181,inst_n_182,inst_n_183,inst_n_184,inst_n_185,inst_n_186,inst_n_187,inst_n_188,inst_n_189,inst_n_190,inst_n_191,inst_n_192,inst_n_193,inst_n_194,inst_n_195,inst_n_196,inst_n_197,inst_n_198,inst_n_199}),
-        .ad_reg_20({inst_n_984,inst_n_985,inst_n_986,inst_n_987}),
-        .ad_reg_200({inst_n_2700,inst_n_2701,inst_n_2702,inst_n_2703}),
-        .ad_reg_201({inst_n_2704,inst_n_2705,inst_n_2706,inst_n_2707}),
-        .ad_reg_202({inst_n_2708,inst_n_2709,inst_n_2710,inst_n_2711}),
-        .ad_reg_203({inst_n_2712,inst_n_2713,inst_n_2714,inst_n_2715}),
-        .ad_reg_204({inst_n_2716,inst_n_2717,inst_n_2718,inst_n_2719}),
-        .ad_reg_205({inst_n_2720,inst_n_2721,inst_n_2722,inst_n_2723}),
-        .ad_reg_206({inst_n_2724,inst_n_2725,inst_n_2726,inst_n_2727}),
-        .ad_reg_207({inst_n_2728,inst_n_2729,inst_n_2730,inst_n_2731}),
-        .ad_reg_208({inst_n_2732,inst_n_2733,inst_n_2734,inst_n_2735}),
-        .ad_reg_209({inst_n_2786,inst_n_2787,inst_n_2788,inst_n_2789}),
-        .ad_reg_21({inst_n_988,inst_n_989,inst_n_990,inst_n_991}),
-        .ad_reg_210({inst_n_2790,inst_n_2791,inst_n_2792,inst_n_2793}),
-        .ad_reg_211({inst_n_2794,inst_n_2795,inst_n_2796,inst_n_2797}),
-        .ad_reg_212({inst_n_2798,inst_n_2799,inst_n_2800,inst_n_2801}),
-        .ad_reg_213({inst_n_2802,inst_n_2803,inst_n_2804,inst_n_2805}),
-        .ad_reg_214({inst_n_2806,inst_n_2807,inst_n_2808,inst_n_2809}),
-        .ad_reg_215({inst_n_2810,inst_n_2811,inst_n_2812,inst_n_2813}),
-        .ad_reg_216({inst_n_2814,inst_n_2815,inst_n_2816,inst_n_2817}),
-        .ad_reg_217({inst_n_2818,inst_n_2819,inst_n_2820,inst_n_2821}),
-        .ad_reg_218({inst_n_2822,inst_n_2823,inst_n_2824,inst_n_2825}),
-        .ad_reg_219({inst_n_2876,inst_n_2877,inst_n_2878,inst_n_2879}),
-        .ad_reg_22({inst_n_992,inst_n_993,inst_n_994,inst_n_995}),
-        .ad_reg_220({inst_n_2880,inst_n_2881,inst_n_2882,inst_n_2883}),
-        .ad_reg_221({inst_n_2884,inst_n_2885,inst_n_2886,inst_n_2887}),
-        .ad_reg_222({inst_n_2888,inst_n_2889,inst_n_2890,inst_n_2891}),
-        .ad_reg_223({inst_n_2892,inst_n_2893,inst_n_2894,inst_n_2895}),
-        .ad_reg_224({inst_n_2896,inst_n_2897,inst_n_2898,inst_n_2899}),
-        .ad_reg_225({inst_n_2900,inst_n_2901,inst_n_2902,inst_n_2903}),
-        .ad_reg_226({inst_n_2904,inst_n_2905,inst_n_2906,inst_n_2907}),
-        .ad_reg_227({inst_n_2908,inst_n_2909,inst_n_2910,inst_n_2911}),
-        .ad_reg_228({inst_n_2912,inst_n_2913,inst_n_2914,inst_n_2915}),
-        .ad_reg_229({inst_n_2966,inst_n_2967,inst_n_2968,inst_n_2969}),
-        .ad_reg_23({inst_n_996,inst_n_997,inst_n_998,inst_n_999}),
-        .ad_reg_230({inst_n_2970,inst_n_2971,inst_n_2972,inst_n_2973}),
-        .ad_reg_231({inst_n_2974,inst_n_2975,inst_n_2976,inst_n_2977}),
-        .ad_reg_232({inst_n_2978,inst_n_2979,inst_n_2980,inst_n_2981}),
-        .ad_reg_233({inst_n_2982,inst_n_2983,inst_n_2984,inst_n_2985}),
-        .ad_reg_234({inst_n_2986,inst_n_2987,inst_n_2988,inst_n_2989}),
-        .ad_reg_235({inst_n_2990,inst_n_2991,inst_n_2992,inst_n_2993}),
-        .ad_reg_236({inst_n_2994,inst_n_2995,inst_n_2996,inst_n_2997}),
-        .ad_reg_237({inst_n_2998,inst_n_2999,inst_n_3000,inst_n_3001}),
-        .ad_reg_238({inst_n_3002,inst_n_3003,inst_n_3004,inst_n_3005}),
+        .ad_reg_20({inst_n_985,inst_n_986,inst_n_987,inst_n_988}),
+        .ad_reg_200({inst_n_2701,inst_n_2702,inst_n_2703,inst_n_2704}),
+        .ad_reg_201({inst_n_2705,inst_n_2706,inst_n_2707,inst_n_2708}),
+        .ad_reg_202({inst_n_2709,inst_n_2710,inst_n_2711,inst_n_2712}),
+        .ad_reg_203({inst_n_2713,inst_n_2714,inst_n_2715,inst_n_2716}),
+        .ad_reg_204({inst_n_2717,inst_n_2718,inst_n_2719,inst_n_2720}),
+        .ad_reg_205({inst_n_2721,inst_n_2722,inst_n_2723,inst_n_2724}),
+        .ad_reg_206({inst_n_2725,inst_n_2726,inst_n_2727,inst_n_2728}),
+        .ad_reg_207({inst_n_2729,inst_n_2730,inst_n_2731,inst_n_2732}),
+        .ad_reg_208({inst_n_2733,inst_n_2734,inst_n_2735,inst_n_2736}),
+        .ad_reg_209({inst_n_2787,inst_n_2788,inst_n_2789,inst_n_2790}),
+        .ad_reg_21({inst_n_989,inst_n_990,inst_n_991,inst_n_992}),
+        .ad_reg_210({inst_n_2791,inst_n_2792,inst_n_2793,inst_n_2794}),
+        .ad_reg_211({inst_n_2795,inst_n_2796,inst_n_2797,inst_n_2798}),
+        .ad_reg_212({inst_n_2799,inst_n_2800,inst_n_2801,inst_n_2802}),
+        .ad_reg_213({inst_n_2803,inst_n_2804,inst_n_2805,inst_n_2806}),
+        .ad_reg_214({inst_n_2807,inst_n_2808,inst_n_2809,inst_n_2810}),
+        .ad_reg_215({inst_n_2811,inst_n_2812,inst_n_2813,inst_n_2814}),
+        .ad_reg_216({inst_n_2815,inst_n_2816,inst_n_2817,inst_n_2818}),
+        .ad_reg_217({inst_n_2819,inst_n_2820,inst_n_2821,inst_n_2822}),
+        .ad_reg_218({inst_n_2823,inst_n_2824,inst_n_2825,inst_n_2826}),
+        .ad_reg_219({inst_n_2877,inst_n_2878,inst_n_2879,inst_n_2880}),
+        .ad_reg_22({inst_n_993,inst_n_994,inst_n_995,inst_n_996}),
+        .ad_reg_220({inst_n_2881,inst_n_2882,inst_n_2883,inst_n_2884}),
+        .ad_reg_221({inst_n_2885,inst_n_2886,inst_n_2887,inst_n_2888}),
+        .ad_reg_222({inst_n_2889,inst_n_2890,inst_n_2891,inst_n_2892}),
+        .ad_reg_223({inst_n_2893,inst_n_2894,inst_n_2895,inst_n_2896}),
+        .ad_reg_224({inst_n_2897,inst_n_2898,inst_n_2899,inst_n_2900}),
+        .ad_reg_225({inst_n_2901,inst_n_2902,inst_n_2903,inst_n_2904}),
+        .ad_reg_226({inst_n_2905,inst_n_2906,inst_n_2907,inst_n_2908}),
+        .ad_reg_227({inst_n_2909,inst_n_2910,inst_n_2911,inst_n_2912}),
+        .ad_reg_228({inst_n_2913,inst_n_2914,inst_n_2915,inst_n_2916}),
+        .ad_reg_229({inst_n_2967,inst_n_2968,inst_n_2969,inst_n_2970}),
+        .ad_reg_23({inst_n_997,inst_n_998,inst_n_999,inst_n_1000}),
+        .ad_reg_230({inst_n_2971,inst_n_2972,inst_n_2973,inst_n_2974}),
+        .ad_reg_231({inst_n_2975,inst_n_2976,inst_n_2977,inst_n_2978}),
+        .ad_reg_232({inst_n_2979,inst_n_2980,inst_n_2981,inst_n_2982}),
+        .ad_reg_233({inst_n_2983,inst_n_2984,inst_n_2985,inst_n_2986}),
+        .ad_reg_234({inst_n_2987,inst_n_2988,inst_n_2989,inst_n_2990}),
+        .ad_reg_235({inst_n_2991,inst_n_2992,inst_n_2993,inst_n_2994}),
+        .ad_reg_236({inst_n_2995,inst_n_2996,inst_n_2997,inst_n_2998}),
+        .ad_reg_237({inst_n_2999,inst_n_3000,inst_n_3001,inst_n_3002}),
+        .ad_reg_238({inst_n_3003,inst_n_3004,inst_n_3005,inst_n_3006}),
         .ad_reg_239(\pre_chirp[0].shift_to_zoom/ad_reg_i_2_n_0 ),
-        .ad_reg_24({inst_n_1000,inst_n_1001,inst_n_1002,inst_n_1003}),
+        .ad_reg_24({inst_n_1001,inst_n_1002,inst_n_1003,inst_n_1004}),
         .ad_reg_240(\pre_chirp[1].shift_to_zoom/ad_reg_i_2_n_0 ),
-        .ad_reg_25({inst_n_1004,inst_n_1005,inst_n_1006,inst_n_1007}),
-        .ad_reg_26({inst_n_1008,inst_n_1009,inst_n_1010,inst_n_1011}),
-        .ad_reg_27({inst_n_1012,inst_n_1013,inst_n_1014,inst_n_1015}),
-        .ad_reg_28({inst_n_1016,inst_n_1017,inst_n_1018,inst_n_1019}),
-        .ad_reg_29({inst_n_1070,inst_n_1071,inst_n_1072,inst_n_1073}),
+        .ad_reg_25({inst_n_1005,inst_n_1006,inst_n_1007,inst_n_1008}),
+        .ad_reg_26({inst_n_1009,inst_n_1010,inst_n_1011,inst_n_1012}),
+        .ad_reg_27({inst_n_1013,inst_n_1014,inst_n_1015,inst_n_1016}),
+        .ad_reg_28({inst_n_1017,inst_n_1018,inst_n_1019,inst_n_1020}),
+        .ad_reg_29({inst_n_1071,inst_n_1072,inst_n_1073,inst_n_1074}),
         .ad_reg_3({inst_n_200,inst_n_201,inst_n_202,inst_n_203,inst_n_204,inst_n_205,inst_n_206,inst_n_207,inst_n_208,inst_n_209,inst_n_210,inst_n_211,inst_n_212,inst_n_213,inst_n_214,inst_n_215,inst_n_216,inst_n_217,inst_n_218,inst_n_219,inst_n_220,inst_n_221,inst_n_222,inst_n_223,inst_n_224,inst_n_225,inst_n_226,inst_n_227,inst_n_228,inst_n_229,inst_n_230,inst_n_231,inst_n_232,inst_n_233,inst_n_234,inst_n_235,inst_n_236,inst_n_237,inst_n_238,inst_n_239}),
-        .ad_reg_30({inst_n_1074,inst_n_1075,inst_n_1076,inst_n_1077}),
-        .ad_reg_31({inst_n_1078,inst_n_1079,inst_n_1080,inst_n_1081}),
-        .ad_reg_32({inst_n_1082,inst_n_1083,inst_n_1084,inst_n_1085}),
-        .ad_reg_33({inst_n_1086,inst_n_1087,inst_n_1088,inst_n_1089}),
-        .ad_reg_34({inst_n_1090,inst_n_1091,inst_n_1092,inst_n_1093}),
-        .ad_reg_35({inst_n_1094,inst_n_1095,inst_n_1096,inst_n_1097}),
-        .ad_reg_36({inst_n_1098,inst_n_1099,inst_n_1100,inst_n_1101}),
-        .ad_reg_37({inst_n_1102,inst_n_1103,inst_n_1104,inst_n_1105}),
-        .ad_reg_38({inst_n_1106,inst_n_1107,inst_n_1108,inst_n_1109}),
-        .ad_reg_39({inst_n_1160,inst_n_1161,inst_n_1162,inst_n_1163}),
+        .ad_reg_30({inst_n_1075,inst_n_1076,inst_n_1077,inst_n_1078}),
+        .ad_reg_31({inst_n_1079,inst_n_1080,inst_n_1081,inst_n_1082}),
+        .ad_reg_32({inst_n_1083,inst_n_1084,inst_n_1085,inst_n_1086}),
+        .ad_reg_33({inst_n_1087,inst_n_1088,inst_n_1089,inst_n_1090}),
+        .ad_reg_34({inst_n_1091,inst_n_1092,inst_n_1093,inst_n_1094}),
+        .ad_reg_35({inst_n_1095,inst_n_1096,inst_n_1097,inst_n_1098}),
+        .ad_reg_36({inst_n_1099,inst_n_1100,inst_n_1101,inst_n_1102}),
+        .ad_reg_37({inst_n_1103,inst_n_1104,inst_n_1105,inst_n_1106}),
+        .ad_reg_38({inst_n_1107,inst_n_1108,inst_n_1109,inst_n_1110}),
+        .ad_reg_39({inst_n_1161,inst_n_1162,inst_n_1163,inst_n_1164}),
         .ad_reg_4({inst_n_240,inst_n_241,inst_n_242,inst_n_243,inst_n_244,inst_n_245,inst_n_246,inst_n_247,inst_n_248,inst_n_249,inst_n_250,inst_n_251,inst_n_252,inst_n_253,inst_n_254,inst_n_255,inst_n_256,inst_n_257,inst_n_258,inst_n_259,inst_n_260,inst_n_261,inst_n_262,inst_n_263,inst_n_264,inst_n_265,inst_n_266,inst_n_267,inst_n_268,inst_n_269,inst_n_270,inst_n_271,inst_n_272,inst_n_273,inst_n_274,inst_n_275,inst_n_276,inst_n_277,inst_n_278,inst_n_279}),
-        .ad_reg_40({inst_n_1164,inst_n_1165,inst_n_1166,inst_n_1167}),
-        .ad_reg_41({inst_n_1168,inst_n_1169,inst_n_1170,inst_n_1171}),
-        .ad_reg_42({inst_n_1172,inst_n_1173,inst_n_1174,inst_n_1175}),
-        .ad_reg_43({inst_n_1176,inst_n_1177,inst_n_1178,inst_n_1179}),
-        .ad_reg_44({inst_n_1180,inst_n_1181,inst_n_1182,inst_n_1183}),
-        .ad_reg_45({inst_n_1184,inst_n_1185,inst_n_1186,inst_n_1187}),
-        .ad_reg_46({inst_n_1188,inst_n_1189,inst_n_1190,inst_n_1191}),
-        .ad_reg_47({inst_n_1192,inst_n_1193,inst_n_1194,inst_n_1195}),
-        .ad_reg_48({inst_n_1196,inst_n_1197,inst_n_1198,inst_n_1199}),
-        .ad_reg_49({inst_n_1250,inst_n_1251,inst_n_1252,inst_n_1253}),
+        .ad_reg_40({inst_n_1165,inst_n_1166,inst_n_1167,inst_n_1168}),
+        .ad_reg_41({inst_n_1169,inst_n_1170,inst_n_1171,inst_n_1172}),
+        .ad_reg_42({inst_n_1173,inst_n_1174,inst_n_1175,inst_n_1176}),
+        .ad_reg_43({inst_n_1177,inst_n_1178,inst_n_1179,inst_n_1180}),
+        .ad_reg_44({inst_n_1181,inst_n_1182,inst_n_1183,inst_n_1184}),
+        .ad_reg_45({inst_n_1185,inst_n_1186,inst_n_1187,inst_n_1188}),
+        .ad_reg_46({inst_n_1189,inst_n_1190,inst_n_1191,inst_n_1192}),
+        .ad_reg_47({inst_n_1193,inst_n_1194,inst_n_1195,inst_n_1196}),
+        .ad_reg_48({inst_n_1197,inst_n_1198,inst_n_1199,inst_n_1200}),
+        .ad_reg_49({inst_n_1251,inst_n_1252,inst_n_1253,inst_n_1254}),
         .ad_reg_5({inst_n_280,inst_n_281,inst_n_282,inst_n_283,inst_n_284,inst_n_285,inst_n_286,inst_n_287,inst_n_288,inst_n_289,inst_n_290,inst_n_291,inst_n_292,inst_n_293,inst_n_294,inst_n_295,inst_n_296,inst_n_297,inst_n_298,inst_n_299,inst_n_300,inst_n_301,inst_n_302,inst_n_303,inst_n_304,inst_n_305,inst_n_306,inst_n_307,inst_n_308,inst_n_309,inst_n_310,inst_n_311,inst_n_312,inst_n_313,inst_n_314,inst_n_315,inst_n_316,inst_n_317,inst_n_318,inst_n_319}),
-        .ad_reg_50({inst_n_1254,inst_n_1255,inst_n_1256,inst_n_1257}),
-        .ad_reg_51({inst_n_1258,inst_n_1259,inst_n_1260,inst_n_1261}),
-        .ad_reg_52({inst_n_1262,inst_n_1263,inst_n_1264,inst_n_1265}),
-        .ad_reg_53({inst_n_1266,inst_n_1267,inst_n_1268,inst_n_1269}),
-        .ad_reg_54({inst_n_1270,inst_n_1271,inst_n_1272,inst_n_1273}),
-        .ad_reg_55({inst_n_1274,inst_n_1275,inst_n_1276,inst_n_1277}),
-        .ad_reg_56({inst_n_1278,inst_n_1279,inst_n_1280,inst_n_1281}),
-        .ad_reg_57({inst_n_1282,inst_n_1283,inst_n_1284,inst_n_1285}),
-        .ad_reg_58({inst_n_1286,inst_n_1287,inst_n_1288,inst_n_1289}),
-        .ad_reg_59({inst_n_1340,inst_n_1341,inst_n_1342,inst_n_1343}),
+        .ad_reg_50({inst_n_1255,inst_n_1256,inst_n_1257,inst_n_1258}),
+        .ad_reg_51({inst_n_1259,inst_n_1260,inst_n_1261,inst_n_1262}),
+        .ad_reg_52({inst_n_1263,inst_n_1264,inst_n_1265,inst_n_1266}),
+        .ad_reg_53({inst_n_1267,inst_n_1268,inst_n_1269,inst_n_1270}),
+        .ad_reg_54({inst_n_1271,inst_n_1272,inst_n_1273,inst_n_1274}),
+        .ad_reg_55({inst_n_1275,inst_n_1276,inst_n_1277,inst_n_1278}),
+        .ad_reg_56({inst_n_1279,inst_n_1280,inst_n_1281,inst_n_1282}),
+        .ad_reg_57({inst_n_1283,inst_n_1284,inst_n_1285,inst_n_1286}),
+        .ad_reg_58({inst_n_1287,inst_n_1288,inst_n_1289,inst_n_1290}),
+        .ad_reg_59({inst_n_1341,inst_n_1342,inst_n_1343,inst_n_1344}),
         .ad_reg_6({inst_n_320,inst_n_321,inst_n_322,inst_n_323,inst_n_324,inst_n_325,inst_n_326,inst_n_327,inst_n_328,inst_n_329,inst_n_330,inst_n_331,inst_n_332,inst_n_333,inst_n_334,inst_n_335,inst_n_336,inst_n_337,inst_n_338,inst_n_339,inst_n_340,inst_n_341,inst_n_342,inst_n_343,inst_n_344,inst_n_345,inst_n_346,inst_n_347,inst_n_348,inst_n_349,inst_n_350,inst_n_351,inst_n_352,inst_n_353,inst_n_354,inst_n_355,inst_n_356,inst_n_357,inst_n_358,inst_n_359}),
-        .ad_reg_60({inst_n_1344,inst_n_1345,inst_n_1346,inst_n_1347}),
-        .ad_reg_61({inst_n_1348,inst_n_1349,inst_n_1350,inst_n_1351}),
-        .ad_reg_62({inst_n_1352,inst_n_1353,inst_n_1354,inst_n_1355}),
-        .ad_reg_63({inst_n_1356,inst_n_1357,inst_n_1358,inst_n_1359}),
-        .ad_reg_64({inst_n_1360,inst_n_1361,inst_n_1362,inst_n_1363}),
-        .ad_reg_65({inst_n_1364,inst_n_1365,inst_n_1366,inst_n_1367}),
-        .ad_reg_66({inst_n_1368,inst_n_1369,inst_n_1370,inst_n_1371}),
-        .ad_reg_67({inst_n_1372,inst_n_1373,inst_n_1374,inst_n_1375}),
-        .ad_reg_68({inst_n_1376,inst_n_1377,inst_n_1378,inst_n_1379}),
-        .ad_reg_69({inst_n_1430,inst_n_1431,inst_n_1432,inst_n_1433}),
+        .ad_reg_60({inst_n_1345,inst_n_1346,inst_n_1347,inst_n_1348}),
+        .ad_reg_61({inst_n_1349,inst_n_1350,inst_n_1351,inst_n_1352}),
+        .ad_reg_62({inst_n_1353,inst_n_1354,inst_n_1355,inst_n_1356}),
+        .ad_reg_63({inst_n_1357,inst_n_1358,inst_n_1359,inst_n_1360}),
+        .ad_reg_64({inst_n_1361,inst_n_1362,inst_n_1363,inst_n_1364}),
+        .ad_reg_65({inst_n_1365,inst_n_1366,inst_n_1367,inst_n_1368}),
+        .ad_reg_66({inst_n_1369,inst_n_1370,inst_n_1371,inst_n_1372}),
+        .ad_reg_67({inst_n_1373,inst_n_1374,inst_n_1375,inst_n_1376}),
+        .ad_reg_68({inst_n_1377,inst_n_1378,inst_n_1379,inst_n_1380}),
+        .ad_reg_69({inst_n_1431,inst_n_1432,inst_n_1433,inst_n_1434}),
         .ad_reg_7({inst_n_360,inst_n_361,inst_n_362,inst_n_363,inst_n_364,inst_n_365,inst_n_366,inst_n_367,inst_n_368,inst_n_369,inst_n_370,inst_n_371,inst_n_372,inst_n_373,inst_n_374,inst_n_375,inst_n_376,inst_n_377,inst_n_378,inst_n_379,inst_n_380,inst_n_381,inst_n_382,inst_n_383,inst_n_384,inst_n_385,inst_n_386,inst_n_387,inst_n_388,inst_n_389,inst_n_390,inst_n_391,inst_n_392,inst_n_393,inst_n_394,inst_n_395,inst_n_396,inst_n_397,inst_n_398,inst_n_399}),
-        .ad_reg_70({inst_n_1434,inst_n_1435,inst_n_1436,inst_n_1437}),
-        .ad_reg_71({inst_n_1438,inst_n_1439,inst_n_1440,inst_n_1441}),
-        .ad_reg_72({inst_n_1442,inst_n_1443,inst_n_1444,inst_n_1445}),
-        .ad_reg_73({inst_n_1446,inst_n_1447,inst_n_1448,inst_n_1449}),
-        .ad_reg_74({inst_n_1450,inst_n_1451,inst_n_1452,inst_n_1453}),
-        .ad_reg_75({inst_n_1454,inst_n_1455,inst_n_1456,inst_n_1457}),
-        .ad_reg_76({inst_n_1458,inst_n_1459,inst_n_1460,inst_n_1461}),
-        .ad_reg_77({inst_n_1462,inst_n_1463,inst_n_1464,inst_n_1465}),
-        .ad_reg_78({inst_n_1466,inst_n_1467,inst_n_1468,inst_n_1469}),
-        .ad_reg_79({inst_n_1520,inst_n_1521,inst_n_1522,inst_n_1523}),
+        .ad_reg_70({inst_n_1435,inst_n_1436,inst_n_1437,inst_n_1438}),
+        .ad_reg_71({inst_n_1439,inst_n_1440,inst_n_1441,inst_n_1442}),
+        .ad_reg_72({inst_n_1443,inst_n_1444,inst_n_1445,inst_n_1446}),
+        .ad_reg_73({inst_n_1447,inst_n_1448,inst_n_1449,inst_n_1450}),
+        .ad_reg_74({inst_n_1451,inst_n_1452,inst_n_1453,inst_n_1454}),
+        .ad_reg_75({inst_n_1455,inst_n_1456,inst_n_1457,inst_n_1458}),
+        .ad_reg_76({inst_n_1459,inst_n_1460,inst_n_1461,inst_n_1462}),
+        .ad_reg_77({inst_n_1463,inst_n_1464,inst_n_1465,inst_n_1466}),
+        .ad_reg_78({inst_n_1467,inst_n_1468,inst_n_1469,inst_n_1470}),
+        .ad_reg_79({inst_n_1521,inst_n_1522,inst_n_1523,inst_n_1524}),
         .ad_reg_8({inst_n_400,inst_n_401,inst_n_402,inst_n_403,inst_n_404,inst_n_405,inst_n_406,inst_n_407,inst_n_408,inst_n_409,inst_n_410,inst_n_411,inst_n_412,inst_n_413,inst_n_414,inst_n_415,inst_n_416,inst_n_417,inst_n_418,inst_n_419,inst_n_420,inst_n_421,inst_n_422,inst_n_423,inst_n_424,inst_n_425,inst_n_426,inst_n_427,inst_n_428,inst_n_429,inst_n_430,inst_n_431,inst_n_432,inst_n_433,inst_n_434,inst_n_435,inst_n_436,inst_n_437,inst_n_438,inst_n_439}),
-        .ad_reg_80({inst_n_1524,inst_n_1525,inst_n_1526,inst_n_1527}),
-        .ad_reg_81({inst_n_1528,inst_n_1529,inst_n_1530,inst_n_1531}),
-        .ad_reg_82({inst_n_1532,inst_n_1533,inst_n_1534,inst_n_1535}),
-        .ad_reg_83({inst_n_1536,inst_n_1537,inst_n_1538,inst_n_1539}),
-        .ad_reg_84({inst_n_1540,inst_n_1541,inst_n_1542,inst_n_1543}),
-        .ad_reg_85({inst_n_1544,inst_n_1545,inst_n_1546,inst_n_1547}),
-        .ad_reg_86({inst_n_1548,inst_n_1549,inst_n_1550,inst_n_1551}),
-        .ad_reg_87({inst_n_1552,inst_n_1553,inst_n_1554,inst_n_1555}),
-        .ad_reg_88({inst_n_1556,inst_n_1557,inst_n_1558,inst_n_1559}),
-        .ad_reg_89({inst_n_1610,inst_n_1611,inst_n_1612,inst_n_1613}),
+        .ad_reg_80({inst_n_1525,inst_n_1526,inst_n_1527,inst_n_1528}),
+        .ad_reg_81({inst_n_1529,inst_n_1530,inst_n_1531,inst_n_1532}),
+        .ad_reg_82({inst_n_1533,inst_n_1534,inst_n_1535,inst_n_1536}),
+        .ad_reg_83({inst_n_1537,inst_n_1538,inst_n_1539,inst_n_1540}),
+        .ad_reg_84({inst_n_1541,inst_n_1542,inst_n_1543,inst_n_1544}),
+        .ad_reg_85({inst_n_1545,inst_n_1546,inst_n_1547,inst_n_1548}),
+        .ad_reg_86({inst_n_1549,inst_n_1550,inst_n_1551,inst_n_1552}),
+        .ad_reg_87({inst_n_1553,inst_n_1554,inst_n_1555,inst_n_1556}),
+        .ad_reg_88({inst_n_1557,inst_n_1558,inst_n_1559,inst_n_1560}),
+        .ad_reg_89({inst_n_1611,inst_n_1612,inst_n_1613,inst_n_1614}),
         .ad_reg_9({inst_n_440,inst_n_441,inst_n_442,inst_n_443,inst_n_444,inst_n_445,inst_n_446,inst_n_447,inst_n_448,inst_n_449,inst_n_450,inst_n_451,inst_n_452,inst_n_453,inst_n_454,inst_n_455,inst_n_456,inst_n_457,inst_n_458,inst_n_459,inst_n_460,inst_n_461,inst_n_462,inst_n_463,inst_n_464,inst_n_465,inst_n_466,inst_n_467,inst_n_468,inst_n_469,inst_n_470,inst_n_471,inst_n_472,inst_n_473,inst_n_474,inst_n_475,inst_n_476,inst_n_477,inst_n_478,inst_n_479}),
-        .ad_reg_90({inst_n_1614,inst_n_1615,inst_n_1616,inst_n_1617}),
-        .ad_reg_91({inst_n_1618,inst_n_1619,inst_n_1620,inst_n_1621}),
-        .ad_reg_92({inst_n_1622,inst_n_1623,inst_n_1624,inst_n_1625}),
-        .ad_reg_93({inst_n_1626,inst_n_1627,inst_n_1628,inst_n_1629}),
-        .ad_reg_94({inst_n_1630,inst_n_1631,inst_n_1632,inst_n_1633}),
-        .ad_reg_95({inst_n_1634,inst_n_1635,inst_n_1636,inst_n_1637}),
-        .ad_reg_96({inst_n_1638,inst_n_1639,inst_n_1640,inst_n_1641}),
-        .ad_reg_97({inst_n_1642,inst_n_1643,inst_n_1644,inst_n_1645}),
-        .ad_reg_98({inst_n_1646,inst_n_1647,inst_n_1648,inst_n_1649}),
-        .ad_reg_99({inst_n_1700,inst_n_1701,inst_n_1702,inst_n_1703}),
+        .ad_reg_90({inst_n_1615,inst_n_1616,inst_n_1617,inst_n_1618}),
+        .ad_reg_91({inst_n_1619,inst_n_1620,inst_n_1621,inst_n_1622}),
+        .ad_reg_92({inst_n_1623,inst_n_1624,inst_n_1625,inst_n_1626}),
+        .ad_reg_93({inst_n_1627,inst_n_1628,inst_n_1629,inst_n_1630}),
+        .ad_reg_94({inst_n_1631,inst_n_1632,inst_n_1633,inst_n_1634}),
+        .ad_reg_95({inst_n_1635,inst_n_1636,inst_n_1637,inst_n_1638}),
+        .ad_reg_96({inst_n_1639,inst_n_1640,inst_n_1641,inst_n_1642}),
+        .ad_reg_97({inst_n_1643,inst_n_1644,inst_n_1645,inst_n_1646}),
+        .ad_reg_98({inst_n_1647,inst_n_1648,inst_n_1649,inst_n_1650}),
+        .ad_reg_99({inst_n_1701,inst_n_1702,inst_n_1703,inst_n_1704}),
         .adc_clk(adc_clk),
         .adc_rst(adc_rst),
         .adc_valid_i0(adc_valid_i0),
@@ -6412,28 +6418,29 @@ module system_iq_fft_czt_axi_0_0
         .bc_reg({\pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_7 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_7 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_7 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_7 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_7 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_7 }),
         .bd_reg(\pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_0 ),
         .bd_reg_0(\pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_0 ),
-        .\im_reg[20] ({inst_n_1020,inst_n_1021,inst_n_1022,inst_n_1023}),
-        .\im_reg[20]_0 ({inst_n_1110,inst_n_1111,inst_n_1112,inst_n_1113}),
-        .\im_reg[20]_1 ({inst_n_1200,inst_n_1201,inst_n_1202,inst_n_1203}),
-        .\im_reg[20]_10 ({inst_n_2010,inst_n_2011,inst_n_2012,inst_n_2013}),
-        .\im_reg[20]_11 ({inst_n_2100,inst_n_2101,inst_n_2102,inst_n_2103}),
-        .\im_reg[20]_12 ({inst_n_2190,inst_n_2191,inst_n_2192,inst_n_2193}),
-        .\im_reg[20]_13 ({inst_n_2280,inst_n_2281,inst_n_2282,inst_n_2283}),
-        .\im_reg[20]_14 ({inst_n_2370,inst_n_2371,inst_n_2372,inst_n_2373}),
-        .\im_reg[20]_15 ({inst_n_2460,inst_n_2461,inst_n_2462,inst_n_2463}),
-        .\im_reg[20]_16 ({inst_n_2550,inst_n_2551,inst_n_2552,inst_n_2553}),
-        .\im_reg[20]_17 ({inst_n_2736,inst_n_2737,inst_n_2738,inst_n_2739}),
-        .\im_reg[20]_18 ({inst_n_2826,inst_n_2827,inst_n_2828,inst_n_2829}),
-        .\im_reg[20]_19 ({inst_n_2916,inst_n_2917,inst_n_2918,inst_n_2919}),
-        .\im_reg[20]_2 ({inst_n_1290,inst_n_1291,inst_n_1292,inst_n_1293}),
-        .\im_reg[20]_20 ({inst_n_3006,inst_n_3007,inst_n_3008,inst_n_3009}),
-        .\im_reg[20]_3 ({inst_n_1380,inst_n_1381,inst_n_1382,inst_n_1383}),
-        .\im_reg[20]_4 ({inst_n_1470,inst_n_1471,inst_n_1472,inst_n_1473}),
-        .\im_reg[20]_5 ({inst_n_1560,inst_n_1561,inst_n_1562,inst_n_1563}),
-        .\im_reg[20]_6 ({inst_n_1650,inst_n_1651,inst_n_1652,inst_n_1653}),
-        .\im_reg[20]_7 ({inst_n_1740,inst_n_1741,inst_n_1742,inst_n_1743}),
-        .\im_reg[20]_8 ({inst_n_1830,inst_n_1831,inst_n_1832,inst_n_1833}),
-        .\im_reg[20]_9 ({inst_n_1920,inst_n_1921,inst_n_1922,inst_n_1923}),
+        .czt_scope(czt_scope),
+        .\im_reg[20] ({inst_n_1021,inst_n_1022,inst_n_1023,inst_n_1024}),
+        .\im_reg[20]_0 ({inst_n_1111,inst_n_1112,inst_n_1113,inst_n_1114}),
+        .\im_reg[20]_1 ({inst_n_1201,inst_n_1202,inst_n_1203,inst_n_1204}),
+        .\im_reg[20]_10 ({inst_n_2011,inst_n_2012,inst_n_2013,inst_n_2014}),
+        .\im_reg[20]_11 ({inst_n_2101,inst_n_2102,inst_n_2103,inst_n_2104}),
+        .\im_reg[20]_12 ({inst_n_2191,inst_n_2192,inst_n_2193,inst_n_2194}),
+        .\im_reg[20]_13 ({inst_n_2281,inst_n_2282,inst_n_2283,inst_n_2284}),
+        .\im_reg[20]_14 ({inst_n_2371,inst_n_2372,inst_n_2373,inst_n_2374}),
+        .\im_reg[20]_15 ({inst_n_2461,inst_n_2462,inst_n_2463,inst_n_2464}),
+        .\im_reg[20]_16 ({inst_n_2551,inst_n_2552,inst_n_2553,inst_n_2554}),
+        .\im_reg[20]_17 ({inst_n_2737,inst_n_2738,inst_n_2739,inst_n_2740}),
+        .\im_reg[20]_18 ({inst_n_2827,inst_n_2828,inst_n_2829,inst_n_2830}),
+        .\im_reg[20]_19 ({inst_n_2917,inst_n_2918,inst_n_2919,inst_n_2920}),
+        .\im_reg[20]_2 ({inst_n_1291,inst_n_1292,inst_n_1293,inst_n_1294}),
+        .\im_reg[20]_20 ({inst_n_3007,inst_n_3008,inst_n_3009,inst_n_3010}),
+        .\im_reg[20]_3 ({inst_n_1381,inst_n_1382,inst_n_1383,inst_n_1384}),
+        .\im_reg[20]_4 ({inst_n_1471,inst_n_1472,inst_n_1473,inst_n_1474}),
+        .\im_reg[20]_5 ({inst_n_1561,inst_n_1562,inst_n_1563,inst_n_1564}),
+        .\im_reg[20]_6 ({inst_n_1651,inst_n_1652,inst_n_1653,inst_n_1654}),
+        .\im_reg[20]_7 ({inst_n_1741,inst_n_1742,inst_n_1743,inst_n_1744}),
+        .\im_reg[20]_8 ({inst_n_1831,inst_n_1832,inst_n_1833,inst_n_1834}),
+        .\im_reg[20]_9 ({inst_n_1921,inst_n_1922,inst_n_1923,inst_n_1924}),
         .\im_reg[39] ({\lanes[13].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[39]_i_1_n_7 ,\lanes[13].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[35]_i_1_n_7 ,\lanes[13].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[31]_i_1_n_7 ,\lanes[13].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[27]_i_1_n_7 ,\lanes[13].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[23]_i_1_n_7 ,\lanes[13].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[19]_i_1_n_7 }),
         .\im_reg[39]_0 ({\lanes[2].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[39]_i_1_n_7 ,\lanes[2].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[35]_i_1_n_7 ,\lanes[2].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[31]_i_1_n_7 ,\lanes[2].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[27]_i_1_n_7 ,\lanes[2].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[23]_i_1_n_7 ,\lanes[2].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[19]_i_1_n_7 }),
         .\im_reg[39]_1 ({\lanes[12].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[39]_i_1_n_7 ,\lanes[12].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[35]_i_1_n_7 ,\lanes[12].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[31]_i_1_n_7 ,\lanes[12].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[27]_i_1_n_7 ,\lanes[12].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[23]_i_1_n_7 ,\lanes[12].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[19]_i_1_n_7 }),
@@ -6456,27 +6463,27 @@ module system_iq_fft_czt_axi_0_0
         .\im_reg[39]_7 ({\lanes[5].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[39]_i_1_n_7 ,\lanes[5].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[35]_i_1_n_7 ,\lanes[5].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[31]_i_1_n_7 ,\lanes[5].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[27]_i_1_n_7 ,\lanes[5].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[23]_i_1_n_7 ,\lanes[5].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[19]_i_1_n_7 }),
         .\im_reg[39]_8 ({\lanes[3].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[39]_i_1_n_7 ,\lanes[3].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[35]_i_1_n_7 ,\lanes[3].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[31]_i_1_n_7 ,\lanes[3].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[27]_i_1_n_7 ,\lanes[3].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[23]_i_1_n_7 ,\lanes[3].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[19]_i_1_n_7 }),
         .\im_reg[39]_9 ({\lanes[1].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[39]_i_1_n_7 ,\lanes[1].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[35]_i_1_n_7 ,\lanes[1].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[31]_i_1_n_7 ,\lanes[1].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[27]_i_1_n_7 ,\lanes[1].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[23]_i_1_n_7 ,\lanes[1].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .\im_reg[40] ({inst_n_1114,inst_n_1115,inst_n_1116,inst_n_1117,inst_n_1118,inst_n_1119,inst_n_1120,inst_n_1121,inst_n_1122,inst_n_1123,inst_n_1124,inst_n_1125,inst_n_1126,inst_n_1127,inst_n_1128,inst_n_1129,inst_n_1130,inst_n_1131,inst_n_1132,inst_n_1133,inst_n_1134}),
-        .\im_reg[40]_0 ({inst_n_1204,inst_n_1205,inst_n_1206,inst_n_1207,inst_n_1208,inst_n_1209,inst_n_1210,inst_n_1211,inst_n_1212,inst_n_1213,inst_n_1214,inst_n_1215,inst_n_1216,inst_n_1217,inst_n_1218,inst_n_1219,inst_n_1220,inst_n_1221,inst_n_1222,inst_n_1223,inst_n_1224}),
-        .\im_reg[40]_1 ({inst_n_1294,inst_n_1295,inst_n_1296,inst_n_1297,inst_n_1298,inst_n_1299,inst_n_1300,inst_n_1301,inst_n_1302,inst_n_1303,inst_n_1304,inst_n_1305,inst_n_1306,inst_n_1307,inst_n_1308,inst_n_1309,inst_n_1310,inst_n_1311,inst_n_1312,inst_n_1313,inst_n_1314}),
-        .\im_reg[40]_10 ({inst_n_2104,inst_n_2105,inst_n_2106,inst_n_2107,inst_n_2108,inst_n_2109,inst_n_2110,inst_n_2111,inst_n_2112,inst_n_2113,inst_n_2114,inst_n_2115,inst_n_2116,inst_n_2117,inst_n_2118,inst_n_2119,inst_n_2120,inst_n_2121,inst_n_2122,inst_n_2123,inst_n_2124}),
-        .\im_reg[40]_11 ({inst_n_2194,inst_n_2195,inst_n_2196,inst_n_2197,inst_n_2198,inst_n_2199,inst_n_2200,inst_n_2201,inst_n_2202,inst_n_2203,inst_n_2204,inst_n_2205,inst_n_2206,inst_n_2207,inst_n_2208,inst_n_2209,inst_n_2210,inst_n_2211,inst_n_2212,inst_n_2213,inst_n_2214}),
-        .\im_reg[40]_12 ({inst_n_2284,inst_n_2285,inst_n_2286,inst_n_2287,inst_n_2288,inst_n_2289,inst_n_2290,inst_n_2291,inst_n_2292,inst_n_2293,inst_n_2294,inst_n_2295,inst_n_2296,inst_n_2297,inst_n_2298,inst_n_2299,inst_n_2300,inst_n_2301,inst_n_2302,inst_n_2303,inst_n_2304}),
-        .\im_reg[40]_13 ({inst_n_2374,inst_n_2375,inst_n_2376,inst_n_2377,inst_n_2378,inst_n_2379,inst_n_2380,inst_n_2381,inst_n_2382,inst_n_2383,inst_n_2384,inst_n_2385,inst_n_2386,inst_n_2387,inst_n_2388,inst_n_2389,inst_n_2390,inst_n_2391,inst_n_2392,inst_n_2393,inst_n_2394}),
-        .\im_reg[40]_14 ({inst_n_2464,inst_n_2465,inst_n_2466,inst_n_2467,inst_n_2468,inst_n_2469,inst_n_2470,inst_n_2471,inst_n_2472,inst_n_2473,inst_n_2474,inst_n_2475,inst_n_2476,inst_n_2477,inst_n_2478,inst_n_2479,inst_n_2480,inst_n_2481,inst_n_2482,inst_n_2483,inst_n_2484}),
-        .\im_reg[40]_15 ({inst_n_2554,inst_n_2555,inst_n_2556,inst_n_2557,inst_n_2558,inst_n_2559,inst_n_2560,inst_n_2561,inst_n_2562,inst_n_2563,inst_n_2564,inst_n_2565,inst_n_2566,inst_n_2567,inst_n_2568,inst_n_2569,inst_n_2570,inst_n_2571,inst_n_2572,inst_n_2573,inst_n_2574}),
-        .\im_reg[40]_16 ({inst_n_2740,inst_n_2741,inst_n_2742,inst_n_2743,inst_n_2744,inst_n_2745,inst_n_2746,inst_n_2747,inst_n_2748,inst_n_2749,inst_n_2750,inst_n_2751,inst_n_2752,inst_n_2753,inst_n_2754,inst_n_2755,inst_n_2756,inst_n_2757,inst_n_2758,inst_n_2759,inst_n_2760}),
-        .\im_reg[40]_17 ({inst_n_2830,inst_n_2831,inst_n_2832,inst_n_2833,inst_n_2834,inst_n_2835,inst_n_2836,inst_n_2837,inst_n_2838,inst_n_2839,inst_n_2840,inst_n_2841,inst_n_2842,inst_n_2843,inst_n_2844,inst_n_2845,inst_n_2846,inst_n_2847,inst_n_2848,inst_n_2849,inst_n_2850}),
-        .\im_reg[40]_18 ({inst_n_2920,inst_n_2921,inst_n_2922,inst_n_2923,inst_n_2924,inst_n_2925,inst_n_2926,inst_n_2927,inst_n_2928,inst_n_2929,inst_n_2930,inst_n_2931,inst_n_2932,inst_n_2933,inst_n_2934,inst_n_2935,inst_n_2936,inst_n_2937,inst_n_2938,inst_n_2939,inst_n_2940}),
-        .\im_reg[40]_19 ({inst_n_3010,inst_n_3011,inst_n_3012,inst_n_3013,inst_n_3014,inst_n_3015,inst_n_3016,inst_n_3017,inst_n_3018,inst_n_3019,inst_n_3020,inst_n_3021,inst_n_3022,inst_n_3023,inst_n_3024,inst_n_3025,inst_n_3026,inst_n_3027,inst_n_3028,inst_n_3029,inst_n_3030}),
-        .\im_reg[40]_2 ({inst_n_1384,inst_n_1385,inst_n_1386,inst_n_1387,inst_n_1388,inst_n_1389,inst_n_1390,inst_n_1391,inst_n_1392,inst_n_1393,inst_n_1394,inst_n_1395,inst_n_1396,inst_n_1397,inst_n_1398,inst_n_1399,inst_n_1400,inst_n_1401,inst_n_1402,inst_n_1403,inst_n_1404}),
-        .\im_reg[40]_3 ({inst_n_1474,inst_n_1475,inst_n_1476,inst_n_1477,inst_n_1478,inst_n_1479,inst_n_1480,inst_n_1481,inst_n_1482,inst_n_1483,inst_n_1484,inst_n_1485,inst_n_1486,inst_n_1487,inst_n_1488,inst_n_1489,inst_n_1490,inst_n_1491,inst_n_1492,inst_n_1493,inst_n_1494}),
-        .\im_reg[40]_4 ({inst_n_1564,inst_n_1565,inst_n_1566,inst_n_1567,inst_n_1568,inst_n_1569,inst_n_1570,inst_n_1571,inst_n_1572,inst_n_1573,inst_n_1574,inst_n_1575,inst_n_1576,inst_n_1577,inst_n_1578,inst_n_1579,inst_n_1580,inst_n_1581,inst_n_1582,inst_n_1583,inst_n_1584}),
-        .\im_reg[40]_5 ({inst_n_1654,inst_n_1655,inst_n_1656,inst_n_1657,inst_n_1658,inst_n_1659,inst_n_1660,inst_n_1661,inst_n_1662,inst_n_1663,inst_n_1664,inst_n_1665,inst_n_1666,inst_n_1667,inst_n_1668,inst_n_1669,inst_n_1670,inst_n_1671,inst_n_1672,inst_n_1673,inst_n_1674}),
-        .\im_reg[40]_6 ({inst_n_1744,inst_n_1745,inst_n_1746,inst_n_1747,inst_n_1748,inst_n_1749,inst_n_1750,inst_n_1751,inst_n_1752,inst_n_1753,inst_n_1754,inst_n_1755,inst_n_1756,inst_n_1757,inst_n_1758,inst_n_1759,inst_n_1760,inst_n_1761,inst_n_1762,inst_n_1763,inst_n_1764}),
-        .\im_reg[40]_7 ({inst_n_1834,inst_n_1835,inst_n_1836,inst_n_1837,inst_n_1838,inst_n_1839,inst_n_1840,inst_n_1841,inst_n_1842,inst_n_1843,inst_n_1844,inst_n_1845,inst_n_1846,inst_n_1847,inst_n_1848,inst_n_1849,inst_n_1850,inst_n_1851,inst_n_1852,inst_n_1853,inst_n_1854}),
-        .\im_reg[40]_8 ({inst_n_1924,inst_n_1925,inst_n_1926,inst_n_1927,inst_n_1928,inst_n_1929,inst_n_1930,inst_n_1931,inst_n_1932,inst_n_1933,inst_n_1934,inst_n_1935,inst_n_1936,inst_n_1937,inst_n_1938,inst_n_1939,inst_n_1940,inst_n_1941,inst_n_1942,inst_n_1943,inst_n_1944}),
-        .\im_reg[40]_9 ({inst_n_2014,inst_n_2015,inst_n_2016,inst_n_2017,inst_n_2018,inst_n_2019,inst_n_2020,inst_n_2021,inst_n_2022,inst_n_2023,inst_n_2024,inst_n_2025,inst_n_2026,inst_n_2027,inst_n_2028,inst_n_2029,inst_n_2030,inst_n_2031,inst_n_2032,inst_n_2033,inst_n_2034}),
+        .\im_reg[40] ({inst_n_1115,inst_n_1116,inst_n_1117,inst_n_1118,inst_n_1119,inst_n_1120,inst_n_1121,inst_n_1122,inst_n_1123,inst_n_1124,inst_n_1125,inst_n_1126,inst_n_1127,inst_n_1128,inst_n_1129,inst_n_1130,inst_n_1131,inst_n_1132,inst_n_1133,inst_n_1134,inst_n_1135}),
+        .\im_reg[40]_0 ({inst_n_1205,inst_n_1206,inst_n_1207,inst_n_1208,inst_n_1209,inst_n_1210,inst_n_1211,inst_n_1212,inst_n_1213,inst_n_1214,inst_n_1215,inst_n_1216,inst_n_1217,inst_n_1218,inst_n_1219,inst_n_1220,inst_n_1221,inst_n_1222,inst_n_1223,inst_n_1224,inst_n_1225}),
+        .\im_reg[40]_1 ({inst_n_1295,inst_n_1296,inst_n_1297,inst_n_1298,inst_n_1299,inst_n_1300,inst_n_1301,inst_n_1302,inst_n_1303,inst_n_1304,inst_n_1305,inst_n_1306,inst_n_1307,inst_n_1308,inst_n_1309,inst_n_1310,inst_n_1311,inst_n_1312,inst_n_1313,inst_n_1314,inst_n_1315}),
+        .\im_reg[40]_10 ({inst_n_2105,inst_n_2106,inst_n_2107,inst_n_2108,inst_n_2109,inst_n_2110,inst_n_2111,inst_n_2112,inst_n_2113,inst_n_2114,inst_n_2115,inst_n_2116,inst_n_2117,inst_n_2118,inst_n_2119,inst_n_2120,inst_n_2121,inst_n_2122,inst_n_2123,inst_n_2124,inst_n_2125}),
+        .\im_reg[40]_11 ({inst_n_2195,inst_n_2196,inst_n_2197,inst_n_2198,inst_n_2199,inst_n_2200,inst_n_2201,inst_n_2202,inst_n_2203,inst_n_2204,inst_n_2205,inst_n_2206,inst_n_2207,inst_n_2208,inst_n_2209,inst_n_2210,inst_n_2211,inst_n_2212,inst_n_2213,inst_n_2214,inst_n_2215}),
+        .\im_reg[40]_12 ({inst_n_2285,inst_n_2286,inst_n_2287,inst_n_2288,inst_n_2289,inst_n_2290,inst_n_2291,inst_n_2292,inst_n_2293,inst_n_2294,inst_n_2295,inst_n_2296,inst_n_2297,inst_n_2298,inst_n_2299,inst_n_2300,inst_n_2301,inst_n_2302,inst_n_2303,inst_n_2304,inst_n_2305}),
+        .\im_reg[40]_13 ({inst_n_2375,inst_n_2376,inst_n_2377,inst_n_2378,inst_n_2379,inst_n_2380,inst_n_2381,inst_n_2382,inst_n_2383,inst_n_2384,inst_n_2385,inst_n_2386,inst_n_2387,inst_n_2388,inst_n_2389,inst_n_2390,inst_n_2391,inst_n_2392,inst_n_2393,inst_n_2394,inst_n_2395}),
+        .\im_reg[40]_14 ({inst_n_2465,inst_n_2466,inst_n_2467,inst_n_2468,inst_n_2469,inst_n_2470,inst_n_2471,inst_n_2472,inst_n_2473,inst_n_2474,inst_n_2475,inst_n_2476,inst_n_2477,inst_n_2478,inst_n_2479,inst_n_2480,inst_n_2481,inst_n_2482,inst_n_2483,inst_n_2484,inst_n_2485}),
+        .\im_reg[40]_15 ({inst_n_2555,inst_n_2556,inst_n_2557,inst_n_2558,inst_n_2559,inst_n_2560,inst_n_2561,inst_n_2562,inst_n_2563,inst_n_2564,inst_n_2565,inst_n_2566,inst_n_2567,inst_n_2568,inst_n_2569,inst_n_2570,inst_n_2571,inst_n_2572,inst_n_2573,inst_n_2574,inst_n_2575}),
+        .\im_reg[40]_16 ({inst_n_2741,inst_n_2742,inst_n_2743,inst_n_2744,inst_n_2745,inst_n_2746,inst_n_2747,inst_n_2748,inst_n_2749,inst_n_2750,inst_n_2751,inst_n_2752,inst_n_2753,inst_n_2754,inst_n_2755,inst_n_2756,inst_n_2757,inst_n_2758,inst_n_2759,inst_n_2760,inst_n_2761}),
+        .\im_reg[40]_17 ({inst_n_2831,inst_n_2832,inst_n_2833,inst_n_2834,inst_n_2835,inst_n_2836,inst_n_2837,inst_n_2838,inst_n_2839,inst_n_2840,inst_n_2841,inst_n_2842,inst_n_2843,inst_n_2844,inst_n_2845,inst_n_2846,inst_n_2847,inst_n_2848,inst_n_2849,inst_n_2850,inst_n_2851}),
+        .\im_reg[40]_18 ({inst_n_2921,inst_n_2922,inst_n_2923,inst_n_2924,inst_n_2925,inst_n_2926,inst_n_2927,inst_n_2928,inst_n_2929,inst_n_2930,inst_n_2931,inst_n_2932,inst_n_2933,inst_n_2934,inst_n_2935,inst_n_2936,inst_n_2937,inst_n_2938,inst_n_2939,inst_n_2940,inst_n_2941}),
+        .\im_reg[40]_19 ({inst_n_3011,inst_n_3012,inst_n_3013,inst_n_3014,inst_n_3015,inst_n_3016,inst_n_3017,inst_n_3018,inst_n_3019,inst_n_3020,inst_n_3021,inst_n_3022,inst_n_3023,inst_n_3024,inst_n_3025,inst_n_3026,inst_n_3027,inst_n_3028,inst_n_3029,inst_n_3030,inst_n_3031}),
+        .\im_reg[40]_2 ({inst_n_1385,inst_n_1386,inst_n_1387,inst_n_1388,inst_n_1389,inst_n_1390,inst_n_1391,inst_n_1392,inst_n_1393,inst_n_1394,inst_n_1395,inst_n_1396,inst_n_1397,inst_n_1398,inst_n_1399,inst_n_1400,inst_n_1401,inst_n_1402,inst_n_1403,inst_n_1404,inst_n_1405}),
+        .\im_reg[40]_3 ({inst_n_1475,inst_n_1476,inst_n_1477,inst_n_1478,inst_n_1479,inst_n_1480,inst_n_1481,inst_n_1482,inst_n_1483,inst_n_1484,inst_n_1485,inst_n_1486,inst_n_1487,inst_n_1488,inst_n_1489,inst_n_1490,inst_n_1491,inst_n_1492,inst_n_1493,inst_n_1494,inst_n_1495}),
+        .\im_reg[40]_4 ({inst_n_1565,inst_n_1566,inst_n_1567,inst_n_1568,inst_n_1569,inst_n_1570,inst_n_1571,inst_n_1572,inst_n_1573,inst_n_1574,inst_n_1575,inst_n_1576,inst_n_1577,inst_n_1578,inst_n_1579,inst_n_1580,inst_n_1581,inst_n_1582,inst_n_1583,inst_n_1584,inst_n_1585}),
+        .\im_reg[40]_5 ({inst_n_1655,inst_n_1656,inst_n_1657,inst_n_1658,inst_n_1659,inst_n_1660,inst_n_1661,inst_n_1662,inst_n_1663,inst_n_1664,inst_n_1665,inst_n_1666,inst_n_1667,inst_n_1668,inst_n_1669,inst_n_1670,inst_n_1671,inst_n_1672,inst_n_1673,inst_n_1674,inst_n_1675}),
+        .\im_reg[40]_6 ({inst_n_1745,inst_n_1746,inst_n_1747,inst_n_1748,inst_n_1749,inst_n_1750,inst_n_1751,inst_n_1752,inst_n_1753,inst_n_1754,inst_n_1755,inst_n_1756,inst_n_1757,inst_n_1758,inst_n_1759,inst_n_1760,inst_n_1761,inst_n_1762,inst_n_1763,inst_n_1764,inst_n_1765}),
+        .\im_reg[40]_7 ({inst_n_1835,inst_n_1836,inst_n_1837,inst_n_1838,inst_n_1839,inst_n_1840,inst_n_1841,inst_n_1842,inst_n_1843,inst_n_1844,inst_n_1845,inst_n_1846,inst_n_1847,inst_n_1848,inst_n_1849,inst_n_1850,inst_n_1851,inst_n_1852,inst_n_1853,inst_n_1854,inst_n_1855}),
+        .\im_reg[40]_8 ({inst_n_1925,inst_n_1926,inst_n_1927,inst_n_1928,inst_n_1929,inst_n_1930,inst_n_1931,inst_n_1932,inst_n_1933,inst_n_1934,inst_n_1935,inst_n_1936,inst_n_1937,inst_n_1938,inst_n_1939,inst_n_1940,inst_n_1941,inst_n_1942,inst_n_1943,inst_n_1944,inst_n_1945}),
+        .\im_reg[40]_9 ({inst_n_2015,inst_n_2016,inst_n_2017,inst_n_2018,inst_n_2019,inst_n_2020,inst_n_2021,inst_n_2022,inst_n_2023,inst_n_2024,inst_n_2025,inst_n_2026,inst_n_2027,inst_n_2028,inst_n_2029,inst_n_2030,inst_n_2031,inst_n_2032,inst_n_2033,inst_n_2034,inst_n_2035}),
         .\im_reg[41] (\apply_kernel1/im_reg[39]_i_1_n_0 ),
         .\im_reg[41]_0 (\lanes[0].butterfly/rotate/im_reg[39]_i_1_n_0 ),
         .\im_reg[41]_1 (\lanes[10].butterfly/rotate/im_reg[39]_i_1_n_0 ),
@@ -6503,53 +6510,53 @@ module system_iq_fft_czt_axi_0_0
         .\power_reg[49] (\power_lane0/power_reg[47]_i_1_n_0 ),
         .\power_reg[49]_0 (\power_lane1/power_reg[47]_i_1_n_0 ),
         .re2_reg(\power_lane0/re2_reg__0 ),
-        .\re2_reg[11] ({inst_n_2608,inst_n_2609,inst_n_2610,inst_n_2611}),
-        .\re2_reg[11]_0 ({inst_n_2656,inst_n_2657,inst_n_2658,inst_n_2659}),
-        .\re2_reg[15] ({inst_n_2612,inst_n_2613,inst_n_2614,inst_n_2615}),
-        .\re2_reg[15]_0 ({inst_n_2660,inst_n_2661,inst_n_2662,inst_n_2663}),
-        .\re2_reg[3] ({inst_n_2600,inst_n_2601,inst_n_2602,inst_n_2603}),
-        .\re2_reg[3]_0 ({inst_n_2648,inst_n_2649,inst_n_2650,inst_n_2651}),
-        .\re2_reg[7] ({inst_n_2604,inst_n_2605,inst_n_2606,inst_n_2607}),
-        .\re2_reg[7]_0 ({inst_n_2652,inst_n_2653,inst_n_2654,inst_n_2655}),
+        .\re2_reg[11] ({inst_n_2609,inst_n_2610,inst_n_2611,inst_n_2612}),
+        .\re2_reg[11]_0 ({inst_n_2657,inst_n_2658,inst_n_2659,inst_n_2660}),
+        .\re2_reg[15] ({inst_n_2613,inst_n_2614,inst_n_2615,inst_n_2616}),
+        .\re2_reg[15]_0 ({inst_n_2661,inst_n_2662,inst_n_2663,inst_n_2664}),
+        .\re2_reg[3] ({inst_n_2601,inst_n_2602,inst_n_2603,inst_n_2604}),
+        .\re2_reg[3]_0 ({inst_n_2649,inst_n_2650,inst_n_2651,inst_n_2652}),
+        .\re2_reg[7] ({inst_n_2605,inst_n_2606,inst_n_2607,inst_n_2608}),
+        .\re2_reg[7]_0 ({inst_n_2653,inst_n_2654,inst_n_2655,inst_n_2656}),
         .re2_reg_0(\power_lane1/re2_reg__0 ),
-        .re2_reg_1({inst_n_2616,inst_n_2617,inst_n_2618,inst_n_2619}),
-        .re2_reg_10({inst_n_2668,inst_n_2669,inst_n_2670,inst_n_2671}),
-        .re2_reg_11({inst_n_2672,inst_n_2673,inst_n_2674,inst_n_2675}),
-        .re2_reg_12({inst_n_2676,inst_n_2677,inst_n_2678,inst_n_2679}),
-        .re2_reg_13({inst_n_2680,inst_n_2681,inst_n_2682,inst_n_2683}),
-        .re2_reg_14({inst_n_2684,inst_n_2685,inst_n_2686,inst_n_2687}),
-        .re2_reg_15({inst_n_2688,inst_n_2689,inst_n_2690,inst_n_2691}),
-        .re2_reg_16({inst_n_2692,inst_n_2693,inst_n_2694,inst_n_2695}),
-        .re2_reg_2({inst_n_2620,inst_n_2621,inst_n_2622,inst_n_2623}),
-        .re2_reg_3({inst_n_2624,inst_n_2625,inst_n_2626,inst_n_2627}),
-        .re2_reg_4({inst_n_2628,inst_n_2629,inst_n_2630,inst_n_2631}),
-        .re2_reg_5({inst_n_2632,inst_n_2633,inst_n_2634,inst_n_2635}),
-        .re2_reg_6({inst_n_2636,inst_n_2637,inst_n_2638,inst_n_2639}),
-        .re2_reg_7({inst_n_2640,inst_n_2641,inst_n_2642,inst_n_2643}),
-        .re2_reg_8({inst_n_2644,inst_n_2645,inst_n_2646,inst_n_2647}),
-        .re2_reg_9({inst_n_2664,inst_n_2665,inst_n_2666,inst_n_2667}),
-        .\re_reg[17] (inst_n_1069),
-        .\re_reg[17]_0 (inst_n_1159),
-        .\re_reg[17]_1 (inst_n_1249),
-        .\re_reg[17]_10 (inst_n_2059),
-        .\re_reg[17]_11 (inst_n_2149),
-        .\re_reg[17]_12 (inst_n_2239),
-        .\re_reg[17]_13 (inst_n_2329),
-        .\re_reg[17]_14 (inst_n_2419),
-        .\re_reg[17]_15 (inst_n_2599),
-        .\re_reg[17]_16 (inst_n_2785),
-        .\re_reg[17]_17 (inst_n_2875),
-        .\re_reg[17]_18 (inst_n_2965),
-        .\re_reg[17]_19 (inst_n_3055),
-        .\re_reg[17]_2 (inst_n_1339),
-        .\re_reg[17]_3 (inst_n_1429),
-        .\re_reg[17]_4 (inst_n_1519),
-        .\re_reg[17]_5 (inst_n_1609),
-        .\re_reg[17]_6 (inst_n_1699),
-        .\re_reg[17]_7 (inst_n_1789),
-        .\re_reg[17]_8 (inst_n_1879),
-        .\re_reg[17]_9 (inst_n_1969),
-        .\re_reg[20] ({inst_n_2485,inst_n_2486,inst_n_2487,inst_n_2488}),
+        .re2_reg_1({inst_n_2617,inst_n_2618,inst_n_2619,inst_n_2620}),
+        .re2_reg_10({inst_n_2669,inst_n_2670,inst_n_2671,inst_n_2672}),
+        .re2_reg_11({inst_n_2673,inst_n_2674,inst_n_2675,inst_n_2676}),
+        .re2_reg_12({inst_n_2677,inst_n_2678,inst_n_2679,inst_n_2680}),
+        .re2_reg_13({inst_n_2681,inst_n_2682,inst_n_2683,inst_n_2684}),
+        .re2_reg_14({inst_n_2685,inst_n_2686,inst_n_2687,inst_n_2688}),
+        .re2_reg_15({inst_n_2689,inst_n_2690,inst_n_2691,inst_n_2692}),
+        .re2_reg_16({inst_n_2693,inst_n_2694,inst_n_2695,inst_n_2696}),
+        .re2_reg_2({inst_n_2621,inst_n_2622,inst_n_2623,inst_n_2624}),
+        .re2_reg_3({inst_n_2625,inst_n_2626,inst_n_2627,inst_n_2628}),
+        .re2_reg_4({inst_n_2629,inst_n_2630,inst_n_2631,inst_n_2632}),
+        .re2_reg_5({inst_n_2633,inst_n_2634,inst_n_2635,inst_n_2636}),
+        .re2_reg_6({inst_n_2637,inst_n_2638,inst_n_2639,inst_n_2640}),
+        .re2_reg_7({inst_n_2641,inst_n_2642,inst_n_2643,inst_n_2644}),
+        .re2_reg_8({inst_n_2645,inst_n_2646,inst_n_2647,inst_n_2648}),
+        .re2_reg_9({inst_n_2665,inst_n_2666,inst_n_2667,inst_n_2668}),
+        .\re_reg[17] (inst_n_1070),
+        .\re_reg[17]_0 (inst_n_1160),
+        .\re_reg[17]_1 (inst_n_1250),
+        .\re_reg[17]_10 (inst_n_2060),
+        .\re_reg[17]_11 (inst_n_2150),
+        .\re_reg[17]_12 (inst_n_2240),
+        .\re_reg[17]_13 (inst_n_2330),
+        .\re_reg[17]_14 (inst_n_2420),
+        .\re_reg[17]_15 (inst_n_2600),
+        .\re_reg[17]_16 (inst_n_2786),
+        .\re_reg[17]_17 (inst_n_2876),
+        .\re_reg[17]_18 (inst_n_2966),
+        .\re_reg[17]_19 (inst_n_3056),
+        .\re_reg[17]_2 (inst_n_1340),
+        .\re_reg[17]_3 (inst_n_1430),
+        .\re_reg[17]_4 (inst_n_1520),
+        .\re_reg[17]_5 (inst_n_1610),
+        .\re_reg[17]_6 (inst_n_1700),
+        .\re_reg[17]_7 (inst_n_1790),
+        .\re_reg[17]_8 (inst_n_1880),
+        .\re_reg[17]_9 (inst_n_1970),
+        .\re_reg[20] ({inst_n_2486,inst_n_2487,inst_n_2488,inst_n_2489}),
         .\re_reg[40] (\apply_kernel0/re ),
         .\re_reg[40]_0 (\apply_kernel1/re ),
         .\re_reg[40]_1 (\transform/lanes[0].butterfly/re ),
@@ -6558,7 +6565,7 @@ module system_iq_fft_czt_axi_0_0
         .\re_reg[40]_12 (\transform/lanes[5].butterfly/re ),
         .\re_reg[40]_13 (\transform/lanes[6].butterfly/re ),
         .\re_reg[40]_14 (\transform/lanes[7].butterfly/re ),
-        .\re_reg[40]_15 ({inst_n_2489,inst_n_2490,inst_n_2491,inst_n_2492,inst_n_2493,inst_n_2494,inst_n_2495,inst_n_2496,inst_n_2497,inst_n_2498,inst_n_2499,inst_n_2500,inst_n_2501,inst_n_2502,inst_n_2503,inst_n_2504,inst_n_2505,inst_n_2506,inst_n_2507,inst_n_2508,inst_n_2509}),
+        .\re_reg[40]_15 ({inst_n_2490,inst_n_2491,inst_n_2492,inst_n_2493,inst_n_2494,inst_n_2495,inst_n_2496,inst_n_2497,inst_n_2498,inst_n_2499,inst_n_2500,inst_n_2501,inst_n_2502,inst_n_2503,inst_n_2504,inst_n_2505,inst_n_2506,inst_n_2507,inst_n_2508,inst_n_2509,inst_n_2510}),
         .\re_reg[40]_16 (\transform/lanes[9].butterfly/re ),
         .\re_reg[40]_17 (\pre_chirp[0].apply_input_chirp/re ),
         .\re_reg[40]_18 (\pre_chirp[0].shift_to_zoom/re ),
@@ -6650,7 +6657,8 @@ module system_iq_fft_czt_axi_0_0
         .s_axi_wdata(s_axi_wdata[1:0]),
         .s_axi_wready(s_axi_wready),
         .s_axi_wstrb(s_axi_wstrb[0]),
-        .s_axi_wvalid(s_axi_wvalid));
+        .s_axi_wvalid(s_axi_wvalid),
+        .trigger_in(trigger_in));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[0].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -6658,7 +6666,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_460,inst_n_461,inst_n_462,inst_n_463}),
         .O({\lanes[0].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[0].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[0].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[0].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_1176,inst_n_1177,inst_n_1178,inst_n_1179}));
+        .S({inst_n_1177,inst_n_1178,inst_n_1179,inst_n_1180}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[0].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -6666,7 +6674,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_472,inst_n_473,inst_n_474,inst_n_475}),
         .O(\NLW_lanes[0].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_1164,inst_n_1165,inst_n_1166,inst_n_1167}));
+        .S({inst_n_1165,inst_n_1166,inst_n_1167,inst_n_1168}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -6674,7 +6682,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_476,inst_n_477,inst_n_478,inst_n_479}),
         .O(\NLW_lanes[0].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_1160,inst_n_1161,inst_n_1162,inst_n_1163}));
+        .S({inst_n_1161,inst_n_1162,inst_n_1163,inst_n_1164}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[0].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -6682,7 +6690,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_464,inst_n_465,inst_n_466,inst_n_467}),
         .O(\NLW_lanes[0].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_1172,inst_n_1173,inst_n_1174,inst_n_1175}));
+        .S({inst_n_1173,inst_n_1174,inst_n_1175,inst_n_1176}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[0].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -6690,7 +6698,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_468,inst_n_469,inst_n_470,inst_n_471}),
         .O(\NLW_lanes[0].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_1168,inst_n_1169,inst_n_1170,inst_n_1171}));
+        .S({inst_n_1169,inst_n_1170,inst_n_1171,inst_n_1172}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[0].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -6698,7 +6706,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_456,inst_n_457,inst_n_458,inst_n_459}),
         .O({\lanes[0].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[0].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[0].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[0].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1180,inst_n_1181,inst_n_1182,inst_n_1183}));
+        .S({inst_n_1181,inst_n_1182,inst_n_1183,inst_n_1184}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[0].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -6706,7 +6714,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_452,inst_n_453,inst_n_454,inst_n_455}),
         .O({\lanes[0].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[0].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[0].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[0].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1184,inst_n_1185,inst_n_1186,inst_n_1187}));
+        .S({inst_n_1185,inst_n_1186,inst_n_1187,inst_n_1188}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[0].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -6714,7 +6722,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_448,inst_n_449,inst_n_450,inst_n_451}),
         .O({\lanes[0].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[0].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[0].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[0].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1188,inst_n_1189,inst_n_1190,inst_n_1191}));
+        .S({inst_n_1189,inst_n_1190,inst_n_1191,inst_n_1192}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[0].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -6722,7 +6730,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_444,inst_n_445,inst_n_446,inst_n_447}),
         .O({\lanes[0].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[0].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[0].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[0].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_1192,inst_n_1193,inst_n_1194,inst_n_1195}));
+        .S({inst_n_1193,inst_n_1194,inst_n_1195,inst_n_1196}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[0].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -6730,7 +6738,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_440,inst_n_441,inst_n_442,inst_n_443}),
         .O({\lanes[0].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[0].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[0].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[0].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_1196,inst_n_1197,inst_n_1198,inst_n_1199}));
+        .S({inst_n_1197,inst_n_1198,inst_n_1199,inst_n_1200}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[0].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -6738,7 +6746,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[0].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[0].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[0].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[0].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_1216,inst_n_1217,inst_n_1218,inst_n_1219}));
+        .S({inst_n_1217,inst_n_1218,inst_n_1219,inst_n_1220}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[0].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -6746,7 +6754,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[0].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[0].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[0].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[0].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_1212,inst_n_1213,inst_n_1214,inst_n_1215}));
+        .S({inst_n_1213,inst_n_1214,inst_n_1215,inst_n_1216}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[0].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -6754,7 +6762,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[0].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[0].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[0].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[0].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_1208,inst_n_1209,inst_n_1210,inst_n_1211}));
+        .S({inst_n_1209,inst_n_1210,inst_n_1211,inst_n_1212}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[0].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -6762,7 +6770,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[0].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[0].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[0].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[0].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_1204,inst_n_1205,inst_n_1206,inst_n_1207}));
+        .S({inst_n_1205,inst_n_1206,inst_n_1207,inst_n_1208}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -6770,7 +6778,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[0].butterfly/re [17]}),
         .O(\transform/lanes[0].butterfly/result0 [3:0]),
-        .S({\transform/lanes[0].butterfly/re [20:18],inst_n_1249}));
+        .S({\transform/lanes[0].butterfly/re [20:18],inst_n_1250}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[0].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -6792,9 +6800,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[0].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[0].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[0].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[0].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_1224}),
+        .DI({1'b0,1'b0,1'b0,inst_n_1225}),
         .O({\lanes[0].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[0].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[0].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[0].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_1200,inst_n_1201,inst_n_1202,inst_n_1203}));
+        .S({inst_n_1201,inst_n_1202,inst_n_1203,inst_n_1204}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[0].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[0].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -6826,7 +6834,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[0].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[0].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[0].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[0].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_1220,inst_n_1221,inst_n_1222,inst_n_1223}));
+        .S({inst_n_1221,inst_n_1222,inst_n_1223,inst_n_1224}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[10].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -6834,7 +6842,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_220,inst_n_221,inst_n_222,inst_n_223}),
         .O({\lanes[10].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[10].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[10].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[10].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_1266,inst_n_1267,inst_n_1268,inst_n_1269}));
+        .S({inst_n_1267,inst_n_1268,inst_n_1269,inst_n_1270}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[10].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -6842,7 +6850,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_232,inst_n_233,inst_n_234,inst_n_235}),
         .O(\NLW_lanes[10].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_1254,inst_n_1255,inst_n_1256,inst_n_1257}));
+        .S({inst_n_1255,inst_n_1256,inst_n_1257,inst_n_1258}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -6850,7 +6858,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_236,inst_n_237,inst_n_238,inst_n_239}),
         .O(\NLW_lanes[10].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_1250,inst_n_1251,inst_n_1252,inst_n_1253}));
+        .S({inst_n_1251,inst_n_1252,inst_n_1253,inst_n_1254}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[10].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -6858,7 +6866,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_224,inst_n_225,inst_n_226,inst_n_227}),
         .O(\NLW_lanes[10].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_1262,inst_n_1263,inst_n_1264,inst_n_1265}));
+        .S({inst_n_1263,inst_n_1264,inst_n_1265,inst_n_1266}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[10].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -6866,7 +6874,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_228,inst_n_229,inst_n_230,inst_n_231}),
         .O(\NLW_lanes[10].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_1258,inst_n_1259,inst_n_1260,inst_n_1261}));
+        .S({inst_n_1259,inst_n_1260,inst_n_1261,inst_n_1262}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[10].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -6874,7 +6882,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_216,inst_n_217,inst_n_218,inst_n_219}),
         .O({\lanes[10].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[10].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[10].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[10].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1270,inst_n_1271,inst_n_1272,inst_n_1273}));
+        .S({inst_n_1271,inst_n_1272,inst_n_1273,inst_n_1274}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[10].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -6882,7 +6890,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_212,inst_n_213,inst_n_214,inst_n_215}),
         .O({\lanes[10].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[10].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[10].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[10].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1274,inst_n_1275,inst_n_1276,inst_n_1277}));
+        .S({inst_n_1275,inst_n_1276,inst_n_1277,inst_n_1278}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[10].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -6890,7 +6898,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_208,inst_n_209,inst_n_210,inst_n_211}),
         .O({\lanes[10].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[10].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[10].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[10].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1278,inst_n_1279,inst_n_1280,inst_n_1281}));
+        .S({inst_n_1279,inst_n_1280,inst_n_1281,inst_n_1282}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[10].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -6898,7 +6906,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_204,inst_n_205,inst_n_206,inst_n_207}),
         .O({\lanes[10].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[10].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[10].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[10].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_1282,inst_n_1283,inst_n_1284,inst_n_1285}));
+        .S({inst_n_1283,inst_n_1284,inst_n_1285,inst_n_1286}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[10].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -6906,7 +6914,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_200,inst_n_201,inst_n_202,inst_n_203}),
         .O({\lanes[10].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[10].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[10].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[10].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_1286,inst_n_1287,inst_n_1288,inst_n_1289}));
+        .S({inst_n_1287,inst_n_1288,inst_n_1289,inst_n_1290}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[10].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -6914,7 +6922,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[10].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[10].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[10].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[10].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_1306,inst_n_1307,inst_n_1308,inst_n_1309}));
+        .S({inst_n_1307,inst_n_1308,inst_n_1309,inst_n_1310}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[10].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -6922,7 +6930,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[10].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[10].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[10].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[10].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_1302,inst_n_1303,inst_n_1304,inst_n_1305}));
+        .S({inst_n_1303,inst_n_1304,inst_n_1305,inst_n_1306}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[10].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -6930,7 +6938,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[10].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[10].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[10].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[10].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_1298,inst_n_1299,inst_n_1300,inst_n_1301}));
+        .S({inst_n_1299,inst_n_1300,inst_n_1301,inst_n_1302}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[10].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -6938,7 +6946,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[10].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[10].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[10].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[10].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_1294,inst_n_1295,inst_n_1296,inst_n_1297}));
+        .S({inst_n_1295,inst_n_1296,inst_n_1297,inst_n_1298}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -6946,7 +6954,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[10].butterfly/re [17]}),
         .O(\transform/lanes[10].butterfly/result0 [3:0]),
-        .S({\transform/lanes[10].butterfly/re [20:18],inst_n_1339}));
+        .S({\transform/lanes[10].butterfly/re [20:18],inst_n_1340}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[10].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -6968,9 +6976,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[10].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[10].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[10].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[10].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_1314}),
+        .DI({1'b0,1'b0,1'b0,inst_n_1315}),
         .O({\lanes[10].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[10].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[10].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[10].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_1290,inst_n_1291,inst_n_1292,inst_n_1293}));
+        .S({inst_n_1291,inst_n_1292,inst_n_1293,inst_n_1294}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[10].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[10].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -7002,7 +7010,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[10].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[10].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[10].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[10].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_1310,inst_n_1311,inst_n_1312,inst_n_1313}));
+        .S({inst_n_1311,inst_n_1312,inst_n_1313,inst_n_1314}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[11].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -7010,7 +7018,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_180,inst_n_181,inst_n_182,inst_n_183}),
         .O({\lanes[11].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[11].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[11].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[11].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_1356,inst_n_1357,inst_n_1358,inst_n_1359}));
+        .S({inst_n_1357,inst_n_1358,inst_n_1359,inst_n_1360}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[11].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -7018,7 +7026,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_192,inst_n_193,inst_n_194,inst_n_195}),
         .O(\NLW_lanes[11].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_1344,inst_n_1345,inst_n_1346,inst_n_1347}));
+        .S({inst_n_1345,inst_n_1346,inst_n_1347,inst_n_1348}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -7026,7 +7034,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_196,inst_n_197,inst_n_198,inst_n_199}),
         .O(\NLW_lanes[11].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_1340,inst_n_1341,inst_n_1342,inst_n_1343}));
+        .S({inst_n_1341,inst_n_1342,inst_n_1343,inst_n_1344}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[11].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -7034,7 +7042,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_184,inst_n_185,inst_n_186,inst_n_187}),
         .O(\NLW_lanes[11].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_1352,inst_n_1353,inst_n_1354,inst_n_1355}));
+        .S({inst_n_1353,inst_n_1354,inst_n_1355,inst_n_1356}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[11].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -7042,7 +7050,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_188,inst_n_189,inst_n_190,inst_n_191}),
         .O(\NLW_lanes[11].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_1348,inst_n_1349,inst_n_1350,inst_n_1351}));
+        .S({inst_n_1349,inst_n_1350,inst_n_1351,inst_n_1352}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[11].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -7050,7 +7058,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_176,inst_n_177,inst_n_178,inst_n_179}),
         .O({\lanes[11].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[11].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[11].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[11].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1360,inst_n_1361,inst_n_1362,inst_n_1363}));
+        .S({inst_n_1361,inst_n_1362,inst_n_1363,inst_n_1364}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[11].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -7058,7 +7066,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_172,inst_n_173,inst_n_174,inst_n_175}),
         .O({\lanes[11].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[11].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[11].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[11].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1364,inst_n_1365,inst_n_1366,inst_n_1367}));
+        .S({inst_n_1365,inst_n_1366,inst_n_1367,inst_n_1368}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[11].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -7066,7 +7074,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_168,inst_n_169,inst_n_170,inst_n_171}),
         .O({\lanes[11].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[11].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[11].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[11].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1368,inst_n_1369,inst_n_1370,inst_n_1371}));
+        .S({inst_n_1369,inst_n_1370,inst_n_1371,inst_n_1372}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[11].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -7074,7 +7082,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_164,inst_n_165,inst_n_166,inst_n_167}),
         .O({\lanes[11].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[11].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[11].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[11].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_1372,inst_n_1373,inst_n_1374,inst_n_1375}));
+        .S({inst_n_1373,inst_n_1374,inst_n_1375,inst_n_1376}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[11].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -7082,7 +7090,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_160,inst_n_161,inst_n_162,inst_n_163}),
         .O({\lanes[11].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[11].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[11].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[11].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_1376,inst_n_1377,inst_n_1378,inst_n_1379}));
+        .S({inst_n_1377,inst_n_1378,inst_n_1379,inst_n_1380}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[11].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -7090,7 +7098,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[11].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[11].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[11].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[11].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_1396,inst_n_1397,inst_n_1398,inst_n_1399}));
+        .S({inst_n_1397,inst_n_1398,inst_n_1399,inst_n_1400}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[11].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -7098,7 +7106,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[11].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[11].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[11].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[11].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_1392,inst_n_1393,inst_n_1394,inst_n_1395}));
+        .S({inst_n_1393,inst_n_1394,inst_n_1395,inst_n_1396}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[11].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -7106,7 +7114,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[11].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[11].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[11].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[11].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_1388,inst_n_1389,inst_n_1390,inst_n_1391}));
+        .S({inst_n_1389,inst_n_1390,inst_n_1391,inst_n_1392}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[11].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -7114,7 +7122,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[11].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[11].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[11].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[11].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_1384,inst_n_1385,inst_n_1386,inst_n_1387}));
+        .S({inst_n_1385,inst_n_1386,inst_n_1387,inst_n_1388}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -7122,7 +7130,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[11].butterfly/re [17]}),
         .O(\transform/lanes[11].butterfly/result0 [3:0]),
-        .S({\transform/lanes[11].butterfly/re [20:18],inst_n_1429}));
+        .S({\transform/lanes[11].butterfly/re [20:18],inst_n_1430}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[11].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -7144,9 +7152,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[11].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[11].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[11].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[11].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_1404}),
+        .DI({1'b0,1'b0,1'b0,inst_n_1405}),
         .O({\lanes[11].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[11].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[11].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[11].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_1380,inst_n_1381,inst_n_1382,inst_n_1383}));
+        .S({inst_n_1381,inst_n_1382,inst_n_1383,inst_n_1384}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[11].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[11].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -7178,7 +7186,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[11].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[11].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[11].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[11].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_1400,inst_n_1401,inst_n_1402,inst_n_1403}));
+        .S({inst_n_1401,inst_n_1402,inst_n_1403,inst_n_1404}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[12].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -7186,7 +7194,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_100,inst_n_101,inst_n_102,inst_n_103}),
         .O({\lanes[12].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_1446,inst_n_1447,inst_n_1448,inst_n_1449}));
+        .S({inst_n_1447,inst_n_1448,inst_n_1449,inst_n_1450}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[12].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -7194,7 +7202,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_112,inst_n_113,inst_n_114,inst_n_115}),
         .O(\NLW_lanes[12].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_1434,inst_n_1435,inst_n_1436,inst_n_1437}));
+        .S({inst_n_1435,inst_n_1436,inst_n_1437,inst_n_1438}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -7202,7 +7210,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_116,inst_n_117,inst_n_118,inst_n_119}),
         .O(\NLW_lanes[12].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_1430,inst_n_1431,inst_n_1432,inst_n_1433}));
+        .S({inst_n_1431,inst_n_1432,inst_n_1433,inst_n_1434}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[12].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -7210,7 +7218,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_104,inst_n_105,inst_n_106,inst_n_107}),
         .O(\NLW_lanes[12].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_1442,inst_n_1443,inst_n_1444,inst_n_1445}));
+        .S({inst_n_1443,inst_n_1444,inst_n_1445,inst_n_1446}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[12].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -7218,7 +7226,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_108,inst_n_109,inst_n_110,inst_n_111}),
         .O(\NLW_lanes[12].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_1438,inst_n_1439,inst_n_1440,inst_n_1441}));
+        .S({inst_n_1439,inst_n_1440,inst_n_1441,inst_n_1442}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[12].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -7226,7 +7234,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_96,inst_n_97,inst_n_98,inst_n_99}),
         .O({\lanes[12].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1450,inst_n_1451,inst_n_1452,inst_n_1453}));
+        .S({inst_n_1451,inst_n_1452,inst_n_1453,inst_n_1454}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[12].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -7234,7 +7242,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_92,inst_n_93,inst_n_94,inst_n_95}),
         .O({\lanes[12].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1454,inst_n_1455,inst_n_1456,inst_n_1457}));
+        .S({inst_n_1455,inst_n_1456,inst_n_1457,inst_n_1458}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[12].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -7242,7 +7250,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_88,inst_n_89,inst_n_90,inst_n_91}),
         .O({\lanes[12].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1458,inst_n_1459,inst_n_1460,inst_n_1461}));
+        .S({inst_n_1459,inst_n_1460,inst_n_1461,inst_n_1462}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[12].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -7250,7 +7258,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_84,inst_n_85,inst_n_86,inst_n_87}),
         .O({\lanes[12].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_1462,inst_n_1463,inst_n_1464,inst_n_1465}));
+        .S({inst_n_1463,inst_n_1464,inst_n_1465,inst_n_1466}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[12].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -7258,7 +7266,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_80,inst_n_81,inst_n_82,inst_n_83}),
         .O({\lanes[12].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[12].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[12].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[12].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_1466,inst_n_1467,inst_n_1468,inst_n_1469}));
+        .S({inst_n_1467,inst_n_1468,inst_n_1469,inst_n_1470}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[12].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -7266,7 +7274,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[12].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[12].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[12].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[12].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_1486,inst_n_1487,inst_n_1488,inst_n_1489}));
+        .S({inst_n_1487,inst_n_1488,inst_n_1489,inst_n_1490}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[12].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -7274,7 +7282,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[12].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[12].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[12].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[12].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_1482,inst_n_1483,inst_n_1484,inst_n_1485}));
+        .S({inst_n_1483,inst_n_1484,inst_n_1485,inst_n_1486}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[12].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -7282,7 +7290,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[12].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[12].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[12].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[12].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_1478,inst_n_1479,inst_n_1480,inst_n_1481}));
+        .S({inst_n_1479,inst_n_1480,inst_n_1481,inst_n_1482}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[12].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -7290,7 +7298,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[12].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[12].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[12].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[12].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_1474,inst_n_1475,inst_n_1476,inst_n_1477}));
+        .S({inst_n_1475,inst_n_1476,inst_n_1477,inst_n_1478}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -7298,7 +7306,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/re [17]}),
         .O(\transform/result0 [3:0]),
-        .S({\transform/re [20:18],inst_n_1519}));
+        .S({\transform/re [20:18],inst_n_1520}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[12].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -7320,9 +7328,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[12].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[12].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[12].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[12].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_1494}),
+        .DI({1'b0,1'b0,1'b0,inst_n_1495}),
         .O({\lanes[12].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[12].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[12].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[12].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_1470,inst_n_1471,inst_n_1472,inst_n_1473}));
+        .S({inst_n_1471,inst_n_1472,inst_n_1473,inst_n_1474}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[12].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[12].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -7354,7 +7362,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[12].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[12].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[12].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[12].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_1490,inst_n_1491,inst_n_1492,inst_n_1493}));
+        .S({inst_n_1491,inst_n_1492,inst_n_1493,inst_n_1494}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[13].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -7362,7 +7370,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_20,inst_n_21,inst_n_22,inst_n_23}),
         .O({\lanes[13].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_1536,inst_n_1537,inst_n_1538,inst_n_1539}));
+        .S({inst_n_1537,inst_n_1538,inst_n_1539,inst_n_1540}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[13].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -7370,7 +7378,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_32,inst_n_33,inst_n_34,inst_n_35}),
         .O(\NLW_lanes[13].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_1524,inst_n_1525,inst_n_1526,inst_n_1527}));
+        .S({inst_n_1525,inst_n_1526,inst_n_1527,inst_n_1528}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -7378,7 +7386,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_36,inst_n_37,inst_n_38,inst_n_39}),
         .O(\NLW_lanes[13].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_1520,inst_n_1521,inst_n_1522,inst_n_1523}));
+        .S({inst_n_1521,inst_n_1522,inst_n_1523,inst_n_1524}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[13].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -7386,7 +7394,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_24,inst_n_25,inst_n_26,inst_n_27}),
         .O(\NLW_lanes[13].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_1532,inst_n_1533,inst_n_1534,inst_n_1535}));
+        .S({inst_n_1533,inst_n_1534,inst_n_1535,inst_n_1536}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[13].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -7394,7 +7402,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_28,inst_n_29,inst_n_30,inst_n_31}),
         .O(\NLW_lanes[13].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_1528,inst_n_1529,inst_n_1530,inst_n_1531}));
+        .S({inst_n_1529,inst_n_1530,inst_n_1531,inst_n_1532}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[13].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -7402,7 +7410,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_16,inst_n_17,inst_n_18,inst_n_19}),
         .O({\lanes[13].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1540,inst_n_1541,inst_n_1542,inst_n_1543}));
+        .S({inst_n_1541,inst_n_1542,inst_n_1543,inst_n_1544}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[13].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -7410,7 +7418,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_12,inst_n_13,inst_n_14,inst_n_15}),
         .O({\lanes[13].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1544,inst_n_1545,inst_n_1546,inst_n_1547}));
+        .S({inst_n_1545,inst_n_1546,inst_n_1547,inst_n_1548}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[13].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -7418,7 +7426,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_8,inst_n_9,inst_n_10,inst_n_11}),
         .O({\lanes[13].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1548,inst_n_1549,inst_n_1550,inst_n_1551}));
+        .S({inst_n_1549,inst_n_1550,inst_n_1551,inst_n_1552}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[13].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -7426,7 +7434,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_4,inst_n_5,inst_n_6,inst_n_7}),
         .O({\lanes[13].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_1552,inst_n_1553,inst_n_1554,inst_n_1555}));
+        .S({inst_n_1553,inst_n_1554,inst_n_1555,inst_n_1556}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[13].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -7434,7 +7442,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_0,inst_n_1,inst_n_2,inst_n_3}),
         .O({\lanes[13].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[13].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[13].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[13].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_1556,inst_n_1557,inst_n_1558,inst_n_1559}));
+        .S({inst_n_1557,inst_n_1558,inst_n_1559,inst_n_1560}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[13].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -7442,7 +7450,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[13].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[13].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[13].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[13].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_1576,inst_n_1577,inst_n_1578,inst_n_1579}));
+        .S({inst_n_1577,inst_n_1578,inst_n_1579,inst_n_1580}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[13].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -7450,7 +7458,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[13].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[13].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[13].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[13].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_1572,inst_n_1573,inst_n_1574,inst_n_1575}));
+        .S({inst_n_1573,inst_n_1574,inst_n_1575,inst_n_1576}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[13].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -7458,7 +7466,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[13].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[13].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[13].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[13].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_1568,inst_n_1569,inst_n_1570,inst_n_1571}));
+        .S({inst_n_1569,inst_n_1570,inst_n_1571,inst_n_1572}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[13].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -7466,7 +7474,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[13].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[13].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[13].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[13].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_1564,inst_n_1565,inst_n_1566,inst_n_1567}));
+        .S({inst_n_1565,inst_n_1566,inst_n_1567,inst_n_1568}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -7474,7 +7482,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[13].butterfly/re [17]}),
         .O(\transform/lanes[13].butterfly/result0 [3:0]),
-        .S({\transform/lanes[13].butterfly/re [20:18],inst_n_1609}));
+        .S({\transform/lanes[13].butterfly/re [20:18],inst_n_1610}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[13].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -7496,9 +7504,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[13].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[13].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[13].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[13].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_1584}),
+        .DI({1'b0,1'b0,1'b0,inst_n_1585}),
         .O({\lanes[13].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[13].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[13].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[13].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_1560,inst_n_1561,inst_n_1562,inst_n_1563}));
+        .S({inst_n_1561,inst_n_1562,inst_n_1563,inst_n_1564}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[13].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[13].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -7530,7 +7538,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[13].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[13].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[13].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[13].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_1580,inst_n_1581,inst_n_1582,inst_n_1583}));
+        .S({inst_n_1581,inst_n_1582,inst_n_1583,inst_n_1584}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[14].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -7538,7 +7546,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_540,inst_n_541,inst_n_542,inst_n_543}),
         .O({\lanes[14].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[14].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[14].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[14].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_1626,inst_n_1627,inst_n_1628,inst_n_1629}));
+        .S({inst_n_1627,inst_n_1628,inst_n_1629,inst_n_1630}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[14].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -7546,7 +7554,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_552,inst_n_553,inst_n_554,inst_n_555}),
         .O(\NLW_lanes[14].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_1614,inst_n_1615,inst_n_1616,inst_n_1617}));
+        .S({inst_n_1615,inst_n_1616,inst_n_1617,inst_n_1618}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -7554,7 +7562,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_556,inst_n_557,inst_n_558,inst_n_559}),
         .O(\NLW_lanes[14].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_1610,inst_n_1611,inst_n_1612,inst_n_1613}));
+        .S({inst_n_1611,inst_n_1612,inst_n_1613,inst_n_1614}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[14].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -7562,7 +7570,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_544,inst_n_545,inst_n_546,inst_n_547}),
         .O(\NLW_lanes[14].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_1622,inst_n_1623,inst_n_1624,inst_n_1625}));
+        .S({inst_n_1623,inst_n_1624,inst_n_1625,inst_n_1626}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[14].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -7570,7 +7578,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_548,inst_n_549,inst_n_550,inst_n_551}),
         .O(\NLW_lanes[14].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_1618,inst_n_1619,inst_n_1620,inst_n_1621}));
+        .S({inst_n_1619,inst_n_1620,inst_n_1621,inst_n_1622}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[14].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -7578,7 +7586,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_536,inst_n_537,inst_n_538,inst_n_539}),
         .O({\lanes[14].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[14].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[14].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[14].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1630,inst_n_1631,inst_n_1632,inst_n_1633}));
+        .S({inst_n_1631,inst_n_1632,inst_n_1633,inst_n_1634}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[14].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -7586,7 +7594,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_532,inst_n_533,inst_n_534,inst_n_535}),
         .O({\lanes[14].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[14].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[14].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[14].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1634,inst_n_1635,inst_n_1636,inst_n_1637}));
+        .S({inst_n_1635,inst_n_1636,inst_n_1637,inst_n_1638}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[14].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -7594,7 +7602,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_528,inst_n_529,inst_n_530,inst_n_531}),
         .O({\lanes[14].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[14].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[14].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[14].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1638,inst_n_1639,inst_n_1640,inst_n_1641}));
+        .S({inst_n_1639,inst_n_1640,inst_n_1641,inst_n_1642}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[14].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -7602,7 +7610,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_524,inst_n_525,inst_n_526,inst_n_527}),
         .O({\lanes[14].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[14].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[14].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[14].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_1642,inst_n_1643,inst_n_1644,inst_n_1645}));
+        .S({inst_n_1643,inst_n_1644,inst_n_1645,inst_n_1646}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[14].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -7610,7 +7618,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_520,inst_n_521,inst_n_522,inst_n_523}),
         .O({\lanes[14].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[14].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[14].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[14].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_1646,inst_n_1647,inst_n_1648,inst_n_1649}));
+        .S({inst_n_1647,inst_n_1648,inst_n_1649,inst_n_1650}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[14].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -7618,7 +7626,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[14].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[14].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[14].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[14].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_1666,inst_n_1667,inst_n_1668,inst_n_1669}));
+        .S({inst_n_1667,inst_n_1668,inst_n_1669,inst_n_1670}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[14].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -7626,7 +7634,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[14].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[14].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[14].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[14].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_1662,inst_n_1663,inst_n_1664,inst_n_1665}));
+        .S({inst_n_1663,inst_n_1664,inst_n_1665,inst_n_1666}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[14].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -7634,7 +7642,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[14].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[14].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[14].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[14].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_1658,inst_n_1659,inst_n_1660,inst_n_1661}));
+        .S({inst_n_1659,inst_n_1660,inst_n_1661,inst_n_1662}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[14].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -7642,7 +7650,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[14].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[14].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[14].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[14].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_1654,inst_n_1655,inst_n_1656,inst_n_1657}));
+        .S({inst_n_1655,inst_n_1656,inst_n_1657,inst_n_1658}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -7650,7 +7658,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[14].butterfly/re [17]}),
         .O(\transform/lanes[14].butterfly/result0 [3:0]),
-        .S({\transform/lanes[14].butterfly/re [20:18],inst_n_1699}));
+        .S({\transform/lanes[14].butterfly/re [20:18],inst_n_1700}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[14].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -7672,9 +7680,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[14].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[14].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[14].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[14].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_1674}),
+        .DI({1'b0,1'b0,1'b0,inst_n_1675}),
         .O({\lanes[14].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[14].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[14].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[14].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_1650,inst_n_1651,inst_n_1652,inst_n_1653}));
+        .S({inst_n_1651,inst_n_1652,inst_n_1653,inst_n_1654}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[14].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[14].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -7706,7 +7714,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[14].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[14].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[14].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[14].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_1670,inst_n_1671,inst_n_1672,inst_n_1673}));
+        .S({inst_n_1671,inst_n_1672,inst_n_1673,inst_n_1674}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[15].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -7714,7 +7722,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_500,inst_n_501,inst_n_502,inst_n_503}),
         .O({\lanes[15].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[15].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[15].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[15].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_1716,inst_n_1717,inst_n_1718,inst_n_1719}));
+        .S({inst_n_1717,inst_n_1718,inst_n_1719,inst_n_1720}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[15].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -7722,7 +7730,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_512,inst_n_513,inst_n_514,inst_n_515}),
         .O(\NLW_lanes[15].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_1704,inst_n_1705,inst_n_1706,inst_n_1707}));
+        .S({inst_n_1705,inst_n_1706,inst_n_1707,inst_n_1708}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -7730,7 +7738,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_516,inst_n_517,inst_n_518,inst_n_519}),
         .O(\NLW_lanes[15].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_1700,inst_n_1701,inst_n_1702,inst_n_1703}));
+        .S({inst_n_1701,inst_n_1702,inst_n_1703,inst_n_1704}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[15].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -7738,7 +7746,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_504,inst_n_505,inst_n_506,inst_n_507}),
         .O(\NLW_lanes[15].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_1712,inst_n_1713,inst_n_1714,inst_n_1715}));
+        .S({inst_n_1713,inst_n_1714,inst_n_1715,inst_n_1716}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[15].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -7746,7 +7754,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_508,inst_n_509,inst_n_510,inst_n_511}),
         .O(\NLW_lanes[15].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_1708,inst_n_1709,inst_n_1710,inst_n_1711}));
+        .S({inst_n_1709,inst_n_1710,inst_n_1711,inst_n_1712}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[15].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -7754,7 +7762,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_496,inst_n_497,inst_n_498,inst_n_499}),
         .O({\lanes[15].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[15].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[15].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[15].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1720,inst_n_1721,inst_n_1722,inst_n_1723}));
+        .S({inst_n_1721,inst_n_1722,inst_n_1723,inst_n_1724}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[15].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -7762,7 +7770,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_492,inst_n_493,inst_n_494,inst_n_495}),
         .O({\lanes[15].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[15].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[15].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[15].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1724,inst_n_1725,inst_n_1726,inst_n_1727}));
+        .S({inst_n_1725,inst_n_1726,inst_n_1727,inst_n_1728}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[15].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -7770,7 +7778,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_488,inst_n_489,inst_n_490,inst_n_491}),
         .O({\lanes[15].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[15].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[15].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[15].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1728,inst_n_1729,inst_n_1730,inst_n_1731}));
+        .S({inst_n_1729,inst_n_1730,inst_n_1731,inst_n_1732}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[15].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -7778,7 +7786,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_484,inst_n_485,inst_n_486,inst_n_487}),
         .O({\lanes[15].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[15].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[15].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[15].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_1732,inst_n_1733,inst_n_1734,inst_n_1735}));
+        .S({inst_n_1733,inst_n_1734,inst_n_1735,inst_n_1736}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[15].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -7786,7 +7794,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_480,inst_n_481,inst_n_482,inst_n_483}),
         .O({\lanes[15].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[15].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[15].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[15].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_1736,inst_n_1737,inst_n_1738,inst_n_1739}));
+        .S({inst_n_1737,inst_n_1738,inst_n_1739,inst_n_1740}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[15].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -7794,7 +7802,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[15].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[15].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[15].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[15].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_1756,inst_n_1757,inst_n_1758,inst_n_1759}));
+        .S({inst_n_1757,inst_n_1758,inst_n_1759,inst_n_1760}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[15].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -7802,7 +7810,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[15].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[15].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[15].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[15].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_1752,inst_n_1753,inst_n_1754,inst_n_1755}));
+        .S({inst_n_1753,inst_n_1754,inst_n_1755,inst_n_1756}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[15].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -7810,7 +7818,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[15].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[15].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[15].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[15].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_1748,inst_n_1749,inst_n_1750,inst_n_1751}));
+        .S({inst_n_1749,inst_n_1750,inst_n_1751,inst_n_1752}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[15].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -7818,7 +7826,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[15].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[15].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[15].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[15].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_1744,inst_n_1745,inst_n_1746,inst_n_1747}));
+        .S({inst_n_1745,inst_n_1746,inst_n_1747,inst_n_1748}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -7826,7 +7834,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[15].butterfly/re [17]}),
         .O(\transform/lanes[15].butterfly/result0 [3:0]),
-        .S({\transform/lanes[15].butterfly/re [20:18],inst_n_1789}));
+        .S({\transform/lanes[15].butterfly/re [20:18],inst_n_1790}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[15].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -7848,9 +7856,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[15].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[15].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[15].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[15].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_1764}),
+        .DI({1'b0,1'b0,1'b0,inst_n_1765}),
         .O({\lanes[15].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[15].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[15].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[15].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_1740,inst_n_1741,inst_n_1742,inst_n_1743}));
+        .S({inst_n_1741,inst_n_1742,inst_n_1743,inst_n_1744}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[15].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[15].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -7882,7 +7890,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[15].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[15].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[15].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[15].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_1760,inst_n_1761,inst_n_1762,inst_n_1763}));
+        .S({inst_n_1761,inst_n_1762,inst_n_1763,inst_n_1764}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[1].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -7890,7 +7898,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_420,inst_n_421,inst_n_422,inst_n_423}),
         .O({\lanes[1].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_1806,inst_n_1807,inst_n_1808,inst_n_1809}));
+        .S({inst_n_1807,inst_n_1808,inst_n_1809,inst_n_1810}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[1].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -7898,7 +7906,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_432,inst_n_433,inst_n_434,inst_n_435}),
         .O(\NLW_lanes[1].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_1794,inst_n_1795,inst_n_1796,inst_n_1797}));
+        .S({inst_n_1795,inst_n_1796,inst_n_1797,inst_n_1798}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -7906,7 +7914,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_436,inst_n_437,inst_n_438,inst_n_439}),
         .O(\NLW_lanes[1].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_1790,inst_n_1791,inst_n_1792,inst_n_1793}));
+        .S({inst_n_1791,inst_n_1792,inst_n_1793,inst_n_1794}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[1].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -7914,7 +7922,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_424,inst_n_425,inst_n_426,inst_n_427}),
         .O(\NLW_lanes[1].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_1802,inst_n_1803,inst_n_1804,inst_n_1805}));
+        .S({inst_n_1803,inst_n_1804,inst_n_1805,inst_n_1806}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[1].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -7922,7 +7930,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_428,inst_n_429,inst_n_430,inst_n_431}),
         .O(\NLW_lanes[1].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_1798,inst_n_1799,inst_n_1800,inst_n_1801}));
+        .S({inst_n_1799,inst_n_1800,inst_n_1801,inst_n_1802}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[1].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -7930,7 +7938,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_416,inst_n_417,inst_n_418,inst_n_419}),
         .O({\lanes[1].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1810,inst_n_1811,inst_n_1812,inst_n_1813}));
+        .S({inst_n_1811,inst_n_1812,inst_n_1813,inst_n_1814}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[1].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -7938,7 +7946,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_412,inst_n_413,inst_n_414,inst_n_415}),
         .O({\lanes[1].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1814,inst_n_1815,inst_n_1816,inst_n_1817}));
+        .S({inst_n_1815,inst_n_1816,inst_n_1817,inst_n_1818}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[1].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -7946,7 +7954,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_408,inst_n_409,inst_n_410,inst_n_411}),
         .O({\lanes[1].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1818,inst_n_1819,inst_n_1820,inst_n_1821}));
+        .S({inst_n_1819,inst_n_1820,inst_n_1821,inst_n_1822}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[1].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -7954,7 +7962,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_404,inst_n_405,inst_n_406,inst_n_407}),
         .O({\lanes[1].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_1822,inst_n_1823,inst_n_1824,inst_n_1825}));
+        .S({inst_n_1823,inst_n_1824,inst_n_1825,inst_n_1826}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[1].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -7962,7 +7970,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_400,inst_n_401,inst_n_402,inst_n_403}),
         .O({\lanes[1].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[1].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[1].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[1].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_1826,inst_n_1827,inst_n_1828,inst_n_1829}));
+        .S({inst_n_1827,inst_n_1828,inst_n_1829,inst_n_1830}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[1].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -7970,7 +7978,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[1].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[1].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[1].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[1].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_1846,inst_n_1847,inst_n_1848,inst_n_1849}));
+        .S({inst_n_1847,inst_n_1848,inst_n_1849,inst_n_1850}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[1].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -7978,7 +7986,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[1].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[1].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[1].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[1].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_1842,inst_n_1843,inst_n_1844,inst_n_1845}));
+        .S({inst_n_1843,inst_n_1844,inst_n_1845,inst_n_1846}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[1].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -7986,7 +7994,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[1].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[1].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[1].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[1].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_1838,inst_n_1839,inst_n_1840,inst_n_1841}));
+        .S({inst_n_1839,inst_n_1840,inst_n_1841,inst_n_1842}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[1].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -7994,7 +8002,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[1].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[1].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[1].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[1].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_1834,inst_n_1835,inst_n_1836,inst_n_1837}));
+        .S({inst_n_1835,inst_n_1836,inst_n_1837,inst_n_1838}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -8002,7 +8010,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[1].butterfly/re [17]}),
         .O(\transform/lanes[1].butterfly/result0 [3:0]),
-        .S({\transform/lanes[1].butterfly/re [20:18],inst_n_1879}));
+        .S({\transform/lanes[1].butterfly/re [20:18],inst_n_1880}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[1].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -8024,9 +8032,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[1].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[1].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[1].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[1].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_1854}),
+        .DI({1'b0,1'b0,1'b0,inst_n_1855}),
         .O({\lanes[1].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[1].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[1].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[1].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_1830,inst_n_1831,inst_n_1832,inst_n_1833}));
+        .S({inst_n_1831,inst_n_1832,inst_n_1833,inst_n_1834}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[1].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[1].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -8058,7 +8066,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[1].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[1].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[1].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[1].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_1850,inst_n_1851,inst_n_1852,inst_n_1853}));
+        .S({inst_n_1851,inst_n_1852,inst_n_1853,inst_n_1854}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[2].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -8066,7 +8074,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_60,inst_n_61,inst_n_62,inst_n_63}),
         .O({\lanes[2].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_1896,inst_n_1897,inst_n_1898,inst_n_1899}));
+        .S({inst_n_1897,inst_n_1898,inst_n_1899,inst_n_1900}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[2].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -8074,7 +8082,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_72,inst_n_73,inst_n_74,inst_n_75}),
         .O(\NLW_lanes[2].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_1884,inst_n_1885,inst_n_1886,inst_n_1887}));
+        .S({inst_n_1885,inst_n_1886,inst_n_1887,inst_n_1888}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -8082,7 +8090,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_76,inst_n_77,inst_n_78,inst_n_79}),
         .O(\NLW_lanes[2].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_1880,inst_n_1881,inst_n_1882,inst_n_1883}));
+        .S({inst_n_1881,inst_n_1882,inst_n_1883,inst_n_1884}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[2].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -8090,7 +8098,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_64,inst_n_65,inst_n_66,inst_n_67}),
         .O(\NLW_lanes[2].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_1892,inst_n_1893,inst_n_1894,inst_n_1895}));
+        .S({inst_n_1893,inst_n_1894,inst_n_1895,inst_n_1896}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[2].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -8098,7 +8106,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_68,inst_n_69,inst_n_70,inst_n_71}),
         .O(\NLW_lanes[2].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_1888,inst_n_1889,inst_n_1890,inst_n_1891}));
+        .S({inst_n_1889,inst_n_1890,inst_n_1891,inst_n_1892}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[2].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -8106,7 +8114,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_56,inst_n_57,inst_n_58,inst_n_59}),
         .O({\lanes[2].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1900,inst_n_1901,inst_n_1902,inst_n_1903}));
+        .S({inst_n_1901,inst_n_1902,inst_n_1903,inst_n_1904}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[2].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -8114,7 +8122,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_52,inst_n_53,inst_n_54,inst_n_55}),
         .O({\lanes[2].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1904,inst_n_1905,inst_n_1906,inst_n_1907}));
+        .S({inst_n_1905,inst_n_1906,inst_n_1907,inst_n_1908}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[2].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -8122,7 +8130,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_48,inst_n_49,inst_n_50,inst_n_51}),
         .O({\lanes[2].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1908,inst_n_1909,inst_n_1910,inst_n_1911}));
+        .S({inst_n_1909,inst_n_1910,inst_n_1911,inst_n_1912}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[2].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -8130,7 +8138,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_44,inst_n_45,inst_n_46,inst_n_47}),
         .O({\lanes[2].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_1912,inst_n_1913,inst_n_1914,inst_n_1915}));
+        .S({inst_n_1913,inst_n_1914,inst_n_1915,inst_n_1916}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[2].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -8138,7 +8146,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_40,inst_n_41,inst_n_42,inst_n_43}),
         .O({\lanes[2].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[2].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[2].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[2].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_1916,inst_n_1917,inst_n_1918,inst_n_1919}));
+        .S({inst_n_1917,inst_n_1918,inst_n_1919,inst_n_1920}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[2].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -8146,7 +8154,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[2].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[2].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[2].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[2].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_1936,inst_n_1937,inst_n_1938,inst_n_1939}));
+        .S({inst_n_1937,inst_n_1938,inst_n_1939,inst_n_1940}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[2].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -8154,7 +8162,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[2].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[2].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[2].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[2].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_1932,inst_n_1933,inst_n_1934,inst_n_1935}));
+        .S({inst_n_1933,inst_n_1934,inst_n_1935,inst_n_1936}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[2].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -8162,7 +8170,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[2].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[2].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[2].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[2].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_1928,inst_n_1929,inst_n_1930,inst_n_1931}));
+        .S({inst_n_1929,inst_n_1930,inst_n_1931,inst_n_1932}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[2].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -8170,7 +8178,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[2].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[2].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[2].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[2].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_1924,inst_n_1925,inst_n_1926,inst_n_1927}));
+        .S({inst_n_1925,inst_n_1926,inst_n_1927,inst_n_1928}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -8178,7 +8186,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[2].butterfly/re [17]}),
         .O(\transform/lanes[2].butterfly/result0 [3:0]),
-        .S({\transform/lanes[2].butterfly/re [20:18],inst_n_1969}));
+        .S({\transform/lanes[2].butterfly/re [20:18],inst_n_1970}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[2].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -8200,9 +8208,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[2].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[2].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[2].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[2].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_1944}),
+        .DI({1'b0,1'b0,1'b0,inst_n_1945}),
         .O({\lanes[2].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[2].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[2].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[2].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_1920,inst_n_1921,inst_n_1922,inst_n_1923}));
+        .S({inst_n_1921,inst_n_1922,inst_n_1923,inst_n_1924}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[2].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[2].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -8234,7 +8242,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[2].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[2].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[2].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[2].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_1940,inst_n_1941,inst_n_1942,inst_n_1943}));
+        .S({inst_n_1941,inst_n_1942,inst_n_1943,inst_n_1944}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[3].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -8242,7 +8250,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_380,inst_n_381,inst_n_382,inst_n_383}),
         .O({\lanes[3].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_1986,inst_n_1987,inst_n_1988,inst_n_1989}));
+        .S({inst_n_1987,inst_n_1988,inst_n_1989,inst_n_1990}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[3].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -8250,7 +8258,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_392,inst_n_393,inst_n_394,inst_n_395}),
         .O(\NLW_lanes[3].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_1974,inst_n_1975,inst_n_1976,inst_n_1977}));
+        .S({inst_n_1975,inst_n_1976,inst_n_1977,inst_n_1978}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -8258,7 +8266,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_396,inst_n_397,inst_n_398,inst_n_399}),
         .O(\NLW_lanes[3].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_1970,inst_n_1971,inst_n_1972,inst_n_1973}));
+        .S({inst_n_1971,inst_n_1972,inst_n_1973,inst_n_1974}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[3].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -8266,7 +8274,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_384,inst_n_385,inst_n_386,inst_n_387}),
         .O(\NLW_lanes[3].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_1982,inst_n_1983,inst_n_1984,inst_n_1985}));
+        .S({inst_n_1983,inst_n_1984,inst_n_1985,inst_n_1986}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[3].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -8274,7 +8282,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_388,inst_n_389,inst_n_390,inst_n_391}),
         .O(\NLW_lanes[3].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_1978,inst_n_1979,inst_n_1980,inst_n_1981}));
+        .S({inst_n_1979,inst_n_1980,inst_n_1981,inst_n_1982}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[3].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -8282,7 +8290,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_376,inst_n_377,inst_n_378,inst_n_379}),
         .O({\lanes[3].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_1990,inst_n_1991,inst_n_1992,inst_n_1993}));
+        .S({inst_n_1991,inst_n_1992,inst_n_1993,inst_n_1994}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[3].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -8290,7 +8298,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_372,inst_n_373,inst_n_374,inst_n_375}),
         .O({\lanes[3].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_1994,inst_n_1995,inst_n_1996,inst_n_1997}));
+        .S({inst_n_1995,inst_n_1996,inst_n_1997,inst_n_1998}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[3].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -8298,7 +8306,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_368,inst_n_369,inst_n_370,inst_n_371}),
         .O({\lanes[3].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_1998,inst_n_1999,inst_n_2000,inst_n_2001}));
+        .S({inst_n_1999,inst_n_2000,inst_n_2001,inst_n_2002}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[3].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -8306,7 +8314,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_364,inst_n_365,inst_n_366,inst_n_367}),
         .O({\lanes[3].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_2002,inst_n_2003,inst_n_2004,inst_n_2005}));
+        .S({inst_n_2003,inst_n_2004,inst_n_2005,inst_n_2006}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[3].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -8314,7 +8322,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_360,inst_n_361,inst_n_362,inst_n_363}),
         .O({\lanes[3].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[3].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[3].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[3].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_2006,inst_n_2007,inst_n_2008,inst_n_2009}));
+        .S({inst_n_2007,inst_n_2008,inst_n_2009,inst_n_2010}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[3].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -8322,7 +8330,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[3].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[3].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[3].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[3].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_2026,inst_n_2027,inst_n_2028,inst_n_2029}));
+        .S({inst_n_2027,inst_n_2028,inst_n_2029,inst_n_2030}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[3].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -8330,7 +8338,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[3].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[3].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[3].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[3].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_2022,inst_n_2023,inst_n_2024,inst_n_2025}));
+        .S({inst_n_2023,inst_n_2024,inst_n_2025,inst_n_2026}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[3].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -8338,7 +8346,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[3].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[3].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[3].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[3].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_2018,inst_n_2019,inst_n_2020,inst_n_2021}));
+        .S({inst_n_2019,inst_n_2020,inst_n_2021,inst_n_2022}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[3].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -8346,7 +8354,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[3].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[3].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[3].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[3].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_2014,inst_n_2015,inst_n_2016,inst_n_2017}));
+        .S({inst_n_2015,inst_n_2016,inst_n_2017,inst_n_2018}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -8354,7 +8362,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[3].butterfly/re [17]}),
         .O(\transform/lanes[3].butterfly/result0 [3:0]),
-        .S({\transform/lanes[3].butterfly/re [20:18],inst_n_2059}));
+        .S({\transform/lanes[3].butterfly/re [20:18],inst_n_2060}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[3].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -8376,9 +8384,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[3].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[3].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[3].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[3].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_2034}),
+        .DI({1'b0,1'b0,1'b0,inst_n_2035}),
         .O({\lanes[3].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[3].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[3].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[3].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_2010,inst_n_2011,inst_n_2012,inst_n_2013}));
+        .S({inst_n_2011,inst_n_2012,inst_n_2013,inst_n_2014}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[3].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[3].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -8410,7 +8418,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[3].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[3].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[3].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[3].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_2030,inst_n_2031,inst_n_2032,inst_n_2033}));
+        .S({inst_n_2031,inst_n_2032,inst_n_2033,inst_n_2034}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[4].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -8418,7 +8426,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_300,inst_n_301,inst_n_302,inst_n_303}),
         .O({\lanes[4].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[4].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[4].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[4].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_2076,inst_n_2077,inst_n_2078,inst_n_2079}));
+        .S({inst_n_2077,inst_n_2078,inst_n_2079,inst_n_2080}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[4].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -8426,7 +8434,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_312,inst_n_313,inst_n_314,inst_n_315}),
         .O(\NLW_lanes[4].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_2064,inst_n_2065,inst_n_2066,inst_n_2067}));
+        .S({inst_n_2065,inst_n_2066,inst_n_2067,inst_n_2068}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -8434,7 +8442,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_316,inst_n_317,inst_n_318,inst_n_319}),
         .O(\NLW_lanes[4].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_2060,inst_n_2061,inst_n_2062,inst_n_2063}));
+        .S({inst_n_2061,inst_n_2062,inst_n_2063,inst_n_2064}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[4].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -8442,7 +8450,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_304,inst_n_305,inst_n_306,inst_n_307}),
         .O(\NLW_lanes[4].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_2072,inst_n_2073,inst_n_2074,inst_n_2075}));
+        .S({inst_n_2073,inst_n_2074,inst_n_2075,inst_n_2076}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[4].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -8450,7 +8458,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_308,inst_n_309,inst_n_310,inst_n_311}),
         .O(\NLW_lanes[4].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_2068,inst_n_2069,inst_n_2070,inst_n_2071}));
+        .S({inst_n_2069,inst_n_2070,inst_n_2071,inst_n_2072}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[4].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -8458,7 +8466,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_296,inst_n_297,inst_n_298,inst_n_299}),
         .O({\lanes[4].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[4].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[4].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[4].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_2080,inst_n_2081,inst_n_2082,inst_n_2083}));
+        .S({inst_n_2081,inst_n_2082,inst_n_2083,inst_n_2084}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[4].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -8466,7 +8474,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_292,inst_n_293,inst_n_294,inst_n_295}),
         .O({\lanes[4].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[4].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[4].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[4].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_2084,inst_n_2085,inst_n_2086,inst_n_2087}));
+        .S({inst_n_2085,inst_n_2086,inst_n_2087,inst_n_2088}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[4].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -8474,7 +8482,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_288,inst_n_289,inst_n_290,inst_n_291}),
         .O({\lanes[4].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[4].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[4].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[4].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_2088,inst_n_2089,inst_n_2090,inst_n_2091}));
+        .S({inst_n_2089,inst_n_2090,inst_n_2091,inst_n_2092}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[4].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -8482,7 +8490,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_284,inst_n_285,inst_n_286,inst_n_287}),
         .O({\lanes[4].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[4].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[4].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[4].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_2092,inst_n_2093,inst_n_2094,inst_n_2095}));
+        .S({inst_n_2093,inst_n_2094,inst_n_2095,inst_n_2096}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[4].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -8490,7 +8498,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_280,inst_n_281,inst_n_282,inst_n_283}),
         .O({\lanes[4].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[4].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[4].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[4].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_2096,inst_n_2097,inst_n_2098,inst_n_2099}));
+        .S({inst_n_2097,inst_n_2098,inst_n_2099,inst_n_2100}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[4].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -8498,7 +8506,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[4].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[4].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[4].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[4].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_2116,inst_n_2117,inst_n_2118,inst_n_2119}));
+        .S({inst_n_2117,inst_n_2118,inst_n_2119,inst_n_2120}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[4].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -8506,7 +8514,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[4].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[4].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[4].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[4].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_2112,inst_n_2113,inst_n_2114,inst_n_2115}));
+        .S({inst_n_2113,inst_n_2114,inst_n_2115,inst_n_2116}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[4].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -8514,7 +8522,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[4].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[4].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[4].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[4].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_2108,inst_n_2109,inst_n_2110,inst_n_2111}));
+        .S({inst_n_2109,inst_n_2110,inst_n_2111,inst_n_2112}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[4].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -8522,7 +8530,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[4].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[4].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[4].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[4].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_2104,inst_n_2105,inst_n_2106,inst_n_2107}));
+        .S({inst_n_2105,inst_n_2106,inst_n_2107,inst_n_2108}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -8530,7 +8538,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[4].butterfly/re [17]}),
         .O(\transform/lanes[4].butterfly/result0 [3:0]),
-        .S({\transform/lanes[4].butterfly/re [20:18],inst_n_2149}));
+        .S({\transform/lanes[4].butterfly/re [20:18],inst_n_2150}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[4].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -8552,9 +8560,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[4].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[4].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[4].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[4].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_2124}),
+        .DI({1'b0,1'b0,1'b0,inst_n_2125}),
         .O({\lanes[4].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[4].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[4].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[4].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_2100,inst_n_2101,inst_n_2102,inst_n_2103}));
+        .S({inst_n_2101,inst_n_2102,inst_n_2103,inst_n_2104}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[4].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[4].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -8586,7 +8594,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[4].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[4].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[4].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[4].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_2120,inst_n_2121,inst_n_2122,inst_n_2123}));
+        .S({inst_n_2121,inst_n_2122,inst_n_2123,inst_n_2124}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[5].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -8594,7 +8602,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_340,inst_n_341,inst_n_342,inst_n_343}),
         .O({\lanes[5].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_2166,inst_n_2167,inst_n_2168,inst_n_2169}));
+        .S({inst_n_2167,inst_n_2168,inst_n_2169,inst_n_2170}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[5].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -8602,7 +8610,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_352,inst_n_353,inst_n_354,inst_n_355}),
         .O(\NLW_lanes[5].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_2154,inst_n_2155,inst_n_2156,inst_n_2157}));
+        .S({inst_n_2155,inst_n_2156,inst_n_2157,inst_n_2158}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -8610,7 +8618,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_356,inst_n_357,inst_n_358,inst_n_359}),
         .O(\NLW_lanes[5].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_2150,inst_n_2151,inst_n_2152,inst_n_2153}));
+        .S({inst_n_2151,inst_n_2152,inst_n_2153,inst_n_2154}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[5].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -8618,7 +8626,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_344,inst_n_345,inst_n_346,inst_n_347}),
         .O(\NLW_lanes[5].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_2162,inst_n_2163,inst_n_2164,inst_n_2165}));
+        .S({inst_n_2163,inst_n_2164,inst_n_2165,inst_n_2166}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[5].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -8626,7 +8634,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_348,inst_n_349,inst_n_350,inst_n_351}),
         .O(\NLW_lanes[5].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_2158,inst_n_2159,inst_n_2160,inst_n_2161}));
+        .S({inst_n_2159,inst_n_2160,inst_n_2161,inst_n_2162}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[5].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -8634,7 +8642,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_336,inst_n_337,inst_n_338,inst_n_339}),
         .O({\lanes[5].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_2170,inst_n_2171,inst_n_2172,inst_n_2173}));
+        .S({inst_n_2171,inst_n_2172,inst_n_2173,inst_n_2174}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[5].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -8642,7 +8650,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_332,inst_n_333,inst_n_334,inst_n_335}),
         .O({\lanes[5].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_2174,inst_n_2175,inst_n_2176,inst_n_2177}));
+        .S({inst_n_2175,inst_n_2176,inst_n_2177,inst_n_2178}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[5].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -8650,7 +8658,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_328,inst_n_329,inst_n_330,inst_n_331}),
         .O({\lanes[5].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_2178,inst_n_2179,inst_n_2180,inst_n_2181}));
+        .S({inst_n_2179,inst_n_2180,inst_n_2181,inst_n_2182}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[5].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -8658,7 +8666,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_324,inst_n_325,inst_n_326,inst_n_327}),
         .O({\lanes[5].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_2182,inst_n_2183,inst_n_2184,inst_n_2185}));
+        .S({inst_n_2183,inst_n_2184,inst_n_2185,inst_n_2186}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[5].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -8666,7 +8674,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_320,inst_n_321,inst_n_322,inst_n_323}),
         .O({\lanes[5].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[5].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[5].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[5].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_2186,inst_n_2187,inst_n_2188,inst_n_2189}));
+        .S({inst_n_2187,inst_n_2188,inst_n_2189,inst_n_2190}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[5].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -8674,7 +8682,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[5].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[5].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[5].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[5].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_2206,inst_n_2207,inst_n_2208,inst_n_2209}));
+        .S({inst_n_2207,inst_n_2208,inst_n_2209,inst_n_2210}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[5].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -8682,7 +8690,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[5].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[5].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[5].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[5].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_2202,inst_n_2203,inst_n_2204,inst_n_2205}));
+        .S({inst_n_2203,inst_n_2204,inst_n_2205,inst_n_2206}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[5].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -8690,7 +8698,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[5].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[5].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[5].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[5].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_2198,inst_n_2199,inst_n_2200,inst_n_2201}));
+        .S({inst_n_2199,inst_n_2200,inst_n_2201,inst_n_2202}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[5].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -8698,7 +8706,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[5].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[5].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[5].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[5].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_2194,inst_n_2195,inst_n_2196,inst_n_2197}));
+        .S({inst_n_2195,inst_n_2196,inst_n_2197,inst_n_2198}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -8706,7 +8714,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[5].butterfly/re [17]}),
         .O(\transform/lanes[5].butterfly/result0 [3:0]),
-        .S({\transform/lanes[5].butterfly/re [20:18],inst_n_2239}));
+        .S({\transform/lanes[5].butterfly/re [20:18],inst_n_2240}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[5].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -8728,9 +8736,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[5].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[5].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[5].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[5].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_2214}),
+        .DI({1'b0,1'b0,1'b0,inst_n_2215}),
         .O({\lanes[5].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[5].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[5].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[5].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_2190,inst_n_2191,inst_n_2192,inst_n_2193}));
+        .S({inst_n_2191,inst_n_2192,inst_n_2193,inst_n_2194}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[5].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[5].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -8762,7 +8770,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[5].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[5].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[5].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[5].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_2210,inst_n_2211,inst_n_2212,inst_n_2213}));
+        .S({inst_n_2211,inst_n_2212,inst_n_2213,inst_n_2214}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[6].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -8770,7 +8778,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_620,inst_n_621,inst_n_622,inst_n_623}),
         .O({\lanes[6].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[6].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[6].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[6].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_2256,inst_n_2257,inst_n_2258,inst_n_2259}));
+        .S({inst_n_2257,inst_n_2258,inst_n_2259,inst_n_2260}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[6].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -8778,7 +8786,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_632,inst_n_633,inst_n_634,inst_n_635}),
         .O(\NLW_lanes[6].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_2244,inst_n_2245,inst_n_2246,inst_n_2247}));
+        .S({inst_n_2245,inst_n_2246,inst_n_2247,inst_n_2248}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -8786,7 +8794,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_636,inst_n_637,inst_n_638,inst_n_639}),
         .O(\NLW_lanes[6].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_2240,inst_n_2241,inst_n_2242,inst_n_2243}));
+        .S({inst_n_2241,inst_n_2242,inst_n_2243,inst_n_2244}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[6].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -8794,7 +8802,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_624,inst_n_625,inst_n_626,inst_n_627}),
         .O(\NLW_lanes[6].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_2252,inst_n_2253,inst_n_2254,inst_n_2255}));
+        .S({inst_n_2253,inst_n_2254,inst_n_2255,inst_n_2256}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[6].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -8802,7 +8810,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_628,inst_n_629,inst_n_630,inst_n_631}),
         .O(\NLW_lanes[6].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_2248,inst_n_2249,inst_n_2250,inst_n_2251}));
+        .S({inst_n_2249,inst_n_2250,inst_n_2251,inst_n_2252}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[6].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -8810,7 +8818,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_616,inst_n_617,inst_n_618,inst_n_619}),
         .O({\lanes[6].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[6].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[6].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[6].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_2260,inst_n_2261,inst_n_2262,inst_n_2263}));
+        .S({inst_n_2261,inst_n_2262,inst_n_2263,inst_n_2264}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[6].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -8818,7 +8826,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_612,inst_n_613,inst_n_614,inst_n_615}),
         .O({\lanes[6].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[6].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[6].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[6].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_2264,inst_n_2265,inst_n_2266,inst_n_2267}));
+        .S({inst_n_2265,inst_n_2266,inst_n_2267,inst_n_2268}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[6].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -8826,7 +8834,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_608,inst_n_609,inst_n_610,inst_n_611}),
         .O({\lanes[6].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[6].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[6].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[6].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_2268,inst_n_2269,inst_n_2270,inst_n_2271}));
+        .S({inst_n_2269,inst_n_2270,inst_n_2271,inst_n_2272}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[6].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -8834,7 +8842,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_604,inst_n_605,inst_n_606,inst_n_607}),
         .O({\lanes[6].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[6].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[6].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[6].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_2272,inst_n_2273,inst_n_2274,inst_n_2275}));
+        .S({inst_n_2273,inst_n_2274,inst_n_2275,inst_n_2276}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[6].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -8842,7 +8850,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_600,inst_n_601,inst_n_602,inst_n_603}),
         .O({\lanes[6].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[6].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[6].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[6].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_2276,inst_n_2277,inst_n_2278,inst_n_2279}));
+        .S({inst_n_2277,inst_n_2278,inst_n_2279,inst_n_2280}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[6].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -8850,7 +8858,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[6].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[6].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[6].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[6].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_2296,inst_n_2297,inst_n_2298,inst_n_2299}));
+        .S({inst_n_2297,inst_n_2298,inst_n_2299,inst_n_2300}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[6].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -8858,7 +8866,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[6].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[6].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[6].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[6].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_2292,inst_n_2293,inst_n_2294,inst_n_2295}));
+        .S({inst_n_2293,inst_n_2294,inst_n_2295,inst_n_2296}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[6].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -8866,7 +8874,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[6].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[6].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[6].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[6].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_2288,inst_n_2289,inst_n_2290,inst_n_2291}));
+        .S({inst_n_2289,inst_n_2290,inst_n_2291,inst_n_2292}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[6].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -8874,7 +8882,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[6].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[6].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[6].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[6].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_2284,inst_n_2285,inst_n_2286,inst_n_2287}));
+        .S({inst_n_2285,inst_n_2286,inst_n_2287,inst_n_2288}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -8882,7 +8890,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[6].butterfly/re [17]}),
         .O(\transform/lanes[6].butterfly/result0 [3:0]),
-        .S({\transform/lanes[6].butterfly/re [20:18],inst_n_2329}));
+        .S({\transform/lanes[6].butterfly/re [20:18],inst_n_2330}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[6].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -8904,9 +8912,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[6].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[6].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[6].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[6].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_2304}),
+        .DI({1'b0,1'b0,1'b0,inst_n_2305}),
         .O({\lanes[6].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[6].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[6].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[6].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_2280,inst_n_2281,inst_n_2282,inst_n_2283}));
+        .S({inst_n_2281,inst_n_2282,inst_n_2283,inst_n_2284}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[6].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[6].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -8938,7 +8946,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[6].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[6].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[6].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[6].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_2300,inst_n_2301,inst_n_2302,inst_n_2303}));
+        .S({inst_n_2301,inst_n_2302,inst_n_2303,inst_n_2304}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[7].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -8946,7 +8954,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_580,inst_n_581,inst_n_582,inst_n_583}),
         .O({\lanes[7].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[7].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[7].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[7].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_2346,inst_n_2347,inst_n_2348,inst_n_2349}));
+        .S({inst_n_2347,inst_n_2348,inst_n_2349,inst_n_2350}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[7].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -8954,7 +8962,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_592,inst_n_593,inst_n_594,inst_n_595}),
         .O(\NLW_lanes[7].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_2334,inst_n_2335,inst_n_2336,inst_n_2337}));
+        .S({inst_n_2335,inst_n_2336,inst_n_2337,inst_n_2338}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -8962,7 +8970,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_596,inst_n_597,inst_n_598,inst_n_599}),
         .O(\NLW_lanes[7].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_2330,inst_n_2331,inst_n_2332,inst_n_2333}));
+        .S({inst_n_2331,inst_n_2332,inst_n_2333,inst_n_2334}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[7].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -8970,7 +8978,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_584,inst_n_585,inst_n_586,inst_n_587}),
         .O(\NLW_lanes[7].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_2342,inst_n_2343,inst_n_2344,inst_n_2345}));
+        .S({inst_n_2343,inst_n_2344,inst_n_2345,inst_n_2346}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[7].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -8978,7 +8986,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_588,inst_n_589,inst_n_590,inst_n_591}),
         .O(\NLW_lanes[7].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_2338,inst_n_2339,inst_n_2340,inst_n_2341}));
+        .S({inst_n_2339,inst_n_2340,inst_n_2341,inst_n_2342}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[7].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -8986,7 +8994,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_576,inst_n_577,inst_n_578,inst_n_579}),
         .O({\lanes[7].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[7].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[7].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[7].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_2350,inst_n_2351,inst_n_2352,inst_n_2353}));
+        .S({inst_n_2351,inst_n_2352,inst_n_2353,inst_n_2354}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[7].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -8994,7 +9002,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_572,inst_n_573,inst_n_574,inst_n_575}),
         .O({\lanes[7].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[7].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[7].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[7].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_2354,inst_n_2355,inst_n_2356,inst_n_2357}));
+        .S({inst_n_2355,inst_n_2356,inst_n_2357,inst_n_2358}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[7].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -9002,7 +9010,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_568,inst_n_569,inst_n_570,inst_n_571}),
         .O({\lanes[7].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[7].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[7].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[7].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_2358,inst_n_2359,inst_n_2360,inst_n_2361}));
+        .S({inst_n_2359,inst_n_2360,inst_n_2361,inst_n_2362}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[7].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -9010,7 +9018,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_564,inst_n_565,inst_n_566,inst_n_567}),
         .O({\lanes[7].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[7].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[7].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[7].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_2362,inst_n_2363,inst_n_2364,inst_n_2365}));
+        .S({inst_n_2363,inst_n_2364,inst_n_2365,inst_n_2366}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[7].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -9018,7 +9026,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_560,inst_n_561,inst_n_562,inst_n_563}),
         .O({\lanes[7].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[7].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[7].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[7].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_2366,inst_n_2367,inst_n_2368,inst_n_2369}));
+        .S({inst_n_2367,inst_n_2368,inst_n_2369,inst_n_2370}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[7].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -9026,7 +9034,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[7].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[7].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[7].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[7].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_2386,inst_n_2387,inst_n_2388,inst_n_2389}));
+        .S({inst_n_2387,inst_n_2388,inst_n_2389,inst_n_2390}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[7].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -9034,7 +9042,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[7].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[7].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[7].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[7].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_2382,inst_n_2383,inst_n_2384,inst_n_2385}));
+        .S({inst_n_2383,inst_n_2384,inst_n_2385,inst_n_2386}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[7].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -9042,7 +9050,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[7].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[7].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[7].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[7].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_2378,inst_n_2379,inst_n_2380,inst_n_2381}));
+        .S({inst_n_2379,inst_n_2380,inst_n_2381,inst_n_2382}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[7].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -9050,7 +9058,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[7].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[7].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[7].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[7].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_2374,inst_n_2375,inst_n_2376,inst_n_2377}));
+        .S({inst_n_2375,inst_n_2376,inst_n_2377,inst_n_2378}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -9058,7 +9066,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[7].butterfly/re [17]}),
         .O(\transform/lanes[7].butterfly/result0 [3:0]),
-        .S({\transform/lanes[7].butterfly/re [20:18],inst_n_2419}));
+        .S({\transform/lanes[7].butterfly/re [20:18],inst_n_2420}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[7].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -9080,9 +9088,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[7].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[7].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[7].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[7].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_2394}),
+        .DI({1'b0,1'b0,1'b0,inst_n_2395}),
         .O({\lanes[7].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[7].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[7].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[7].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_2370,inst_n_2371,inst_n_2372,inst_n_2373}));
+        .S({inst_n_2371,inst_n_2372,inst_n_2373,inst_n_2374}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[7].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[7].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -9114,7 +9122,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[7].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[7].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[7].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[7].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_2390,inst_n_2391,inst_n_2392,inst_n_2393}));
+        .S({inst_n_2391,inst_n_2392,inst_n_2393,inst_n_2394}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[8].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -9122,7 +9130,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_140,inst_n_141,inst_n_142,inst_n_143}),
         .O({\lanes[8].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[8].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[8].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[8].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_2436,inst_n_2437,inst_n_2438,inst_n_2439}));
+        .S({inst_n_2437,inst_n_2438,inst_n_2439,inst_n_2440}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[8].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -9130,7 +9138,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_152,inst_n_153,inst_n_154,inst_n_155}),
         .O(\NLW_lanes[8].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_2424,inst_n_2425,inst_n_2426,inst_n_2427}));
+        .S({inst_n_2425,inst_n_2426,inst_n_2427,inst_n_2428}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -9138,7 +9146,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_156,inst_n_157,inst_n_158,inst_n_159}),
         .O(\NLW_lanes[8].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_2420,inst_n_2421,inst_n_2422,inst_n_2423}));
+        .S({inst_n_2421,inst_n_2422,inst_n_2423,inst_n_2424}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[8].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -9146,7 +9154,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_144,inst_n_145,inst_n_146,inst_n_147}),
         .O(\NLW_lanes[8].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_2432,inst_n_2433,inst_n_2434,inst_n_2435}));
+        .S({inst_n_2433,inst_n_2434,inst_n_2435,inst_n_2436}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[8].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -9154,7 +9162,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_148,inst_n_149,inst_n_150,inst_n_151}),
         .O(\NLW_lanes[8].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_2428,inst_n_2429,inst_n_2430,inst_n_2431}));
+        .S({inst_n_2429,inst_n_2430,inst_n_2431,inst_n_2432}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[8].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -9162,7 +9170,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_136,inst_n_137,inst_n_138,inst_n_139}),
         .O({\lanes[8].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[8].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[8].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[8].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_2440,inst_n_2441,inst_n_2442,inst_n_2443}));
+        .S({inst_n_2441,inst_n_2442,inst_n_2443,inst_n_2444}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[8].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -9170,7 +9178,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_132,inst_n_133,inst_n_134,inst_n_135}),
         .O({\lanes[8].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[8].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[8].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[8].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_2444,inst_n_2445,inst_n_2446,inst_n_2447}));
+        .S({inst_n_2445,inst_n_2446,inst_n_2447,inst_n_2448}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[8].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -9178,7 +9186,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_128,inst_n_129,inst_n_130,inst_n_131}),
         .O({\lanes[8].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[8].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[8].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[8].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_2448,inst_n_2449,inst_n_2450,inst_n_2451}));
+        .S({inst_n_2449,inst_n_2450,inst_n_2451,inst_n_2452}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[8].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -9186,7 +9194,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_124,inst_n_125,inst_n_126,inst_n_127}),
         .O({\lanes[8].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[8].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[8].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[8].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_2452,inst_n_2453,inst_n_2454,inst_n_2455}));
+        .S({inst_n_2453,inst_n_2454,inst_n_2455,inst_n_2456}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[8].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -9194,7 +9202,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_120,inst_n_121,inst_n_122,inst_n_123}),
         .O({\lanes[8].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[8].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[8].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[8].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_2456,inst_n_2457,inst_n_2458,inst_n_2459}));
+        .S({inst_n_2457,inst_n_2458,inst_n_2459,inst_n_2460}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[8].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -9202,7 +9210,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[8].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_2476,inst_n_2477,inst_n_2478,inst_n_2479}));
+        .S({inst_n_2477,inst_n_2478,inst_n_2479,inst_n_2480}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[8].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -9210,7 +9218,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[8].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_2472,inst_n_2473,inst_n_2474,inst_n_2475}));
+        .S({inst_n_2473,inst_n_2474,inst_n_2475,inst_n_2476}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[8].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -9218,7 +9226,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[8].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_2468,inst_n_2469,inst_n_2470,inst_n_2471}));
+        .S({inst_n_2469,inst_n_2470,inst_n_2471,inst_n_2472}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[8].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -9226,15 +9234,15 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[8].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_2464,inst_n_2465,inst_n_2466,inst_n_2467}));
+        .S({inst_n_2465,inst_n_2466,inst_n_2467,inst_n_2468}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
         .CO({\lanes[8].butterfly/rotate/result_reg[28]_i_1_n_0 ,\lanes[8].butterfly/rotate/result_reg[28]_i_1_n_1 ,\lanes[8].butterfly/rotate/result_reg[28]_i_1_n_2 ,\lanes[8].butterfly/rotate/result_reg[28]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_2509}),
+        .DI({1'b0,1'b0,1'b0,inst_n_2510}),
         .O({\lanes[8].butterfly/rotate/result_reg[28]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[28]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[28]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[28]_i_1_n_7 }),
-        .S({inst_n_2485,inst_n_2486,inst_n_2487,inst_n_2488}));
+        .S({inst_n_2486,inst_n_2487,inst_n_2488,inst_n_2489}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[8].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -9242,7 +9250,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[8].butterfly/rotate/result_reg[32]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[32]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[32]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[32]_i_1_n_7 }),
-        .S({inst_n_2505,inst_n_2506,inst_n_2507,inst_n_2508}));
+        .S({inst_n_2506,inst_n_2507,inst_n_2508,inst_n_2509}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[36]_i_1 
        (.CI(\lanes[8].butterfly/rotate/result_reg[32]_i_1_n_0 ),
@@ -9250,15 +9258,15 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[8].butterfly/rotate/result_reg[36]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[36]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[36]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[36]_i_1_n_7 }),
-        .S({inst_n_2501,inst_n_2502,inst_n_2503,inst_n_2504}));
+        .S({inst_n_2502,inst_n_2503,inst_n_2504,inst_n_2505}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[3]_i_1 
        (.CI(1'b0),
         .CO({\lanes[8].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[8].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[8].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[8].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_2484}),
+        .DI({1'b0,1'b0,1'b0,inst_n_2485}),
         .O({\lanes[8].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_2460,inst_n_2461,inst_n_2462,inst_n_2463}));
+        .S({inst_n_2461,inst_n_2462,inst_n_2463,inst_n_2464}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[8].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -9266,7 +9274,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[8].butterfly/rotate/result_reg[40]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[40]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[40]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[40]_i_1_n_7 }),
-        .S({inst_n_2497,inst_n_2498,inst_n_2499,inst_n_2500}));
+        .S({inst_n_2498,inst_n_2499,inst_n_2500,inst_n_2501}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[44]_i_1 
        (.CI(\lanes[8].butterfly/rotate/result_reg[40]_i_1_n_0 ),
@@ -9274,7 +9282,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[8].butterfly/rotate/result_reg[44]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[44]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[44]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[44]_i_1_n_7 }),
-        .S({inst_n_2493,inst_n_2494,inst_n_2495,inst_n_2496}));
+        .S({inst_n_2494,inst_n_2495,inst_n_2496,inst_n_2497}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[48]_i_1 
        (.CI(\lanes[8].butterfly/rotate/result_reg[44]_i_1_n_0 ),
@@ -9282,7 +9290,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[8].butterfly/rotate/result_reg[48]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[48]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[48]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[48]_i_1_n_7 }),
-        .S({inst_n_2489,inst_n_2490,inst_n_2491,inst_n_2492}));
+        .S({inst_n_2490,inst_n_2491,inst_n_2492,inst_n_2493}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[8].butterfly/rotate/result_reg[7]_i_1 
        (.CI(\lanes[8].butterfly/rotate/result_reg[3]_i_1_n_0 ),
@@ -9290,7 +9298,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[8].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[8].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[8].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[8].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_2480,inst_n_2481,inst_n_2482,inst_n_2483}));
+        .S({inst_n_2481,inst_n_2482,inst_n_2483,inst_n_2484}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/im_reg[19]_i_1 
        (.CI(\lanes[9].butterfly/rotate/im_reg[19]_i_2_n_0 ),
@@ -9298,7 +9306,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_260,inst_n_261,inst_n_262,inst_n_263}),
         .O({\lanes[9].butterfly/rotate/im_reg[19]_i_1_n_4 ,\lanes[9].butterfly/rotate/im_reg[19]_i_1_n_5 ,\lanes[9].butterfly/rotate/im_reg[19]_i_1_n_6 ,\lanes[9].butterfly/rotate/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_2526,inst_n_2527,inst_n_2528,inst_n_2529}));
+        .S({inst_n_2527,inst_n_2528,inst_n_2529,inst_n_2530}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/im_reg[19]_i_12 
        (.CI(\lanes[9].butterfly/rotate/im_reg[19]_i_17_n_0 ),
@@ -9306,7 +9314,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_272,inst_n_273,inst_n_274,inst_n_275}),
         .O(\NLW_lanes[9].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_2514,inst_n_2515,inst_n_2516,inst_n_2517}));
+        .S({inst_n_2515,inst_n_2516,inst_n_2517,inst_n_2518}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -9314,7 +9322,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_276,inst_n_277,inst_n_278,inst_n_279}),
         .O(\NLW_lanes[9].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_2510,inst_n_2511,inst_n_2512,inst_n_2513}));
+        .S({inst_n_2511,inst_n_2512,inst_n_2513,inst_n_2514}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/im_reg[19]_i_2 
        (.CI(\lanes[9].butterfly/rotate/im_reg[19]_i_7_n_0 ),
@@ -9322,7 +9330,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_264,inst_n_265,inst_n_266,inst_n_267}),
         .O(\NLW_lanes[9].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_2522,inst_n_2523,inst_n_2524,inst_n_2525}));
+        .S({inst_n_2523,inst_n_2524,inst_n_2525,inst_n_2526}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/im_reg[19]_i_7 
        (.CI(\lanes[9].butterfly/rotate/im_reg[19]_i_12_n_0 ),
@@ -9330,7 +9338,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_268,inst_n_269,inst_n_270,inst_n_271}),
         .O(\NLW_lanes[9].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_2518,inst_n_2519,inst_n_2520,inst_n_2521}));
+        .S({inst_n_2519,inst_n_2520,inst_n_2521,inst_n_2522}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/im_reg[23]_i_1 
        (.CI(\lanes[9].butterfly/rotate/im_reg[19]_i_1_n_0 ),
@@ -9338,7 +9346,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_256,inst_n_257,inst_n_258,inst_n_259}),
         .O({\lanes[9].butterfly/rotate/im_reg[23]_i_1_n_4 ,\lanes[9].butterfly/rotate/im_reg[23]_i_1_n_5 ,\lanes[9].butterfly/rotate/im_reg[23]_i_1_n_6 ,\lanes[9].butterfly/rotate/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_2530,inst_n_2531,inst_n_2532,inst_n_2533}));
+        .S({inst_n_2531,inst_n_2532,inst_n_2533,inst_n_2534}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/im_reg[27]_i_1 
        (.CI(\lanes[9].butterfly/rotate/im_reg[23]_i_1_n_0 ),
@@ -9346,7 +9354,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_252,inst_n_253,inst_n_254,inst_n_255}),
         .O({\lanes[9].butterfly/rotate/im_reg[27]_i_1_n_4 ,\lanes[9].butterfly/rotate/im_reg[27]_i_1_n_5 ,\lanes[9].butterfly/rotate/im_reg[27]_i_1_n_6 ,\lanes[9].butterfly/rotate/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_2534,inst_n_2535,inst_n_2536,inst_n_2537}));
+        .S({inst_n_2535,inst_n_2536,inst_n_2537,inst_n_2538}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/im_reg[31]_i_1 
        (.CI(\lanes[9].butterfly/rotate/im_reg[27]_i_1_n_0 ),
@@ -9354,7 +9362,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_248,inst_n_249,inst_n_250,inst_n_251}),
         .O({\lanes[9].butterfly/rotate/im_reg[31]_i_1_n_4 ,\lanes[9].butterfly/rotate/im_reg[31]_i_1_n_5 ,\lanes[9].butterfly/rotate/im_reg[31]_i_1_n_6 ,\lanes[9].butterfly/rotate/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_2538,inst_n_2539,inst_n_2540,inst_n_2541}));
+        .S({inst_n_2539,inst_n_2540,inst_n_2541,inst_n_2542}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/im_reg[35]_i_1 
        (.CI(\lanes[9].butterfly/rotate/im_reg[31]_i_1_n_0 ),
@@ -9362,7 +9370,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_244,inst_n_245,inst_n_246,inst_n_247}),
         .O({\lanes[9].butterfly/rotate/im_reg[35]_i_1_n_4 ,\lanes[9].butterfly/rotate/im_reg[35]_i_1_n_5 ,\lanes[9].butterfly/rotate/im_reg[35]_i_1_n_6 ,\lanes[9].butterfly/rotate/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_2542,inst_n_2543,inst_n_2544,inst_n_2545}));
+        .S({inst_n_2543,inst_n_2544,inst_n_2545,inst_n_2546}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/im_reg[39]_i_1 
        (.CI(\lanes[9].butterfly/rotate/im_reg[35]_i_1_n_0 ),
@@ -9370,7 +9378,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_240,inst_n_241,inst_n_242,inst_n_243}),
         .O({\lanes[9].butterfly/rotate/im_reg[39]_i_1_n_4 ,\lanes[9].butterfly/rotate/im_reg[39]_i_1_n_5 ,\lanes[9].butterfly/rotate/im_reg[39]_i_1_n_6 ,\lanes[9].butterfly/rotate/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_2546,inst_n_2547,inst_n_2548,inst_n_2549}));
+        .S({inst_n_2547,inst_n_2548,inst_n_2549,inst_n_2550}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/result_reg[11]_i_1 
        (.CI(\lanes[9].butterfly/rotate/result_reg[7]_i_1_n_0 ),
@@ -9378,7 +9386,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[9].butterfly/rotate/result_reg[11]_i_1_n_4 ,\lanes[9].butterfly/rotate/result_reg[11]_i_1_n_5 ,\lanes[9].butterfly/rotate/result_reg[11]_i_1_n_6 ,\lanes[9].butterfly/rotate/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_2566,inst_n_2567,inst_n_2568,inst_n_2569}));
+        .S({inst_n_2567,inst_n_2568,inst_n_2569,inst_n_2570}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/result_reg[15]_i_1 
        (.CI(\lanes[9].butterfly/rotate/result_reg[11]_i_1_n_0 ),
@@ -9386,7 +9394,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[9].butterfly/rotate/result_reg[15]_i_1_n_4 ,\lanes[9].butterfly/rotate/result_reg[15]_i_1_n_5 ,\lanes[9].butterfly/rotate/result_reg[15]_i_1_n_6 ,\lanes[9].butterfly/rotate/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_2562,inst_n_2563,inst_n_2564,inst_n_2565}));
+        .S({inst_n_2563,inst_n_2564,inst_n_2565,inst_n_2566}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/result_reg[19]_i_1 
        (.CI(\lanes[9].butterfly/rotate/result_reg[15]_i_1_n_0 ),
@@ -9394,7 +9402,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[9].butterfly/rotate/result_reg[19]_i_1_n_4 ,\lanes[9].butterfly/rotate/result_reg[19]_i_1_n_5 ,\lanes[9].butterfly/rotate/result_reg[19]_i_1_n_6 ,\lanes[9].butterfly/rotate/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_2558,inst_n_2559,inst_n_2560,inst_n_2561}));
+        .S({inst_n_2559,inst_n_2560,inst_n_2561,inst_n_2562}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/result_reg[23]_i_1 
        (.CI(\lanes[9].butterfly/rotate/result_reg[19]_i_1_n_0 ),
@@ -9402,7 +9410,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[9].butterfly/rotate/result_reg[23]_i_1_n_4 ,\lanes[9].butterfly/rotate/result_reg[23]_i_1_n_5 ,\lanes[9].butterfly/rotate/result_reg[23]_i_1_n_6 ,\lanes[9].butterfly/rotate/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_2554,inst_n_2555,inst_n_2556,inst_n_2557}));
+        .S({inst_n_2555,inst_n_2556,inst_n_2557,inst_n_2558}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -9410,7 +9418,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\transform/lanes[9].butterfly/re [17]}),
         .O(\transform/lanes[9].butterfly/result0 [3:0]),
-        .S({\transform/lanes[9].butterfly/re [20:18],inst_n_2599}));
+        .S({\transform/lanes[9].butterfly/re [20:18],inst_n_2600}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/result_reg[32]_i_1 
        (.CI(\lanes[9].butterfly/rotate/result_reg[28]_i_1_n_0 ),
@@ -9432,9 +9440,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\lanes[9].butterfly/rotate/result_reg[3]_i_1_n_0 ,\lanes[9].butterfly/rotate/result_reg[3]_i_1_n_1 ,\lanes[9].butterfly/rotate/result_reg[3]_i_1_n_2 ,\lanes[9].butterfly/rotate/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_2574}),
+        .DI({1'b0,1'b0,1'b0,inst_n_2575}),
         .O({\lanes[9].butterfly/rotate/result_reg[3]_i_1_n_4 ,\lanes[9].butterfly/rotate/result_reg[3]_i_1_n_5 ,\lanes[9].butterfly/rotate/result_reg[3]_i_1_n_6 ,\lanes[9].butterfly/rotate/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_2550,inst_n_2551,inst_n_2552,inst_n_2553}));
+        .S({inst_n_2551,inst_n_2552,inst_n_2553,inst_n_2554}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \lanes[9].butterfly/rotate/result_reg[40]_i_1 
        (.CI(\lanes[9].butterfly/rotate/result_reg[36]_i_1_n_0 ),
@@ -9466,7 +9474,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\lanes[9].butterfly/rotate/result_reg[7]_i_1_n_4 ,\lanes[9].butterfly/rotate/result_reg[7]_i_1_n_5 ,\lanes[9].butterfly/rotate/result_reg[7]_i_1_n_6 ,\lanes[9].butterfly/rotate/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_2570,inst_n_2571,inst_n_2572,inst_n_2573}));
+        .S({inst_n_2571,inst_n_2572,inst_n_2573,inst_n_2574}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[11]_i_1 
        (.CI(\power_lane0/power_reg[7]_i_1_n_0 ),
@@ -9474,7 +9482,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [11:8]),
         .O(\power_lane0/p_0_in [11:8]),
-        .S({inst_n_2608,inst_n_2609,inst_n_2610,inst_n_2611}));
+        .S({inst_n_2609,inst_n_2610,inst_n_2611,inst_n_2612}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[15]_i_1 
        (.CI(\power_lane0/power_reg[11]_i_1_n_0 ),
@@ -9482,7 +9490,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [15:12]),
         .O(\power_lane0/p_0_in [15:12]),
-        .S({inst_n_2612,inst_n_2613,inst_n_2614,inst_n_2615}));
+        .S({inst_n_2613,inst_n_2614,inst_n_2615,inst_n_2616}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[19]_i_1 
        (.CI(\power_lane0/power_reg[15]_i_1_n_0 ),
@@ -9490,7 +9498,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [19:16]),
         .O(\power_lane0/p_0_in [19:16]),
-        .S({inst_n_2616,inst_n_2617,inst_n_2618,inst_n_2619}));
+        .S({inst_n_2617,inst_n_2618,inst_n_2619,inst_n_2620}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[23]_i_1 
        (.CI(\power_lane0/power_reg[19]_i_1_n_0 ),
@@ -9498,7 +9506,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [23:20]),
         .O(\power_lane0/p_0_in [23:20]),
-        .S({inst_n_2620,inst_n_2621,inst_n_2622,inst_n_2623}));
+        .S({inst_n_2621,inst_n_2622,inst_n_2623,inst_n_2624}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[27]_i_1 
        (.CI(\power_lane0/power_reg[23]_i_1_n_0 ),
@@ -9506,7 +9514,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [27:24]),
         .O(\power_lane0/p_0_in [27:24]),
-        .S({inst_n_2624,inst_n_2625,inst_n_2626,inst_n_2627}));
+        .S({inst_n_2625,inst_n_2626,inst_n_2627,inst_n_2628}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[31]_i_1 
        (.CI(\power_lane0/power_reg[27]_i_1_n_0 ),
@@ -9514,7 +9522,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [31:28]),
         .O(\power_lane0/p_0_in [31:28]),
-        .S({inst_n_2628,inst_n_2629,inst_n_2630,inst_n_2631}));
+        .S({inst_n_2629,inst_n_2630,inst_n_2631,inst_n_2632}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[35]_i_1 
        (.CI(\power_lane0/power_reg[31]_i_1_n_0 ),
@@ -9522,7 +9530,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [35:32]),
         .O(\power_lane0/p_0_in [35:32]),
-        .S({inst_n_2632,inst_n_2633,inst_n_2634,inst_n_2635}));
+        .S({inst_n_2633,inst_n_2634,inst_n_2635,inst_n_2636}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[39]_i_1 
        (.CI(\power_lane0/power_reg[35]_i_1_n_0 ),
@@ -9530,7 +9538,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [39:36]),
         .O(\power_lane0/p_0_in [39:36]),
-        .S({inst_n_2636,inst_n_2637,inst_n_2638,inst_n_2639}));
+        .S({inst_n_2637,inst_n_2638,inst_n_2639,inst_n_2640}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[3]_i_1 
        (.CI(1'b0),
@@ -9538,7 +9546,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [3:0]),
         .O(\power_lane0/p_0_in [3:0]),
-        .S({inst_n_2600,inst_n_2601,inst_n_2602,inst_n_2603}));
+        .S({inst_n_2601,inst_n_2602,inst_n_2603,inst_n_2604}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[43]_i_1 
        (.CI(\power_lane0/power_reg[39]_i_1_n_0 ),
@@ -9546,7 +9554,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [43:40]),
         .O(\power_lane0/p_0_in [43:40]),
-        .S({inst_n_2640,inst_n_2641,inst_n_2642,inst_n_2643}));
+        .S({inst_n_2641,inst_n_2642,inst_n_2643,inst_n_2644}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[47]_i_1 
        (.CI(\power_lane0/power_reg[43]_i_1_n_0 ),
@@ -9554,7 +9562,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [47:44]),
         .O(\power_lane0/p_0_in [47:44]),
-        .S({inst_n_2644,inst_n_2645,inst_n_2646,inst_n_2647}));
+        .S({inst_n_2645,inst_n_2646,inst_n_2647,inst_n_2648}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane0/power_reg[7]_i_1 
        (.CI(\power_lane0/power_reg[3]_i_1_n_0 ),
@@ -9562,7 +9570,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane0/re2_reg__0 [7:4]),
         .O(\power_lane0/p_0_in [7:4]),
-        .S({inst_n_2604,inst_n_2605,inst_n_2606,inst_n_2607}));
+        .S({inst_n_2605,inst_n_2606,inst_n_2607,inst_n_2608}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[11]_i_1 
        (.CI(\power_lane1/power_reg[7]_i_1_n_0 ),
@@ -9570,7 +9578,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [11:8]),
         .O(\power_lane1/p_0_in [11:8]),
-        .S({inst_n_2656,inst_n_2657,inst_n_2658,inst_n_2659}));
+        .S({inst_n_2657,inst_n_2658,inst_n_2659,inst_n_2660}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[15]_i_1 
        (.CI(\power_lane1/power_reg[11]_i_1_n_0 ),
@@ -9578,7 +9586,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [15:12]),
         .O(\power_lane1/p_0_in [15:12]),
-        .S({inst_n_2660,inst_n_2661,inst_n_2662,inst_n_2663}));
+        .S({inst_n_2661,inst_n_2662,inst_n_2663,inst_n_2664}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[19]_i_1 
        (.CI(\power_lane1/power_reg[15]_i_1_n_0 ),
@@ -9586,7 +9594,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [19:16]),
         .O(\power_lane1/p_0_in [19:16]),
-        .S({inst_n_2664,inst_n_2665,inst_n_2666,inst_n_2667}));
+        .S({inst_n_2665,inst_n_2666,inst_n_2667,inst_n_2668}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[23]_i_1 
        (.CI(\power_lane1/power_reg[19]_i_1_n_0 ),
@@ -9594,7 +9602,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [23:20]),
         .O(\power_lane1/p_0_in [23:20]),
-        .S({inst_n_2668,inst_n_2669,inst_n_2670,inst_n_2671}));
+        .S({inst_n_2669,inst_n_2670,inst_n_2671,inst_n_2672}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[27]_i_1 
        (.CI(\power_lane1/power_reg[23]_i_1_n_0 ),
@@ -9602,7 +9610,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [27:24]),
         .O(\power_lane1/p_0_in [27:24]),
-        .S({inst_n_2672,inst_n_2673,inst_n_2674,inst_n_2675}));
+        .S({inst_n_2673,inst_n_2674,inst_n_2675,inst_n_2676}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[31]_i_1 
        (.CI(\power_lane1/power_reg[27]_i_1_n_0 ),
@@ -9610,7 +9618,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [31:28]),
         .O(\power_lane1/p_0_in [31:28]),
-        .S({inst_n_2676,inst_n_2677,inst_n_2678,inst_n_2679}));
+        .S({inst_n_2677,inst_n_2678,inst_n_2679,inst_n_2680}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[35]_i_1 
        (.CI(\power_lane1/power_reg[31]_i_1_n_0 ),
@@ -9618,7 +9626,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [35:32]),
         .O(\power_lane1/p_0_in [35:32]),
-        .S({inst_n_2680,inst_n_2681,inst_n_2682,inst_n_2683}));
+        .S({inst_n_2681,inst_n_2682,inst_n_2683,inst_n_2684}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[39]_i_1 
        (.CI(\power_lane1/power_reg[35]_i_1_n_0 ),
@@ -9626,7 +9634,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [39:36]),
         .O(\power_lane1/p_0_in [39:36]),
-        .S({inst_n_2684,inst_n_2685,inst_n_2686,inst_n_2687}));
+        .S({inst_n_2685,inst_n_2686,inst_n_2687,inst_n_2688}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[3]_i_1 
        (.CI(1'b0),
@@ -9634,7 +9642,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [3:0]),
         .O(\power_lane1/p_0_in [3:0]),
-        .S({inst_n_2648,inst_n_2649,inst_n_2650,inst_n_2651}));
+        .S({inst_n_2649,inst_n_2650,inst_n_2651,inst_n_2652}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[43]_i_1 
        (.CI(\power_lane1/power_reg[39]_i_1_n_0 ),
@@ -9642,7 +9650,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [43:40]),
         .O(\power_lane1/p_0_in [43:40]),
-        .S({inst_n_2688,inst_n_2689,inst_n_2690,inst_n_2691}));
+        .S({inst_n_2689,inst_n_2690,inst_n_2691,inst_n_2692}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[47]_i_1 
        (.CI(\power_lane1/power_reg[43]_i_1_n_0 ),
@@ -9650,7 +9658,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [47:44]),
         .O(\power_lane1/p_0_in [47:44]),
-        .S({inst_n_2692,inst_n_2693,inst_n_2694,inst_n_2695}));
+        .S({inst_n_2693,inst_n_2694,inst_n_2695,inst_n_2696}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \power_lane1/power_reg[7]_i_1 
        (.CI(\power_lane1/power_reg[3]_i_1_n_0 ),
@@ -9658,7 +9666,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI(\power_lane1/re2_reg__0 [7:4]),
         .O(\power_lane1/p_0_in [7:4]),
-        .S({inst_n_2652,inst_n_2653,inst_n_2654,inst_n_2655}));
+        .S({inst_n_2653,inst_n_2654,inst_n_2655,inst_n_2656}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/im_reg[19]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/im_reg[19]_i_2_n_0 ),
@@ -9666,7 +9674,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_700,inst_n_701,inst_n_702,inst_n_703}),
         .O({\pre_chirp[0].apply_input_chirp/im_reg[19]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/im_reg[19]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/im_reg[19]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_2712,inst_n_2713,inst_n_2714,inst_n_2715}));
+        .S({inst_n_2713,inst_n_2714,inst_n_2715,inst_n_2716}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/im_reg[19]_i_12 
        (.CI(\pre_chirp[0].apply_input_chirp/im_reg[19]_i_17_n_0 ),
@@ -9674,7 +9682,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_712,inst_n_713,inst_n_714,inst_n_715}),
         .O(\NLW_pre_chirp[0].apply_input_chirp/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_2700,inst_n_2701,inst_n_2702,inst_n_2703}));
+        .S({inst_n_2701,inst_n_2702,inst_n_2703,inst_n_2704}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -9682,7 +9690,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_716,inst_n_717,inst_n_718,inst_n_719}),
         .O(\NLW_pre_chirp[0].apply_input_chirp/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_2696,inst_n_2697,inst_n_2698,inst_n_2699}));
+        .S({inst_n_2697,inst_n_2698,inst_n_2699,inst_n_2700}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/im_reg[19]_i_2 
        (.CI(\pre_chirp[0].apply_input_chirp/im_reg[19]_i_7_n_0 ),
@@ -9690,7 +9698,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_704,inst_n_705,inst_n_706,inst_n_707}),
         .O(\NLW_pre_chirp[0].apply_input_chirp/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_2708,inst_n_2709,inst_n_2710,inst_n_2711}));
+        .S({inst_n_2709,inst_n_2710,inst_n_2711,inst_n_2712}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/im_reg[19]_i_7 
        (.CI(\pre_chirp[0].apply_input_chirp/im_reg[19]_i_12_n_0 ),
@@ -9698,7 +9706,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_708,inst_n_709,inst_n_710,inst_n_711}),
         .O(\NLW_pre_chirp[0].apply_input_chirp/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_2704,inst_n_2705,inst_n_2706,inst_n_2707}));
+        .S({inst_n_2705,inst_n_2706,inst_n_2707,inst_n_2708}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/im_reg[23]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/im_reg[19]_i_1_n_0 ),
@@ -9706,7 +9714,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_696,inst_n_697,inst_n_698,inst_n_699}),
         .O({\pre_chirp[0].apply_input_chirp/im_reg[23]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/im_reg[23]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/im_reg[23]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_2716,inst_n_2717,inst_n_2718,inst_n_2719}));
+        .S({inst_n_2717,inst_n_2718,inst_n_2719,inst_n_2720}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/im_reg[27]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/im_reg[23]_i_1_n_0 ),
@@ -9714,7 +9722,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_692,inst_n_693,inst_n_694,inst_n_695}),
         .O({\pre_chirp[0].apply_input_chirp/im_reg[27]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/im_reg[27]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/im_reg[27]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_2720,inst_n_2721,inst_n_2722,inst_n_2723}));
+        .S({inst_n_2721,inst_n_2722,inst_n_2723,inst_n_2724}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/im_reg[31]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/im_reg[27]_i_1_n_0 ),
@@ -9722,7 +9730,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_688,inst_n_689,inst_n_690,inst_n_691}),
         .O({\pre_chirp[0].apply_input_chirp/im_reg[31]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/im_reg[31]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/im_reg[31]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_2724,inst_n_2725,inst_n_2726,inst_n_2727}));
+        .S({inst_n_2725,inst_n_2726,inst_n_2727,inst_n_2728}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/im_reg[35]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/im_reg[31]_i_1_n_0 ),
@@ -9730,7 +9738,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_684,inst_n_685,inst_n_686,inst_n_687}),
         .O({\pre_chirp[0].apply_input_chirp/im_reg[35]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/im_reg[35]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/im_reg[35]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_2728,inst_n_2729,inst_n_2730,inst_n_2731}));
+        .S({inst_n_2729,inst_n_2730,inst_n_2731,inst_n_2732}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/im_reg[39]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/im_reg[35]_i_1_n_0 ),
@@ -9738,7 +9746,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_680,inst_n_681,inst_n_682,inst_n_683}),
         .O({\pre_chirp[0].apply_input_chirp/im_reg[39]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/im_reg[39]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/im_reg[39]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_2732,inst_n_2733,inst_n_2734,inst_n_2735}));
+        .S({inst_n_2733,inst_n_2734,inst_n_2735,inst_n_2736}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/result_reg[11]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/result_reg[7]_i_1_n_0 ),
@@ -9746,7 +9754,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[0].apply_input_chirp/result_reg[11]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/result_reg[11]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/result_reg[11]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_2752,inst_n_2753,inst_n_2754,inst_n_2755}));
+        .S({inst_n_2753,inst_n_2754,inst_n_2755,inst_n_2756}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/result_reg[15]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/result_reg[11]_i_1_n_0 ),
@@ -9754,7 +9762,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[0].apply_input_chirp/result_reg[15]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/result_reg[15]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/result_reg[15]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_2748,inst_n_2749,inst_n_2750,inst_n_2751}));
+        .S({inst_n_2749,inst_n_2750,inst_n_2751,inst_n_2752}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/result_reg[19]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/result_reg[15]_i_1_n_0 ),
@@ -9762,7 +9770,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[0].apply_input_chirp/result_reg[19]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/result_reg[19]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/result_reg[19]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_2744,inst_n_2745,inst_n_2746,inst_n_2747}));
+        .S({inst_n_2745,inst_n_2746,inst_n_2747,inst_n_2748}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/result_reg[23]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/result_reg[19]_i_1_n_0 ),
@@ -9770,7 +9778,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[0].apply_input_chirp/result_reg[23]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/result_reg[23]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/result_reg[23]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_2740,inst_n_2741,inst_n_2742,inst_n_2743}));
+        .S({inst_n_2741,inst_n_2742,inst_n_2743,inst_n_2744}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -9778,7 +9786,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\pre_chirp[0].apply_input_chirp/re [17]}),
         .O(\pre_chirp[0].apply_input_chirp/result0 [3:0]),
-        .S({\pre_chirp[0].apply_input_chirp/re [20:18],inst_n_2785}));
+        .S({\pre_chirp[0].apply_input_chirp/re [20:18],inst_n_2786}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/result_reg[32]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/result_reg[28]_i_1_n_0 ),
@@ -9800,9 +9808,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_0 ,\pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_1 ,\pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_2 ,\pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_2760}),
+        .DI({1'b0,1'b0,1'b0,inst_n_2761}),
         .O({\pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_2736,inst_n_2737,inst_n_2738,inst_n_2739}));
+        .S({inst_n_2737,inst_n_2738,inst_n_2739,inst_n_2740}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].apply_input_chirp/result_reg[40]_i_1 
        (.CI(\pre_chirp[0].apply_input_chirp/result_reg[36]_i_1_n_0 ),
@@ -9834,7 +9842,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[0].apply_input_chirp/result_reg[7]_i_1_n_4 ,\pre_chirp[0].apply_input_chirp/result_reg[7]_i_1_n_5 ,\pre_chirp[0].apply_input_chirp/result_reg[7]_i_1_n_6 ,\pre_chirp[0].apply_input_chirp/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_2756,inst_n_2757,inst_n_2758,inst_n_2759}));
+        .S({inst_n_2757,inst_n_2758,inst_n_2759,inst_n_2760}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/ad_reg_i_2 
        (.CI(\pre_chirp[0].shift_to_zoom/ad_reg_i_3_n_0 ),
@@ -9882,7 +9890,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\pre_chirp[0].shift_to_zoom/re [17]}),
         .O(\pre_chirp[0].shift_to_zoom/result0 [3:0]),
-        .S({\pre_chirp[0].shift_to_zoom/re [20:18],inst_n_2875}));
+        .S({\pre_chirp[0].shift_to_zoom/re [20:18],inst_n_2876}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/bc_reg_i_2 
        (.CI(\pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_0 ),
@@ -9890,7 +9898,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_7 }),
-        .S({inst_n_2830,inst_n_2831,inst_n_2832,inst_n_2833}));
+        .S({inst_n_2831,inst_n_2832,inst_n_2833,inst_n_2834}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/bc_reg_i_3 
        (.CI(\pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_0 ),
@@ -9898,7 +9906,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_7 }),
-        .S({inst_n_2834,inst_n_2835,inst_n_2836,inst_n_2837}));
+        .S({inst_n_2835,inst_n_2836,inst_n_2837,inst_n_2838}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/bc_reg_i_4 
        (.CI(\pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_0 ),
@@ -9906,7 +9914,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_7 }),
-        .S({inst_n_2838,inst_n_2839,inst_n_2840,inst_n_2841}));
+        .S({inst_n_2839,inst_n_2840,inst_n_2841,inst_n_2842}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/bc_reg_i_5 
        (.CI(\pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_0 ),
@@ -9914,7 +9922,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_7 }),
-        .S({inst_n_2842,inst_n_2843,inst_n_2844,inst_n_2845}));
+        .S({inst_n_2843,inst_n_2844,inst_n_2845,inst_n_2846}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/bc_reg_i_6 
        (.CI(\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_0 ),
@@ -9922,15 +9930,15 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_7 }),
-        .S({inst_n_2846,inst_n_2847,inst_n_2848,inst_n_2849}));
+        .S({inst_n_2847,inst_n_2848,inst_n_2849,inst_n_2850}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/bc_reg_i_7 
        (.CI(1'b0),
         .CO({\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_0 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_1 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_2 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_2850}),
+        .DI({1'b0,1'b0,1'b0,inst_n_2851}),
         .O({\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_4 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_5 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_6 ,\pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_7 }),
-        .S({inst_n_2826,inst_n_2827,inst_n_2828,inst_n_2829}));
+        .S({inst_n_2827,inst_n_2828,inst_n_2829,inst_n_2830}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/im_reg[19]_i_1 
        (.CI(\pre_chirp[0].shift_to_zoom/im_reg[19]_i_2_n_0 ),
@@ -9938,7 +9946,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_660,inst_n_661,inst_n_662,inst_n_663}),
         .O({\pre_chirp[0].shift_to_zoom/im_reg[19]_i_1_n_4 ,\pre_chirp[0].shift_to_zoom/im_reg[19]_i_1_n_5 ,\pre_chirp[0].shift_to_zoom/im_reg[19]_i_1_n_6 ,\pre_chirp[0].shift_to_zoom/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_2802,inst_n_2803,inst_n_2804,inst_n_2805}));
+        .S({inst_n_2803,inst_n_2804,inst_n_2805,inst_n_2806}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/im_reg[19]_i_12 
        (.CI(\pre_chirp[0].shift_to_zoom/im_reg[19]_i_17_n_0 ),
@@ -9946,7 +9954,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_672,inst_n_673,inst_n_674,inst_n_675}),
         .O(\NLW_pre_chirp[0].shift_to_zoom/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_2790,inst_n_2791,inst_n_2792,inst_n_2793}));
+        .S({inst_n_2791,inst_n_2792,inst_n_2793,inst_n_2794}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -9954,7 +9962,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_676,inst_n_677,inst_n_678,inst_n_679}),
         .O(\NLW_pre_chirp[0].shift_to_zoom/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_2786,inst_n_2787,inst_n_2788,inst_n_2789}));
+        .S({inst_n_2787,inst_n_2788,inst_n_2789,inst_n_2790}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/im_reg[19]_i_2 
        (.CI(\pre_chirp[0].shift_to_zoom/im_reg[19]_i_7_n_0 ),
@@ -9962,7 +9970,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_664,inst_n_665,inst_n_666,inst_n_667}),
         .O(\NLW_pre_chirp[0].shift_to_zoom/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_2798,inst_n_2799,inst_n_2800,inst_n_2801}));
+        .S({inst_n_2799,inst_n_2800,inst_n_2801,inst_n_2802}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/im_reg[19]_i_7 
        (.CI(\pre_chirp[0].shift_to_zoom/im_reg[19]_i_12_n_0 ),
@@ -9970,7 +9978,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_668,inst_n_669,inst_n_670,inst_n_671}),
         .O(\NLW_pre_chirp[0].shift_to_zoom/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_2794,inst_n_2795,inst_n_2796,inst_n_2797}));
+        .S({inst_n_2795,inst_n_2796,inst_n_2797,inst_n_2798}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/im_reg[23]_i_1 
        (.CI(\pre_chirp[0].shift_to_zoom/im_reg[19]_i_1_n_0 ),
@@ -9978,7 +9986,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_656,inst_n_657,inst_n_658,inst_n_659}),
         .O({\pre_chirp[0].shift_to_zoom/im_reg[23]_i_1_n_4 ,\pre_chirp[0].shift_to_zoom/im_reg[23]_i_1_n_5 ,\pre_chirp[0].shift_to_zoom/im_reg[23]_i_1_n_6 ,\pre_chirp[0].shift_to_zoom/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_2806,inst_n_2807,inst_n_2808,inst_n_2809}));
+        .S({inst_n_2807,inst_n_2808,inst_n_2809,inst_n_2810}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/im_reg[27]_i_1 
        (.CI(\pre_chirp[0].shift_to_zoom/im_reg[23]_i_1_n_0 ),
@@ -9986,7 +9994,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_652,inst_n_653,inst_n_654,inst_n_655}),
         .O({\pre_chirp[0].shift_to_zoom/im_reg[27]_i_1_n_4 ,\pre_chirp[0].shift_to_zoom/im_reg[27]_i_1_n_5 ,\pre_chirp[0].shift_to_zoom/im_reg[27]_i_1_n_6 ,\pre_chirp[0].shift_to_zoom/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_2810,inst_n_2811,inst_n_2812,inst_n_2813}));
+        .S({inst_n_2811,inst_n_2812,inst_n_2813,inst_n_2814}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/im_reg[31]_i_1 
        (.CI(\pre_chirp[0].shift_to_zoom/im_reg[27]_i_1_n_0 ),
@@ -9994,7 +10002,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_648,inst_n_649,inst_n_650,inst_n_651}),
         .O({\pre_chirp[0].shift_to_zoom/im_reg[31]_i_1_n_4 ,\pre_chirp[0].shift_to_zoom/im_reg[31]_i_1_n_5 ,\pre_chirp[0].shift_to_zoom/im_reg[31]_i_1_n_6 ,\pre_chirp[0].shift_to_zoom/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_2814,inst_n_2815,inst_n_2816,inst_n_2817}));
+        .S({inst_n_2815,inst_n_2816,inst_n_2817,inst_n_2818}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/im_reg[35]_i_1 
        (.CI(\pre_chirp[0].shift_to_zoom/im_reg[31]_i_1_n_0 ),
@@ -10002,7 +10010,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_644,inst_n_645,inst_n_646,inst_n_647}),
         .O({\pre_chirp[0].shift_to_zoom/im_reg[35]_i_1_n_4 ,\pre_chirp[0].shift_to_zoom/im_reg[35]_i_1_n_5 ,\pre_chirp[0].shift_to_zoom/im_reg[35]_i_1_n_6 ,\pre_chirp[0].shift_to_zoom/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_2818,inst_n_2819,inst_n_2820,inst_n_2821}));
+        .S({inst_n_2819,inst_n_2820,inst_n_2821,inst_n_2822}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[0].shift_to_zoom/im_reg[39]_i_1 
        (.CI(\pre_chirp[0].shift_to_zoom/im_reg[35]_i_1_n_0 ),
@@ -10010,7 +10018,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_640,inst_n_641,inst_n_642,inst_n_643}),
         .O({\pre_chirp[0].shift_to_zoom/im_reg[39]_i_1_n_4 ,\pre_chirp[0].shift_to_zoom/im_reg[39]_i_1_n_5 ,\pre_chirp[0].shift_to_zoom/im_reg[39]_i_1_n_6 ,\pre_chirp[0].shift_to_zoom/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_2822,inst_n_2823,inst_n_2824,inst_n_2825}));
+        .S({inst_n_2823,inst_n_2824,inst_n_2825,inst_n_2826}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/im_reg[19]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/im_reg[19]_i_2_n_0 ),
@@ -10018,7 +10026,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_780,inst_n_781,inst_n_782,inst_n_783}),
         .O({\pre_chirp[1].apply_input_chirp/im_reg[19]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/im_reg[19]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/im_reg[19]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_2892,inst_n_2893,inst_n_2894,inst_n_2895}));
+        .S({inst_n_2893,inst_n_2894,inst_n_2895,inst_n_2896}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/im_reg[19]_i_12 
        (.CI(\pre_chirp[1].apply_input_chirp/im_reg[19]_i_17_n_0 ),
@@ -10026,7 +10034,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_792,inst_n_793,inst_n_794,inst_n_795}),
         .O(\NLW_pre_chirp[1].apply_input_chirp/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_2880,inst_n_2881,inst_n_2882,inst_n_2883}));
+        .S({inst_n_2881,inst_n_2882,inst_n_2883,inst_n_2884}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -10034,7 +10042,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_796,inst_n_797,inst_n_798,inst_n_799}),
         .O(\NLW_pre_chirp[1].apply_input_chirp/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_2876,inst_n_2877,inst_n_2878,inst_n_2879}));
+        .S({inst_n_2877,inst_n_2878,inst_n_2879,inst_n_2880}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/im_reg[19]_i_2 
        (.CI(\pre_chirp[1].apply_input_chirp/im_reg[19]_i_7_n_0 ),
@@ -10042,7 +10050,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_784,inst_n_785,inst_n_786,inst_n_787}),
         .O(\NLW_pre_chirp[1].apply_input_chirp/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_2888,inst_n_2889,inst_n_2890,inst_n_2891}));
+        .S({inst_n_2889,inst_n_2890,inst_n_2891,inst_n_2892}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/im_reg[19]_i_7 
        (.CI(\pre_chirp[1].apply_input_chirp/im_reg[19]_i_12_n_0 ),
@@ -10050,7 +10058,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_788,inst_n_789,inst_n_790,inst_n_791}),
         .O(\NLW_pre_chirp[1].apply_input_chirp/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_2884,inst_n_2885,inst_n_2886,inst_n_2887}));
+        .S({inst_n_2885,inst_n_2886,inst_n_2887,inst_n_2888}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/im_reg[23]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/im_reg[19]_i_1_n_0 ),
@@ -10058,7 +10066,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_776,inst_n_777,inst_n_778,inst_n_779}),
         .O({\pre_chirp[1].apply_input_chirp/im_reg[23]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/im_reg[23]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/im_reg[23]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_2896,inst_n_2897,inst_n_2898,inst_n_2899}));
+        .S({inst_n_2897,inst_n_2898,inst_n_2899,inst_n_2900}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/im_reg[27]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/im_reg[23]_i_1_n_0 ),
@@ -10066,7 +10074,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_772,inst_n_773,inst_n_774,inst_n_775}),
         .O({\pre_chirp[1].apply_input_chirp/im_reg[27]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/im_reg[27]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/im_reg[27]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_2900,inst_n_2901,inst_n_2902,inst_n_2903}));
+        .S({inst_n_2901,inst_n_2902,inst_n_2903,inst_n_2904}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/im_reg[31]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/im_reg[27]_i_1_n_0 ),
@@ -10074,7 +10082,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_768,inst_n_769,inst_n_770,inst_n_771}),
         .O({\pre_chirp[1].apply_input_chirp/im_reg[31]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/im_reg[31]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/im_reg[31]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_2904,inst_n_2905,inst_n_2906,inst_n_2907}));
+        .S({inst_n_2905,inst_n_2906,inst_n_2907,inst_n_2908}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/im_reg[35]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/im_reg[31]_i_1_n_0 ),
@@ -10082,7 +10090,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_764,inst_n_765,inst_n_766,inst_n_767}),
         .O({\pre_chirp[1].apply_input_chirp/im_reg[35]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/im_reg[35]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/im_reg[35]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_2908,inst_n_2909,inst_n_2910,inst_n_2911}));
+        .S({inst_n_2909,inst_n_2910,inst_n_2911,inst_n_2912}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/im_reg[39]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/im_reg[35]_i_1_n_0 ),
@@ -10090,7 +10098,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_760,inst_n_761,inst_n_762,inst_n_763}),
         .O({\pre_chirp[1].apply_input_chirp/im_reg[39]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/im_reg[39]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/im_reg[39]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_2912,inst_n_2913,inst_n_2914,inst_n_2915}));
+        .S({inst_n_2913,inst_n_2914,inst_n_2915,inst_n_2916}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/result_reg[11]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/result_reg[7]_i_1_n_0 ),
@@ -10098,7 +10106,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[1].apply_input_chirp/result_reg[11]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/result_reg[11]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/result_reg[11]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/result_reg[11]_i_1_n_7 }),
-        .S({inst_n_2932,inst_n_2933,inst_n_2934,inst_n_2935}));
+        .S({inst_n_2933,inst_n_2934,inst_n_2935,inst_n_2936}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/result_reg[15]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/result_reg[11]_i_1_n_0 ),
@@ -10106,7 +10114,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[1].apply_input_chirp/result_reg[15]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/result_reg[15]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/result_reg[15]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/result_reg[15]_i_1_n_7 }),
-        .S({inst_n_2928,inst_n_2929,inst_n_2930,inst_n_2931}));
+        .S({inst_n_2929,inst_n_2930,inst_n_2931,inst_n_2932}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/result_reg[19]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/result_reg[15]_i_1_n_0 ),
@@ -10114,7 +10122,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[1].apply_input_chirp/result_reg[19]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/result_reg[19]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/result_reg[19]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/result_reg[19]_i_1_n_7 }),
-        .S({inst_n_2924,inst_n_2925,inst_n_2926,inst_n_2927}));
+        .S({inst_n_2925,inst_n_2926,inst_n_2927,inst_n_2928}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/result_reg[23]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/result_reg[19]_i_1_n_0 ),
@@ -10122,7 +10130,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[1].apply_input_chirp/result_reg[23]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/result_reg[23]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/result_reg[23]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/result_reg[23]_i_1_n_7 }),
-        .S({inst_n_2920,inst_n_2921,inst_n_2922,inst_n_2923}));
+        .S({inst_n_2921,inst_n_2922,inst_n_2923,inst_n_2924}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/result_reg[28]_i_1 
        (.CI(1'b0),
@@ -10130,7 +10138,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\pre_chirp[1].apply_input_chirp/re [17]}),
         .O(\pre_chirp[1].apply_input_chirp/result0 [3:0]),
-        .S({\pre_chirp[1].apply_input_chirp/re [20:18],inst_n_2965}));
+        .S({\pre_chirp[1].apply_input_chirp/re [20:18],inst_n_2966}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/result_reg[32]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/result_reg[28]_i_1_n_0 ),
@@ -10152,9 +10160,9 @@ module system_iq_fft_czt_axi_0_0
        (.CI(1'b0),
         .CO({\pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_0 ,\pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_1 ,\pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_2 ,\pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_2940}),
+        .DI({1'b0,1'b0,1'b0,inst_n_2941}),
         .O({\pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_7 }),
-        .S({inst_n_2916,inst_n_2917,inst_n_2918,inst_n_2919}));
+        .S({inst_n_2917,inst_n_2918,inst_n_2919,inst_n_2920}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].apply_input_chirp/result_reg[40]_i_1 
        (.CI(\pre_chirp[1].apply_input_chirp/result_reg[36]_i_1_n_0 ),
@@ -10186,7 +10194,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[1].apply_input_chirp/result_reg[7]_i_1_n_4 ,\pre_chirp[1].apply_input_chirp/result_reg[7]_i_1_n_5 ,\pre_chirp[1].apply_input_chirp/result_reg[7]_i_1_n_6 ,\pre_chirp[1].apply_input_chirp/result_reg[7]_i_1_n_7 }),
-        .S({inst_n_2936,inst_n_2937,inst_n_2938,inst_n_2939}));
+        .S({inst_n_2937,inst_n_2938,inst_n_2939,inst_n_2940}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/ad_reg_i_2 
        (.CI(\pre_chirp[1].shift_to_zoom/ad_reg_i_3_n_0 ),
@@ -10234,7 +10242,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,\pre_chirp[1].shift_to_zoom/re [17]}),
         .O(\pre_chirp[1].shift_to_zoom/result0 [3:0]),
-        .S({\pre_chirp[1].shift_to_zoom/re [20:18],inst_n_3055}));
+        .S({\pre_chirp[1].shift_to_zoom/re [20:18],inst_n_3056}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/bc_reg_i_2 
        (.CI(\pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_0 ),
@@ -10242,7 +10250,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_7 }),
-        .S({inst_n_3010,inst_n_3011,inst_n_3012,inst_n_3013}));
+        .S({inst_n_3011,inst_n_3012,inst_n_3013,inst_n_3014}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/bc_reg_i_3 
        (.CI(\pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_0 ),
@@ -10250,7 +10258,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_7 }),
-        .S({inst_n_3014,inst_n_3015,inst_n_3016,inst_n_3017}));
+        .S({inst_n_3015,inst_n_3016,inst_n_3017,inst_n_3018}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/bc_reg_i_4 
        (.CI(\pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_0 ),
@@ -10258,7 +10266,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_7 }),
-        .S({inst_n_3018,inst_n_3019,inst_n_3020,inst_n_3021}));
+        .S({inst_n_3019,inst_n_3020,inst_n_3021,inst_n_3022}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/bc_reg_i_5 
        (.CI(\pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_0 ),
@@ -10266,7 +10274,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_7 }),
-        .S({inst_n_3022,inst_n_3023,inst_n_3024,inst_n_3025}));
+        .S({inst_n_3023,inst_n_3024,inst_n_3025,inst_n_3026}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/bc_reg_i_6 
        (.CI(\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_0 ),
@@ -10274,15 +10282,15 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({\pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_7 }),
-        .S({inst_n_3026,inst_n_3027,inst_n_3028,inst_n_3029}));
+        .S({inst_n_3027,inst_n_3028,inst_n_3029,inst_n_3030}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/bc_reg_i_7 
        (.CI(1'b0),
         .CO({\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_0 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_1 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_2 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_3 }),
         .CYINIT(1'b0),
-        .DI({1'b0,1'b0,1'b0,inst_n_3030}),
+        .DI({1'b0,1'b0,1'b0,inst_n_3031}),
         .O({\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_4 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_5 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_6 ,\pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_7 }),
-        .S({inst_n_3006,inst_n_3007,inst_n_3008,inst_n_3009}));
+        .S({inst_n_3007,inst_n_3008,inst_n_3009,inst_n_3010}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/im_reg[19]_i_1 
        (.CI(\pre_chirp[1].shift_to_zoom/im_reg[19]_i_2_n_0 ),
@@ -10290,7 +10298,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_740,inst_n_741,inst_n_742,inst_n_743}),
         .O({\pre_chirp[1].shift_to_zoom/im_reg[19]_i_1_n_4 ,\pre_chirp[1].shift_to_zoom/im_reg[19]_i_1_n_5 ,\pre_chirp[1].shift_to_zoom/im_reg[19]_i_1_n_6 ,\pre_chirp[1].shift_to_zoom/im_reg[19]_i_1_n_7 }),
-        .S({inst_n_2982,inst_n_2983,inst_n_2984,inst_n_2985}));
+        .S({inst_n_2983,inst_n_2984,inst_n_2985,inst_n_2986}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/im_reg[19]_i_12 
        (.CI(\pre_chirp[1].shift_to_zoom/im_reg[19]_i_17_n_0 ),
@@ -10298,7 +10306,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_752,inst_n_753,inst_n_754,inst_n_755}),
         .O(\NLW_pre_chirp[1].shift_to_zoom/im_reg[19]_i_12_O_UNCONNECTED [3:0]),
-        .S({inst_n_2970,inst_n_2971,inst_n_2972,inst_n_2973}));
+        .S({inst_n_2971,inst_n_2972,inst_n_2973,inst_n_2974}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/im_reg[19]_i_17 
        (.CI(1'b0),
@@ -10306,7 +10314,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_756,inst_n_757,inst_n_758,inst_n_759}),
         .O(\NLW_pre_chirp[1].shift_to_zoom/im_reg[19]_i_17_O_UNCONNECTED [3:0]),
-        .S({inst_n_2966,inst_n_2967,inst_n_2968,inst_n_2969}));
+        .S({inst_n_2967,inst_n_2968,inst_n_2969,inst_n_2970}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/im_reg[19]_i_2 
        (.CI(\pre_chirp[1].shift_to_zoom/im_reg[19]_i_7_n_0 ),
@@ -10314,7 +10322,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_744,inst_n_745,inst_n_746,inst_n_747}),
         .O(\NLW_pre_chirp[1].shift_to_zoom/im_reg[19]_i_2_O_UNCONNECTED [3:0]),
-        .S({inst_n_2978,inst_n_2979,inst_n_2980,inst_n_2981}));
+        .S({inst_n_2979,inst_n_2980,inst_n_2981,inst_n_2982}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/im_reg[19]_i_7 
        (.CI(\pre_chirp[1].shift_to_zoom/im_reg[19]_i_12_n_0 ),
@@ -10322,7 +10330,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_748,inst_n_749,inst_n_750,inst_n_751}),
         .O(\NLW_pre_chirp[1].shift_to_zoom/im_reg[19]_i_7_O_UNCONNECTED [3:0]),
-        .S({inst_n_2974,inst_n_2975,inst_n_2976,inst_n_2977}));
+        .S({inst_n_2975,inst_n_2976,inst_n_2977,inst_n_2978}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/im_reg[23]_i_1 
        (.CI(\pre_chirp[1].shift_to_zoom/im_reg[19]_i_1_n_0 ),
@@ -10330,7 +10338,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_736,inst_n_737,inst_n_738,inst_n_739}),
         .O({\pre_chirp[1].shift_to_zoom/im_reg[23]_i_1_n_4 ,\pre_chirp[1].shift_to_zoom/im_reg[23]_i_1_n_5 ,\pre_chirp[1].shift_to_zoom/im_reg[23]_i_1_n_6 ,\pre_chirp[1].shift_to_zoom/im_reg[23]_i_1_n_7 }),
-        .S({inst_n_2986,inst_n_2987,inst_n_2988,inst_n_2989}));
+        .S({inst_n_2987,inst_n_2988,inst_n_2989,inst_n_2990}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/im_reg[27]_i_1 
        (.CI(\pre_chirp[1].shift_to_zoom/im_reg[23]_i_1_n_0 ),
@@ -10338,7 +10346,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_732,inst_n_733,inst_n_734,inst_n_735}),
         .O({\pre_chirp[1].shift_to_zoom/im_reg[27]_i_1_n_4 ,\pre_chirp[1].shift_to_zoom/im_reg[27]_i_1_n_5 ,\pre_chirp[1].shift_to_zoom/im_reg[27]_i_1_n_6 ,\pre_chirp[1].shift_to_zoom/im_reg[27]_i_1_n_7 }),
-        .S({inst_n_2990,inst_n_2991,inst_n_2992,inst_n_2993}));
+        .S({inst_n_2991,inst_n_2992,inst_n_2993,inst_n_2994}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/im_reg[31]_i_1 
        (.CI(\pre_chirp[1].shift_to_zoom/im_reg[27]_i_1_n_0 ),
@@ -10346,7 +10354,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_728,inst_n_729,inst_n_730,inst_n_731}),
         .O({\pre_chirp[1].shift_to_zoom/im_reg[31]_i_1_n_4 ,\pre_chirp[1].shift_to_zoom/im_reg[31]_i_1_n_5 ,\pre_chirp[1].shift_to_zoom/im_reg[31]_i_1_n_6 ,\pre_chirp[1].shift_to_zoom/im_reg[31]_i_1_n_7 }),
-        .S({inst_n_2994,inst_n_2995,inst_n_2996,inst_n_2997}));
+        .S({inst_n_2995,inst_n_2996,inst_n_2997,inst_n_2998}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/im_reg[35]_i_1 
        (.CI(\pre_chirp[1].shift_to_zoom/im_reg[31]_i_1_n_0 ),
@@ -10354,7 +10362,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_724,inst_n_725,inst_n_726,inst_n_727}),
         .O({\pre_chirp[1].shift_to_zoom/im_reg[35]_i_1_n_4 ,\pre_chirp[1].shift_to_zoom/im_reg[35]_i_1_n_5 ,\pre_chirp[1].shift_to_zoom/im_reg[35]_i_1_n_6 ,\pre_chirp[1].shift_to_zoom/im_reg[35]_i_1_n_7 }),
-        .S({inst_n_2998,inst_n_2999,inst_n_3000,inst_n_3001}));
+        .S({inst_n_2999,inst_n_3000,inst_n_3001,inst_n_3002}));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \pre_chirp[1].shift_to_zoom/im_reg[39]_i_1 
        (.CI(\pre_chirp[1].shift_to_zoom/im_reg[35]_i_1_n_0 ),
@@ -10362,7 +10370,7 @@ module system_iq_fft_czt_axi_0_0
         .CYINIT(1'b0),
         .DI({inst_n_720,inst_n_721,inst_n_722,inst_n_723}),
         .O({\pre_chirp[1].shift_to_zoom/im_reg[39]_i_1_n_4 ,\pre_chirp[1].shift_to_zoom/im_reg[39]_i_1_n_5 ,\pre_chirp[1].shift_to_zoom/im_reg[39]_i_1_n_6 ,\pre_chirp[1].shift_to_zoom/im_reg[39]_i_1_n_7 }),
-        .S({inst_n_3002,inst_n_3003,inst_n_3004,inst_n_3005}));
+        .S({inst_n_3003,inst_n_3004,inst_n_3005,inst_n_3006}));
 endmodule
 
 (* ORIG_REF_NAME = "iq_czt_butterfly" *) 
@@ -194709,8 +194717,8 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
     s_axi_aresetn_1,
     \state_reg[0] ,
     \state_reg[2] ,
-    E,
     \state_reg[1]_0 ,
+    E,
     A,
     s_axi_aresetn_2,
     \state_reg[0]_0 ,
@@ -195053,11 +195061,6 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
     \banks[26].mem_reg_98 ,
     \banks[26].mem_reg_99 ,
     \host_count_reg[0]_0 ,
-    \state_reg[0]_1 ,
-    \state_reg[0]_2 ,
-    \state_reg[0]_3 ,
-    \state_reg[0]_4 ,
-    \state_reg[0]_5 ,
     \banks[5].mem_reg_4 ,
     loading_fine,
     \banks[21].mem_reg_0 ,
@@ -195072,6 +195075,11 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
     \banks[5].mem_reg_9 ,
     \banks[21].mem_reg_2 ,
     \banks[21].mem_reg_3 ,
+    \state_reg[0]_1 ,
+    \state_reg[0]_2 ,
+    \state_reg[0]_3 ,
+    \state_reg[0]_4 ,
+    \state_reg[0]_5 ,
     \host_count_reg[0]_1 ,
     CO,
     \host_count_reg[0]_2 ,
@@ -195080,7 +195088,6 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
     D,
     \host_count_reg[4]_1 ,
     \host_count_reg[5]_1 ,
-    \state_reg[0]_6 ,
     \im_reg[41] ,
     \result_reg[24] ,
     \result_reg[49] ,
@@ -195189,8 +195196,8 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
   output s_axi_aresetn_1;
   output \state_reg[0] ;
   output \state_reg[2] ;
-  output [0:0]E;
   output \state_reg[1]_0 ;
+  output [0:0]E;
   output [9:0]A;
   output s_axi_aresetn_2;
   output [0:0]\state_reg[0]_0 ;
@@ -195533,11 +195540,6 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
   input \banks[26].mem_reg_98 ;
   input \banks[26].mem_reg_99 ;
   input \host_count_reg[0]_0 ;
-  input \state_reg[0]_1 ;
-  input \state_reg[0]_2 ;
-  input \state_reg[0]_3 ;
-  input \state_reg[0]_4 ;
-  input \state_reg[0]_5 ;
   input [8:0]\banks[5].mem_reg_4 ;
   input loading_fine;
   input \banks[21].mem_reg_0 ;
@@ -195552,6 +195554,11 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
   input \banks[5].mem_reg_9 ;
   input \banks[21].mem_reg_2 ;
   input \banks[21].mem_reg_3 ;
+  input \state_reg[0]_1 ;
+  input \state_reg[0]_2 ;
+  input \state_reg[0]_3 ;
+  input [0:0]\state_reg[0]_4 ;
+  input \state_reg[0]_5 ;
   input \host_count_reg[0]_1 ;
   input [0:0]CO;
   input \host_count_reg[0]_2 ;
@@ -195560,7 +195567,6 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
   input [2:0]D;
   input \host_count_reg[4]_1 ;
   input \host_count_reg[5]_1 ;
-  input [0:0]\state_reg[0]_6 ;
   input [0:0]\im_reg[41] ;
   input [0:0]\result_reg[24] ;
   input [0:0]\result_reg[49] ;
@@ -200066,9 +200072,8 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
   wire \state_reg[0]_1 ;
   wire \state_reg[0]_2 ;
   wire \state_reg[0]_3 ;
-  wire \state_reg[0]_4 ;
+  wire [0:0]\state_reg[0]_4 ;
   wire \state_reg[0]_5 ;
-  wire [0:0]\state_reg[0]_6 ;
   wire \state_reg[1] ;
   wire \state_reg[1]_0 ;
   wire \state_reg[2] ;
@@ -232511,6 +232516,11 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
         .D(p_0_in__1[5]),
         .Q(p_0_in[4]),
         .R(\batch[5]_i_1_n_0 ));
+  LUT1 #(
+    .INIT(2'h1)) 
+    czt_scope_i_1
+       (.I0(s_axi_aresetn),
+        .O(reset));
   (* SOFT_HLUTNM = "soft_lutpair43" *) 
   LUT3 #(
     .INIT(8'hB8)) 
@@ -291452,11 +291462,6 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
         .D(running_i_1_n_0),
         .Q(running),
         .R(reset));
-  LUT1 #(
-    .INIT(2'h1)) 
-    \s_axi_bresp[1]_i_1 
-       (.I0(s_axi_aresetn),
-        .O(reset));
   LUT6 #(
     .INIT(64'hFFFFFFFF01000000)) 
     \select_stage[0]_i_1 
@@ -291716,24 +291721,23 @@ module system_iq_fft_czt_axi_0_0_iq_czt_fft2048
         .D(\stage[3]_i_1_n_0 ),
         .Q(\stage_reg_n_0_[3] ),
         .R(reset));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFBA)) 
+  LUT4 #(
+    .INIT(16'hFFFE)) 
     \state[4]_i_1 
        (.I0(\state[4]_i_2_n_0 ),
         .I1(\state_reg[0]_1 ),
         .I2(\state_reg[0]_2 ),
         .I3(\state_reg[0]_3 ),
-        .I4(\state_reg[0]_4 ),
-        .I5(\state_reg[0]_5 ),
         .O(E));
-  LUT5 #(
-    .INIT(32'h00AAB800)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF66620040)) 
     \state[4]_i_2 
-       (.I0(fft_done),
-        .I1(Q[3]),
-        .I2(\state_reg[0]_6 ),
-        .I3(Q[0]),
-        .I4(Q[2]),
+       (.I0(Q[2]),
+        .I1(Q[0]),
+        .I2(\state_reg[0]_4 ),
+        .I3(Q[3]),
+        .I4(fft_done),
+        .I5(\state_reg[0]_5 ),
         .O(\state[4]_i_2_n_0 ));
   (* SOFT_HLUTNM = "soft_lutpair43" *) 
   LUT3 #(
@@ -299100,6 +299104,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
     re2_reg,
     re2_reg_0,
     s_axi_rresp,
+    czt_scope,
     s_axi_bvalid,
     s_axi_bresp,
     s_axi_rvalid,
@@ -299446,11 +299451,13 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
     ac_reg_0,
     adc_clk,
     D,
+    trigger_in,
     s_axi_aresetn,
     s_axi_bready,
     s_axi_wstrb,
     s_axi_wvalid,
     s_axi_awvalid,
+    adc_rst,
     s_axi_rready,
     s_axi_arvalid,
     CO,
@@ -299567,10 +299574,9 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
     \im_reg[39]_20 ,
     s_axi_awaddr,
     s_axi_wdata,
-    adc_rst,
     s_axi_araddr,
-    adc_valid_q0,
-    adc_valid_i0);
+    adc_valid_i0,
+    adc_valid_q0);
   output [39:0]P;
   output [39:0]ad_reg;
   output [39:0]ad_reg_0;
@@ -299596,6 +299602,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   output [47:0]re2_reg;
   output [47:0]re2_reg_0;
   output [0:0]s_axi_rresp;
+  output czt_scope;
   output s_axi_bvalid;
   output [0:0]s_axi_bresp;
   output s_axi_rvalid;
@@ -299942,11 +299949,13 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   input [23:0]ac_reg_0;
   input adc_clk;
   input [31:0]D;
+  input trigger_in;
   input s_axi_aresetn;
   input s_axi_bready;
   input [0:0]s_axi_wstrb;
   input s_axi_wvalid;
   input s_axi_awvalid;
+  input adc_rst;
   input s_axi_rready;
   input s_axi_arvalid;
   input [0:0]CO;
@@ -300063,10 +300072,9 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   input [23:0]\im_reg[39]_20 ;
   input [5:0]s_axi_awaddr;
   input [1:0]s_axi_wdata;
-  input adc_rst;
   input [5:0]s_axi_araddr;
-  input adc_valid_q0;
   input adc_valid_i0;
+  input adc_valid_q0;
 
   wire [23:0]A;
   wire [21:0]C;
@@ -300078,9 +300086,9 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire [23:0]ac_reg;
   wire [23:0]ac_reg_0;
   wire accept00;
-  wire accept0019_in;
+  wire accept0017_in;
   wire accept10;
-  wire accept1018_in;
+  wire accept1016_in;
   wire [39:0]ad_reg;
   wire [39:0]ad_reg_0;
   wire [39:0]ad_reg_1;
@@ -300395,6 +300403,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire adc_clk;
   (* async_reg = "true" *) wire [1:0]adc_request_sync;
   (* async_reg = "true" *) wire [1:0]adc_reset_sync;
+  wire \adc_reset_sync[1]_i_1_n_0 ;
   wire adc_rst;
   wire adc_valid_i0;
   wire adc_valid_q0;
@@ -300515,7 +300524,9 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire capture_request_i_1_n_0;
   wire capture_request_i_2_n_0;
   wire capture_request_reg_n_0;
-  wire capture_reset;
+  wire capture_started;
+  wire capture_started_i_1_n_0;
+  (* async_reg = "true" *) wire [1:0]capture_started_sync;
   wire coarse_millihz;
   wire coarse_peak;
   wire \command[0]_i_1_n_0 ;
@@ -300525,6 +300536,9 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire command_strobed_i_1_n_0;
   wire command_strobed_reg_n_0;
   wire commit;
+  wire czt_scope;
+  wire czt_scope_i_2_n_0;
+  wire czt_scope_i_3_n_0;
   wire [25:0]data3;
   wire \elapsed[0]_i_1_n_0 ;
   wire \elapsed[31]_i_1_n_0 ;
@@ -301035,11 +301049,11 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire loading_fine;
   wire [9:0]p_0_in;
   wire p_0_in0_in;
-  wire p_0_in8_in;
+  wire p_0_in9_in;
   wire p_1_in;
-  wire p_22_in;
-  wire p_29_in;
-  wire p_32_in;
+  wire p_20_in;
+  wire p_27_in;
+  wire p_30_in;
   wire p_4_in;
   wire \pair_bin_reg_n_0_[0] ;
   wire [49:0]pair_power;
@@ -301642,6 +301656,8 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire result_done_i_1_n_0;
   wire result_done_i_2_n_0;
   wire result_done_i_3_n_0;
+  wire result_done_i_4_n_0;
+  wire result_done_i_5_n_0;
   wire result_done_reg_n_0;
   wire [0:0]\result_reg[24] ;
   wire [0:0]\result_reg[24]_0 ;
@@ -301705,7 +301721,6 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire [0:0]\result_reg[49]_9 ;
   wire result_valid;
   wire result_valid_i_1_n_0;
-  wire result_valid_i_2_n_0;
   wire s_axi_aclk;
   wire [5:0]s_axi_araddr;
   wire s_axi_aresetn;
@@ -301716,9 +301731,8 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire s_axi_awvalid;
   wire s_axi_bready;
   wire [0:0]s_axi_bresp;
+  wire \s_axi_bresp[1]_i_1_n_0 ;
   wire \s_axi_bresp[1]_i_2_n_0 ;
-  wire \s_axi_bresp[1]_i_3_n_0 ;
-  wire \s_axi_bresp[1]_i_4_n_0 ;
   wire s_axi_bvalid;
   wire s_axi_bvalid_i_1_n_0;
   wire [31:0]s_axi_rdata;
@@ -301796,7 +301810,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire [0:0]s_axi_rresp;
   wire \s_axi_rresp[1]_i_1_n_0 ;
   wire s_axi_rvalid;
-  wire s_axi_rvalid024_out;
+  wire s_axi_rvalid022_out;
   wire s_axi_rvalid_i_1_n_0;
   wire [1:0]s_axi_wdata;
   wire s_axi_wready;
@@ -301978,26 +301992,25 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire \sqrt_step[4]_i_3_n_0 ;
   wire [26:2]sqrt_trial;
   wire state;
-  wire state17_in;
+  wire state18_in;
   wire \state[4]_i_10_n_0 ;
   wire \state[4]_i_11_n_0 ;
+  wire \state[4]_i_12_n_0 ;
   wire \state[4]_i_13_n_0 ;
   wire \state[4]_i_14_n_0 ;
   wire \state[4]_i_15_n_0 ;
   wire \state[4]_i_16_n_0 ;
   wire \state[4]_i_17_n_0 ;
   wire \state[4]_i_18_n_0 ;
-  wire \state[4]_i_19_n_0 ;
   wire \state[4]_i_3_n_0 ;
   wire \state[4]_i_4_n_0 ;
   wire \state[4]_i_5_n_0 ;
   wire \state[4]_i_6_n_0 ;
   wire \state[4]_i_7_n_0 ;
-  wire \state[4]_i_8_n_0 ;
   wire \state[4]_i_9_n_0 ;
-  wire \state_reg[4]_i_12_n_1 ;
-  wire \state_reg[4]_i_12_n_2 ;
-  wire \state_reg[4]_i_12_n_3 ;
+  wire \state_reg[4]_i_8_n_1 ;
+  wire \state_reg[4]_i_8_n_2 ;
+  wire \state_reg[4]_i_8_n_3 ;
   wire \state_reg_n_0_[0] ;
   wire \state_reg_n_0_[1] ;
   wire \state_reg_n_0_[2] ;
@@ -302009,12 +302022,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire transform_n_744;
   wire transform_n_745;
   wire transform_n_746;
-  wire transform_n_748;
+  wire transform_n_747;
   wire transform_n_759;
   wire transform_n_761;
   wire transform_n_762;
   wire transform_n_763;
   wire transform_n_764;
+  wire trigger_in;
+  wire trigger_previous;
   wire w_pending_i_1_n_0;
   wire w_pending_reg_n_0;
   wire \write_address_reg_n_0_[0] ;
@@ -302112,7 +302127,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   wire [3:2]\NLW_sqrt_remainder_reg[24]_i_3_CO_UNCONNECTED ;
   wire [3:0]\NLW_sqrt_remainder_reg[24]_i_3_O_UNCONNECTED ;
   wire [3:0]\NLW_sqrt_remainder_reg[24]_i_8_O_UNCONNECTED ;
-  wire [3:0]\NLW_state_reg[4]_i_12_O_UNCONNECTED ;
+  wire [3:0]\NLW_state_reg[4]_i_8_O_UNCONNECTED ;
 
   CARRY4 ad_reg_i_18__10
        (.CI(ad_reg_i_19__10_n_0),
@@ -302371,14 +302386,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
     \adc_reset_sync[1]_i_1 
        (.I0(adc_rst),
         .I1(s_axi_aresetn),
-        .O(capture_reset));
+        .O(\adc_reset_sync[1]_i_1_n_0 ));
   (* ASYNC_REG *) 
   (* KEEP = "yes" *) 
   FDPE \adc_reset_sync_reg[0] 
        (.C(adc_clk),
         .CE(1'b1),
         .D(1'b0),
-        .PRE(capture_reset),
+        .PRE(\adc_reset_sync[1]_i_1_n_0 ),
         .Q(adc_reset_sync[0]));
   (* ASYNC_REG *) 
   (* KEEP = "yes" *) 
@@ -302386,7 +302401,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
        (.C(adc_clk),
         .CE(1'b1),
         .D(adc_reset_sync[0]),
-        .PRE(capture_reset),
+        .PRE(\adc_reset_sync[1]_i_1_n_0 ),
         .Q(adc_reset_sync[1]));
   FDRE \amplitude_q8_reg[0] 
        (.C(s_axi_aclk),
@@ -302553,7 +302568,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .ad_reg_7(ad_reg_26),
         .ad_reg_8(ad_reg_27),
         .ad_reg_9(ad_reg_28),
-        .\banks[26].mem_reg (transform_n_748),
+        .\banks[26].mem_reg (transform_n_747),
         .\banks[26].mem_reg_0 ({\pre_chirp[0].apply_input_chirp_n_164 ,\pre_chirp[0].apply_input_chirp_n_165 ,\pre_chirp[0].apply_input_chirp_n_166 ,\pre_chirp[0].apply_input_chirp_n_167 ,\pre_chirp[0].apply_input_chirp_n_168 ,\pre_chirp[0].apply_input_chirp_n_169 ,\pre_chirp[0].apply_input_chirp_n_170 ,\pre_chirp[0].apply_input_chirp_n_171 ,\pre_chirp[0].apply_input_chirp_n_172 ,\pre_chirp[0].apply_input_chirp_n_173 ,\pre_chirp[0].apply_input_chirp_n_174 ,\pre_chirp[0].apply_input_chirp_n_175 ,\pre_chirp[0].apply_input_chirp_n_176 ,\pre_chirp[0].apply_input_chirp_n_177 ,\pre_chirp[0].apply_input_chirp_n_178 ,\pre_chirp[0].apply_input_chirp_n_179 }),
         .\im_reg[20]_0 (\im_reg[20] ),
         .\im_reg[39]_0 (\im_reg[39]_19 ),
@@ -302598,7 +302613,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .ad_reg_7(ad_reg_35),
         .ad_reg_8(ad_reg_36),
         .ad_reg_9(ad_reg_37),
-        .\banks[26].mem_reg (transform_n_748),
+        .\banks[26].mem_reg (transform_n_747),
         .\im_reg[20]_0 (\im_reg[20]_0 ),
         .\im_reg[39]_0 (\im_reg[39]_20 ),
         .\im_reg[40]_0 (\im_reg[40] ),
@@ -302881,13 +302896,13 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
     .INIT(64'h00000000AAAAEAAA)) 
     capture_ack_i_1
        (.I0(capture_ack_reg_n_0),
-        .I1(adc_valid_q0),
-        .I2(capture_index_reg[9]),
-        .I3(adc_valid_i0),
+        .I1(capture_index_reg[9]),
+        .I2(adc_valid_i0),
+        .I3(adc_valid_q0),
         .I4(capture_ack_i_2_n_0),
         .I5(\capture_index[9]_i_1_n_0 ),
         .O(capture_ack_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair105" *) 
+  (* SOFT_HLUTNM = "soft_lutpair106" *) 
   LUT4 #(
     .INIT(16'hDFFF)) 
     capture_ack_i_2
@@ -302923,14 +302938,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
     \capture_index[0]_i_1 
        (.I0(capture_index_reg[0]),
         .O(p_0_in[0]));
-  (* SOFT_HLUTNM = "soft_lutpair137" *) 
+  (* SOFT_HLUTNM = "soft_lutpair139" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \capture_index[1]_i_1 
        (.I0(capture_index_reg[0]),
         .I1(capture_index_reg[1]),
         .O(p_0_in[1]));
-  (* SOFT_HLUTNM = "soft_lutpair137" *) 
+  (* SOFT_HLUTNM = "soft_lutpair139" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \capture_index[2]_i_1 
@@ -302973,7 +302988,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
        (.I0(\capture_index[9]_i_3_n_0 ),
         .I1(capture_index_reg[6]),
         .O(p_0_in[6]));
-  (* SOFT_HLUTNM = "soft_lutpair105" *) 
+  (* SOFT_HLUTNM = "soft_lutpair106" *) 
   LUT3 #(
     .INIT(8'hD2)) 
     \capture_index[7]_i_1 
@@ -303018,86 +303033,120 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .O(\capture_index[9]_i_3_n_0 ));
   FDRE \capture_index_reg[0] 
        (.C(adc_clk),
-        .CE(p_29_in),
+        .CE(p_27_in),
         .D(p_0_in[0]),
         .Q(capture_index_reg[0]),
         .R(\capture_index[9]_i_1_n_0 ));
   FDRE \capture_index_reg[1] 
        (.C(adc_clk),
-        .CE(p_29_in),
+        .CE(p_27_in),
         .D(p_0_in[1]),
         .Q(capture_index_reg[1]),
         .R(\capture_index[9]_i_1_n_0 ));
   FDRE \capture_index_reg[2] 
        (.C(adc_clk),
-        .CE(p_29_in),
+        .CE(p_27_in),
         .D(p_0_in[2]),
         .Q(capture_index_reg[2]),
         .R(\capture_index[9]_i_1_n_0 ));
   FDRE \capture_index_reg[3] 
        (.C(adc_clk),
-        .CE(p_29_in),
+        .CE(p_27_in),
         .D(p_0_in[3]),
         .Q(capture_index_reg[3]),
         .R(\capture_index[9]_i_1_n_0 ));
   FDRE \capture_index_reg[4] 
        (.C(adc_clk),
-        .CE(p_29_in),
+        .CE(p_27_in),
         .D(p_0_in[4]),
         .Q(capture_index_reg[4]),
         .R(\capture_index[9]_i_1_n_0 ));
   FDRE \capture_index_reg[5] 
        (.C(adc_clk),
-        .CE(p_29_in),
+        .CE(p_27_in),
         .D(p_0_in[5]),
         .Q(capture_index_reg[5]),
         .R(\capture_index[9]_i_1_n_0 ));
   FDRE \capture_index_reg[6] 
        (.C(adc_clk),
-        .CE(p_29_in),
+        .CE(p_27_in),
         .D(p_0_in[6]),
         .Q(capture_index_reg[6]),
         .R(\capture_index[9]_i_1_n_0 ));
   FDRE \capture_index_reg[7] 
        (.C(adc_clk),
-        .CE(p_29_in),
+        .CE(p_27_in),
         .D(p_0_in[7]),
         .Q(capture_index_reg[7]),
         .R(\capture_index[9]_i_1_n_0 ));
   FDRE \capture_index_reg[8] 
        (.C(adc_clk),
-        .CE(p_29_in),
+        .CE(p_27_in),
         .D(p_0_in[8]),
         .Q(capture_index_reg[8]),
         .R(\capture_index[9]_i_1_n_0 ));
   FDRE \capture_index_reg[9] 
        (.C(adc_clk),
-        .CE(p_29_in),
+        .CE(p_27_in),
         .D(p_0_in[9]),
         .Q(capture_index_reg[9]),
         .R(\capture_index[9]_i_1_n_0 ));
-  LUT6 #(
-    .INIT(64'hFFFFF3FF00000002)) 
+  LUT5 #(
+    .INIT(32'hFF040404)) 
     capture_request_i_1
-       (.I0(\state[4]_i_4_n_0 ),
-        .I1(capture_ack_sync[1]),
-        .I2(capture_request_i_2_n_0),
-        .I3(\state_reg_n_0_[0] ),
-        .I4(\host_count[5]_i_3_n_0 ),
-        .I5(capture_request_reg_n_0),
+       (.I0(capture_request_i_2_n_0),
+        .I1(trigger_in),
+        .I2(trigger_previous),
+        .I3(\load_count[9]_i_4_n_0 ),
+        .I4(capture_request_reg_n_0),
         .O(capture_request_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair138" *) 
-  LUT2 #(
-    .INIT(4'hE)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFFFFFFFFFE)) 
     capture_request_i_2
-       (.I0(\state_reg_n_0_[1] ),
+       (.I0(capture_ack_sync[1]),
         .I1(\state_reg_n_0_[2] ),
+        .I2(\state_reg_n_0_[1] ),
+        .I3(\state_reg_n_0_[0] ),
+        .I4(\state_reg_n_0_[4] ),
+        .I5(\state_reg_n_0_[3] ),
         .O(capture_request_i_2_n_0));
   FDRE capture_request_reg
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(capture_request_i_1_n_0),
         .Q(capture_request_reg_n_0),
+        .R(reset));
+  LUT6 #(
+    .INIT(64'h000000EA00000000)) 
+    capture_started_i_1
+       (.I0(capture_started),
+        .I1(adc_valid_i0),
+        .I2(adc_valid_q0),
+        .I3(capture_ack_reg_n_0),
+        .I4(adc_capture_reset),
+        .I5(adc_request_sync[1]),
+        .O(capture_started_i_1_n_0));
+  FDRE capture_started_reg
+       (.C(adc_clk),
+        .CE(1'b1),
+        .D(capture_started_i_1_n_0),
+        .Q(capture_started),
+        .R(1'b0));
+  (* ASYNC_REG *) 
+  (* KEEP = "yes" *) 
+  FDRE \capture_started_sync_reg[0] 
+       (.C(s_axi_aclk),
+        .CE(1'b1),
+        .D(capture_started),
+        .Q(capture_started_sync[0]),
+        .R(reset));
+  (* ASYNC_REG *) 
+  (* KEEP = "yes" *) 
+  FDRE \capture_started_sync_reg[1] 
+       (.C(s_axi_aclk),
+        .CE(1'b1),
+        .D(capture_started_sync[0]),
+        .Q(capture_started_sync[1]),
         .R(reset));
   system_iq_fft_czt_axi_0_0_iq_czt_chirp_rom chirp_lut
        (.ADDRARDADDR({\load_count_reg_n_0_[8] ,\load_count_reg_n_0_[7] ,\load_count_reg_n_0_[6] ,\load_count_reg_n_0_[5] ,\load_count_reg_n_0_[4] ,\load_count_reg_n_0_[3] ,\load_count_reg_n_0_[2] ,\load_count_reg_n_0_[1] ,\load_count_reg_n_0_[0] }),
@@ -303296,6 +303345,29 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .D(command_strobed_i_1_n_0),
         .Q(command_strobed_reg_n_0),
         .R(1'b0));
+  LUT6 #(
+    .INIT(64'hFEFFFEFF00040000)) 
+    czt_scope_i_2
+       (.I0(czt_scope_i_3_n_0),
+        .I1(\state_reg_n_0_[0] ),
+        .I2(\state_reg_n_0_[3] ),
+        .I3(\state_reg_n_0_[4] ),
+        .I4(capture_started_sync[1]),
+        .I5(czt_scope),
+        .O(czt_scope_i_2_n_0));
+  LUT2 #(
+    .INIT(4'hE)) 
+    czt_scope_i_3
+       (.I0(\state_reg_n_0_[1] ),
+        .I1(\state_reg_n_0_[2] ),
+        .O(czt_scope_i_3_n_0));
+  (* X_INTERFACE_IGNORE = "true" *) 
+  FDRE czt_scope_reg
+       (.C(s_axi_aclk),
+        .CE(1'b1),
+        .D(czt_scope_i_2_n_0),
+        .Q(czt_scope),
+        .R(reset));
   LUT1 #(
     .INIT(2'h1)) 
     \elapsed[0]_i_1 
@@ -303861,14 +303933,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .Q(fine_millihz_q16_reg__0[23]),
         .R(1'b0));
   LUT6 #(
-    .INIT(64'h0000000000200000)) 
+    .INIT(64'h0000000800000000)) 
     \first_sample[31]_i_1 
-       (.I0(adc_valid_i0),
-        .I1(capture_index_reg[0]),
-        .I2(adc_valid_q0),
+       (.I0(adc_valid_q0),
+        .I1(adc_valid_i0),
+        .I2(capture_index_reg[0]),
         .I3(capture_ack_reg_n_0),
-        .I4(adc_request_sync[1]),
-        .I5(adc_capture_reset),
+        .I4(adc_capture_reset),
+        .I5(adc_request_sync[1]),
         .O(first_sample0));
   FDRE \first_sample_reg[0] 
        (.C(adc_clk),
@@ -304409,13 +304481,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I2(\peak_bin_reg_n_0_[1] ),
         .I3(\peak_bin_reg_n_0_[3] ),
         .O(frequency_millihz_reg_i_9_n_0));
+  (* SOFT_HLUTNM = "soft_lutpair109" *) 
   LUT2 #(
     .INIT(4'h1)) 
     g0_b0
        (.I0(\state_reg_n_0_[0] ),
         .I1(\state_reg_n_0_[4] ),
         .O(g0_b0_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair100" *) 
+  (* SOFT_HLUTNM = "soft_lutpair101" *) 
   LUT3 #(
     .INIT(8'h06)) 
     g0_b1
@@ -304482,7 +304555,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I4(\host_count_reg_n_0_[5] ),
         .I5(\host_count_reg_n_0_[4] ),
         .O(\host_count[10]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair101" *) 
+  (* SOFT_HLUTNM = "soft_lutpair102" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \host_count[2]_i_1 
@@ -304490,7 +304563,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\host_count_reg_n_0_[0] ),
         .I2(\host_count_reg_n_0_[2] ),
         .O(\host_count[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair101" *) 
+  (* SOFT_HLUTNM = "soft_lutpair102" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \host_count[3]_i_1 
@@ -304499,7 +304572,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I2(\host_count_reg_n_0_[2] ),
         .I3(\host_count_reg_n_0_[3] ),
         .O(\host_count[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair108" *) 
+  (* SOFT_HLUTNM = "soft_lutpair99" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \host_count[5]_i_3 
@@ -304512,14 +304585,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
        (.I0(\host_count_reg_n_0_[0] ),
         .I1(\host_count_reg_n_0_[1] ),
         .O(\host_count[5]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair109" *) 
+  (* SOFT_HLUTNM = "soft_lutpair111" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \host_count[6]_i_1 
        (.I0(\host_count[10]_i_8_n_0 ),
         .I1(\host_count_reg_n_0_[6] ),
         .O(\host_count[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair109" *) 
+  (* SOFT_HLUTNM = "soft_lutpair111" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \host_count[7]_i_1 
@@ -304927,7 +305000,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   FDRE \host_valid_reg[0] 
        (.C(s_axi_aclk),
         .CE(1'b1),
-        .D(p_22_in),
+        .D(p_20_in),
         .Q(\host_valid_reg_n_0_[0] ),
         .R(reset));
   FDRE \host_valid_reg[1] 
@@ -304964,7 +305037,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(\host_valid_reg_n_0_[5] ),
-        .Q(p_0_in8_in),
+        .Q(p_0_in9_in),
         .R(reset));
   (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d64" *) 
   (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d64" *) 
@@ -305032,7 +305105,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .RSTREGB(1'b0),
         .SBITERR(NLW_input_frame_reg_SBITERR_UNCONNECTED),
         .WEA({1'b0,1'b0,1'b0,1'b0}),
-        .WEBWE({p_29_in,p_29_in,p_29_in,p_29_in,p_29_in,p_29_in,p_29_in,p_29_in}));
+        .WEBWE({p_27_in,p_27_in,p_27_in,p_27_in,p_27_in,p_27_in,p_27_in,p_27_in}));
   LUT4 #(
     .INIT(16'h4440)) 
     input_frame_reg_i_1
@@ -305042,14 +305115,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I3(transform_n_745),
         .O(input_frame_reg_i_1_n_0));
   LUT5 #(
-    .INIT(32'h00004000)) 
+    .INIT(32'h00080000)) 
     input_frame_reg_i_2
-       (.I0(capture_ack_reg_n_0),
+       (.I0(adc_valid_i0),
         .I1(adc_valid_q0),
-        .I2(adc_valid_i0),
-        .I3(adc_request_sync[1]),
-        .I4(adc_capture_reset),
-        .O(p_29_in));
+        .I2(capture_ack_reg_n_0),
+        .I3(adc_capture_reset),
+        .I4(adc_request_sync[1]),
+        .O(p_27_in));
   system_iq_fft_czt_axi_0_0_iq_czt_kernel_rom kernel_lut
        (.CO(host_issue0),
         .D({\host_count_reg_n_0_[2] ,\host_count_reg_n_0_[1] ,\host_count_reg_n_0_[0] }),
@@ -305074,14 +305147,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I4(\state_reg_n_0_[2] ),
         .I5(\load_count_reg_n_0_[0] ),
         .O(\load_count[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair112" *) 
+  (* SOFT_HLUTNM = "soft_lutpair114" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \load_count[1]_i_1 
        (.I0(\load_count_reg_n_0_[0] ),
         .I1(\load_count_reg_n_0_[1] ),
         .O(\load_count[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair112" *) 
+  (* SOFT_HLUTNM = "soft_lutpair114" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \load_count[2]_i_1 
@@ -305118,14 +305191,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I4(\load_count_reg_n_0_[3] ),
         .I5(\load_count_reg_n_0_[5] ),
         .O(\load_count[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair111" *) 
+  (* SOFT_HLUTNM = "soft_lutpair113" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \load_count[6]_i_1 
        (.I0(\load_count[9]_i_6_n_0 ),
         .I1(\load_count_reg_n_0_[6] ),
         .O(\load_count[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair111" *) 
+  (* SOFT_HLUTNM = "soft_lutpair113" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \load_count[7]_i_1 
@@ -305182,7 +305255,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I4(\state_reg_n_0_[2] ),
         .I5(capture_ack_sync[1]),
         .O(\load_count[9]_i_4_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair108" *) 
+  (* SOFT_HLUTNM = "soft_lutpair109" *) 
   LUT3 #(
     .INIT(8'hEF)) 
     \load_count[9]_i_5 
@@ -305455,11 +305528,11 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
        (.I0(loading_fine),
         .I1(transform_n_745),
         .I2(\load_count_reg_n_0_[9] ),
-        .O(p_32_in));
+        .O(p_30_in));
   FDRE \load_valid_reg[0] 
        (.C(s_axi_aclk),
         .CE(1'b1),
-        .D(p_32_in),
+        .D(p_30_in),
         .Q(\load_valid_reg_n_0_[0] ),
         .R(reset));
   SRL16E \load_valid_reg[5]_srl5___inst_transform_valid_reg_r_3 
@@ -305801,9 +305874,9 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
        (.I0(pair_valid_i_2_n_0),
         .I1(\host_valid_reg_n_0_[5] ),
         .I2(accept00),
-        .I3(accept0019_in),
+        .I3(accept0017_in),
         .I4(accept10),
-        .I5(accept1018_in),
+        .I5(accept1016_in),
         .O(pair_valid0));
   LUT2 #(
     .INIT(4'h8)) 
@@ -305845,7 +305918,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
        (.I0(index0[9]),
         .I1(index0[8]),
         .O(pair_valid_i_18_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair100" *) 
+  (* SOFT_HLUTNM = "soft_lutpair101" *) 
   LUT4 #(
     .INIT(16'hFFDF)) 
     pair_valid_i_2
@@ -306213,7 +306286,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   (* COMPARATOR_THRESHOLD = "11" *) 
   CARRY4 pair_valid_reg_i_4
        (.CI(pair_valid_reg_i_11_n_0),
-        .CO({NLW_pair_valid_reg_i_4_CO_UNCONNECTED[3:2],accept0019_in,pair_valid_reg_i_4_n_3}),
+        .CO({NLW_pair_valid_reg_i_4_CO_UNCONNECTED[3:2],accept0017_in,pair_valid_reg_i_4_n_3}),
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,index0[10],pair_valid_i_12_n_0}),
         .O(NLW_pair_valid_reg_i_4_O_UNCONNECTED[3:0]),
@@ -306229,7 +306302,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   (* COMPARATOR_THRESHOLD = "11" *) 
   CARRY4 pair_valid_reg_i_6
        (.CI(pair_valid_reg_i_19_n_0),
-        .CO({NLW_pair_valid_reg_i_6_CO_UNCONNECTED[3:2],accept1018_in,pair_valid_reg_i_6_n_3}),
+        .CO({NLW_pair_valid_reg_i_6_CO_UNCONNECTED[3:2],accept1016_in,pair_valid_reg_i_6_n_3}),
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,index0[10],pair_valid_i_20_n_0}),
         .O(NLW_pair_valid_reg_i_6_O_UNCONNECTED[3:0]),
@@ -307264,7 +307337,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .D(phase_even0[9]),
         .Q(\phase_even_reg_n_0_[9] ),
         .R(\phase_even[10]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair99" *) 
+  (* SOFT_HLUTNM = "soft_lutpair100" *) 
   LUT3 #(
     .INIT(8'h8B)) 
     \phase_odd[0]_i_1 
@@ -307318,7 +307391,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
        (.I0(\phase_odd_reg_n_0_[8] ),
         .I1(phase_step[8]),
         .O(\phase_odd[10]_i_7_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair99" *) 
+  (* SOFT_HLUTNM = "soft_lutpair100" *) 
   LUT4 #(
     .INIT(16'hB88B)) 
     \phase_odd[1]_i_1 
@@ -307364,7 +307437,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
        (.I0(\phase_odd_reg_n_0_[1] ),
         .I1(phase_step[1]),
         .O(\phase_odd[3]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair107" *) 
+  (* SOFT_HLUTNM = "soft_lutpair108" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \phase_odd[4]_i_1 
@@ -307372,7 +307445,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\phase_odd[10]_i_3_n_0 ),
         .I2(frequency_millihz_reg_i_8_n_0),
         .O(phase_odd[4]));
-  (* SOFT_HLUTNM = "soft_lutpair107" *) 
+  (* SOFT_HLUTNM = "soft_lutpair108" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \phase_odd[5]_i_1 
@@ -307590,7 +307663,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .re2_reg_8(re2_reg_8),
         .s_axi_aclk(s_axi_aclk));
   system_iq_fft_czt_axi_0_0_iq_czt_power_1 power_lane1
-       (.CO(accept1018_in),
+       (.CO(accept1016_in),
         .D({power_lane1_n_98,power_lane1_n_99,power_lane1_n_100,power_lane1_n_101,power_lane1_n_102,power_lane1_n_103,power_lane1_n_104,power_lane1_n_105,power_lane1_n_106,power_lane1_n_107,power_lane1_n_108,power_lane1_n_109,power_lane1_n_110,power_lane1_n_111,power_lane1_n_112,power_lane1_n_113,power_lane1_n_114,power_lane1_n_115,power_lane1_n_116,power_lane1_n_117,power_lane1_n_118,power_lane1_n_119,power_lane1_n_120,power_lane1_n_121,power_lane1_n_122,power_lane1_n_123,power_lane1_n_124,power_lane1_n_125,power_lane1_n_126,power_lane1_n_127,power_lane1_n_128,power_lane1_n_129,power_lane1_n_130,power_lane1_n_131,power_lane1_n_132,power_lane1_n_133,power_lane1_n_134,power_lane1_n_135,power_lane1_n_136,power_lane1_n_137,power_lane1_n_138,power_lane1_n_139,power_lane1_n_140,power_lane1_n_141,power_lane1_n_142,power_lane1_n_143,power_lane1_n_144,power_lane1_n_145,power_lane1_n_146,power_lane1_n_147}),
         .Q({\state_reg_n_0_[4] ,\state_reg_n_0_[2] ,\state_reg_n_0_[1] ,\state_reg_n_0_[0] }),
         .S({power_lane0_n_96,power_lane0_n_97,power_lane0_n_98,power_lane0_n_99}),
@@ -307601,7 +307674,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .\pair_power_reg[49] (power0),
         .\pair_power_reg[49]_0 (accept10),
         .\pair_power_reg[49]_1 (accept00),
-        .\pair_power_reg[49]_2 (accept0019_in),
+        .\pair_power_reg[49]_2 (accept0017_in),
         .\pair_power_reg[49]_i_16_0 ({power_lane0_n_154,power_lane0_n_155,power_lane0_n_156,power_lane0_n_157}),
         .\pair_power_reg[49]_i_25_0 ({power_lane0_n_150,power_lane0_n_151,power_lane0_n_152,power_lane0_n_153}),
         .\pair_power_reg[49]_i_3_0 ({power_lane0_n_166,power_lane0_n_167,power_lane0_n_168,power_lane0_n_169}),
@@ -307644,7 +307717,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .ad_reg_9(ad_reg_207),
         .\banks[26].mem_reg (transform_n_745),
         .\banks[26].mem_reg_0 (inverse_im0),
-        .\banks[26].mem_reg_1 (transform_n_748),
+        .\banks[26].mem_reg_1 (transform_n_747),
         .\banks[26].mem_reg_2 (kernel_product0),
         .\im_reg[20]_0 (\im_reg[20]_17 ),
         .\im_reg[39]_0 (\im_reg[39]_16 ),
@@ -307968,7 +308041,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .ad_reg_9(ad_reg_227),
         .\banks[26].mem_reg (transform_n_745),
         .\banks[26].mem_reg_0 (inverse_im1),
-        .\banks[26].mem_reg_1 (transform_n_748),
+        .\banks[26].mem_reg_1 (transform_n_747),
         .\banks[26].mem_reg_2 (kernel_product1),
         .\im_reg[20]_0 (\im_reg[20]_19 ),
         .\im_reg[39]_0 (\im_reg[39]_18 ),
@@ -308443,67 +308516,75 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .D(\elapsed_reg[12]_i_1_n_7 ),
         .Q(\processing_cycles_reg_n_0_[9] ),
         .R(reset));
-  LUT6 #(
-    .INIT(64'hABFFFFFFAAAAAAAA)) 
+  LUT5 #(
+    .INIT(32'hABBBA888)) 
     result_done_i_1
        (.I0(processing_cycles),
         .I1(result_done_i_2_n_0),
-        .I2(\command_reg_n_0_[1] ),
-        .I3(result_done_i_3_n_0),
-        .I4(command_strobed_reg_n_0),
-        .I5(result_done_reg_n_0),
+        .I2(result_done_i_3_n_0),
+        .I3(result_done_i_4_n_0),
+        .I4(result_done_reg_n_0),
         .O(result_done_i_1_n_0));
   LUT6 #(
-    .INIT(64'h0000000000000004)) 
+    .INIT(64'h0000000022222322)) 
     result_done_i_2
-       (.I0(\state_reg_n_0_[3] ),
-        .I1(\command_reg_n_0_[0] ),
-        .I2(capture_ack_sync[1]),
-        .I3(\state_reg_n_0_[2] ),
-        .I4(\state_reg_n_0_[1] ),
-        .I5(\state_reg_n_0_[0] ),
+       (.I0(\state_reg_n_0_[4] ),
+        .I1(result_done_i_5_n_0),
+        .I2(trigger_previous),
+        .I3(trigger_in),
+        .I4(capture_ack_sync[1]),
+        .I5(\state_reg_n_0_[3] ),
         .O(result_done_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair98" *) 
-  LUT4 #(
-    .INIT(16'h0040)) 
+  LUT6 #(
+    .INIT(64'h0000000000000001)) 
     result_done_i_3
-       (.I0(s_axi_bvalid),
-        .I1(aw_pending),
-        .I2(w_pending_reg_n_0),
-        .I3(\s_axi_bresp[1]_i_4_n_0 ),
+       (.I0(\write_address_reg_n_0_[2] ),
+        .I1(\write_address_reg_n_0_[3] ),
+        .I2(\write_address_reg_n_0_[0] ),
+        .I3(\write_address_reg_n_0_[1] ),
+        .I4(\write_address_reg_n_0_[5] ),
+        .I5(\write_address_reg_n_0_[4] ),
         .O(result_done_i_3_n_0));
+  LUT6 #(
+    .INIT(64'h0040000000000000)) 
+    result_done_i_4
+       (.I0(\command_reg_n_0_[0] ),
+        .I1(\command_reg_n_0_[1] ),
+        .I2(command_strobed_reg_n_0),
+        .I3(s_axi_bvalid),
+        .I4(aw_pending),
+        .I5(w_pending_reg_n_0),
+        .O(result_done_i_4_n_0));
+  (* SOFT_HLUTNM = "soft_lutpair89" *) 
+  LUT3 #(
+    .INIT(8'hFE)) 
+    result_done_i_5
+       (.I0(\state_reg_n_0_[2] ),
+        .I1(\state_reg_n_0_[1] ),
+        .I2(\state_reg_n_0_[0] ),
+        .O(result_done_i_5_n_0));
   FDRE result_done_reg
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(result_done_i_1_n_0),
         .Q(result_done_reg_n_0),
         .R(reset));
-  LUT5 #(
-    .INIT(32'h888F8880)) 
+  (* SOFT_HLUTNM = "soft_lutpair99" *) 
+  LUT4 #(
+    .INIT(16'h8F80)) 
     result_valid_i_1
        (.I0(frequency_millihz2),
         .I1(\state_reg_n_0_[4] ),
-        .I2(processing_cycles),
-        .I3(result_valid_i_2_n_0),
-        .I4(result_valid),
+        .I2(result_done_i_2_n_0),
+        .I3(result_valid),
         .O(result_valid_i_1_n_0));
-  LUT6 #(
-    .INIT(64'h0000000100000000)) 
-    result_valid_i_2
-       (.I0(\state_reg_n_0_[3] ),
-        .I1(\state_reg_n_0_[0] ),
-        .I2(\state_reg_n_0_[1] ),
-        .I3(\state_reg_n_0_[2] ),
-        .I4(capture_ack_sync[1]),
-        .I5(\state[4]_i_4_n_0 ),
-        .O(result_valid_i_2_n_0));
   FDRE result_valid_reg
        (.C(s_axi_aclk),
         .CE(1'b1),
         .D(result_valid_i_1_n_0),
         .Q(result_valid),
         .R(reset));
-  (* SOFT_HLUTNM = "soft_lutpair106" *) 
+  (* SOFT_HLUTNM = "soft_lutpair107" *) 
   LUT2 #(
     .INIT(4'h2)) 
     s_axi_arready_INST_0
@@ -308518,39 +308599,29 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(s_axi_aresetn),
         .I2(aw_pending),
         .O(s_axi_awready));
+  LUT5 #(
+    .INIT(32'hFEFFFE00)) 
+    \s_axi_bresp[1]_i_1 
+       (.I0(\write_address_reg_n_0_[1] ),
+        .I1(\write_address_reg_n_0_[0] ),
+        .I2(\s_axi_bresp[1]_i_2_n_0 ),
+        .I3(commit),
+        .I4(s_axi_bresp),
+        .O(\s_axi_bresp[1]_i_1_n_0 ));
   LUT6 #(
-    .INIT(64'hFF80FFFFFF800000)) 
+    .INIT(64'hFFFFFFFFFFFFFFF8)) 
     \s_axi_bresp[1]_i_2 
-       (.I0(\s_axi_bresp[1]_i_3_n_0 ),
+       (.I0(\command_reg_n_0_[0] ),
         .I1(command_strobed_reg_n_0),
-        .I2(\command_reg_n_0_[0] ),
-        .I3(\s_axi_bresp[1]_i_4_n_0 ),
-        .I4(commit),
-        .I5(s_axi_bresp),
+        .I2(\write_address_reg_n_0_[4] ),
+        .I3(\write_address_reg_n_0_[5] ),
+        .I4(\write_address_reg_n_0_[3] ),
+        .I5(\write_address_reg_n_0_[2] ),
         .O(\s_axi_bresp[1]_i_2_n_0 ));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFFE)) 
-    \s_axi_bresp[1]_i_3 
-       (.I0(capture_ack_sync[1]),
-        .I1(\state_reg_n_0_[2] ),
-        .I2(\state_reg_n_0_[1] ),
-        .I3(\state_reg_n_0_[0] ),
-        .I4(\state_reg_n_0_[4] ),
-        .I5(\state_reg_n_0_[3] ),
-        .O(\s_axi_bresp[1]_i_3_n_0 ));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFFE)) 
-    \s_axi_bresp[1]_i_4 
-       (.I0(\write_address_reg_n_0_[4] ),
-        .I1(\write_address_reg_n_0_[5] ),
-        .I2(\write_address_reg_n_0_[2] ),
-        .I3(\write_address_reg_n_0_[3] ),
-        .I4(\write_address_reg_n_0_[1] ),
-        .I5(\write_address_reg_n_0_[0] ),
-        .O(\s_axi_bresp[1]_i_4_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair98" *) 
   LUT3 #(
     .INIT(8'h08)) 
-    \s_axi_bresp[1]_i_5 
+    \s_axi_bresp[1]_i_3 
        (.I0(w_pending_reg_n_0),
         .I1(aw_pending),
         .I2(s_axi_bvalid),
@@ -308559,7 +308630,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   FDRE \s_axi_bresp_reg[1] 
        (.C(s_axi_aclk),
         .CE(1'b1),
-        .D(\s_axi_bresp[1]_i_2_n_0 ),
+        .D(\s_axi_bresp[1]_i_1_n_0 ),
         .Q(s_axi_bresp),
         .R(reset));
   (* SOFT_HLUTNM = "soft_lutpair98" *) 
@@ -308592,7 +308663,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
     .INIT(32'h00080000)) 
     \s_axi_rdata[0]_i_2 
        (.I0(s_axi_araddr[2]),
-        .I1(\s_axi_bresp[1]_i_3_n_0 ),
+        .I1(capture_request_i_2_n_0),
         .I2(s_axi_araddr[4]),
         .I3(s_axi_araddr[3]),
         .I4(\s_axi_rdata[30]_i_2_n_0 ),
@@ -309069,7 +309140,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
     \s_axi_rdata[31]_i_1 
        (.I0(s_axi_arvalid),
         .I1(s_axi_rvalid),
-        .O(s_axi_rvalid024_out));
+        .O(s_axi_rvalid022_out));
   LUT4 #(
     .INIT(16'hF888)) 
     \s_axi_rdata[31]_i_2 
@@ -309230,224 +309301,224 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[0] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[0]_i_1_n_0 ),
         .Q(s_axi_rdata[0]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[10] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[10]_i_1_n_0 ),
         .Q(s_axi_rdata[10]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[11] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[11]_i_1_n_0 ),
         .Q(s_axi_rdata[11]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[12] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[12]_i_1_n_0 ),
         .Q(s_axi_rdata[12]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[13] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[13]_i_1_n_0 ),
         .Q(s_axi_rdata[13]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[14] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[14]_i_1_n_0 ),
         .Q(s_axi_rdata[14]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[15] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[15]_i_1_n_0 ),
         .Q(s_axi_rdata[15]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[16] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[16]_i_1_n_0 ),
         .Q(s_axi_rdata[16]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[17] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[17]_i_1_n_0 ),
         .Q(s_axi_rdata[17]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[18] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[18]_i_1_n_0 ),
         .Q(s_axi_rdata[18]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[19] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[19]_i_1_n_0 ),
         .Q(s_axi_rdata[19]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[1] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[1]_i_1_n_0 ),
         .Q(s_axi_rdata[1]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[20] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[20]_i_1_n_0 ),
         .Q(s_axi_rdata[20]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[21] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[21]_i_1_n_0 ),
         .Q(s_axi_rdata[21]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[22] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[22]_i_1_n_0 ),
         .Q(s_axi_rdata[22]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[23] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[23]_i_1_n_0 ),
         .Q(s_axi_rdata[23]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[24] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[24]_i_1_n_0 ),
         .Q(s_axi_rdata[24]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[25] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[25]_i_1_n_0 ),
         .Q(s_axi_rdata[25]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[26] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[26]_i_1_n_0 ),
         .Q(s_axi_rdata[26]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[27] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[27]_i_1_n_0 ),
         .Q(s_axi_rdata[27]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[28] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[28]_i_1_n_0 ),
         .Q(s_axi_rdata[28]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[29] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[29]_i_1_n_0 ),
         .Q(s_axi_rdata[29]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[2] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[2]_i_1_n_0 ),
         .Q(s_axi_rdata[2]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[30] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[30]_i_1_n_0 ),
         .Q(s_axi_rdata[30]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[31] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[31]_i_2_n_0 ),
         .Q(s_axi_rdata[31]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[3] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[3]_i_1_n_0 ),
         .Q(s_axi_rdata[3]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[4] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[4]_i_1_n_0 ),
         .Q(s_axi_rdata[4]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[5] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[5]_i_1_n_0 ),
         .Q(s_axi_rdata[5]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[6] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[6]_i_1_n_0 ),
         .Q(s_axi_rdata[6]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[7] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[7]_i_1_n_0 ),
         .Q(s_axi_rdata[7]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[8] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[8]_i_1_n_0 ),
         .Q(s_axi_rdata[8]),
         .R(reset));
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RDATA" *) 
   FDRE \s_axi_rdata_reg[9] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rdata[9]_i_1_n_0 ),
         .Q(s_axi_rdata[9]),
         .R(reset));
@@ -309464,11 +309535,11 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI RRESP" *) 
   FDRE \s_axi_rresp_reg[1] 
        (.C(s_axi_aclk),
-        .CE(s_axi_rvalid024_out),
+        .CE(s_axi_rvalid022_out),
         .D(\s_axi_rresp[1]_i_1_n_0 ),
         .Q(s_axi_rresp),
         .R(reset));
-  (* SOFT_HLUTNM = "soft_lutpair106" *) 
+  (* SOFT_HLUTNM = "soft_lutpair107" *) 
   LUT3 #(
     .INIT(8'h74)) 
     s_axi_rvalid_i_1
@@ -309491,14 +309562,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(s_axi_aresetn),
         .I2(w_pending_reg_n_0),
         .O(s_axi_wready));
-  (* SOFT_HLUTNM = "soft_lutpair104" *) 
+  (* SOFT_HLUTNM = "soft_lutpair105" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \sqrt_input[0]_i_1 
        (.I0(\peak_power_reg_n_0_[0] ),
         .I1(\state_reg_n_0_[0] ),
         .O(sqrt_input[0]));
-  (* SOFT_HLUTNM = "soft_lutpair132" *) 
+  (* SOFT_HLUTNM = "soft_lutpair134" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[10]_i_1 
@@ -309506,7 +309577,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[10] ),
         .O(sqrt_input[10]));
-  (* SOFT_HLUTNM = "soft_lutpair132" *) 
+  (* SOFT_HLUTNM = "soft_lutpair134" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[11]_i_1 
@@ -309514,7 +309585,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[11] ),
         .O(sqrt_input[11]));
-  (* SOFT_HLUTNM = "soft_lutpair131" *) 
+  (* SOFT_HLUTNM = "soft_lutpair133" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[12]_i_1 
@@ -309522,7 +309593,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[12] ),
         .O(sqrt_input[12]));
-  (* SOFT_HLUTNM = "soft_lutpair131" *) 
+  (* SOFT_HLUTNM = "soft_lutpair133" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[13]_i_1 
@@ -309530,7 +309601,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[13] ),
         .O(sqrt_input[13]));
-  (* SOFT_HLUTNM = "soft_lutpair130" *) 
+  (* SOFT_HLUTNM = "soft_lutpair132" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[14]_i_1 
@@ -309538,7 +309609,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[14] ),
         .O(sqrt_input[14]));
-  (* SOFT_HLUTNM = "soft_lutpair130" *) 
+  (* SOFT_HLUTNM = "soft_lutpair132" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[15]_i_1 
@@ -309546,7 +309617,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[15] ),
         .O(sqrt_input[15]));
-  (* SOFT_HLUTNM = "soft_lutpair129" *) 
+  (* SOFT_HLUTNM = "soft_lutpair131" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[16]_i_1 
@@ -309554,7 +309625,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[16] ),
         .O(sqrt_input[16]));
-  (* SOFT_HLUTNM = "soft_lutpair129" *) 
+  (* SOFT_HLUTNM = "soft_lutpair131" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[17]_i_1 
@@ -309562,7 +309633,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[17] ),
         .O(sqrt_input[17]));
-  (* SOFT_HLUTNM = "soft_lutpair128" *) 
+  (* SOFT_HLUTNM = "soft_lutpair130" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[18]_i_1 
@@ -309570,7 +309641,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[18] ),
         .O(sqrt_input[18]));
-  (* SOFT_HLUTNM = "soft_lutpair128" *) 
+  (* SOFT_HLUTNM = "soft_lutpair130" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[19]_i_1 
@@ -309578,14 +309649,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[19] ),
         .O(sqrt_input[19]));
-  (* SOFT_HLUTNM = "soft_lutpair103" *) 
+  (* SOFT_HLUTNM = "soft_lutpair104" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \sqrt_input[1]_i_1 
        (.I0(\peak_power_reg_n_0_[1] ),
         .I1(\state_reg_n_0_[0] ),
         .O(sqrt_input[1]));
-  (* SOFT_HLUTNM = "soft_lutpair127" *) 
+  (* SOFT_HLUTNM = "soft_lutpair129" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[20]_i_1 
@@ -309593,7 +309664,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[20] ),
         .O(sqrt_input[20]));
-  (* SOFT_HLUTNM = "soft_lutpair127" *) 
+  (* SOFT_HLUTNM = "soft_lutpair129" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[21]_i_1 
@@ -309601,7 +309672,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[21] ),
         .O(sqrt_input[21]));
-  (* SOFT_HLUTNM = "soft_lutpair126" *) 
+  (* SOFT_HLUTNM = "soft_lutpair128" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[22]_i_1 
@@ -309609,7 +309680,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[22] ),
         .O(sqrt_input[22]));
-  (* SOFT_HLUTNM = "soft_lutpair126" *) 
+  (* SOFT_HLUTNM = "soft_lutpair128" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[23]_i_1 
@@ -309617,7 +309688,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[23] ),
         .O(sqrt_input[23]));
-  (* SOFT_HLUTNM = "soft_lutpair125" *) 
+  (* SOFT_HLUTNM = "soft_lutpair127" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[24]_i_1 
@@ -309625,7 +309696,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[24] ),
         .O(sqrt_input[24]));
-  (* SOFT_HLUTNM = "soft_lutpair125" *) 
+  (* SOFT_HLUTNM = "soft_lutpair127" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[25]_i_1 
@@ -309633,7 +309704,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[25] ),
         .O(sqrt_input[25]));
-  (* SOFT_HLUTNM = "soft_lutpair124" *) 
+  (* SOFT_HLUTNM = "soft_lutpair126" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[26]_i_1 
@@ -309641,7 +309712,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[26] ),
         .O(sqrt_input[26]));
-  (* SOFT_HLUTNM = "soft_lutpair124" *) 
+  (* SOFT_HLUTNM = "soft_lutpair126" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[27]_i_1 
@@ -309649,7 +309720,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[27] ),
         .O(sqrt_input[27]));
-  (* SOFT_HLUTNM = "soft_lutpair123" *) 
+  (* SOFT_HLUTNM = "soft_lutpair125" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[28]_i_1 
@@ -309657,7 +309728,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[28] ),
         .O(sqrt_input[28]));
-  (* SOFT_HLUTNM = "soft_lutpair123" *) 
+  (* SOFT_HLUTNM = "soft_lutpair125" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[29]_i_1 
@@ -309665,7 +309736,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[29] ),
         .O(sqrt_input[29]));
-  (* SOFT_HLUTNM = "soft_lutpair136" *) 
+  (* SOFT_HLUTNM = "soft_lutpair138" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[2]_i_1 
@@ -309673,7 +309744,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[2] ),
         .O(sqrt_input[2]));
-  (* SOFT_HLUTNM = "soft_lutpair122" *) 
+  (* SOFT_HLUTNM = "soft_lutpair124" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[30]_i_1 
@@ -309681,7 +309752,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[30] ),
         .O(sqrt_input[30]));
-  (* SOFT_HLUTNM = "soft_lutpair122" *) 
+  (* SOFT_HLUTNM = "soft_lutpair124" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[31]_i_1 
@@ -309689,7 +309760,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[31] ),
         .O(sqrt_input[31]));
-  (* SOFT_HLUTNM = "soft_lutpair121" *) 
+  (* SOFT_HLUTNM = "soft_lutpair123" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[32]_i_1 
@@ -309697,7 +309768,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[32] ),
         .O(sqrt_input[32]));
-  (* SOFT_HLUTNM = "soft_lutpair121" *) 
+  (* SOFT_HLUTNM = "soft_lutpair123" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[33]_i_1 
@@ -309705,7 +309776,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[33] ),
         .O(sqrt_input[33]));
-  (* SOFT_HLUTNM = "soft_lutpair120" *) 
+  (* SOFT_HLUTNM = "soft_lutpair122" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[34]_i_1 
@@ -309713,7 +309784,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[34] ),
         .O(sqrt_input[34]));
-  (* SOFT_HLUTNM = "soft_lutpair120" *) 
+  (* SOFT_HLUTNM = "soft_lutpair122" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[35]_i_1 
@@ -309721,7 +309792,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[35] ),
         .O(sqrt_input[35]));
-  (* SOFT_HLUTNM = "soft_lutpair119" *) 
+  (* SOFT_HLUTNM = "soft_lutpair121" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[36]_i_1 
@@ -309729,7 +309800,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[36] ),
         .O(sqrt_input[36]));
-  (* SOFT_HLUTNM = "soft_lutpair119" *) 
+  (* SOFT_HLUTNM = "soft_lutpair121" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[37]_i_1 
@@ -309737,7 +309808,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[37] ),
         .O(sqrt_input[37]));
-  (* SOFT_HLUTNM = "soft_lutpair118" *) 
+  (* SOFT_HLUTNM = "soft_lutpair120" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[38]_i_1 
@@ -309745,7 +309816,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[38] ),
         .O(sqrt_input[38]));
-  (* SOFT_HLUTNM = "soft_lutpair118" *) 
+  (* SOFT_HLUTNM = "soft_lutpair120" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[39]_i_1 
@@ -309753,7 +309824,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[39] ),
         .O(sqrt_input[39]));
-  (* SOFT_HLUTNM = "soft_lutpair136" *) 
+  (* SOFT_HLUTNM = "soft_lutpair138" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[3]_i_1 
@@ -309761,7 +309832,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[3] ),
         .O(sqrt_input[3]));
-  (* SOFT_HLUTNM = "soft_lutpair117" *) 
+  (* SOFT_HLUTNM = "soft_lutpair119" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[40]_i_1 
@@ -309769,7 +309840,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[40] ),
         .O(sqrt_input[40]));
-  (* SOFT_HLUTNM = "soft_lutpair117" *) 
+  (* SOFT_HLUTNM = "soft_lutpair119" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[41]_i_1 
@@ -309777,7 +309848,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[41] ),
         .O(sqrt_input[41]));
-  (* SOFT_HLUTNM = "soft_lutpair116" *) 
+  (* SOFT_HLUTNM = "soft_lutpair118" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[42]_i_1 
@@ -309785,7 +309856,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[42] ),
         .O(sqrt_input[42]));
-  (* SOFT_HLUTNM = "soft_lutpair116" *) 
+  (* SOFT_HLUTNM = "soft_lutpair118" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[43]_i_1 
@@ -309793,7 +309864,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[43] ),
         .O(sqrt_input[43]));
-  (* SOFT_HLUTNM = "soft_lutpair115" *) 
+  (* SOFT_HLUTNM = "soft_lutpair117" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[44]_i_1 
@@ -309801,7 +309872,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[44] ),
         .O(sqrt_input[44]));
-  (* SOFT_HLUTNM = "soft_lutpair115" *) 
+  (* SOFT_HLUTNM = "soft_lutpair117" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[45]_i_1 
@@ -309809,15 +309880,15 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[45] ),
         .O(sqrt_input[45]));
-  (* SOFT_HLUTNM = "soft_lutpair114" *) 
+  (* SOFT_HLUTNM = "soft_lutpair116" *) 
   LUT3 #(
-    .INIT(8'hAC)) 
+    .INIT(8'hB8)) 
     \sqrt_input[46]_i_1 
        (.I0(\sqrt_input_reg_n_0_[44] ),
-        .I1(\peak_power_reg_n_0_[46] ),
-        .I2(\state_reg_n_0_[0] ),
+        .I1(\state_reg_n_0_[0] ),
+        .I2(\peak_power_reg_n_0_[46] ),
         .O(sqrt_input[46]));
-  (* SOFT_HLUTNM = "soft_lutpair114" *) 
+  (* SOFT_HLUTNM = "soft_lutpair116" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[47]_i_1 
@@ -309825,15 +309896,15 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[47] ),
         .O(sqrt_input[47]));
-  (* SOFT_HLUTNM = "soft_lutpair113" *) 
+  (* SOFT_HLUTNM = "soft_lutpair115" *) 
   LUT3 #(
-    .INIT(8'hAC)) 
+    .INIT(8'hB8)) 
     \sqrt_input[48]_i_1 
        (.I0(\sqrt_input_reg_n_0_[46] ),
-        .I1(\peak_power_reg_n_0_[48] ),
-        .I2(\state_reg_n_0_[0] ),
+        .I1(\state_reg_n_0_[0] ),
+        .I2(\peak_power_reg_n_0_[48] ),
         .O(sqrt_input[48]));
-  (* SOFT_HLUTNM = "soft_lutpair113" *) 
+  (* SOFT_HLUTNM = "soft_lutpair115" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[49]_i_1 
@@ -309841,7 +309912,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[49] ),
         .O(sqrt_input[49]));
-  (* SOFT_HLUTNM = "soft_lutpair135" *) 
+  (* SOFT_HLUTNM = "soft_lutpair137" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[4]_i_1 
@@ -309849,7 +309920,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[4] ),
         .O(sqrt_input[4]));
-  (* SOFT_HLUTNM = "soft_lutpair135" *) 
+  (* SOFT_HLUTNM = "soft_lutpair137" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[5]_i_1 
@@ -309857,7 +309928,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[5] ),
         .O(sqrt_input[5]));
-  (* SOFT_HLUTNM = "soft_lutpair134" *) 
+  (* SOFT_HLUTNM = "soft_lutpair136" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[6]_i_1 
@@ -309865,7 +309936,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[6] ),
         .O(sqrt_input[6]));
-  (* SOFT_HLUTNM = "soft_lutpair134" *) 
+  (* SOFT_HLUTNM = "soft_lutpair136" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[7]_i_1 
@@ -309873,7 +309944,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[7] ),
         .O(sqrt_input[7]));
-  (* SOFT_HLUTNM = "soft_lutpair133" *) 
+  (* SOFT_HLUTNM = "soft_lutpair135" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[8]_i_1 
@@ -309881,7 +309952,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I1(\state_reg_n_0_[0] ),
         .I2(\peak_power_reg_n_0_[8] ),
         .O(sqrt_input[8]));
-  (* SOFT_HLUTNM = "soft_lutpair133" *) 
+  (* SOFT_HLUTNM = "soft_lutpair135" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \sqrt_input[9]_i_1 
@@ -310323,7 +310394,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I2(\state_reg_n_0_[0] ),
         .I3(sqrt_bit),
         .O(\sqrt_remainder[19]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair102" *) 
+  (* SOFT_HLUTNM = "soft_lutpair103" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \sqrt_remainder[1]_i_1 
@@ -310630,7 +310701,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
        (.I0(sqrt_shifted[26]),
         .I1(sqrt_trial[26]),
         .O(\sqrt_remainder[24]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair103" *) 
+  (* SOFT_HLUTNM = "soft_lutpair104" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \sqrt_remainder[2]_i_1 
@@ -310639,7 +310710,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .I2(\state_reg_n_0_[0] ),
         .I3(sqrt_bit),
         .O(\sqrt_remainder[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair104" *) 
+  (* SOFT_HLUTNM = "soft_lutpair105" *) 
   LUT4 #(
     .INIT(16'hA0C0)) 
     \sqrt_remainder[3]_i_1 
@@ -310967,7 +311038,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .D(\sqrt_remainder[9]_i_1_n_0 ),
         .Q(sqrt_shifted[11]),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair102" *) 
+  (* SOFT_HLUTNM = "soft_lutpair103" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \sqrt_root[0]_i_1 
@@ -311129,14 +311200,14 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
     \sqrt_step[0]_i_1 
        (.I0(sqrt_step[0]),
         .O(\sqrt_step[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair110" *) 
+  (* SOFT_HLUTNM = "soft_lutpair112" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \sqrt_step[1]_i_1 
        (.I0(sqrt_step[0]),
         .I1(sqrt_step[1]),
         .O(\sqrt_step[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair110" *) 
+  (* SOFT_HLUTNM = "soft_lutpair112" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \sqrt_step[2]_i_1 
@@ -311213,149 +311284,141 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .Q(sqrt_step[4]),
         .R(\sqrt_step[4]_i_1_n_0 ));
   LUT6 #(
-    .INIT(64'h8000000000000000)) 
+    .INIT(64'h2000000000000000)) 
     \state[4]_i_10 
+       (.I0(\load_tag_reg[7][3]__0_n_0 ),
+        .I1(\state_reg_n_0_[3] ),
+        .I2(\state[4]_i_13_n_0 ),
+        .I3(\load_tag_reg[7][0]__0_n_0 ),
+        .I4(\load_tag_reg[7][1]__0_n_0 ),
+        .I5(\load_tag_reg[7][2]__0_n_0 ),
+        .O(\state[4]_i_10_n_0 ));
+  LUT6 #(
+    .INIT(64'h8000000000000000)) 
+    \state[4]_i_11 
        (.I0(\load_tag_reg_n_0_[0][6] ),
         .I1(\load_tag_reg_n_0_[0][7] ),
         .I2(\load_tag_reg_n_0_[0][4] ),
         .I3(\load_tag_reg_n_0_[0][5] ),
         .I4(\load_valid_reg_n_0_[0] ),
         .I5(\load_tag_reg_n_0_[0][8] ),
-        .O(\state[4]_i_10_n_0 ));
+        .O(\state[4]_i_11_n_0 ));
   LUT6 #(
     .INIT(64'h2000000000000000)) 
-    \state[4]_i_11 
+    \state[4]_i_12 
        (.I0(\load_tag_reg_n_0_[0][3] ),
         .I1(\state_reg_n_0_[3] ),
         .I2(\load_tag_reg_n_0_[0][2] ),
         .I3(\load_tag_reg_n_0_[0][1] ),
         .I4(\load_tag_reg_n_0_[0][0] ),
-        .I5(\state[4]_i_15_n_0 ),
-        .O(\state[4]_i_11_n_0 ));
-  LUT6 #(
-    .INIT(64'h0000000000000080)) 
-    \state[4]_i_13 
-       (.I0(sqrt_step[3]),
-        .I1(sqrt_step[4]),
-        .I2(\state[4]_i_14_n_0 ),
-        .I3(sqrt_step[0]),
-        .I4(sqrt_step[1]),
-        .I5(sqrt_step[2]),
-        .O(\state[4]_i_13_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair138" *) 
+        .I5(\state[4]_i_18_n_0 ),
+        .O(\state[4]_i_12_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair110" *) 
   LUT2 #(
     .INIT(4'h8)) 
-    \state[4]_i_14 
+    \state[4]_i_13 
        (.I0(\state_reg_n_0_[1] ),
         .I1(\state_reg_n_0_[2] ),
-        .O(\state[4]_i_14_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair89" *) 
-  LUT3 #(
-    .INIT(8'h04)) 
-    \state[4]_i_15 
-       (.I0(\state_reg_n_0_[2] ),
-        .I1(\state_reg_n_0_[1] ),
-        .I2(\state_reg_n_0_[0] ),
-        .O(\state[4]_i_15_n_0 ));
+        .O(\state[4]_i_13_n_0 ));
   LUT5 #(
     .INIT(32'hFBFF0400)) 
-    \state[4]_i_16 
+    \state[4]_i_14 
        (.I0(\state_reg_n_0_[1] ),
         .I1(\state_reg_n_0_[2] ),
         .I2(\state_reg_n_0_[4] ),
         .I3(\state_reg_n_0_[0] ),
         .I4(\host_tag_reg[6]_3 [9]),
-        .O(\state[4]_i_16_n_0 ));
+        .O(\state[4]_i_14_n_0 ));
   LUT3 #(
     .INIT(8'h80)) 
-    \state[4]_i_17 
+    \state[4]_i_15 
        (.I0(\host_tag_reg[6]_3 [8]),
         .I1(\host_tag_reg[6]_3 [7]),
         .I2(\host_tag_reg[6]_3 [6]),
-        .O(\state[4]_i_17_n_0 ));
+        .O(\state[4]_i_15_n_0 ));
   LUT4 #(
     .INIT(16'h8002)) 
-    \state[4]_i_18 
+    \state[4]_i_16 
        (.I0(\host_tag_reg[6]_3 [3]),
         .I1(\host_tag_reg[6]_3 [5]),
         .I2(\host_tag_reg[6]_3 [4]),
         .I3(\host_select[3]_i_17_n_0 ),
-        .O(\state[4]_i_18_n_0 ));
+        .O(\state[4]_i_16_n_0 ));
   LUT4 #(
     .INIT(16'h8002)) 
-    \state[4]_i_19 
+    \state[4]_i_17 
        (.I0(\host_tag_reg[6]_3 [2]),
         .I1(\host_tag_reg[6]_3 [1]),
         .I2(\host_tag_reg[6]_3 [0]),
         .I3(\host_select[3]_i_17_n_0 ),
-        .O(\state[4]_i_19_n_0 ));
-  LUT4 #(
-    .INIT(16'hFFFE)) 
-    \state[4]_i_3 
-       (.I0(\state_reg_n_0_[0] ),
+        .O(\state[4]_i_17_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair110" *) 
+  LUT3 #(
+    .INIT(8'h04)) 
+    \state[4]_i_18 
+       (.I0(\state_reg_n_0_[2] ),
         .I1(\state_reg_n_0_[1] ),
-        .I2(\state_reg_n_0_[2] ),
-        .I3(capture_ack_sync[1]),
+        .I2(\state_reg_n_0_[0] ),
+        .O(\state[4]_i_18_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair89" *) 
+  LUT5 #(
+    .INIT(32'h8FF88888)) 
+    \state[4]_i_3 
+       (.I0(\state_reg_n_0_[3] ),
+        .I1(\state[4]_i_7_n_0 ),
+        .I2(\state_reg_n_0_[0] ),
+        .I3(\state_reg_n_0_[2] ),
+        .I4(\state_reg_n_0_[1] ),
         .O(\state[4]_i_3_n_0 ));
   LUT6 #(
-    .INIT(64'h0040000000000000)) 
+    .INIT(64'h0040000080558000)) 
     \state[4]_i_4 
-       (.I0(\s_axi_bresp[1]_i_4_n_0 ),
-        .I1(w_pending_reg_n_0),
-        .I2(aw_pending),
-        .I3(s_axi_bvalid),
-        .I4(\command_reg_n_0_[0] ),
-        .I5(command_strobed_reg_n_0),
+       (.I0(\state_reg_n_0_[0] ),
+        .I1(state18_in),
+        .I2(p_0_in9_in),
+        .I3(\state_reg_n_0_[2] ),
+        .I4(\state_reg_n_0_[3] ),
+        .I5(\state_reg_n_0_[1] ),
         .O(\state[4]_i_4_n_0 ));
   LUT6 #(
     .INIT(64'hFFFFEAAAEAAAEAAA)) 
     \state[4]_i_5 
        (.I0(\state_reg_n_0_[4] ),
         .I1(\state_reg_n_0_[0] ),
-        .I2(\state[4]_i_8_n_0 ),
-        .I3(\state[4]_i_9_n_0 ),
-        .I4(\state[4]_i_10_n_0 ),
-        .I5(\state[4]_i_11_n_0 ),
+        .I2(\state[4]_i_9_n_0 ),
+        .I3(\state[4]_i_10_n_0 ),
+        .I4(\state[4]_i_11_n_0 ),
+        .I5(\state[4]_i_12_n_0 ),
         .O(\state[4]_i_5_n_0 ));
   LUT6 #(
-    .INIT(64'h0040000080558000)) 
+    .INIT(64'h0000000000000004)) 
     \state[4]_i_6 
-       (.I0(\state_reg_n_0_[0] ),
-        .I1(state17_in),
-        .I2(p_0_in8_in),
-        .I3(\state_reg_n_0_[2] ),
-        .I4(\state_reg_n_0_[3] ),
-        .I5(\state_reg_n_0_[1] ),
-        .O(\state[4]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair89" *) 
-  LUT5 #(
-    .INIT(32'h8FF88888)) 
-    \state[4]_i_7 
-       (.I0(\state_reg_n_0_[3] ),
-        .I1(\state[4]_i_13_n_0 ),
-        .I2(\state_reg_n_0_[0] ),
+       (.I0(trigger_previous),
+        .I1(trigger_in),
+        .I2(capture_ack_sync[1]),
         .I3(\state_reg_n_0_[2] ),
         .I4(\state_reg_n_0_[1] ),
+        .I5(\state_reg_n_0_[0] ),
+        .O(\state[4]_i_6_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000000000000080)) 
+    \state[4]_i_7 
+       (.I0(sqrt_step[3]),
+        .I1(sqrt_step[4]),
+        .I2(\state[4]_i_13_n_0 ),
+        .I3(sqrt_step[0]),
+        .I4(sqrt_step[1]),
+        .I5(sqrt_step[2]),
         .O(\state[4]_i_7_n_0 ));
   LUT6 #(
     .INIT(64'h8000000000000000)) 
-    \state[4]_i_8 
+    \state[4]_i_9 
        (.I0(\load_tag_reg[7][6]__0_n_0 ),
         .I1(\load_tag_reg[7][7]__0_n_0 ),
         .I2(\load_tag_reg[7][4]__0_n_0 ),
         .I3(\load_tag_reg[7][5]__0_n_0 ),
         .I4(\load_valid_reg_n_0_[7] ),
         .I5(\load_tag_reg[7][8]__0_n_0 ),
-        .O(\state[4]_i_8_n_0 ));
-  LUT6 #(
-    .INIT(64'h2000000000000000)) 
-    \state[4]_i_9 
-       (.I0(\load_tag_reg[7][3]__0_n_0 ),
-        .I1(\state_reg_n_0_[3] ),
-        .I2(\state[4]_i_14_n_0 ),
-        .I3(\load_tag_reg[7][0]__0_n_0 ),
-        .I4(\load_tag_reg[7][1]__0_n_0 ),
-        .I5(\load_tag_reg[7][2]__0_n_0 ),
         .O(\state[4]_i_9_n_0 ));
   FDRE \state_reg[0] 
        (.C(s_axi_aclk),
@@ -311387,13 +311450,13 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .D(g0_b4_n_0),
         .Q(\state_reg_n_0_[4] ),
         .R(reset));
-  CARRY4 \state_reg[4]_i_12 
+  CARRY4 \state_reg[4]_i_8 
        (.CI(1'b0),
-        .CO({state17_in,\state_reg[4]_i_12_n_1 ,\state_reg[4]_i_12_n_2 ,\state_reg[4]_i_12_n_3 }),
+        .CO({state18_in,\state_reg[4]_i_8_n_1 ,\state_reg[4]_i_8_n_2 ,\state_reg[4]_i_8_n_3 }),
         .CYINIT(1'b1),
         .DI({1'b0,1'b0,1'b0,1'b0}),
-        .O(\NLW_state_reg[4]_i_12_O_UNCONNECTED [3:0]),
-        .S({\state[4]_i_16_n_0 ,\state[4]_i_17_n_0 ,\state[4]_i_18_n_0 ,\state[4]_i_19_n_0 }));
+        .O(\NLW_state_reg[4]_i_8_O_UNCONNECTED [3:0]),
+        .S({\state[4]_i_14_n_0 ,\state[4]_i_15_n_0 ,\state[4]_i_16_n_0 ,\state[4]_i_17_n_0 }));
   system_iq_fft_czt_axi_0_0_iq_czt_fft2048 transform
        (.A(peak_bin),
         .CO(host_issue0),
@@ -311580,7 +311643,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .\banks[21].mem_reg_1 (\load_tag_reg[7][1]__0_n_0 ),
         .\banks[21].mem_reg_2 (\load_valid_reg_n_0_[0] ),
         .\banks[21].mem_reg_3 (\load_valid_reg_n_0_[7] ),
-        .\banks[21].mem_reg_i_53_0 (p_0_in8_in),
+        .\banks[21].mem_reg_i_53_0 (p_0_in9_in),
         .\banks[22].mem_reg_0 (\load_tag_reg[7][4]__0_n_0 ),
         .\banks[26].mem_reg_0 (\pre_chirp[0].apply_input_chirp_n_163 ),
         .\banks[26].mem_reg_1 (\pre_chirp[1].apply_input_chirp_n_164 ),
@@ -311697,7 +311760,7 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .\host_count_reg[0] (transform_n_761),
         .\host_count_reg[0]_0 (\host_count[5]_i_3_n_0 ),
         .\host_count_reg[0]_1 (\host_count[10]_i_5_n_0 ),
-        .\host_count_reg[0]_2 (capture_request_i_2_n_0),
+        .\host_count_reg[0]_2 (czt_scope_i_3_n_0),
         .\host_count_reg[1] (transform_n_762),
         .\host_count_reg[4] (transform_n_763),
         .\host_count_reg[4]_0 (\host_count_reg_n_0_[4] ),
@@ -311864,17 +311927,22 @@ module system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
         .s_axi_aresetn_1(transform_n_744),
         .s_axi_aresetn_2(transform_n_759),
         .\state_reg[0] (transform_n_745),
-        .\state_reg[0]_0 (p_22_in),
+        .\state_reg[0]_0 (p_20_in),
         .\state_reg[0]_1 (\state[4]_i_3_n_0 ),
         .\state_reg[0]_2 (\state[4]_i_4_n_0 ),
         .\state_reg[0]_3 (\state[4]_i_5_n_0 ),
-        .\state_reg[0]_4 (\state[4]_i_6_n_0 ),
-        .\state_reg[0]_5 (\state[4]_i_7_n_0 ),
-        .\state_reg[0]_6 (capture_ack_sync[1]),
+        .\state_reg[0]_4 (capture_ack_sync[1]),
+        .\state_reg[0]_5 (\state[4]_i_6_n_0 ),
         .\state_reg[1] (transform_n_742),
-        .\state_reg[1]_0 (transform_n_748),
+        .\state_reg[1]_0 (transform_n_747),
         .\state_reg[2] (transform_n_746),
         .valid_reg_r_4_0(transform_n_741));
+  FDRE trigger_previous_reg
+       (.C(s_axi_aclk),
+        .CE(1'b1),
+        .D(trigger_in),
+        .Q(trigger_previous),
+        .R(reset));
   (* SOFT_HLUTNM = "soft_lutpair83" *) 
   LUT5 #(
     .INIT(32'hC0C008C8)) 

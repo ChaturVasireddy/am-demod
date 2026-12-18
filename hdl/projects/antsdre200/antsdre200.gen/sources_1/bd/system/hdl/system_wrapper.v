@@ -1,7 +1,7 @@
 //Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-//Date        : Thu Dec 17 18:04:35 2026
+//Date        : Fri Dec 18 13:02:56 2026
 //Host        : meow running 64-bit major release  (build 9200)
 //Command     : generate_target system_wrapper.bd
 //Design      : system_wrapper
@@ -18,6 +18,8 @@ module system_wrapper
     RGMII_td,
     RGMII_tx_ctl,
     RGMII_txc,
+    czt_scope,
+    czt_trigger,
     ddr_addr,
     ddr_ba,
     ddr_cas_n,
@@ -99,6 +101,8 @@ module system_wrapper
   output [3:0]RGMII_td;
   output RGMII_tx_ctl;
   output RGMII_txc;
+  output czt_scope;
+  output czt_trigger;
   inout [14:0]ddr_addr;
   inout [2:0]ddr_ba;
   inout ddr_cas_n;
@@ -184,6 +188,8 @@ module system_wrapper
   wire [3:0]RGMII_td;
   wire RGMII_tx_ctl;
   wire RGMII_txc;
+  wire czt_scope;
+  wire czt_trigger;
   wire [14:0]ddr_addr;
   wire [2:0]ddr_ba;
   wire ddr_cas_n;
@@ -290,6 +296,8 @@ module system_wrapper
         .RGMII_td(RGMII_td),
         .RGMII_tx_ctl(RGMII_tx_ctl),
         .RGMII_txc(RGMII_txc),
+        .czt_scope(czt_scope),
+        .czt_trigger(czt_trigger),
         .ddr_addr(ddr_addr),
         .ddr_ba(ddr_ba),
         .ddr_cas_n(ddr_cas_n),

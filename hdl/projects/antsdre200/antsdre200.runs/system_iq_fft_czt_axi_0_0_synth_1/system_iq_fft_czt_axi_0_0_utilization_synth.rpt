@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date         : Thu Dec 17 18:12:05 2026
+| Date         : Fri Dec 18 13:07:07 2026
 | Host         : meow running 64-bit major release  (build 9200)
 | Command      : report_utilization -file system_iq_fft_czt_axi_0_0_utilization_synth.rpt -pb system_iq_fft_czt_axi_0_0_utilization_synth.pb
 | Design       : system_iq_fft_czt_axi_0_0
@@ -30,13 +30,13 @@ Table of Contents
 +----------------------------+-------+-------+------------+-----------+-------+
 |          Site Type         |  Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+-------+-------+------------+-----------+-------+
-| Slice LUTs*                | 18888 |     0 |          0 |     53200 | 35.50 |
-|   LUT as Logic             | 18054 |     0 |          0 |     53200 | 33.94 |
+| Slice LUTs*                | 18889 |     0 |          0 |     53200 | 35.51 |
+|   LUT as Logic             | 18055 |     0 |          0 |     53200 | 33.94 |
 |   LUT as Memory            |   834 |     0 |          0 |     17400 |  4.79 |
 |     LUT as Distributed RAM |     0 |     0 |            |           |       |
 |     LUT as Shift Register  |   834 |     0 |            |           |       |
-| Slice Registers            | 10050 |     0 |          0 |    106400 |  9.45 |
-|   Register as Flip Flop    | 10050 |     0 |          0 |    106400 |  9.45 |
+| Slice Registers            | 10055 |     0 |          0 |    106400 |  9.45 |
+|   Register as Flip Flop    | 10055 |     0 |          0 |    106400 |  9.45 |
 |   Register as Latch        |     0 |     0 |          0 |    106400 |  0.00 |
 | F7 Muxes                   |     1 |     0 |          0 |     26600 | <0.01 |
 | F8 Muxes                   |     0 |     0 |          0 |     13300 |  0.00 |
@@ -59,7 +59,7 @@ Table of Contents
 | 2     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
 | 16    |          Yes |         Set |            - |
-| 10032 |          Yes |       Reset |            - |
+| 10037 |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -151,14 +151,14 @@ Table of Contents
 +----------+-------+---------------------+
 | Ref Name |  Used | Functional Category |
 +----------+-------+---------------------+
-| FDRE     | 10032 |        Flop & Latch |
+| FDRE     | 10037 |        Flop & Latch |
 | LUT6     |  5724 |                 LUT |
 | LUT2     |  5443 |                 LUT |
-| LUT5     |  4867 |                 LUT |
+| LUT5     |  4868 |                 LUT |
 | CARRY4   |  2699 |          CarryLogic |
 | LUT4     |  1825 |                 LUT |
 | SRL16E   |   834 |  Distributed Memory |
-| LUT3     |   291 |                 LUT |
+| LUT3     |   292 |                 LUT |
 | LUT1     |   192 |                 LUT |
 | DSP48E1  |    99 |    Block Arithmetic |
 | RAMB36E1 |    37 |        Block Memory |

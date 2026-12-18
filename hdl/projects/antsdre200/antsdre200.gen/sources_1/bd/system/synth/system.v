@@ -1,7 +1,7 @@
 //Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-//Date        : Thu Dec 17 18:04:35 2026
+//Date        : Fri Dec 18 13:02:55 2026
 //Host        : meow running 64-bit major release  (build 9200)
 //Command     : generate_target system.bd
 //Design      : system
@@ -1246,7 +1246,7 @@ module s00_couplers_imp_WZLZH6
         .s_axi_wvalid(s00_couplers_to_auto_pc_WVALID));
 endmodule
 
-(* CORE_GENERATION_INFO = "system,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=system,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=26,numReposBlks=18,numNonXlnxBlks=5,numHierBlks=8,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "system.hwdef" *) 
+(* CORE_GENERATION_INFO = "system,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=system,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=27,numReposBlks=19,numNonXlnxBlks=5,numHierBlks=8,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "system.hwdef" *) 
 module system
    (MDIO_PHY_mdc,
     MDIO_PHY_mdio_i,
@@ -1258,6 +1258,8 @@ module system
     RGMII_td,
     RGMII_tx_ctl,
     RGMII_txc,
+    czt_scope,
+    czt_trigger,
     ddr_addr,
     ddr_ba,
     ddr_cas_n,
@@ -1345,6 +1347,8 @@ module system
   (* X_INTERFACE_INFO = "xilinx.com:interface:rgmii:1.0 RGMII TD" *) output [3:0]RGMII_td;
   (* X_INTERFACE_INFO = "xilinx.com:interface:rgmii:1.0 RGMII TX_CTL" *) output RGMII_tx_ctl;
   (* X_INTERFACE_INFO = "xilinx.com:interface:rgmii:1.0 RGMII TXC" *) output RGMII_txc;
+  output czt_scope;
+  output czt_trigger;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 ddr ADDR" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ddr, AXI_ARBITRATION_SCHEME TDM, BURST_LENGTH 8, CAN_DEBUG false, CAS_LATENCY 11, CAS_WRITE_LATENCY 11, CS_ENABLED true, DATA_MASK_ENABLED true, DATA_WIDTH 8, MEMORY_TYPE COMPONENTS, MEM_ADDR_MAP ROW_COLUMN_BANK, SLOT Single, TIMEPERIOD_PS 1250" *) inout [14:0]ddr_addr;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 ddr BA" *) inout [2:0]ddr_ba;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 ddr CAS_N" *) inout ddr_cas_n;
@@ -1585,12 +1589,14 @@ module system
   wire [8:0]axi_sysid_0_rom_addr;
   wire clk_wiz_0_clk_out1;
   wire clk_wiz_0_locked;
+  wire czt_trigger_1khz_0_trigger_out;
   wire [31:0]gp_in_0_1;
   wire [31:0]gp_in_1_1;
   wire [31:0]gp_in_2_1;
   wire [31:0]gp_in_3_1;
   wire [63:0]gpio_i_1;
   wire gps_pps_1;
+  wire iq_fft_czt_axi_0_czt_scope;
   wire otg_vbusoc_1;
   wire [31:0]rom_sys_0_rom_data;
   wire [0:0]rst_czt_150m_peripheral_aresetn;
@@ -1686,6 +1692,8 @@ module system
   assign RGMII_txc = sys_rgmii_RGMII_TXC;
   assign axi_iic_main_IIC_SCL_I = iic_main_scl_i;
   assign axi_iic_main_IIC_SDA_I = iic_main_sda_i;
+  assign czt_scope = iq_fft_czt_axi_0_czt_scope;
+  assign czt_trigger = czt_trigger_1khz_0_trigger_out;
   assign enable = axi_ad9361_enable;
   assign gp_in_0_1 = gp_in_0[31:0];
   assign gp_in_1_1 = gp_in_1[31:0];
@@ -2048,6 +2056,10 @@ module system
         .clk_out1(clk_wiz_0_clk_out1),
         .locked(clk_wiz_0_locked),
         .reset(sys_cpu_reset));
+  system_czt_trigger_1khz_0_0 czt_trigger_1khz_0
+       (.clk(clk_wiz_0_clk_out1),
+        .resetn(rst_czt_150m_peripheral_aresetn),
+        .trigger_out(czt_trigger_1khz_0_trigger_out));
   system_iq_fft_czt_axi_0_0 iq_fft_czt_axi_0
        (.adc_clk(axi_ad9361_l_clk),
         .adc_data_i0(axi_ad9361_adc_data_i0),
@@ -2055,6 +2067,7 @@ module system
         .adc_rst(axi_ad9361_rst),
         .adc_valid_i0(axi_ad9361_adc_valid_i0),
         .adc_valid_q0(axi_ad9361_adc_valid_q0),
+        .czt_scope(iq_fft_czt_axi_0_czt_scope),
         .s_axi_aclk(clk_wiz_0_clk_out1),
         .s_axi_araddr(axi_cpu_interconnect_M03_AXI_ARADDR),
         .s_axi_aresetn(rst_czt_150m_peripheral_aresetn),
@@ -2075,7 +2088,8 @@ module system
         .s_axi_wdata(axi_cpu_interconnect_M03_AXI_WDATA),
         .s_axi_wready(axi_cpu_interconnect_M03_AXI_WREADY),
         .s_axi_wstrb(axi_cpu_interconnect_M03_AXI_WSTRB),
-        .s_axi_wvalid(axi_cpu_interconnect_M03_AXI_WVALID));
+        .s_axi_wvalid(axi_cpu_interconnect_M03_AXI_WVALID),
+        .trigger_in(czt_trigger_1khz_0_trigger_out));
   system_rom_sys_0_0 rom_sys_0
        (.clk(sys_cpu_clk),
         .rom_addr(axi_sysid_0_rom_addr),

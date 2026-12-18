@@ -1,7 +1,7 @@
 // Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-// Date        : Thu Dec 17 18:12:05 2026
+// Date        : Fri Dec 18 13:07:07 2026
 // Host        : meow running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode synth_stub
 //               c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_iq_fft_czt_axi_0_0/system_iq_fft_czt_axi_0_0_stub.v
@@ -15,17 +15,19 @@
 // Please paste the declaration into a Verilog source file or add the file as an additional source.
 (* X_CORE_INFO = "iq_fft_czt_axi,Vivado 2021.1" *)
 module system_iq_fft_czt_axi_0_0(adc_clk, adc_rst, adc_valid_i0, adc_valid_q0, 
-  adc_data_i0, adc_data_q0, s_axi_aclk, s_axi_aresetn, s_axi_awaddr, s_axi_awprot, 
-  s_axi_awvalid, s_axi_awready, s_axi_wdata, s_axi_wstrb, s_axi_wvalid, s_axi_wready, 
-  s_axi_bresp, s_axi_bvalid, s_axi_bready, s_axi_araddr, s_axi_arprot, s_axi_arvalid, 
-  s_axi_arready, s_axi_rdata, s_axi_rresp, s_axi_rvalid, s_axi_rready)
-/* synthesis syn_black_box black_box_pad_pin="adc_clk,adc_rst,adc_valid_i0,adc_valid_q0,adc_data_i0[15:0],adc_data_q0[15:0],s_axi_aclk,s_axi_aresetn,s_axi_awaddr[5:0],s_axi_awprot[2:0],s_axi_awvalid,s_axi_awready,s_axi_wdata[31:0],s_axi_wstrb[3:0],s_axi_wvalid,s_axi_wready,s_axi_bresp[1:0],s_axi_bvalid,s_axi_bready,s_axi_araddr[5:0],s_axi_arprot[2:0],s_axi_arvalid,s_axi_arready,s_axi_rdata[31:0],s_axi_rresp[1:0],s_axi_rvalid,s_axi_rready" */;
+  adc_data_i0, adc_data_q0, czt_scope, trigger_in, s_axi_aclk, s_axi_aresetn, s_axi_awaddr, 
+  s_axi_awprot, s_axi_awvalid, s_axi_awready, s_axi_wdata, s_axi_wstrb, s_axi_wvalid, 
+  s_axi_wready, s_axi_bresp, s_axi_bvalid, s_axi_bready, s_axi_araddr, s_axi_arprot, 
+  s_axi_arvalid, s_axi_arready, s_axi_rdata, s_axi_rresp, s_axi_rvalid, s_axi_rready)
+/* synthesis syn_black_box black_box_pad_pin="adc_clk,adc_rst,adc_valid_i0,adc_valid_q0,adc_data_i0[15:0],adc_data_q0[15:0],czt_scope,trigger_in,s_axi_aclk,s_axi_aresetn,s_axi_awaddr[5:0],s_axi_awprot[2:0],s_axi_awvalid,s_axi_awready,s_axi_wdata[31:0],s_axi_wstrb[3:0],s_axi_wvalid,s_axi_wready,s_axi_bresp[1:0],s_axi_bvalid,s_axi_bready,s_axi_araddr[5:0],s_axi_arprot[2:0],s_axi_arvalid,s_axi_arready,s_axi_rdata[31:0],s_axi_rresp[1:0],s_axi_rvalid,s_axi_rready" */;
   input adc_clk;
   input adc_rst;
   input adc_valid_i0;
   input adc_valid_q0;
   input [15:0]adc_data_i0;
   input [15:0]adc_data_q0;
+  output czt_scope;
+  input trigger_in;
   input s_axi_aclk;
   input s_axi_aresetn;
   input [5:0]s_axi_awaddr;

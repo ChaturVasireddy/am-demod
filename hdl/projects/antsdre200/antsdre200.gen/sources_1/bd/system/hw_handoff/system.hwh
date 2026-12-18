@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Dec 17 18:04:37 2026" VIVADOVERSION="2021.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Fri Dec 18 13:02:58 2026" VIVADOVERSION="2021.1">
 
   <SYSTEMINFO ARCH="zynq" DEVICE="7z020" NAME="system" PACKAGE="clg400" SPEEDGRADE="-2"/>
 
@@ -254,6 +254,11 @@
         <CONNECTION INSTANCE="axi_ad9361" PORT="tx_data_out_n"/>
       </CONNECTIONS>
     </PORT>
+    <PORT DIR="O" NAME="czt_scope" SIGIS="undef" SIGNAME="iq_fft_czt_axi_0_czt_scope">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="iq_fft_czt_axi_0" PORT="czt_scope"/>
+      </CONNECTIONS>
+    </PORT>
     <PORT DIR="I" NAME="iic_main_scl_i" SIGIS="undef" SIGNAME="axi_iic_main_scl_i">
       <CONNECTIONS>
         <CONNECTION INSTANCE="axi_iic_main" PORT="scl_i"/>
@@ -437,6 +442,11 @@
     <PORT CLKFREQUENCY="100000000" DIR="O" NAME="RGMII_txc" SIGIS="clk" SIGNAME="sys_rgmii_rgmii_txc">
       <CONNECTIONS>
         <CONNECTION INSTANCE="sys_rgmii" PORT="rgmii_txc"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" NAME="czt_trigger" SIGIS="undef" SIGNAME="czt_trigger_1khz_0_trigger_out">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="czt_trigger_1khz_0" PORT="trigger_out"/>
       </CONNECTIONS>
     </PORT>
   </EXTERNALPORTS>
@@ -4163,12 +4173,39 @@
           <CONNECTIONS>
             <CONNECTION INSTANCE="rst_czt_150m" PORT="slowest_sync_clk"/>
             <CONNECTION INSTANCE="axi_cpu_interconnect" PORT="M03_ACLK"/>
+            <CONNECTION INSTANCE="czt_trigger_1khz_0" PORT="clk"/>
             <CONNECTION INSTANCE="iq_fft_czt_axi_0" PORT="s_axi_aclk"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="locked" SIGIS="undef" SIGNAME="clk_wiz_0_locked">
           <CONNECTIONS>
             <CONNECTION INSTANCE="rst_czt_150m" PORT="dcm_locked"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="1" FULLNAME="/czt_trigger_1khz_0" HWVERSION="1.0" INSTANCE="czt_trigger_1khz_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="czt_trigger_1khz" VLNV="xilinx.com:module_ref:czt_trigger_1khz:1.0">
+      <DOCUMENTS/>
+      <PARAMETERS>
+        <PARAMETER NAME="Component_Name" VALUE="system_czt_trigger_1khz_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="150000000" DIR="I" NAME="clk" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out1">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz_0" PORT="clk_out1"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="resetn" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="rst_czt_150m_peripheral_aresetn">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rst_czt_150m" PORT="peripheral_aresetn"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="trigger_out" SIGIS="undef" SIGNAME="czt_trigger_1khz_0_trigger_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="czt_trigger"/>
+            <CONNECTION INSTANCE="iq_fft_czt_axi_0" PORT="trigger_in"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -4214,6 +4251,16 @@
         <PORT DIR="I" LEFT="15" NAME="adc_data_q0" RIGHT="0" SIGIS="undef" SIGNAME="axi_ad9361_adc_data_q0">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_ad9361" PORT="adc_data_q0"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="czt_scope" SIGIS="undef" SIGNAME="iq_fft_czt_axi_0_czt_scope">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="czt_scope"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="trigger_in" SIGIS="undef" SIGNAME="czt_trigger_1khz_0_trigger_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="czt_trigger_1khz_0" PORT="trigger_out"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="150000000" DIR="I" NAME="s_axi_aclk" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out1">
@@ -4451,6 +4498,7 @@
         <PORT DIR="O" LEFT="0" NAME="peripheral_aresetn" POLARITY="ACTIVE_LOW" RIGHT="0" SIGIS="rst" SIGNAME="rst_czt_150m_peripheral_aresetn">
           <CONNECTIONS>
             <CONNECTION INSTANCE="axi_cpu_interconnect" PORT="M03_ARESETN"/>
+            <CONNECTION INSTANCE="czt_trigger_1khz_0" PORT="resetn"/>
             <CONNECTION INSTANCE="iq_fft_czt_axi_0" PORT="s_axi_aresetn"/>
           </CONNECTIONS>
         </PORT>

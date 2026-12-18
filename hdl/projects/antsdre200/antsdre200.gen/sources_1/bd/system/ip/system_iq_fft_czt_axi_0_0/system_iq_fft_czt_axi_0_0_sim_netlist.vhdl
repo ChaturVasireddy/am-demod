@@ -1,7 +1,7 @@
 -- Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
--- Date        : Thu Dec 17 18:12:08 2026
+-- Date        : Fri Dec 18 13:07:09 2026
 -- Host        : meow running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_iq_fft_czt_axi_0_0/system_iq_fft_czt_axi_0_0_sim_netlist.vhdl
@@ -259836,8 +259836,8 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_fft2048 is
     s_axi_aresetn_1 : out STD_LOGIC;
     \state_reg[0]\ : out STD_LOGIC;
     \state_reg[2]\ : out STD_LOGIC;
-    E : out STD_LOGIC_VECTOR ( 0 to 0 );
     \state_reg[1]_0\ : out STD_LOGIC;
+    E : out STD_LOGIC_VECTOR ( 0 to 0 );
     A : out STD_LOGIC_VECTOR ( 9 downto 0 );
     s_axi_aresetn_2 : out STD_LOGIC;
     \state_reg[0]_0\ : out STD_LOGIC_VECTOR ( 0 to 0 );
@@ -260180,11 +260180,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_fft2048 is
     \banks[26].mem_reg_98\ : in STD_LOGIC;
     \banks[26].mem_reg_99\ : in STD_LOGIC;
     \host_count_reg[0]_0\ : in STD_LOGIC;
-    \state_reg[0]_1\ : in STD_LOGIC;
-    \state_reg[0]_2\ : in STD_LOGIC;
-    \state_reg[0]_3\ : in STD_LOGIC;
-    \state_reg[0]_4\ : in STD_LOGIC;
-    \state_reg[0]_5\ : in STD_LOGIC;
     \banks[5].mem_reg_4\ : in STD_LOGIC_VECTOR ( 8 downto 0 );
     loading_fine : in STD_LOGIC;
     \banks[21].mem_reg_0\ : in STD_LOGIC;
@@ -260199,6 +260194,11 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_fft2048 is
     \banks[5].mem_reg_9\ : in STD_LOGIC;
     \banks[21].mem_reg_2\ : in STD_LOGIC;
     \banks[21].mem_reg_3\ : in STD_LOGIC;
+    \state_reg[0]_1\ : in STD_LOGIC;
+    \state_reg[0]_2\ : in STD_LOGIC;
+    \state_reg[0]_3\ : in STD_LOGIC;
+    \state_reg[0]_4\ : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \state_reg[0]_5\ : in STD_LOGIC;
     \host_count_reg[0]_1\ : in STD_LOGIC;
     CO : in STD_LOGIC_VECTOR ( 0 to 0 );
     \host_count_reg[0]_2\ : in STD_LOGIC;
@@ -260207,7 +260207,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_fft2048 is
     D : in STD_LOGIC_VECTOR ( 2 downto 0 );
     \host_count_reg[4]_1\ : in STD_LOGIC;
     \host_count_reg[5]_1\ : in STD_LOGIC;
-    \state_reg[0]_6\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \im_reg[41]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \result_reg[24]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \result_reg[49]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
@@ -309246,6 +309245,14 @@ begin
       D => \p_0_in__1\(5),
       Q => p_0_in(4),
       R => \batch[5]_i_1_n_0\
+    );
+czt_scope_i_1: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => s_axi_aresetn,
+      O => \^reset\
     );
 dif_i_1: unisim.vcomponents.LUT3
     generic map(
@@ -384676,14 +384683,6 @@ running_reg: unisim.vcomponents.FDRE
       Q => running,
       R => \^reset\
     );
-\s_axi_bresp[1]_i_1\: unisim.vcomponents.LUT1
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => s_axi_aresetn,
-      O => \^reset\
-    );
 \select_stage[0]_i_1\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"FFFFFFFF01000000"
@@ -385020,29 +385019,28 @@ running_reg: unisim.vcomponents.FDRE
       Q => \stage_reg_n_0_[3]\,
       R => \^reset\
     );
-\state[4]_i_1\: unisim.vcomponents.LUT6
+\state[4]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"FFFFFFFFFFFFFFBA"
+      INIT => X"FFFE"
     )
         port map (
       I0 => \state[4]_i_2_n_0\,
       I1 => \state_reg[0]_1\,
       I2 => \state_reg[0]_2\,
       I3 => \state_reg[0]_3\,
-      I4 => \state_reg[0]_4\,
-      I5 => \state_reg[0]_5\,
       O => E(0)
     );
-\state[4]_i_2\: unisim.vcomponents.LUT5
+\state[4]_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00AAB800"
+      INIT => X"FFFFFFFF66620040"
     )
         port map (
-      I0 => fft_done,
-      I1 => Q(3),
-      I2 => \state_reg[0]_6\(0),
-      I3 => Q(0),
-      I4 => Q(2),
+      I0 => Q(2),
+      I1 => Q(0),
+      I2 => \state_reg[0]_4\(0),
+      I3 => Q(3),
+      I4 => fft_done,
+      I5 => \state_reg[0]_5\,
       O => \state[4]_i_2_n_0\
     );
 unscaled_i_1: unisim.vcomponents.LUT3
@@ -385445,6 +385443,7 @@ entity system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
     re2_reg : out STD_LOGIC_VECTOR ( 47 downto 0 );
     re2_reg_0 : out STD_LOGIC_VECTOR ( 47 downto 0 );
     s_axi_rresp : out STD_LOGIC_VECTOR ( 0 to 0 );
+    czt_scope : out STD_LOGIC;
     s_axi_bvalid : out STD_LOGIC;
     s_axi_bresp : out STD_LOGIC_VECTOR ( 0 to 0 );
     s_axi_rvalid : out STD_LOGIC;
@@ -385791,11 +385790,13 @@ entity system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
     ac_reg_0 : in STD_LOGIC_VECTOR ( 23 downto 0 );
     adc_clk : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    trigger_in : in STD_LOGIC;
     s_axi_aresetn : in STD_LOGIC;
     s_axi_bready : in STD_LOGIC;
     s_axi_wstrb : in STD_LOGIC_VECTOR ( 0 to 0 );
     s_axi_wvalid : in STD_LOGIC;
     s_axi_awvalid : in STD_LOGIC;
+    adc_rst : in STD_LOGIC;
     s_axi_rready : in STD_LOGIC;
     s_axi_arvalid : in STD_LOGIC;
     CO : in STD_LOGIC_VECTOR ( 0 to 0 );
@@ -385912,10 +385913,9 @@ entity system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
     \im_reg[39]_20\ : in STD_LOGIC_VECTOR ( 23 downto 0 );
     s_axi_awaddr : in STD_LOGIC_VECTOR ( 5 downto 0 );
     s_axi_wdata : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    adc_rst : in STD_LOGIC;
     s_axi_araddr : in STD_LOGIC_VECTOR ( 5 downto 0 );
-    adc_valid_q0 : in STD_LOGIC;
-    adc_valid_i0 : in STD_LOGIC
+    adc_valid_i0 : in STD_LOGIC;
+    adc_valid_q0 : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi : entity is "iq_fft_czt_axi";
@@ -385924,9 +385924,9 @@ end system_iq_fft_czt_axi_0_0_iq_fft_czt_axi;
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal C : STD_LOGIC_VECTOR ( 21 downto 0 );
   signal accept00 : STD_LOGIC;
-  signal accept0019_in : STD_LOGIC;
+  signal accept0017_in : STD_LOGIC;
   signal accept10 : STD_LOGIC;
-  signal accept1018_in : STD_LOGIC;
+  signal accept1016_in : STD_LOGIC;
   signal \ad_reg_i_18__10_n_3\ : STD_LOGIC;
   signal \ad_reg_i_18__10_n_6\ : STD_LOGIC;
   signal \ad_reg_i_18__9_n_3\ : STD_LOGIC;
@@ -386001,6 +386001,7 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   attribute async_reg of adc_request_sync : signal is "true";
   signal adc_reset_sync : STD_LOGIC_VECTOR ( 1 downto 0 );
   attribute async_reg of adc_reset_sync : signal is "true";
+  signal \adc_reset_sync[1]_i_1_n_0\ : STD_LOGIC;
   signal amplitude_q8 : STD_LOGIC_VECTOR ( 24 downto 0 );
   signal apply_kernel0_n_130 : STD_LOGIC;
   signal apply_kernel0_n_148 : STD_LOGIC;
@@ -386116,7 +386117,10 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal capture_request_i_1_n_0 : STD_LOGIC;
   signal capture_request_i_2_n_0 : STD_LOGIC;
   signal capture_request_reg_n_0 : STD_LOGIC;
-  signal capture_reset : STD_LOGIC;
+  signal capture_started : STD_LOGIC;
+  signal capture_started_i_1_n_0 : STD_LOGIC;
+  signal capture_started_sync : STD_LOGIC_VECTOR ( 1 downto 0 );
+  attribute async_reg of capture_started_sync : signal is "true";
   signal coarse_millihz : STD_LOGIC;
   signal coarse_peak : STD_LOGIC;
   signal \command[0]_i_1_n_0\ : STD_LOGIC;
@@ -386126,6 +386130,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal command_strobed_i_1_n_0 : STD_LOGIC;
   signal command_strobed_reg_n_0 : STD_LOGIC;
   signal commit : STD_LOGIC;
+  signal \^czt_scope\ : STD_LOGIC;
+  signal czt_scope_i_2_n_0 : STD_LOGIC;
+  signal czt_scope_i_3_n_0 : STD_LOGIC;
   signal data3 : STD_LOGIC_VECTOR ( 25 downto 0 );
   signal \elapsed[0]_i_1_n_0\ : STD_LOGIC;
   signal \elapsed[31]_i_1_n_0\ : STD_LOGIC;
@@ -386550,11 +386557,11 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal loading_fine : STD_LOGIC;
   signal p_0_in : STD_LOGIC_VECTOR ( 9 downto 0 );
   signal p_0_in0_in : STD_LOGIC;
-  signal p_0_in8_in : STD_LOGIC;
+  signal p_0_in9_in : STD_LOGIC;
   signal p_1_in : STD_LOGIC;
-  signal p_22_in : STD_LOGIC;
-  signal p_29_in : STD_LOGIC;
-  signal p_32_in : STD_LOGIC;
+  signal p_20_in : STD_LOGIC;
+  signal p_27_in : STD_LOGIC;
+  signal p_30_in : STD_LOGIC;
   signal p_4_in : STD_LOGIC;
   signal \pair_bin_reg_n_0_[0]\ : STD_LOGIC;
   signal pair_power : STD_LOGIC_VECTOR ( 49 downto 0 );
@@ -387083,14 +387090,14 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal result_done_i_1_n_0 : STD_LOGIC;
   signal result_done_i_2_n_0 : STD_LOGIC;
   signal result_done_i_3_n_0 : STD_LOGIC;
+  signal result_done_i_4_n_0 : STD_LOGIC;
+  signal result_done_i_5_n_0 : STD_LOGIC;
   signal result_done_reg_n_0 : STD_LOGIC;
   signal result_valid : STD_LOGIC;
   signal result_valid_i_1_n_0 : STD_LOGIC;
-  signal result_valid_i_2_n_0 : STD_LOGIC;
   signal \^s_axi_bresp\ : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal \s_axi_bresp[1]_i_1_n_0\ : STD_LOGIC;
   signal \s_axi_bresp[1]_i_2_n_0\ : STD_LOGIC;
-  signal \s_axi_bresp[1]_i_3_n_0\ : STD_LOGIC;
-  signal \s_axi_bresp[1]_i_4_n_0\ : STD_LOGIC;
   signal \^s_axi_bvalid\ : STD_LOGIC;
   signal s_axi_bvalid_i_1_n_0 : STD_LOGIC;
   signal \s_axi_rdata[0]_i_1_n_0\ : STD_LOGIC;
@@ -387165,7 +387172,7 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal \s_axi_rdata[9]_i_2_n_0\ : STD_LOGIC;
   signal \s_axi_rresp[1]_i_1_n_0\ : STD_LOGIC;
   signal \^s_axi_rvalid\ : STD_LOGIC;
-  signal s_axi_rvalid024_out : STD_LOGIC;
+  signal s_axi_rvalid022_out : STD_LOGIC;
   signal s_axi_rvalid_i_1_n_0 : STD_LOGIC;
   signal sel0 : STD_LOGIC_VECTOR ( 10 downto 0 );
   signal sqrt_bit : STD_LOGIC;
@@ -387343,26 +387350,25 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal \sqrt_step[4]_i_3_n_0\ : STD_LOGIC;
   signal sqrt_trial : STD_LOGIC_VECTOR ( 26 downto 2 );
   signal state : STD_LOGIC;
-  signal state17_in : STD_LOGIC;
+  signal state18_in : STD_LOGIC;
   signal \state[4]_i_10_n_0\ : STD_LOGIC;
   signal \state[4]_i_11_n_0\ : STD_LOGIC;
+  signal \state[4]_i_12_n_0\ : STD_LOGIC;
   signal \state[4]_i_13_n_0\ : STD_LOGIC;
   signal \state[4]_i_14_n_0\ : STD_LOGIC;
   signal \state[4]_i_15_n_0\ : STD_LOGIC;
   signal \state[4]_i_16_n_0\ : STD_LOGIC;
   signal \state[4]_i_17_n_0\ : STD_LOGIC;
   signal \state[4]_i_18_n_0\ : STD_LOGIC;
-  signal \state[4]_i_19_n_0\ : STD_LOGIC;
   signal \state[4]_i_3_n_0\ : STD_LOGIC;
   signal \state[4]_i_4_n_0\ : STD_LOGIC;
   signal \state[4]_i_5_n_0\ : STD_LOGIC;
   signal \state[4]_i_6_n_0\ : STD_LOGIC;
   signal \state[4]_i_7_n_0\ : STD_LOGIC;
-  signal \state[4]_i_8_n_0\ : STD_LOGIC;
   signal \state[4]_i_9_n_0\ : STD_LOGIC;
-  signal \state_reg[4]_i_12_n_1\ : STD_LOGIC;
-  signal \state_reg[4]_i_12_n_2\ : STD_LOGIC;
-  signal \state_reg[4]_i_12_n_3\ : STD_LOGIC;
+  signal \state_reg[4]_i_8_n_1\ : STD_LOGIC;
+  signal \state_reg[4]_i_8_n_2\ : STD_LOGIC;
+  signal \state_reg[4]_i_8_n_3\ : STD_LOGIC;
   signal \state_reg_n_0_[0]\ : STD_LOGIC;
   signal \state_reg_n_0_[1]\ : STD_LOGIC;
   signal \state_reg_n_0_[2]\ : STD_LOGIC;
@@ -387374,12 +387380,13 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal transform_n_744 : STD_LOGIC;
   signal transform_n_745 : STD_LOGIC;
   signal transform_n_746 : STD_LOGIC;
-  signal transform_n_748 : STD_LOGIC;
+  signal transform_n_747 : STD_LOGIC;
   signal transform_n_759 : STD_LOGIC;
   signal transform_n_761 : STD_LOGIC;
   signal transform_n_762 : STD_LOGIC;
   signal transform_n_763 : STD_LOGIC;
   signal transform_n_764 : STD_LOGIC;
+  signal trigger_previous : STD_LOGIC;
   signal w_pending_i_1_n_0 : STD_LOGIC;
   signal w_pending_reg_n_0 : STD_LOGIC;
   signal \write_address_reg_n_0_[0]\ : STD_LOGIC;
@@ -387477,7 +387484,7 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal \NLW_sqrt_remainder_reg[24]_i_3_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 2 );
   signal \NLW_sqrt_remainder_reg[24]_i_3_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal \NLW_sqrt_remainder_reg[24]_i_8_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal \NLW_state_reg[4]_i_12_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_state_reg[4]_i_8_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
   attribute ASYNC_REG_boolean : boolean;
   attribute ASYNC_REG_boolean of \adc_request_sync_reg[0]\ : label is std.standard.true;
   attribute KEEP : string;
@@ -387490,19 +387497,24 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   attribute KEEP of \adc_reset_sync_reg[1]\ : label is "yes";
   attribute SOFT_HLUTNM : string;
   attribute SOFT_HLUTNM of aw_pending_i_1 : label is "soft_lutpair84";
-  attribute SOFT_HLUTNM of capture_ack_i_2 : label is "soft_lutpair105";
+  attribute SOFT_HLUTNM of capture_ack_i_2 : label is "soft_lutpair106";
   attribute ASYNC_REG_boolean of \capture_ack_sync_reg[0]\ : label is std.standard.true;
   attribute KEEP of \capture_ack_sync_reg[0]\ : label is "yes";
   attribute ASYNC_REG_boolean of \capture_ack_sync_reg[1]\ : label is std.standard.true;
   attribute KEEP of \capture_ack_sync_reg[1]\ : label is "yes";
-  attribute SOFT_HLUTNM of \capture_index[1]_i_1\ : label is "soft_lutpair137";
-  attribute SOFT_HLUTNM of \capture_index[2]_i_1\ : label is "soft_lutpair137";
+  attribute SOFT_HLUTNM of \capture_index[1]_i_1\ : label is "soft_lutpair139";
+  attribute SOFT_HLUTNM of \capture_index[2]_i_1\ : label is "soft_lutpair139";
   attribute SOFT_HLUTNM of \capture_index[3]_i_1\ : label is "soft_lutpair96";
   attribute SOFT_HLUTNM of \capture_index[4]_i_1\ : label is "soft_lutpair96";
-  attribute SOFT_HLUTNM of \capture_index[7]_i_1\ : label is "soft_lutpair105";
+  attribute SOFT_HLUTNM of \capture_index[7]_i_1\ : label is "soft_lutpair106";
   attribute SOFT_HLUTNM of \capture_index[8]_i_1\ : label is "soft_lutpair97";
   attribute SOFT_HLUTNM of \capture_index[9]_i_2\ : label is "soft_lutpair97";
-  attribute SOFT_HLUTNM of capture_request_i_2 : label is "soft_lutpair138";
+  attribute ASYNC_REG_boolean of \capture_started_sync_reg[0]\ : label is std.standard.true;
+  attribute KEEP of \capture_started_sync_reg[0]\ : label is "yes";
+  attribute ASYNC_REG_boolean of \capture_started_sync_reg[1]\ : label is std.standard.true;
+  attribute KEEP of \capture_started_sync_reg[1]\ : label is "yes";
+  attribute X_INTERFACE_IGNORE : string;
+  attribute X_INTERFACE_IGNORE of czt_scope_reg : label is "true";
   attribute ADDER_THRESHOLD : integer;
   attribute ADDER_THRESHOLD of \elapsed_reg[12]_i_1\ : label is 35;
   attribute ADDER_THRESHOLD of \elapsed_reg[16]_i_1\ : label is 35;
@@ -387520,16 +387532,17 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   attribute ADDER_THRESHOLD of frequency_millihz_reg_i_16 : label is 35;
   attribute ADDER_THRESHOLD of frequency_millihz_reg_i_17 : label is 35;
   attribute ADDER_THRESHOLD of frequency_millihz_reg_i_18 : label is 35;
-  attribute SOFT_HLUTNM of g0_b1 : label is "soft_lutpair100";
+  attribute SOFT_HLUTNM of g0_b0 : label is "soft_lutpair109";
+  attribute SOFT_HLUTNM of g0_b1 : label is "soft_lutpair101";
   attribute SOFT_HLUTNM of g0_b2 : label is "soft_lutpair90";
   attribute SOFT_HLUTNM of g0_b3 : label is "soft_lutpair85";
   attribute SOFT_HLUTNM of g0_b4 : label is "soft_lutpair85";
   attribute SOFT_HLUTNM of \host_count[10]_i_5\ : label is "soft_lutpair90";
-  attribute SOFT_HLUTNM of \host_count[2]_i_1\ : label is "soft_lutpair101";
-  attribute SOFT_HLUTNM of \host_count[3]_i_1\ : label is "soft_lutpair101";
-  attribute SOFT_HLUTNM of \host_count[5]_i_3\ : label is "soft_lutpair108";
-  attribute SOFT_HLUTNM of \host_count[6]_i_1\ : label is "soft_lutpair109";
-  attribute SOFT_HLUTNM of \host_count[7]_i_1\ : label is "soft_lutpair109";
+  attribute SOFT_HLUTNM of \host_count[2]_i_1\ : label is "soft_lutpair102";
+  attribute SOFT_HLUTNM of \host_count[3]_i_1\ : label is "soft_lutpair102";
+  attribute SOFT_HLUTNM of \host_count[5]_i_3\ : label is "soft_lutpair99";
+  attribute SOFT_HLUTNM of \host_count[6]_i_1\ : label is "soft_lutpair111";
+  attribute SOFT_HLUTNM of \host_count[7]_i_1\ : label is "soft_lutpair111";
   attribute SOFT_HLUTNM of \host_count[8]_i_1\ : label is "soft_lutpair91";
   attribute SOFT_HLUTNM of \host_count[9]_i_1\ : label is "soft_lutpair91";
   attribute COMPARATOR_THRESHOLD : integer;
@@ -387556,16 +387569,16 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   attribute ram_slice_begin of input_frame_reg : label is 0;
   attribute ram_slice_end : integer;
   attribute ram_slice_end of input_frame_reg : label is 63;
-  attribute SOFT_HLUTNM of \load_count[1]_i_1\ : label is "soft_lutpair112";
-  attribute SOFT_HLUTNM of \load_count[2]_i_1\ : label is "soft_lutpair112";
+  attribute SOFT_HLUTNM of \load_count[1]_i_1\ : label is "soft_lutpair114";
+  attribute SOFT_HLUTNM of \load_count[2]_i_1\ : label is "soft_lutpair114";
   attribute SOFT_HLUTNM of \load_count[3]_i_1\ : label is "soft_lutpair95";
   attribute SOFT_HLUTNM of \load_count[4]_i_1\ : label is "soft_lutpair95";
-  attribute SOFT_HLUTNM of \load_count[6]_i_1\ : label is "soft_lutpair111";
-  attribute SOFT_HLUTNM of \load_count[7]_i_1\ : label is "soft_lutpair111";
+  attribute SOFT_HLUTNM of \load_count[6]_i_1\ : label is "soft_lutpair113";
+  attribute SOFT_HLUTNM of \load_count[7]_i_1\ : label is "soft_lutpair113";
   attribute SOFT_HLUTNM of \load_count[8]_i_1\ : label is "soft_lutpair94";
   attribute SOFT_HLUTNM of \load_count[9]_i_3\ : label is "soft_lutpair94";
-  attribute SOFT_HLUTNM of \load_count[9]_i_5\ : label is "soft_lutpair108";
-  attribute SOFT_HLUTNM of pair_valid_i_2 : label is "soft_lutpair100";
+  attribute SOFT_HLUTNM of \load_count[9]_i_5\ : label is "soft_lutpair109";
+  attribute SOFT_HLUTNM of pair_valid_i_2 : label is "soft_lutpair101";
   attribute COMPARATOR_THRESHOLD of pair_valid_reg_i_11 : label is 11;
   attribute COMPARATOR_THRESHOLD of pair_valid_reg_i_15 : label is 11;
   attribute COMPARATOR_THRESHOLD of pair_valid_reg_i_19 : label is 11;
@@ -387584,19 +387597,21 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   attribute ADDER_THRESHOLD of \phase_even_reg[10]_i_3\ : label is 35;
   attribute ADDER_THRESHOLD of \phase_even_reg[3]_i_1\ : label is 35;
   attribute ADDER_THRESHOLD of \phase_even_reg[7]_i_1\ : label is 35;
-  attribute SOFT_HLUTNM of \phase_odd[0]_i_1\ : label is "soft_lutpair99";
+  attribute SOFT_HLUTNM of \phase_odd[0]_i_1\ : label is "soft_lutpair100";
   attribute SOFT_HLUTNM of \phase_odd[10]_i_3\ : label is "soft_lutpair88";
   attribute SOFT_HLUTNM of \phase_odd[10]_i_4\ : label is "soft_lutpair87";
-  attribute SOFT_HLUTNM of \phase_odd[1]_i_1\ : label is "soft_lutpair99";
-  attribute SOFT_HLUTNM of \phase_odd[4]_i_1\ : label is "soft_lutpair107";
-  attribute SOFT_HLUTNM of \phase_odd[5]_i_1\ : label is "soft_lutpair107";
+  attribute SOFT_HLUTNM of \phase_odd[1]_i_1\ : label is "soft_lutpair100";
+  attribute SOFT_HLUTNM of \phase_odd[4]_i_1\ : label is "soft_lutpair108";
+  attribute SOFT_HLUTNM of \phase_odd[5]_i_1\ : label is "soft_lutpair108";
   attribute SOFT_HLUTNM of \phase_odd[7]_i_1\ : label is "soft_lutpair87";
   attribute ADDER_THRESHOLD of \phase_odd_reg[10]_i_2\ : label is 35;
   attribute ADDER_THRESHOLD of \phase_odd_reg[3]_i_2\ : label is 35;
   attribute ADDER_THRESHOLD of \phase_odd_reg[7]_i_2\ : label is 35;
-  attribute SOFT_HLUTNM of result_done_i_3 : label is "soft_lutpair98";
-  attribute SOFT_HLUTNM of s_axi_arready_INST_0 : label is "soft_lutpair106";
+  attribute SOFT_HLUTNM of result_done_i_5 : label is "soft_lutpair89";
+  attribute SOFT_HLUTNM of result_valid_i_1 : label is "soft_lutpair99";
+  attribute SOFT_HLUTNM of s_axi_arready_INST_0 : label is "soft_lutpair107";
   attribute SOFT_HLUTNM of s_axi_awready_INST_0 : label is "soft_lutpair84";
+  attribute SOFT_HLUTNM of \s_axi_bresp[1]_i_3\ : label is "soft_lutpair98";
   attribute X_INTERFACE_INFO : string;
   attribute X_INTERFACE_INFO of \s_axi_bresp_reg[1]\ : label is "xilinx.com:interface:aximm:1.0 S_AXI BRESP";
   attribute SOFT_HLUTNM of s_axi_bvalid_i_1 : label is "soft_lutpair98";
@@ -387639,76 +387654,77 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   attribute X_INTERFACE_INFO of \s_axi_rdata_reg[8]\ : label is "xilinx.com:interface:aximm:1.0 S_AXI RDATA";
   attribute X_INTERFACE_INFO of \s_axi_rdata_reg[9]\ : label is "xilinx.com:interface:aximm:1.0 S_AXI RDATA";
   attribute X_INTERFACE_INFO of \s_axi_rresp_reg[1]\ : label is "xilinx.com:interface:aximm:1.0 S_AXI RRESP";
-  attribute SOFT_HLUTNM of s_axi_rvalid_i_1 : label is "soft_lutpair106";
+  attribute SOFT_HLUTNM of s_axi_rvalid_i_1 : label is "soft_lutpair107";
   attribute X_INTERFACE_INFO of s_axi_rvalid_reg : label is "xilinx.com:interface:aximm:1.0 S_AXI RVALID";
   attribute SOFT_HLUTNM of s_axi_wready_INST_0 : label is "soft_lutpair83";
-  attribute SOFT_HLUTNM of \sqrt_input[0]_i_1\ : label is "soft_lutpair104";
-  attribute SOFT_HLUTNM of \sqrt_input[10]_i_1\ : label is "soft_lutpair132";
-  attribute SOFT_HLUTNM of \sqrt_input[11]_i_1\ : label is "soft_lutpair132";
-  attribute SOFT_HLUTNM of \sqrt_input[12]_i_1\ : label is "soft_lutpair131";
-  attribute SOFT_HLUTNM of \sqrt_input[13]_i_1\ : label is "soft_lutpair131";
-  attribute SOFT_HLUTNM of \sqrt_input[14]_i_1\ : label is "soft_lutpair130";
-  attribute SOFT_HLUTNM of \sqrt_input[15]_i_1\ : label is "soft_lutpair130";
-  attribute SOFT_HLUTNM of \sqrt_input[16]_i_1\ : label is "soft_lutpair129";
-  attribute SOFT_HLUTNM of \sqrt_input[17]_i_1\ : label is "soft_lutpair129";
-  attribute SOFT_HLUTNM of \sqrt_input[18]_i_1\ : label is "soft_lutpair128";
-  attribute SOFT_HLUTNM of \sqrt_input[19]_i_1\ : label is "soft_lutpair128";
-  attribute SOFT_HLUTNM of \sqrt_input[1]_i_1\ : label is "soft_lutpair103";
-  attribute SOFT_HLUTNM of \sqrt_input[20]_i_1\ : label is "soft_lutpair127";
-  attribute SOFT_HLUTNM of \sqrt_input[21]_i_1\ : label is "soft_lutpair127";
-  attribute SOFT_HLUTNM of \sqrt_input[22]_i_1\ : label is "soft_lutpair126";
-  attribute SOFT_HLUTNM of \sqrt_input[23]_i_1\ : label is "soft_lutpair126";
-  attribute SOFT_HLUTNM of \sqrt_input[24]_i_1\ : label is "soft_lutpair125";
-  attribute SOFT_HLUTNM of \sqrt_input[25]_i_1\ : label is "soft_lutpair125";
-  attribute SOFT_HLUTNM of \sqrt_input[26]_i_1\ : label is "soft_lutpair124";
-  attribute SOFT_HLUTNM of \sqrt_input[27]_i_1\ : label is "soft_lutpair124";
-  attribute SOFT_HLUTNM of \sqrt_input[28]_i_1\ : label is "soft_lutpair123";
-  attribute SOFT_HLUTNM of \sqrt_input[29]_i_1\ : label is "soft_lutpair123";
-  attribute SOFT_HLUTNM of \sqrt_input[2]_i_1\ : label is "soft_lutpair136";
-  attribute SOFT_HLUTNM of \sqrt_input[30]_i_1\ : label is "soft_lutpair122";
-  attribute SOFT_HLUTNM of \sqrt_input[31]_i_1\ : label is "soft_lutpair122";
-  attribute SOFT_HLUTNM of \sqrt_input[32]_i_1\ : label is "soft_lutpair121";
-  attribute SOFT_HLUTNM of \sqrt_input[33]_i_1\ : label is "soft_lutpair121";
-  attribute SOFT_HLUTNM of \sqrt_input[34]_i_1\ : label is "soft_lutpair120";
-  attribute SOFT_HLUTNM of \sqrt_input[35]_i_1\ : label is "soft_lutpair120";
-  attribute SOFT_HLUTNM of \sqrt_input[36]_i_1\ : label is "soft_lutpair119";
-  attribute SOFT_HLUTNM of \sqrt_input[37]_i_1\ : label is "soft_lutpair119";
-  attribute SOFT_HLUTNM of \sqrt_input[38]_i_1\ : label is "soft_lutpair118";
-  attribute SOFT_HLUTNM of \sqrt_input[39]_i_1\ : label is "soft_lutpair118";
-  attribute SOFT_HLUTNM of \sqrt_input[3]_i_1\ : label is "soft_lutpair136";
-  attribute SOFT_HLUTNM of \sqrt_input[40]_i_1\ : label is "soft_lutpair117";
-  attribute SOFT_HLUTNM of \sqrt_input[41]_i_1\ : label is "soft_lutpair117";
-  attribute SOFT_HLUTNM of \sqrt_input[42]_i_1\ : label is "soft_lutpair116";
-  attribute SOFT_HLUTNM of \sqrt_input[43]_i_1\ : label is "soft_lutpair116";
-  attribute SOFT_HLUTNM of \sqrt_input[44]_i_1\ : label is "soft_lutpair115";
-  attribute SOFT_HLUTNM of \sqrt_input[45]_i_1\ : label is "soft_lutpair115";
-  attribute SOFT_HLUTNM of \sqrt_input[46]_i_1\ : label is "soft_lutpair114";
-  attribute SOFT_HLUTNM of \sqrt_input[47]_i_1\ : label is "soft_lutpair114";
-  attribute SOFT_HLUTNM of \sqrt_input[48]_i_1\ : label is "soft_lutpair113";
-  attribute SOFT_HLUTNM of \sqrt_input[49]_i_1\ : label is "soft_lutpair113";
-  attribute SOFT_HLUTNM of \sqrt_input[4]_i_1\ : label is "soft_lutpair135";
-  attribute SOFT_HLUTNM of \sqrt_input[5]_i_1\ : label is "soft_lutpair135";
-  attribute SOFT_HLUTNM of \sqrt_input[6]_i_1\ : label is "soft_lutpair134";
-  attribute SOFT_HLUTNM of \sqrt_input[7]_i_1\ : label is "soft_lutpair134";
-  attribute SOFT_HLUTNM of \sqrt_input[8]_i_1\ : label is "soft_lutpair133";
-  attribute SOFT_HLUTNM of \sqrt_input[9]_i_1\ : label is "soft_lutpair133";
-  attribute SOFT_HLUTNM of \sqrt_remainder[1]_i_1\ : label is "soft_lutpair102";
-  attribute SOFT_HLUTNM of \sqrt_remainder[2]_i_1\ : label is "soft_lutpair103";
-  attribute SOFT_HLUTNM of \sqrt_remainder[3]_i_1\ : label is "soft_lutpair104";
+  attribute SOFT_HLUTNM of \sqrt_input[0]_i_1\ : label is "soft_lutpair105";
+  attribute SOFT_HLUTNM of \sqrt_input[10]_i_1\ : label is "soft_lutpair134";
+  attribute SOFT_HLUTNM of \sqrt_input[11]_i_1\ : label is "soft_lutpair134";
+  attribute SOFT_HLUTNM of \sqrt_input[12]_i_1\ : label is "soft_lutpair133";
+  attribute SOFT_HLUTNM of \sqrt_input[13]_i_1\ : label is "soft_lutpair133";
+  attribute SOFT_HLUTNM of \sqrt_input[14]_i_1\ : label is "soft_lutpair132";
+  attribute SOFT_HLUTNM of \sqrt_input[15]_i_1\ : label is "soft_lutpair132";
+  attribute SOFT_HLUTNM of \sqrt_input[16]_i_1\ : label is "soft_lutpair131";
+  attribute SOFT_HLUTNM of \sqrt_input[17]_i_1\ : label is "soft_lutpair131";
+  attribute SOFT_HLUTNM of \sqrt_input[18]_i_1\ : label is "soft_lutpair130";
+  attribute SOFT_HLUTNM of \sqrt_input[19]_i_1\ : label is "soft_lutpair130";
+  attribute SOFT_HLUTNM of \sqrt_input[1]_i_1\ : label is "soft_lutpair104";
+  attribute SOFT_HLUTNM of \sqrt_input[20]_i_1\ : label is "soft_lutpair129";
+  attribute SOFT_HLUTNM of \sqrt_input[21]_i_1\ : label is "soft_lutpair129";
+  attribute SOFT_HLUTNM of \sqrt_input[22]_i_1\ : label is "soft_lutpair128";
+  attribute SOFT_HLUTNM of \sqrt_input[23]_i_1\ : label is "soft_lutpair128";
+  attribute SOFT_HLUTNM of \sqrt_input[24]_i_1\ : label is "soft_lutpair127";
+  attribute SOFT_HLUTNM of \sqrt_input[25]_i_1\ : label is "soft_lutpair127";
+  attribute SOFT_HLUTNM of \sqrt_input[26]_i_1\ : label is "soft_lutpair126";
+  attribute SOFT_HLUTNM of \sqrt_input[27]_i_1\ : label is "soft_lutpair126";
+  attribute SOFT_HLUTNM of \sqrt_input[28]_i_1\ : label is "soft_lutpair125";
+  attribute SOFT_HLUTNM of \sqrt_input[29]_i_1\ : label is "soft_lutpair125";
+  attribute SOFT_HLUTNM of \sqrt_input[2]_i_1\ : label is "soft_lutpair138";
+  attribute SOFT_HLUTNM of \sqrt_input[30]_i_1\ : label is "soft_lutpair124";
+  attribute SOFT_HLUTNM of \sqrt_input[31]_i_1\ : label is "soft_lutpair124";
+  attribute SOFT_HLUTNM of \sqrt_input[32]_i_1\ : label is "soft_lutpair123";
+  attribute SOFT_HLUTNM of \sqrt_input[33]_i_1\ : label is "soft_lutpair123";
+  attribute SOFT_HLUTNM of \sqrt_input[34]_i_1\ : label is "soft_lutpair122";
+  attribute SOFT_HLUTNM of \sqrt_input[35]_i_1\ : label is "soft_lutpair122";
+  attribute SOFT_HLUTNM of \sqrt_input[36]_i_1\ : label is "soft_lutpair121";
+  attribute SOFT_HLUTNM of \sqrt_input[37]_i_1\ : label is "soft_lutpair121";
+  attribute SOFT_HLUTNM of \sqrt_input[38]_i_1\ : label is "soft_lutpair120";
+  attribute SOFT_HLUTNM of \sqrt_input[39]_i_1\ : label is "soft_lutpair120";
+  attribute SOFT_HLUTNM of \sqrt_input[3]_i_1\ : label is "soft_lutpair138";
+  attribute SOFT_HLUTNM of \sqrt_input[40]_i_1\ : label is "soft_lutpair119";
+  attribute SOFT_HLUTNM of \sqrt_input[41]_i_1\ : label is "soft_lutpair119";
+  attribute SOFT_HLUTNM of \sqrt_input[42]_i_1\ : label is "soft_lutpair118";
+  attribute SOFT_HLUTNM of \sqrt_input[43]_i_1\ : label is "soft_lutpair118";
+  attribute SOFT_HLUTNM of \sqrt_input[44]_i_1\ : label is "soft_lutpair117";
+  attribute SOFT_HLUTNM of \sqrt_input[45]_i_1\ : label is "soft_lutpair117";
+  attribute SOFT_HLUTNM of \sqrt_input[46]_i_1\ : label is "soft_lutpair116";
+  attribute SOFT_HLUTNM of \sqrt_input[47]_i_1\ : label is "soft_lutpair116";
+  attribute SOFT_HLUTNM of \sqrt_input[48]_i_1\ : label is "soft_lutpair115";
+  attribute SOFT_HLUTNM of \sqrt_input[49]_i_1\ : label is "soft_lutpair115";
+  attribute SOFT_HLUTNM of \sqrt_input[4]_i_1\ : label is "soft_lutpair137";
+  attribute SOFT_HLUTNM of \sqrt_input[5]_i_1\ : label is "soft_lutpair137";
+  attribute SOFT_HLUTNM of \sqrt_input[6]_i_1\ : label is "soft_lutpair136";
+  attribute SOFT_HLUTNM of \sqrt_input[7]_i_1\ : label is "soft_lutpair136";
+  attribute SOFT_HLUTNM of \sqrt_input[8]_i_1\ : label is "soft_lutpair135";
+  attribute SOFT_HLUTNM of \sqrt_input[9]_i_1\ : label is "soft_lutpair135";
+  attribute SOFT_HLUTNM of \sqrt_remainder[1]_i_1\ : label is "soft_lutpair103";
+  attribute SOFT_HLUTNM of \sqrt_remainder[2]_i_1\ : label is "soft_lutpair104";
+  attribute SOFT_HLUTNM of \sqrt_remainder[3]_i_1\ : label is "soft_lutpair105";
   attribute COMPARATOR_THRESHOLD of \sqrt_remainder_reg[24]_i_13\ : label is 11;
   attribute COMPARATOR_THRESHOLD of \sqrt_remainder_reg[24]_i_22\ : label is 11;
   attribute COMPARATOR_THRESHOLD of \sqrt_remainder_reg[24]_i_3\ : label is 11;
   attribute COMPARATOR_THRESHOLD of \sqrt_remainder_reg[24]_i_8\ : label is 11;
-  attribute SOFT_HLUTNM of \sqrt_root[0]_i_1\ : label is "soft_lutpair102";
-  attribute SOFT_HLUTNM of \sqrt_step[1]_i_1\ : label is "soft_lutpair110";
-  attribute SOFT_HLUTNM of \sqrt_step[2]_i_1\ : label is "soft_lutpair110";
+  attribute SOFT_HLUTNM of \sqrt_root[0]_i_1\ : label is "soft_lutpair103";
+  attribute SOFT_HLUTNM of \sqrt_step[1]_i_1\ : label is "soft_lutpair112";
+  attribute SOFT_HLUTNM of \sqrt_step[2]_i_1\ : label is "soft_lutpair112";
   attribute SOFT_HLUTNM of \sqrt_step[3]_i_1\ : label is "soft_lutpair92";
   attribute SOFT_HLUTNM of \sqrt_step[4]_i_3\ : label is "soft_lutpair92";
-  attribute SOFT_HLUTNM of \state[4]_i_14\ : label is "soft_lutpair138";
-  attribute SOFT_HLUTNM of \state[4]_i_15\ : label is "soft_lutpair89";
-  attribute SOFT_HLUTNM of \state[4]_i_7\ : label is "soft_lutpair89";
+  attribute SOFT_HLUTNM of \state[4]_i_13\ : label is "soft_lutpair110";
+  attribute SOFT_HLUTNM of \state[4]_i_18\ : label is "soft_lutpair110";
+  attribute SOFT_HLUTNM of \state[4]_i_3\ : label is "soft_lutpair89";
   attribute SOFT_HLUTNM of w_pending_i_1 : label is "soft_lutpair83";
 begin
+  czt_scope <= \^czt_scope\;
   s_axi_bresp(0) <= \^s_axi_bresp\(0);
   s_axi_bvalid <= \^s_axi_bvalid\;
   s_axi_rvalid <= \^s_axi_rvalid\;
@@ -388151,14 +388167,14 @@ adc_capture_reset_reg: unisim.vcomponents.FDRE
         port map (
       I0 => adc_rst,
       I1 => s_axi_aresetn,
-      O => capture_reset
+      O => \adc_reset_sync[1]_i_1_n_0\
     );
 \adc_reset_sync_reg[0]\: unisim.vcomponents.FDPE
      port map (
       C => adc_clk,
       CE => '1',
       D => '0',
-      PRE => capture_reset,
+      PRE => \adc_reset_sync[1]_i_1_n_0\,
       Q => adc_reset_sync(0)
     );
 \adc_reset_sync_reg[1]\: unisim.vcomponents.FDPE
@@ -388166,7 +388182,7 @@ adc_capture_reset_reg: unisim.vcomponents.FDRE
       C => adc_clk,
       CE => '1',
       D => adc_reset_sync(0),
-      PRE => capture_reset,
+      PRE => \adc_reset_sync[1]_i_1_n_0\,
       Q => adc_reset_sync(1)
     );
 \amplitude_q8_reg[0]\: unisim.vcomponents.FDRE
@@ -388385,7 +388401,7 @@ apply_kernel0: entity work.system_iq_fft_czt_axi_0_0_iq_czt_cmul
       ad_reg_7(3 downto 0) => ad_reg_26(3 downto 0),
       ad_reg_8(3 downto 0) => ad_reg_27(3 downto 0),
       ad_reg_9(3 downto 0) => ad_reg_28(3 downto 0),
-      \banks[26].mem_reg\ => transform_n_748,
+      \banks[26].mem_reg\ => transform_n_747,
       \banks[26].mem_reg_0\(15) => \pre_chirp[0].apply_input_chirp_n_164\,
       \banks[26].mem_reg_0\(14) => \pre_chirp[0].apply_input_chirp_n_165\,
       \banks[26].mem_reg_0\(13) => \pre_chirp[0].apply_input_chirp_n_166\,
@@ -388468,7 +388484,7 @@ apply_kernel1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_cmul_0
       ad_reg_7(3 downto 0) => ad_reg_35(3 downto 0),
       ad_reg_8(3 downto 0) => ad_reg_36(3 downto 0),
       ad_reg_9(3 downto 0) => ad_reg_37(3 downto 0),
-      \banks[26].mem_reg\ => transform_n_748,
+      \banks[26].mem_reg\ => transform_n_747,
       \im_reg[20]_0\(3 downto 0) => \im_reg[20]_0\(3 downto 0),
       \im_reg[39]_0\(23 downto 0) => \im_reg[39]_20\(23 downto 0),
       \im_reg[40]_0\(20 downto 0) => \im_reg[40]\(20 downto 0),
@@ -388945,9 +388961,9 @@ capture_ack_i_1: unisim.vcomponents.LUT6
     )
         port map (
       I0 => capture_ack_reg_n_0,
-      I1 => adc_valid_q0,
-      I2 => capture_index_reg(9),
-      I3 => adc_valid_i0,
+      I1 => capture_index_reg(9),
+      I2 => adc_valid_i0,
+      I3 => adc_valid_q0,
       I4 => capture_ack_i_2_n_0,
       I5 => \capture_index[9]_i_1_n_0\,
       O => capture_ack_i_1_n_0
@@ -389117,7 +389133,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_29_in,
+      CE => p_27_in,
       D => p_0_in(0),
       Q => capture_index_reg(0),
       R => \capture_index[9]_i_1_n_0\
@@ -389125,7 +389141,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[1]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_29_in,
+      CE => p_27_in,
       D => p_0_in(1),
       Q => capture_index_reg(1),
       R => \capture_index[9]_i_1_n_0\
@@ -389133,7 +389149,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[2]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_29_in,
+      CE => p_27_in,
       D => p_0_in(2),
       Q => capture_index_reg(2),
       R => \capture_index[9]_i_1_n_0\
@@ -389141,7 +389157,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[3]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_29_in,
+      CE => p_27_in,
       D => p_0_in(3),
       Q => capture_index_reg(3),
       R => \capture_index[9]_i_1_n_0\
@@ -389149,7 +389165,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[4]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_29_in,
+      CE => p_27_in,
       D => p_0_in(4),
       Q => capture_index_reg(4),
       R => \capture_index[9]_i_1_n_0\
@@ -389157,7 +389173,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[5]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_29_in,
+      CE => p_27_in,
       D => p_0_in(5),
       Q => capture_index_reg(5),
       R => \capture_index[9]_i_1_n_0\
@@ -389165,7 +389181,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[6]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_29_in,
+      CE => p_27_in,
       D => p_0_in(6),
       Q => capture_index_reg(6),
       R => \capture_index[9]_i_1_n_0\
@@ -389173,7 +389189,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[7]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_29_in,
+      CE => p_27_in,
       D => p_0_in(7),
       Q => capture_index_reg(7),
       R => \capture_index[9]_i_1_n_0\
@@ -389181,7 +389197,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[8]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_29_in,
+      CE => p_27_in,
       D => p_0_in(8),
       Q => capture_index_reg(8),
       R => \capture_index[9]_i_1_n_0\
@@ -389189,31 +389205,34 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[9]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_29_in,
+      CE => p_27_in,
       D => p_0_in(9),
       Q => capture_index_reg(9),
       R => \capture_index[9]_i_1_n_0\
     );
-capture_request_i_1: unisim.vcomponents.LUT6
+capture_request_i_1: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"FFFFF3FF00000002"
+      INIT => X"FF040404"
     )
         port map (
-      I0 => \state[4]_i_4_n_0\,
-      I1 => capture_ack_sync(1),
-      I2 => capture_request_i_2_n_0,
-      I3 => \state_reg_n_0_[0]\,
-      I4 => \host_count[5]_i_3_n_0\,
-      I5 => capture_request_reg_n_0,
+      I0 => capture_request_i_2_n_0,
+      I1 => trigger_in,
+      I2 => trigger_previous,
+      I3 => \load_count[9]_i_4_n_0\,
+      I4 => capture_request_reg_n_0,
       O => capture_request_i_1_n_0
     );
-capture_request_i_2: unisim.vcomponents.LUT2
+capture_request_i_2: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"E"
+      INIT => X"FFFFFFFFFFFFFFFE"
     )
         port map (
-      I0 => \state_reg_n_0_[1]\,
+      I0 => capture_ack_sync(1),
       I1 => \state_reg_n_0_[2]\,
+      I2 => \state_reg_n_0_[1]\,
+      I3 => \state_reg_n_0_[0]\,
+      I4 => \state_reg_n_0_[4]\,
+      I5 => \state_reg_n_0_[3]\,
       O => capture_request_i_2_n_0
     );
 capture_request_reg: unisim.vcomponents.FDRE
@@ -389222,6 +389241,43 @@ capture_request_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => capture_request_i_1_n_0,
       Q => capture_request_reg_n_0,
+      R => reset
+    );
+capture_started_i_1: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"000000EA00000000"
+    )
+        port map (
+      I0 => capture_started,
+      I1 => adc_valid_i0,
+      I2 => adc_valid_q0,
+      I3 => capture_ack_reg_n_0,
+      I4 => adc_capture_reset,
+      I5 => adc_request_sync(1),
+      O => capture_started_i_1_n_0
+    );
+capture_started_reg: unisim.vcomponents.FDRE
+     port map (
+      C => adc_clk,
+      CE => '1',
+      D => capture_started_i_1_n_0,
+      Q => capture_started,
+      R => '0'
+    );
+\capture_started_sync_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => s_axi_aclk,
+      CE => '1',
+      D => capture_started,
+      Q => capture_started_sync(0),
+      R => reset
+    );
+\capture_started_sync_reg[1]\: unisim.vcomponents.FDRE
+     port map (
+      C => s_axi_aclk,
+      CE => '1',
+      D => capture_started_sync(0),
+      Q => capture_started_sync(1),
       R => reset
     );
 chirp_lut: entity work.system_iq_fft_czt_axi_0_0_iq_czt_chirp_rom
@@ -389493,6 +389549,36 @@ command_strobed_reg: unisim.vcomponents.FDRE
       D => command_strobed_i_1_n_0,
       Q => command_strobed_reg_n_0,
       R => '0'
+    );
+czt_scope_i_2: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FEFFFEFF00040000"
+    )
+        port map (
+      I0 => czt_scope_i_3_n_0,
+      I1 => \state_reg_n_0_[0]\,
+      I2 => \state_reg_n_0_[3]\,
+      I3 => \state_reg_n_0_[4]\,
+      I4 => capture_started_sync(1),
+      I5 => \^czt_scope\,
+      O => czt_scope_i_2_n_0
+    );
+czt_scope_i_3: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"E"
+    )
+        port map (
+      I0 => \state_reg_n_0_[1]\,
+      I1 => \state_reg_n_0_[2]\,
+      O => czt_scope_i_3_n_0
+    );
+czt_scope_reg: unisim.vcomponents.FDRE
+     port map (
+      C => s_axi_aclk,
+      CE => '1',
+      D => czt_scope_i_2_n_0,
+      Q => \^czt_scope\,
+      R => reset
     );
 \elapsed[0]_i_1\: unisim.vcomponents.LUT1
     generic map(
@@ -390357,15 +390443,15 @@ fine_millihz_q16_reg: unisim.vcomponents.DSP48E1
     );
 \first_sample[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000200000"
+      INIT => X"0000000800000000"
     )
         port map (
-      I0 => adc_valid_i0,
-      I1 => capture_index_reg(0),
-      I2 => adc_valid_q0,
+      I0 => adc_valid_q0,
+      I1 => adc_valid_i0,
+      I2 => capture_index_reg(0),
       I3 => capture_ack_reg_n_0,
-      I4 => adc_request_sync(1),
-      I5 => adc_capture_reset,
+      I4 => adc_capture_reset,
+      I5 => adc_request_sync(1),
       O => first_sample0
     );
 \first_sample_reg[0]\: unisim.vcomponents.FDRE
@@ -391823,7 +391909,7 @@ g0_b4: unisim.vcomponents.LUT5
      port map (
       C => s_axi_aclk,
       CE => '1',
-      D => p_22_in,
+      D => p_20_in,
       Q => \host_valid_reg_n_0_[0]\,
       R => reset
     );
@@ -391872,7 +391958,7 @@ g0_b4: unisim.vcomponents.LUT5
       C => s_axi_aclk,
       CE => '1',
       D => \host_valid_reg_n_0_[5]\,
-      Q => p_0_in8_in,
+      Q => p_0_in9_in,
       R => reset
     );
 input_frame_reg: unisim.vcomponents.RAMB36E1
@@ -392006,14 +392092,14 @@ input_frame_reg: unisim.vcomponents.RAMB36E1
       RSTREGB => '0',
       SBITERR => NLW_input_frame_reg_SBITERR_UNCONNECTED,
       WEA(3 downto 0) => B"0000",
-      WEBWE(7) => p_29_in,
-      WEBWE(6) => p_29_in,
-      WEBWE(5) => p_29_in,
-      WEBWE(4) => p_29_in,
-      WEBWE(3) => p_29_in,
-      WEBWE(2) => p_29_in,
-      WEBWE(1) => p_29_in,
-      WEBWE(0) => p_29_in
+      WEBWE(7) => p_27_in,
+      WEBWE(6) => p_27_in,
+      WEBWE(5) => p_27_in,
+      WEBWE(4) => p_27_in,
+      WEBWE(3) => p_27_in,
+      WEBWE(2) => p_27_in,
+      WEBWE(1) => p_27_in,
+      WEBWE(0) => p_27_in
     );
 input_frame_reg_i_1: unisim.vcomponents.LUT4
     generic map(
@@ -392028,15 +392114,15 @@ input_frame_reg_i_1: unisim.vcomponents.LUT4
     );
 input_frame_reg_i_2: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"00004000"
+      INIT => X"00080000"
     )
         port map (
-      I0 => capture_ack_reg_n_0,
+      I0 => adc_valid_i0,
       I1 => adc_valid_q0,
-      I2 => adc_valid_i0,
-      I3 => adc_request_sync(1),
-      I4 => adc_capture_reset,
-      O => p_29_in
+      I2 => capture_ack_reg_n_0,
+      I3 => adc_capture_reset,
+      I4 => adc_request_sync(1),
+      O => p_27_in
     );
 kernel_lut: entity work.system_iq_fft_czt_axi_0_0_iq_czt_kernel_rom
      port map (
@@ -392574,13 +392660,13 @@ kernel_lut: entity work.system_iq_fft_czt_axi_0_0_iq_czt_kernel_rom
       I0 => loading_fine,
       I1 => transform_n_745,
       I2 => \load_count_reg_n_0_[9]\,
-      O => p_32_in
+      O => p_30_in
     );
 \load_valid_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
       CE => '1',
-      D => p_32_in,
+      D => p_30_in,
       Q => \load_valid_reg_n_0_[0]\,
       R => reset
     );
@@ -393036,9 +393122,9 @@ pair_valid_i_1: unisim.vcomponents.LUT6
       I0 => pair_valid_i_2_n_0,
       I1 => \host_valid_reg_n_0_[5]\,
       I2 => accept00,
-      I3 => accept0019_in,
+      I3 => accept0017_in,
       I4 => accept10,
-      I5 => accept1018_in,
+      I5 => accept1016_in,
       O => pair_valid0
     );
 pair_valid_i_10: unisim.vcomponents.LUT2
@@ -393637,7 +393723,7 @@ pair_valid_reg_i_4: unisim.vcomponents.CARRY4
      port map (
       CI => pair_valid_reg_i_11_n_0,
       CO(3 downto 2) => NLW_pair_valid_reg_i_4_CO_UNCONNECTED(3 downto 2),
-      CO(1) => accept0019_in,
+      CO(1) => accept0017_in,
       CO(0) => pair_valid_reg_i_4_n_3,
       CYINIT => '0',
       DI(3 downto 2) => B"00",
@@ -393666,7 +393752,7 @@ pair_valid_reg_i_6: unisim.vcomponents.CARRY4
      port map (
       CI => pair_valid_reg_i_19_n_0,
       CO(3 downto 2) => NLW_pair_valid_reg_i_6_CO_UNCONNECTED(3 downto 2),
-      CO(1) => accept1018_in,
+      CO(1) => accept1016_in,
       CO(0) => pair_valid_reg_i_6_n_3,
       CYINIT => '0',
       DI(3 downto 2) => B"00",
@@ -395627,7 +395713,7 @@ power_lane0: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power
     );
 power_lane1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power_1
      port map (
-      CO(0) => accept1018_in,
+      CO(0) => accept1016_in,
       D(49) => power_lane1_n_98,
       D(48) => power_lane1_n_99,
       D(47) => power_lane1_n_100,
@@ -395693,7 +395779,7 @@ power_lane1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power_1
       \pair_power_reg[49]\(49 downto 0) => power0(49 downto 0),
       \pair_power_reg[49]_0\(0) => accept10,
       \pair_power_reg[49]_1\(0) => accept00,
-      \pair_power_reg[49]_2\(0) => accept0019_in,
+      \pair_power_reg[49]_2\(0) => accept0017_in,
       \pair_power_reg[49]_i_16_0\(3) => power_lane0_n_154,
       \pair_power_reg[49]_i_16_0\(2) => power_lane0_n_155,
       \pair_power_reg[49]_i_16_0\(1) => power_lane0_n_156,
@@ -395801,7 +395887,7 @@ power_lane1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power_1
       ad_reg_9(3 downto 0) => ad_reg_207(3 downto 0),
       \banks[26].mem_reg\ => transform_n_745,
       \banks[26].mem_reg_0\(16 downto 0) => inverse_im0(24 downto 8),
-      \banks[26].mem_reg_1\ => transform_n_748,
+      \banks[26].mem_reg_1\ => transform_n_747,
       \banks[26].mem_reg_2\(16 downto 0) => kernel_product0(49 downto 33),
       \im_reg[20]_0\(3 downto 0) => \im_reg[20]_17\(3 downto 0),
       \im_reg[39]_0\(23 downto 0) => \im_reg[39]_16\(23 downto 0),
@@ -396293,7 +396379,7 @@ power_lane1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power_1
       ad_reg_9(3 downto 0) => ad_reg_227(3 downto 0),
       \banks[26].mem_reg\ => transform_n_745,
       \banks[26].mem_reg_0\(16 downto 0) => inverse_im1(24 downto 8),
-      \banks[26].mem_reg_1\ => transform_n_748,
+      \banks[26].mem_reg_1\ => transform_n_747,
       \banks[26].mem_reg_2\(16 downto 0) => kernel_product1(49 downto 33),
       \im_reg[20]_0\(3 downto 0) => \im_reg[20]_19\(3 downto 0),
       \im_reg[39]_0\(23 downto 0) => \im_reg[39]_18\(23 downto 0),
@@ -396951,42 +397037,66 @@ power_lane1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power_1
       Q => \processing_cycles_reg_n_0_[9]\,
       R => reset
     );
-result_done_i_1: unisim.vcomponents.LUT6
+result_done_i_1: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"ABFFFFFFAAAAAAAA"
+      INIT => X"ABBBA888"
     )
         port map (
       I0 => processing_cycles,
       I1 => result_done_i_2_n_0,
-      I2 => \command_reg_n_0_[1]\,
-      I3 => result_done_i_3_n_0,
-      I4 => command_strobed_reg_n_0,
-      I5 => result_done_reg_n_0,
+      I2 => result_done_i_3_n_0,
+      I3 => result_done_i_4_n_0,
+      I4 => result_done_reg_n_0,
       O => result_done_i_1_n_0
     );
 result_done_i_2: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000000004"
+      INIT => X"0000000022222322"
     )
         port map (
-      I0 => \state_reg_n_0_[3]\,
-      I1 => \command_reg_n_0_[0]\,
-      I2 => capture_ack_sync(1),
-      I3 => \state_reg_n_0_[2]\,
-      I4 => \state_reg_n_0_[1]\,
-      I5 => \state_reg_n_0_[0]\,
+      I0 => \state_reg_n_0_[4]\,
+      I1 => result_done_i_5_n_0,
+      I2 => trigger_previous,
+      I3 => trigger_in,
+      I4 => capture_ack_sync(1),
+      I5 => \state_reg_n_0_[3]\,
       O => result_done_i_2_n_0
     );
-result_done_i_3: unisim.vcomponents.LUT4
+result_done_i_3: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0040"
+      INIT => X"0000000000000001"
     )
         port map (
-      I0 => \^s_axi_bvalid\,
-      I1 => aw_pending,
-      I2 => w_pending_reg_n_0,
-      I3 => \s_axi_bresp[1]_i_4_n_0\,
+      I0 => \write_address_reg_n_0_[2]\,
+      I1 => \write_address_reg_n_0_[3]\,
+      I2 => \write_address_reg_n_0_[0]\,
+      I3 => \write_address_reg_n_0_[1]\,
+      I4 => \write_address_reg_n_0_[5]\,
+      I5 => \write_address_reg_n_0_[4]\,
       O => result_done_i_3_n_0
+    );
+result_done_i_4: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0040000000000000"
+    )
+        port map (
+      I0 => \command_reg_n_0_[0]\,
+      I1 => \command_reg_n_0_[1]\,
+      I2 => command_strobed_reg_n_0,
+      I3 => \^s_axi_bvalid\,
+      I4 => aw_pending,
+      I5 => w_pending_reg_n_0,
+      O => result_done_i_4_n_0
+    );
+result_done_i_5: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"FE"
+    )
+        port map (
+      I0 => \state_reg_n_0_[2]\,
+      I1 => \state_reg_n_0_[1]\,
+      I2 => \state_reg_n_0_[0]\,
+      O => result_done_i_5_n_0
     );
 result_done_reg: unisim.vcomponents.FDRE
      port map (
@@ -396996,30 +397106,16 @@ result_done_reg: unisim.vcomponents.FDRE
       Q => result_done_reg_n_0,
       R => reset
     );
-result_valid_i_1: unisim.vcomponents.LUT5
+result_valid_i_1: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"888F8880"
+      INIT => X"8F80"
     )
         port map (
       I0 => frequency_millihz2,
       I1 => \state_reg_n_0_[4]\,
-      I2 => processing_cycles,
-      I3 => result_valid_i_2_n_0,
-      I4 => result_valid,
+      I2 => result_done_i_2_n_0,
+      I3 => result_valid,
       O => result_valid_i_1_n_0
-    );
-result_valid_i_2: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0000000100000000"
-    )
-        port map (
-      I0 => \state_reg_n_0_[3]\,
-      I1 => \state_reg_n_0_[0]\,
-      I2 => \state_reg_n_0_[1]\,
-      I3 => \state_reg_n_0_[2]\,
-      I4 => capture_ack_sync(1),
-      I5 => \state[4]_i_4_n_0\,
-      O => result_valid_i_2_n_0
     );
 result_valid_reg: unisim.vcomponents.FDRE
      port map (
@@ -397048,46 +397144,32 @@ s_axi_awready_INST_0: unisim.vcomponents.LUT3
       I2 => aw_pending,
       O => s_axi_awready
     );
+\s_axi_bresp[1]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FEFFFE00"
+    )
+        port map (
+      I0 => \write_address_reg_n_0_[1]\,
+      I1 => \write_address_reg_n_0_[0]\,
+      I2 => \s_axi_bresp[1]_i_2_n_0\,
+      I3 => commit,
+      I4 => \^s_axi_bresp\(0),
+      O => \s_axi_bresp[1]_i_1_n_0\
+    );
 \s_axi_bresp[1]_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FF80FFFFFF800000"
+      INIT => X"FFFFFFFFFFFFFFF8"
     )
         port map (
-      I0 => \s_axi_bresp[1]_i_3_n_0\,
+      I0 => \command_reg_n_0_[0]\,
       I1 => command_strobed_reg_n_0,
-      I2 => \command_reg_n_0_[0]\,
-      I3 => \s_axi_bresp[1]_i_4_n_0\,
-      I4 => commit,
-      I5 => \^s_axi_bresp\(0),
+      I2 => \write_address_reg_n_0_[4]\,
+      I3 => \write_address_reg_n_0_[5]\,
+      I4 => \write_address_reg_n_0_[3]\,
+      I5 => \write_address_reg_n_0_[2]\,
       O => \s_axi_bresp[1]_i_2_n_0\
     );
-\s_axi_bresp[1]_i_3\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
-    )
-        port map (
-      I0 => capture_ack_sync(1),
-      I1 => \state_reg_n_0_[2]\,
-      I2 => \state_reg_n_0_[1]\,
-      I3 => \state_reg_n_0_[0]\,
-      I4 => \state_reg_n_0_[4]\,
-      I5 => \state_reg_n_0_[3]\,
-      O => \s_axi_bresp[1]_i_3_n_0\
-    );
-\s_axi_bresp[1]_i_4\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
-    )
-        port map (
-      I0 => \write_address_reg_n_0_[4]\,
-      I1 => \write_address_reg_n_0_[5]\,
-      I2 => \write_address_reg_n_0_[2]\,
-      I3 => \write_address_reg_n_0_[3]\,
-      I4 => \write_address_reg_n_0_[1]\,
-      I5 => \write_address_reg_n_0_[0]\,
-      O => \s_axi_bresp[1]_i_4_n_0\
-    );
-\s_axi_bresp[1]_i_5\: unisim.vcomponents.LUT3
+\s_axi_bresp[1]_i_3\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"08"
     )
@@ -397101,7 +397183,7 @@ s_axi_awready_INST_0: unisim.vcomponents.LUT3
      port map (
       C => s_axi_aclk,
       CE => '1',
-      D => \s_axi_bresp[1]_i_2_n_0\,
+      D => \s_axi_bresp[1]_i_1_n_0\,
       Q => \^s_axi_bresp\(0),
       R => reset
     );
@@ -397142,7 +397224,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => s_axi_araddr(2),
-      I1 => \s_axi_bresp[1]_i_3_n_0\,
+      I1 => capture_request_i_2_n_0,
       I2 => s_axi_araddr(4),
       I3 => s_axi_araddr(3),
       I4 => \s_axi_rdata[30]_i_2_n_0\,
@@ -397768,7 +397850,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
         port map (
       I0 => s_axi_arvalid,
       I1 => \^s_axi_rvalid\,
-      O => s_axi_rvalid024_out
+      O => s_axi_rvalid022_out
     );
 \s_axi_rdata[31]_i_2\: unisim.vcomponents.LUT4
     generic map(
@@ -397984,7 +398066,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[0]_i_1_n_0\,
       Q => s_axi_rdata(0),
       R => reset
@@ -397992,7 +398074,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[10]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[10]_i_1_n_0\,
       Q => s_axi_rdata(10),
       R => reset
@@ -398000,7 +398082,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[11]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[11]_i_1_n_0\,
       Q => s_axi_rdata(11),
       R => reset
@@ -398008,7 +398090,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[12]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[12]_i_1_n_0\,
       Q => s_axi_rdata(12),
       R => reset
@@ -398016,7 +398098,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[13]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[13]_i_1_n_0\,
       Q => s_axi_rdata(13),
       R => reset
@@ -398024,7 +398106,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[14]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[14]_i_1_n_0\,
       Q => s_axi_rdata(14),
       R => reset
@@ -398032,7 +398114,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[15]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[15]_i_1_n_0\,
       Q => s_axi_rdata(15),
       R => reset
@@ -398040,7 +398122,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[16]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[16]_i_1_n_0\,
       Q => s_axi_rdata(16),
       R => reset
@@ -398048,7 +398130,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[17]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[17]_i_1_n_0\,
       Q => s_axi_rdata(17),
       R => reset
@@ -398056,7 +398138,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[18]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[18]_i_1_n_0\,
       Q => s_axi_rdata(18),
       R => reset
@@ -398064,7 +398146,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[19]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[19]_i_1_n_0\,
       Q => s_axi_rdata(19),
       R => reset
@@ -398072,7 +398154,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[1]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[1]_i_1_n_0\,
       Q => s_axi_rdata(1),
       R => reset
@@ -398080,7 +398162,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[20]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[20]_i_1_n_0\,
       Q => s_axi_rdata(20),
       R => reset
@@ -398088,7 +398170,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[21]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[21]_i_1_n_0\,
       Q => s_axi_rdata(21),
       R => reset
@@ -398096,7 +398178,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[22]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[22]_i_1_n_0\,
       Q => s_axi_rdata(22),
       R => reset
@@ -398104,7 +398186,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[23]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[23]_i_1_n_0\,
       Q => s_axi_rdata(23),
       R => reset
@@ -398112,7 +398194,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[24]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[24]_i_1_n_0\,
       Q => s_axi_rdata(24),
       R => reset
@@ -398120,7 +398202,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[25]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[25]_i_1_n_0\,
       Q => s_axi_rdata(25),
       R => reset
@@ -398128,7 +398210,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[26]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[26]_i_1_n_0\,
       Q => s_axi_rdata(26),
       R => reset
@@ -398136,7 +398218,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[27]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[27]_i_1_n_0\,
       Q => s_axi_rdata(27),
       R => reset
@@ -398144,7 +398226,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[28]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[28]_i_1_n_0\,
       Q => s_axi_rdata(28),
       R => reset
@@ -398152,7 +398234,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[29]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[29]_i_1_n_0\,
       Q => s_axi_rdata(29),
       R => reset
@@ -398160,7 +398242,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[2]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[2]_i_1_n_0\,
       Q => s_axi_rdata(2),
       R => reset
@@ -398168,7 +398250,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[30]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[30]_i_1_n_0\,
       Q => s_axi_rdata(30),
       R => reset
@@ -398176,7 +398258,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[31]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[31]_i_2_n_0\,
       Q => s_axi_rdata(31),
       R => reset
@@ -398184,7 +398266,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[3]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[3]_i_1_n_0\,
       Q => s_axi_rdata(3),
       R => reset
@@ -398192,7 +398274,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[4]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[4]_i_1_n_0\,
       Q => s_axi_rdata(4),
       R => reset
@@ -398200,7 +398282,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[5]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[5]_i_1_n_0\,
       Q => s_axi_rdata(5),
       R => reset
@@ -398208,7 +398290,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[6]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[6]_i_1_n_0\,
       Q => s_axi_rdata(6),
       R => reset
@@ -398216,7 +398298,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[7]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[7]_i_1_n_0\,
       Q => s_axi_rdata(7),
       R => reset
@@ -398224,7 +398306,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[8]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[8]_i_1_n_0\,
       Q => s_axi_rdata(8),
       R => reset
@@ -398232,7 +398314,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[9]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rdata[9]_i_1_n_0\,
       Q => s_axi_rdata(9),
       R => reset
@@ -398253,7 +398335,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rresp_reg[1]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid024_out,
+      CE => s_axi_rvalid022_out,
       D => \s_axi_rresp[1]_i_1_n_0\,
       Q => s_axi_rresp(0),
       R => reset
@@ -398686,12 +398768,12 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
     );
 \sqrt_input[46]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"AC"
+      INIT => X"B8"
     )
         port map (
       I0 => \sqrt_input_reg_n_0_[44]\,
-      I1 => \peak_power_reg_n_0_[46]\,
-      I2 => \state_reg_n_0_[0]\,
+      I1 => \state_reg_n_0_[0]\,
+      I2 => \peak_power_reg_n_0_[46]\,
       O => sqrt_input(46)
     );
 \sqrt_input[47]_i_1\: unisim.vcomponents.LUT3
@@ -398706,12 +398788,12 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
     );
 \sqrt_input[48]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"AC"
+      INIT => X"B8"
     )
         port map (
       I0 => \sqrt_input_reg_n_0_[46]\,
-      I1 => \peak_power_reg_n_0_[48]\,
-      I2 => \state_reg_n_0_[0]\,
+      I1 => \state_reg_n_0_[0]\,
+      I2 => \peak_power_reg_n_0_[48]\,
       O => sqrt_input(48)
     );
 \sqrt_input[49]_i_1\: unisim.vcomponents.LUT3
@@ -400649,6 +400731,19 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
     );
 \state[4]_i_10\: unisim.vcomponents.LUT6
     generic map(
+      INIT => X"2000000000000000"
+    )
+        port map (
+      I0 => \load_tag_reg[7][3]__0_n_0\,
+      I1 => \state_reg_n_0_[3]\,
+      I2 => \state[4]_i_13_n_0\,
+      I3 => \load_tag_reg[7][0]__0_n_0\,
+      I4 => \load_tag_reg[7][1]__0_n_0\,
+      I5 => \load_tag_reg[7][2]__0_n_0\,
+      O => \state[4]_i_10_n_0\
+    );
+\state[4]_i_11\: unisim.vcomponents.LUT6
+    generic map(
       INIT => X"8000000000000000"
     )
         port map (
@@ -400658,9 +400753,9 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I3 => \load_tag_reg_n_0_[0][5]\,
       I4 => \load_valid_reg_n_0_[0]\,
       I5 => \load_tag_reg_n_0_[0][8]\,
-      O => \state[4]_i_10_n_0\
+      O => \state[4]_i_11_n_0\
     );
-\state[4]_i_11\: unisim.vcomponents.LUT6
+\state[4]_i_12\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"2000000000000000"
     )
@@ -400670,42 +400765,19 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I2 => \load_tag_reg_n_0_[0][2]\,
       I3 => \load_tag_reg_n_0_[0][1]\,
       I4 => \load_tag_reg_n_0_[0][0]\,
-      I5 => \state[4]_i_15_n_0\,
-      O => \state[4]_i_11_n_0\
+      I5 => \state[4]_i_18_n_0\,
+      O => \state[4]_i_12_n_0\
     );
-\state[4]_i_13\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0000000000000080"
-    )
-        port map (
-      I0 => sqrt_step(3),
-      I1 => sqrt_step(4),
-      I2 => \state[4]_i_14_n_0\,
-      I3 => sqrt_step(0),
-      I4 => sqrt_step(1),
-      I5 => sqrt_step(2),
-      O => \state[4]_i_13_n_0\
-    );
-\state[4]_i_14\: unisim.vcomponents.LUT2
+\state[4]_i_13\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"8"
     )
         port map (
       I0 => \state_reg_n_0_[1]\,
       I1 => \state_reg_n_0_[2]\,
-      O => \state[4]_i_14_n_0\
+      O => \state[4]_i_13_n_0\
     );
-\state[4]_i_15\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"04"
-    )
-        port map (
-      I0 => \state_reg_n_0_[2]\,
-      I1 => \state_reg_n_0_[1]\,
-      I2 => \state_reg_n_0_[0]\,
-      O => \state[4]_i_15_n_0\
-    );
-\state[4]_i_16\: unisim.vcomponents.LUT5
+\state[4]_i_14\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"FBFF0400"
     )
@@ -400715,9 +400787,9 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I2 => \state_reg_n_0_[4]\,
       I3 => \state_reg_n_0_[0]\,
       I4 => \host_tag_reg[6]_3\(9),
-      O => \state[4]_i_16_n_0\
+      O => \state[4]_i_14_n_0\
     );
-\state[4]_i_17\: unisim.vcomponents.LUT3
+\state[4]_i_15\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"80"
     )
@@ -400725,9 +400797,9 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I0 => \host_tag_reg[6]_3\(8),
       I1 => \host_tag_reg[6]_3\(7),
       I2 => \host_tag_reg[6]_3\(6),
-      O => \state[4]_i_17_n_0\
+      O => \state[4]_i_15_n_0\
     );
-\state[4]_i_18\: unisim.vcomponents.LUT4
+\state[4]_i_16\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"8002"
     )
@@ -400736,9 +400808,9 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I1 => \host_tag_reg[6]_3\(5),
       I2 => \host_tag_reg[6]_3\(4),
       I3 => \host_select[3]_i_17_n_0\,
-      O => \state[4]_i_18_n_0\
+      O => \state[4]_i_16_n_0\
     );
-\state[4]_i_19\: unisim.vcomponents.LUT4
+\state[4]_i_17\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"8002"
     )
@@ -400747,30 +400819,41 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I1 => \host_tag_reg[6]_3\(1),
       I2 => \host_tag_reg[6]_3\(0),
       I3 => \host_select[3]_i_17_n_0\,
-      O => \state[4]_i_19_n_0\
+      O => \state[4]_i_17_n_0\
     );
-\state[4]_i_3\: unisim.vcomponents.LUT4
+\state[4]_i_18\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"FFFE"
+      INIT => X"04"
     )
         port map (
-      I0 => \state_reg_n_0_[0]\,
+      I0 => \state_reg_n_0_[2]\,
       I1 => \state_reg_n_0_[1]\,
-      I2 => \state_reg_n_0_[2]\,
-      I3 => capture_ack_sync(1),
+      I2 => \state_reg_n_0_[0]\,
+      O => \state[4]_i_18_n_0\
+    );
+\state[4]_i_3\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"8FF88888"
+    )
+        port map (
+      I0 => \state_reg_n_0_[3]\,
+      I1 => \state[4]_i_7_n_0\,
+      I2 => \state_reg_n_0_[0]\,
+      I3 => \state_reg_n_0_[2]\,
+      I4 => \state_reg_n_0_[1]\,
       O => \state[4]_i_3_n_0\
     );
 \state[4]_i_4\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0040000000000000"
+      INIT => X"0040000080558000"
     )
         port map (
-      I0 => \s_axi_bresp[1]_i_4_n_0\,
-      I1 => w_pending_reg_n_0,
-      I2 => aw_pending,
-      I3 => \^s_axi_bvalid\,
-      I4 => \command_reg_n_0_[0]\,
-      I5 => command_strobed_reg_n_0,
+      I0 => \state_reg_n_0_[0]\,
+      I1 => state18_in,
+      I2 => p_0_in9_in,
+      I3 => \state_reg_n_0_[2]\,
+      I4 => \state_reg_n_0_[3]\,
+      I5 => \state_reg_n_0_[1]\,
       O => \state[4]_i_4_n_0\
     );
 \state[4]_i_5\: unisim.vcomponents.LUT6
@@ -400780,38 +400863,39 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
         port map (
       I0 => \state_reg_n_0_[4]\,
       I1 => \state_reg_n_0_[0]\,
-      I2 => \state[4]_i_8_n_0\,
-      I3 => \state[4]_i_9_n_0\,
-      I4 => \state[4]_i_10_n_0\,
-      I5 => \state[4]_i_11_n_0\,
+      I2 => \state[4]_i_9_n_0\,
+      I3 => \state[4]_i_10_n_0\,
+      I4 => \state[4]_i_11_n_0\,
+      I5 => \state[4]_i_12_n_0\,
       O => \state[4]_i_5_n_0\
     );
 \state[4]_i_6\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0040000080558000"
+      INIT => X"0000000000000004"
     )
         port map (
-      I0 => \state_reg_n_0_[0]\,
-      I1 => state17_in,
-      I2 => p_0_in8_in,
-      I3 => \state_reg_n_0_[2]\,
-      I4 => \state_reg_n_0_[3]\,
-      I5 => \state_reg_n_0_[1]\,
-      O => \state[4]_i_6_n_0\
-    );
-\state[4]_i_7\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"8FF88888"
-    )
-        port map (
-      I0 => \state_reg_n_0_[3]\,
-      I1 => \state[4]_i_13_n_0\,
-      I2 => \state_reg_n_0_[0]\,
+      I0 => trigger_previous,
+      I1 => trigger_in,
+      I2 => capture_ack_sync(1),
       I3 => \state_reg_n_0_[2]\,
       I4 => \state_reg_n_0_[1]\,
+      I5 => \state_reg_n_0_[0]\,
+      O => \state[4]_i_6_n_0\
+    );
+\state[4]_i_7\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0000000000000080"
+    )
+        port map (
+      I0 => sqrt_step(3),
+      I1 => sqrt_step(4),
+      I2 => \state[4]_i_13_n_0\,
+      I3 => sqrt_step(0),
+      I4 => sqrt_step(1),
+      I5 => sqrt_step(2),
       O => \state[4]_i_7_n_0\
     );
-\state[4]_i_8\: unisim.vcomponents.LUT6
+\state[4]_i_9\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"8000000000000000"
     )
@@ -400822,19 +400906,6 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I3 => \load_tag_reg[7][5]__0_n_0\,
       I4 => \load_valid_reg_n_0_[7]\,
       I5 => \load_tag_reg[7][8]__0_n_0\,
-      O => \state[4]_i_8_n_0\
-    );
-\state[4]_i_9\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"2000000000000000"
-    )
-        port map (
-      I0 => \load_tag_reg[7][3]__0_n_0\,
-      I1 => \state_reg_n_0_[3]\,
-      I2 => \state[4]_i_14_n_0\,
-      I3 => \load_tag_reg[7][0]__0_n_0\,
-      I4 => \load_tag_reg[7][1]__0_n_0\,
-      I5 => \load_tag_reg[7][2]__0_n_0\,
       O => \state[4]_i_9_n_0\
     );
 \state_reg[0]\: unisim.vcomponents.FDRE
@@ -400877,20 +400948,20 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       Q => \state_reg_n_0_[4]\,
       R => reset
     );
-\state_reg[4]_i_12\: unisim.vcomponents.CARRY4
+\state_reg[4]_i_8\: unisim.vcomponents.CARRY4
      port map (
       CI => '0',
-      CO(3) => state17_in,
-      CO(2) => \state_reg[4]_i_12_n_1\,
-      CO(1) => \state_reg[4]_i_12_n_2\,
-      CO(0) => \state_reg[4]_i_12_n_3\,
+      CO(3) => state18_in,
+      CO(2) => \state_reg[4]_i_8_n_1\,
+      CO(1) => \state_reg[4]_i_8_n_2\,
+      CO(0) => \state_reg[4]_i_8_n_3\,
       CYINIT => '1',
       DI(3 downto 0) => B"0000",
-      O(3 downto 0) => \NLW_state_reg[4]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => \state[4]_i_16_n_0\,
-      S(2) => \state[4]_i_17_n_0\,
-      S(1) => \state[4]_i_18_n_0\,
-      S(0) => \state[4]_i_19_n_0\
+      O(3 downto 0) => \NLW_state_reg[4]_i_8_O_UNCONNECTED\(3 downto 0),
+      S(3) => \state[4]_i_14_n_0\,
+      S(2) => \state[4]_i_15_n_0\,
+      S(1) => \state[4]_i_16_n_0\,
+      S(0) => \state[4]_i_17_n_0\
     );
 transform: entity work.system_iq_fft_czt_axi_0_0_iq_czt_fft2048
      port map (
@@ -401085,7 +401156,7 @@ transform: entity work.system_iq_fft_czt_axi_0_0_iq_czt_fft2048
       \banks[21].mem_reg_1\ => \load_tag_reg[7][1]__0_n_0\,
       \banks[21].mem_reg_2\ => \load_valid_reg_n_0_[0]\,
       \banks[21].mem_reg_3\ => \load_valid_reg_n_0_[7]\,
-      \banks[21].mem_reg_i_53_0\(0) => p_0_in8_in,
+      \banks[21].mem_reg_i_53_0\(0) => p_0_in9_in,
       \banks[22].mem_reg_0\ => \load_tag_reg[7][4]__0_n_0\,
       \banks[26].mem_reg_0\ => \pre_chirp[0].apply_input_chirp_n_163\,
       \banks[26].mem_reg_1\ => \pre_chirp[1].apply_input_chirp_n_164\,
@@ -401210,7 +401281,7 @@ transform: entity work.system_iq_fft_czt_axi_0_0_iq_czt_fft2048
       \host_count_reg[0]\ => transform_n_761,
       \host_count_reg[0]_0\ => \host_count[5]_i_3_n_0\,
       \host_count_reg[0]_1\ => \host_count[10]_i_5_n_0\,
-      \host_count_reg[0]_2\ => capture_request_i_2_n_0,
+      \host_count_reg[0]_2\ => czt_scope_i_3_n_0,
       \host_count_reg[1]\ => transform_n_762,
       \host_count_reg[4]\ => transform_n_763,
       \host_count_reg[4]_0\ => \host_count_reg_n_0_[4]\,
@@ -401377,17 +401448,24 @@ transform: entity work.system_iq_fft_czt_axi_0_0_iq_czt_fft2048
       s_axi_aresetn_1 => transform_n_744,
       s_axi_aresetn_2 => transform_n_759,
       \state_reg[0]\ => transform_n_745,
-      \state_reg[0]_0\(0) => p_22_in,
+      \state_reg[0]_0\(0) => p_20_in,
       \state_reg[0]_1\ => \state[4]_i_3_n_0\,
       \state_reg[0]_2\ => \state[4]_i_4_n_0\,
       \state_reg[0]_3\ => \state[4]_i_5_n_0\,
-      \state_reg[0]_4\ => \state[4]_i_6_n_0\,
-      \state_reg[0]_5\ => \state[4]_i_7_n_0\,
-      \state_reg[0]_6\(0) => capture_ack_sync(1),
+      \state_reg[0]_4\(0) => capture_ack_sync(1),
+      \state_reg[0]_5\ => \state[4]_i_6_n_0\,
       \state_reg[1]\ => transform_n_742,
-      \state_reg[1]_0\ => transform_n_748,
+      \state_reg[1]_0\ => transform_n_747,
       \state_reg[2]\ => transform_n_746,
       valid_reg_r_4_0 => transform_n_741
+    );
+trigger_previous_reg: unisim.vcomponents.FDRE
+     port map (
+      C => s_axi_aclk,
+      CE => '1',
+      D => trigger_in,
+      Q => trigger_previous,
+      R => reset
     );
 w_pending_i_1: unisim.vcomponents.LUT5
     generic map(
@@ -401561,6 +401639,8 @@ entity system_iq_fft_czt_axi_0_0 is
     adc_valid_q0 : in STD_LOGIC;
     adc_data_i0 : in STD_LOGIC_VECTOR ( 15 downto 0 );
     adc_data_q0 : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    czt_scope : out STD_LOGIC;
+    trigger_in : in STD_LOGIC;
     s_axi_aclk : in STD_LOGIC;
     s_axi_aresetn : in STD_LOGIC;
     s_axi_awaddr : in STD_LOGIC_VECTOR ( 5 downto 0 );
@@ -401926,9 +402006,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_1042 : STD_LOGIC;
   signal inst_n_1043 : STD_LOGIC;
   signal inst_n_1044 : STD_LOGIC;
+  signal inst_n_1045 : STD_LOGIC;
   signal inst_n_105 : STD_LOGIC;
   signal inst_n_106 : STD_LOGIC;
-  signal inst_n_1069 : STD_LOGIC;
   signal inst_n_107 : STD_LOGIC;
   signal inst_n_1070 : STD_LOGIC;
   signal inst_n_1071 : STD_LOGIC;
@@ -402002,9 +402082,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_1132 : STD_LOGIC;
   signal inst_n_1133 : STD_LOGIC;
   signal inst_n_1134 : STD_LOGIC;
+  signal inst_n_1135 : STD_LOGIC;
   signal inst_n_114 : STD_LOGIC;
   signal inst_n_115 : STD_LOGIC;
-  signal inst_n_1159 : STD_LOGIC;
   signal inst_n_116 : STD_LOGIC;
   signal inst_n_1160 : STD_LOGIC;
   signal inst_n_1161 : STD_LOGIC;
@@ -402078,9 +402158,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_1222 : STD_LOGIC;
   signal inst_n_1223 : STD_LOGIC;
   signal inst_n_1224 : STD_LOGIC;
+  signal inst_n_1225 : STD_LOGIC;
   signal inst_n_123 : STD_LOGIC;
   signal inst_n_124 : STD_LOGIC;
-  signal inst_n_1249 : STD_LOGIC;
   signal inst_n_125 : STD_LOGIC;
   signal inst_n_1250 : STD_LOGIC;
   signal inst_n_1251 : STD_LOGIC;
@@ -402154,9 +402234,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_1312 : STD_LOGIC;
   signal inst_n_1313 : STD_LOGIC;
   signal inst_n_1314 : STD_LOGIC;
+  signal inst_n_1315 : STD_LOGIC;
   signal inst_n_132 : STD_LOGIC;
   signal inst_n_133 : STD_LOGIC;
-  signal inst_n_1339 : STD_LOGIC;
   signal inst_n_134 : STD_LOGIC;
   signal inst_n_1340 : STD_LOGIC;
   signal inst_n_1341 : STD_LOGIC;
@@ -402230,9 +402310,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_1402 : STD_LOGIC;
   signal inst_n_1403 : STD_LOGIC;
   signal inst_n_1404 : STD_LOGIC;
+  signal inst_n_1405 : STD_LOGIC;
   signal inst_n_141 : STD_LOGIC;
   signal inst_n_142 : STD_LOGIC;
-  signal inst_n_1429 : STD_LOGIC;
   signal inst_n_143 : STD_LOGIC;
   signal inst_n_1430 : STD_LOGIC;
   signal inst_n_1431 : STD_LOGIC;
@@ -402305,10 +402385,10 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_1492 : STD_LOGIC;
   signal inst_n_1493 : STD_LOGIC;
   signal inst_n_1494 : STD_LOGIC;
+  signal inst_n_1495 : STD_LOGIC;
   signal inst_n_15 : STD_LOGIC;
   signal inst_n_150 : STD_LOGIC;
   signal inst_n_151 : STD_LOGIC;
-  signal inst_n_1519 : STD_LOGIC;
   signal inst_n_152 : STD_LOGIC;
   signal inst_n_1520 : STD_LOGIC;
   signal inst_n_1521 : STD_LOGIC;
@@ -402381,10 +402461,10 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_1582 : STD_LOGIC;
   signal inst_n_1583 : STD_LOGIC;
   signal inst_n_1584 : STD_LOGIC;
+  signal inst_n_1585 : STD_LOGIC;
   signal inst_n_159 : STD_LOGIC;
   signal inst_n_16 : STD_LOGIC;
   signal inst_n_160 : STD_LOGIC;
-  signal inst_n_1609 : STD_LOGIC;
   signal inst_n_161 : STD_LOGIC;
   signal inst_n_1610 : STD_LOGIC;
   signal inst_n_1611 : STD_LOGIC;
@@ -402457,9 +402537,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_1672 : STD_LOGIC;
   signal inst_n_1673 : STD_LOGIC;
   signal inst_n_1674 : STD_LOGIC;
+  signal inst_n_1675 : STD_LOGIC;
   signal inst_n_168 : STD_LOGIC;
   signal inst_n_169 : STD_LOGIC;
-  signal inst_n_1699 : STD_LOGIC;
   signal inst_n_17 : STD_LOGIC;
   signal inst_n_170 : STD_LOGIC;
   signal inst_n_1700 : STD_LOGIC;
@@ -402533,9 +402613,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_1762 : STD_LOGIC;
   signal inst_n_1763 : STD_LOGIC;
   signal inst_n_1764 : STD_LOGIC;
+  signal inst_n_1765 : STD_LOGIC;
   signal inst_n_177 : STD_LOGIC;
   signal inst_n_178 : STD_LOGIC;
-  signal inst_n_1789 : STD_LOGIC;
   signal inst_n_179 : STD_LOGIC;
   signal inst_n_1790 : STD_LOGIC;
   signal inst_n_1791 : STD_LOGIC;
@@ -402609,9 +402689,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_1852 : STD_LOGIC;
   signal inst_n_1853 : STD_LOGIC;
   signal inst_n_1854 : STD_LOGIC;
+  signal inst_n_1855 : STD_LOGIC;
   signal inst_n_186 : STD_LOGIC;
   signal inst_n_187 : STD_LOGIC;
-  signal inst_n_1879 : STD_LOGIC;
   signal inst_n_188 : STD_LOGIC;
   signal inst_n_1880 : STD_LOGIC;
   signal inst_n_1881 : STD_LOGIC;
@@ -402685,9 +402765,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_1942 : STD_LOGIC;
   signal inst_n_1943 : STD_LOGIC;
   signal inst_n_1944 : STD_LOGIC;
+  signal inst_n_1945 : STD_LOGIC;
   signal inst_n_195 : STD_LOGIC;
   signal inst_n_196 : STD_LOGIC;
-  signal inst_n_1969 : STD_LOGIC;
   signal inst_n_197 : STD_LOGIC;
   signal inst_n_1970 : STD_LOGIC;
   signal inst_n_1971 : STD_LOGIC;
@@ -402762,9 +402842,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_2032 : STD_LOGIC;
   signal inst_n_2033 : STD_LOGIC;
   signal inst_n_2034 : STD_LOGIC;
+  signal inst_n_2035 : STD_LOGIC;
   signal inst_n_204 : STD_LOGIC;
   signal inst_n_205 : STD_LOGIC;
-  signal inst_n_2059 : STD_LOGIC;
   signal inst_n_206 : STD_LOGIC;
   signal inst_n_2060 : STD_LOGIC;
   signal inst_n_2061 : STD_LOGIC;
@@ -402838,9 +402918,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_2122 : STD_LOGIC;
   signal inst_n_2123 : STD_LOGIC;
   signal inst_n_2124 : STD_LOGIC;
+  signal inst_n_2125 : STD_LOGIC;
   signal inst_n_213 : STD_LOGIC;
   signal inst_n_214 : STD_LOGIC;
-  signal inst_n_2149 : STD_LOGIC;
   signal inst_n_215 : STD_LOGIC;
   signal inst_n_2150 : STD_LOGIC;
   signal inst_n_2151 : STD_LOGIC;
@@ -402914,9 +402994,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_2212 : STD_LOGIC;
   signal inst_n_2213 : STD_LOGIC;
   signal inst_n_2214 : STD_LOGIC;
+  signal inst_n_2215 : STD_LOGIC;
   signal inst_n_222 : STD_LOGIC;
   signal inst_n_223 : STD_LOGIC;
-  signal inst_n_2239 : STD_LOGIC;
   signal inst_n_224 : STD_LOGIC;
   signal inst_n_2240 : STD_LOGIC;
   signal inst_n_2241 : STD_LOGIC;
@@ -402990,9 +403070,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_2302 : STD_LOGIC;
   signal inst_n_2303 : STD_LOGIC;
   signal inst_n_2304 : STD_LOGIC;
+  signal inst_n_2305 : STD_LOGIC;
   signal inst_n_231 : STD_LOGIC;
   signal inst_n_232 : STD_LOGIC;
-  signal inst_n_2329 : STD_LOGIC;
   signal inst_n_233 : STD_LOGIC;
   signal inst_n_2330 : STD_LOGIC;
   signal inst_n_2331 : STD_LOGIC;
@@ -403065,10 +403145,10 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_2392 : STD_LOGIC;
   signal inst_n_2393 : STD_LOGIC;
   signal inst_n_2394 : STD_LOGIC;
+  signal inst_n_2395 : STD_LOGIC;
   signal inst_n_24 : STD_LOGIC;
   signal inst_n_240 : STD_LOGIC;
   signal inst_n_241 : STD_LOGIC;
-  signal inst_n_2419 : STD_LOGIC;
   signal inst_n_242 : STD_LOGIC;
   signal inst_n_2420 : STD_LOGIC;
   signal inst_n_2421 : STD_LOGIC;
@@ -403241,9 +403321,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_2572 : STD_LOGIC;
   signal inst_n_2573 : STD_LOGIC;
   signal inst_n_2574 : STD_LOGIC;
+  signal inst_n_2575 : STD_LOGIC;
   signal inst_n_258 : STD_LOGIC;
   signal inst_n_259 : STD_LOGIC;
-  signal inst_n_2599 : STD_LOGIC;
   signal inst_n_26 : STD_LOGIC;
   signal inst_n_260 : STD_LOGIC;
   signal inst_n_2600 : STD_LOGIC;
@@ -403424,9 +403504,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_2759 : STD_LOGIC;
   signal inst_n_276 : STD_LOGIC;
   signal inst_n_2760 : STD_LOGIC;
+  signal inst_n_2761 : STD_LOGIC;
   signal inst_n_277 : STD_LOGIC;
   signal inst_n_278 : STD_LOGIC;
-  signal inst_n_2785 : STD_LOGIC;
   signal inst_n_2786 : STD_LOGIC;
   signal inst_n_2787 : STD_LOGIC;
   signal inst_n_2788 : STD_LOGIC;
@@ -403500,9 +403580,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_2849 : STD_LOGIC;
   signal inst_n_285 : STD_LOGIC;
   signal inst_n_2850 : STD_LOGIC;
+  signal inst_n_2851 : STD_LOGIC;
   signal inst_n_286 : STD_LOGIC;
   signal inst_n_287 : STD_LOGIC;
-  signal inst_n_2875 : STD_LOGIC;
   signal inst_n_2876 : STD_LOGIC;
   signal inst_n_2877 : STD_LOGIC;
   signal inst_n_2878 : STD_LOGIC;
@@ -403576,9 +403656,9 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_2939 : STD_LOGIC;
   signal inst_n_294 : STD_LOGIC;
   signal inst_n_2940 : STD_LOGIC;
+  signal inst_n_2941 : STD_LOGIC;
   signal inst_n_295 : STD_LOGIC;
   signal inst_n_296 : STD_LOGIC;
-  signal inst_n_2965 : STD_LOGIC;
   signal inst_n_2966 : STD_LOGIC;
   signal inst_n_2967 : STD_LOGIC;
   signal inst_n_2968 : STD_LOGIC;
@@ -403653,9 +403733,10 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_3029 : STD_LOGIC;
   signal inst_n_303 : STD_LOGIC;
   signal inst_n_3030 : STD_LOGIC;
+  signal inst_n_3031 : STD_LOGIC;
   signal inst_n_304 : STD_LOGIC;
   signal inst_n_305 : STD_LOGIC;
-  signal inst_n_3055 : STD_LOGIC;
+  signal inst_n_3056 : STD_LOGIC;
   signal inst_n_306 : STD_LOGIC;
   signal inst_n_307 : STD_LOGIC;
   signal inst_n_308 : STD_LOGIC;
@@ -404304,7 +404385,6 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   signal inst_n_96 : STD_LOGIC;
   signal inst_n_97 : STD_LOGIC;
   signal inst_n_98 : STD_LOGIC;
-  signal inst_n_980 : STD_LOGIC;
   signal inst_n_981 : STD_LOGIC;
   signal inst_n_982 : STD_LOGIC;
   signal inst_n_983 : STD_LOGIC;
@@ -407830,6 +407910,7 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0 is
   attribute X_INTERFACE_INFO of s_axi_rvalid : signal is "xilinx.com:interface:aximm:1.0 S_AXI RVALID";
   attribute X_INTERFACE_INFO of s_axi_wready : signal is "xilinx.com:interface:aximm:1.0 S_AXI WREADY";
   attribute X_INTERFACE_INFO of s_axi_wvalid : signal is "xilinx.com:interface:aximm:1.0 S_AXI WVALID";
+  attribute X_INTERFACE_IGNORE of trigger_in : signal is "true";
   attribute X_INTERFACE_IGNORE of adc_data_i0 : signal is "true";
   attribute X_INTERFACE_IGNORE of adc_data_q0 : signal is "true";
   attribute X_INTERFACE_INFO of s_axi_araddr : signal is "xilinx.com:interface:aximm:1.0 S_AXI ARADDR";
@@ -407867,10 +407948,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel0/im_reg[19]_i_1_n_5\,
       O(1) => \apply_kernel0/im_reg[19]_i_1_n_6\,
       O(0) => \apply_kernel0/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_996,
-      S(2) => inst_n_997,
-      S(1) => inst_n_998,
-      S(0) => inst_n_999
+      S(3) => inst_n_997,
+      S(2) => inst_n_998,
+      S(1) => inst_n_999,
+      S(0) => inst_n_1000
     );
 \apply_kernel0/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -407885,10 +407966,10 @@ GND: unisim.vcomponents.GND
       DI(1) => inst_n_834,
       DI(0) => inst_n_835,
       O(3 downto 0) => \NLW_apply_kernel0/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_984,
-      S(2) => inst_n_985,
-      S(1) => inst_n_986,
-      S(0) => inst_n_987
+      S(3) => inst_n_985,
+      S(2) => inst_n_986,
+      S(1) => inst_n_987,
+      S(0) => inst_n_988
     );
 \apply_kernel0/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -407903,10 +407984,10 @@ GND: unisim.vcomponents.GND
       DI(1) => inst_n_838,
       DI(0) => inst_n_839,
       O(3 downto 0) => \NLW_apply_kernel0/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_980,
-      S(2) => inst_n_981,
-      S(1) => inst_n_982,
-      S(0) => inst_n_983
+      S(3) => inst_n_981,
+      S(2) => inst_n_982,
+      S(1) => inst_n_983,
+      S(0) => inst_n_984
     );
 \apply_kernel0/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -407921,10 +408002,10 @@ GND: unisim.vcomponents.GND
       DI(1) => inst_n_826,
       DI(0) => inst_n_827,
       O(3 downto 0) => \NLW_apply_kernel0/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_992,
-      S(2) => inst_n_993,
-      S(1) => inst_n_994,
-      S(0) => inst_n_995
+      S(3) => inst_n_993,
+      S(2) => inst_n_994,
+      S(1) => inst_n_995,
+      S(0) => inst_n_996
     );
 \apply_kernel0/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -407939,10 +408020,10 @@ GND: unisim.vcomponents.GND
       DI(1) => inst_n_830,
       DI(0) => inst_n_831,
       O(3 downto 0) => \NLW_apply_kernel0/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_988,
-      S(2) => inst_n_989,
-      S(1) => inst_n_990,
-      S(0) => inst_n_991
+      S(3) => inst_n_989,
+      S(2) => inst_n_990,
+      S(1) => inst_n_991,
+      S(0) => inst_n_992
     );
 \apply_kernel0/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -407960,10 +408041,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel0/im_reg[23]_i_1_n_5\,
       O(1) => \apply_kernel0/im_reg[23]_i_1_n_6\,
       O(0) => \apply_kernel0/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1000,
-      S(2) => inst_n_1001,
-      S(1) => inst_n_1002,
-      S(0) => inst_n_1003
+      S(3) => inst_n_1001,
+      S(2) => inst_n_1002,
+      S(1) => inst_n_1003,
+      S(0) => inst_n_1004
     );
 \apply_kernel0/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -407981,10 +408062,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel0/im_reg[27]_i_1_n_5\,
       O(1) => \apply_kernel0/im_reg[27]_i_1_n_6\,
       O(0) => \apply_kernel0/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1004,
-      S(2) => inst_n_1005,
-      S(1) => inst_n_1006,
-      S(0) => inst_n_1007
+      S(3) => inst_n_1005,
+      S(2) => inst_n_1006,
+      S(1) => inst_n_1007,
+      S(0) => inst_n_1008
     );
 \apply_kernel0/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408002,10 +408083,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel0/im_reg[31]_i_1_n_5\,
       O(1) => \apply_kernel0/im_reg[31]_i_1_n_6\,
       O(0) => \apply_kernel0/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1008,
-      S(2) => inst_n_1009,
-      S(1) => inst_n_1010,
-      S(0) => inst_n_1011
+      S(3) => inst_n_1009,
+      S(2) => inst_n_1010,
+      S(1) => inst_n_1011,
+      S(0) => inst_n_1012
     );
 \apply_kernel0/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408023,10 +408104,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel0/im_reg[35]_i_1_n_5\,
       O(1) => \apply_kernel0/im_reg[35]_i_1_n_6\,
       O(0) => \apply_kernel0/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_1012,
-      S(2) => inst_n_1013,
-      S(1) => inst_n_1014,
-      S(0) => inst_n_1015
+      S(3) => inst_n_1013,
+      S(2) => inst_n_1014,
+      S(1) => inst_n_1015,
+      S(0) => inst_n_1016
     );
 \apply_kernel0/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408044,10 +408125,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel0/im_reg[39]_i_1_n_5\,
       O(1) => \apply_kernel0/im_reg[39]_i_1_n_6\,
       O(0) => \apply_kernel0/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_1016,
-      S(2) => inst_n_1017,
-      S(1) => inst_n_1018,
-      S(0) => inst_n_1019
+      S(3) => inst_n_1017,
+      S(2) => inst_n_1018,
+      S(1) => inst_n_1019,
+      S(0) => inst_n_1020
     );
 \apply_kernel0/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408062,10 +408143,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel0/result_reg[11]_i_1_n_5\,
       O(1) => \apply_kernel0/result_reg[11]_i_1_n_6\,
       O(0) => \apply_kernel0/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_1036,
-      S(2) => inst_n_1037,
-      S(1) => inst_n_1038,
-      S(0) => inst_n_1039
+      S(3) => inst_n_1037,
+      S(2) => inst_n_1038,
+      S(1) => inst_n_1039,
+      S(0) => inst_n_1040
     );
 \apply_kernel0/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408080,10 +408161,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel0/result_reg[15]_i_1_n_5\,
       O(1) => \apply_kernel0/result_reg[15]_i_1_n_6\,
       O(0) => \apply_kernel0/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_1032,
-      S(2) => inst_n_1033,
-      S(1) => inst_n_1034,
-      S(0) => inst_n_1035
+      S(3) => inst_n_1033,
+      S(2) => inst_n_1034,
+      S(1) => inst_n_1035,
+      S(0) => inst_n_1036
     );
 \apply_kernel0/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408098,10 +408179,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel0/result_reg[19]_i_1_n_5\,
       O(1) => \apply_kernel0/result_reg[19]_i_1_n_6\,
       O(0) => \apply_kernel0/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1028,
-      S(2) => inst_n_1029,
-      S(1) => inst_n_1030,
-      S(0) => inst_n_1031
+      S(3) => inst_n_1029,
+      S(2) => inst_n_1030,
+      S(1) => inst_n_1031,
+      S(0) => inst_n_1032
     );
 \apply_kernel0/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408116,10 +408197,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel0/result_reg[23]_i_1_n_5\,
       O(1) => \apply_kernel0/result_reg[23]_i_1_n_6\,
       O(0) => \apply_kernel0/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1024,
-      S(2) => inst_n_1025,
-      S(1) => inst_n_1026,
-      S(0) => inst_n_1027
+      S(3) => inst_n_1025,
+      S(2) => inst_n_1026,
+      S(1) => inst_n_1027,
+      S(0) => inst_n_1028
     );
 \apply_kernel0/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408133,7 +408214,7 @@ GND: unisim.vcomponents.GND
       DI(0) => \apply_kernel0/re\(17),
       O(3 downto 0) => \apply_kernel0/result0\(3 downto 0),
       S(3 downto 1) => \apply_kernel0/re\(20 downto 18),
-      S(0) => inst_n_1069
+      S(0) => inst_n_1070
     );
 \apply_kernel0/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408168,15 +408249,15 @@ GND: unisim.vcomponents.GND
       CO(0) => \apply_kernel0/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_1044,
+      DI(0) => inst_n_1045,
       O(3) => \apply_kernel0/result_reg[3]_i_1_n_4\,
       O(2) => \apply_kernel0/result_reg[3]_i_1_n_5\,
       O(1) => \apply_kernel0/result_reg[3]_i_1_n_6\,
       O(0) => \apply_kernel0/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_1020,
-      S(2) => inst_n_1021,
-      S(1) => inst_n_1022,
-      S(0) => inst_n_1023
+      S(3) => inst_n_1021,
+      S(2) => inst_n_1022,
+      S(1) => inst_n_1023,
+      S(0) => inst_n_1024
     );
 \apply_kernel0/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408227,10 +408308,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel0/result_reg[7]_i_1_n_5\,
       O(1) => \apply_kernel0/result_reg[7]_i_1_n_6\,
       O(0) => \apply_kernel0/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_1040,
-      S(2) => inst_n_1041,
-      S(1) => inst_n_1042,
-      S(0) => inst_n_1043
+      S(3) => inst_n_1041,
+      S(2) => inst_n_1042,
+      S(1) => inst_n_1043,
+      S(0) => inst_n_1044
     );
 \apply_kernel1/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408248,10 +408329,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel1/im_reg[19]_i_1_n_5\,
       O(1) => \apply_kernel1/im_reg[19]_i_1_n_6\,
       O(0) => \apply_kernel1/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1086,
-      S(2) => inst_n_1087,
-      S(1) => inst_n_1088,
-      S(0) => inst_n_1089
+      S(3) => inst_n_1087,
+      S(2) => inst_n_1088,
+      S(1) => inst_n_1089,
+      S(0) => inst_n_1090
     );
 \apply_kernel1/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -408266,10 +408347,10 @@ GND: unisim.vcomponents.GND
       DI(1) => inst_n_874,
       DI(0) => inst_n_875,
       O(3 downto 0) => \NLW_apply_kernel1/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1074,
-      S(2) => inst_n_1075,
-      S(1) => inst_n_1076,
-      S(0) => inst_n_1077
+      S(3) => inst_n_1075,
+      S(2) => inst_n_1076,
+      S(1) => inst_n_1077,
+      S(0) => inst_n_1078
     );
 \apply_kernel1/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -408284,10 +408365,10 @@ GND: unisim.vcomponents.GND
       DI(1) => inst_n_878,
       DI(0) => inst_n_879,
       O(3 downto 0) => \NLW_apply_kernel1/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1070,
-      S(2) => inst_n_1071,
-      S(1) => inst_n_1072,
-      S(0) => inst_n_1073
+      S(3) => inst_n_1071,
+      S(2) => inst_n_1072,
+      S(1) => inst_n_1073,
+      S(0) => inst_n_1074
     );
 \apply_kernel1/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -408302,10 +408383,10 @@ GND: unisim.vcomponents.GND
       DI(1) => inst_n_866,
       DI(0) => inst_n_867,
       O(3 downto 0) => \NLW_apply_kernel1/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1082,
-      S(2) => inst_n_1083,
-      S(1) => inst_n_1084,
-      S(0) => inst_n_1085
+      S(3) => inst_n_1083,
+      S(2) => inst_n_1084,
+      S(1) => inst_n_1085,
+      S(0) => inst_n_1086
     );
 \apply_kernel1/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -408320,10 +408401,10 @@ GND: unisim.vcomponents.GND
       DI(1) => inst_n_870,
       DI(0) => inst_n_871,
       O(3 downto 0) => \NLW_apply_kernel1/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1078,
-      S(2) => inst_n_1079,
-      S(1) => inst_n_1080,
-      S(0) => inst_n_1081
+      S(3) => inst_n_1079,
+      S(2) => inst_n_1080,
+      S(1) => inst_n_1081,
+      S(0) => inst_n_1082
     );
 \apply_kernel1/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408341,10 +408422,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel1/im_reg[23]_i_1_n_5\,
       O(1) => \apply_kernel1/im_reg[23]_i_1_n_6\,
       O(0) => \apply_kernel1/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1090,
-      S(2) => inst_n_1091,
-      S(1) => inst_n_1092,
-      S(0) => inst_n_1093
+      S(3) => inst_n_1091,
+      S(2) => inst_n_1092,
+      S(1) => inst_n_1093,
+      S(0) => inst_n_1094
     );
 \apply_kernel1/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408362,10 +408443,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel1/im_reg[27]_i_1_n_5\,
       O(1) => \apply_kernel1/im_reg[27]_i_1_n_6\,
       O(0) => \apply_kernel1/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1094,
-      S(2) => inst_n_1095,
-      S(1) => inst_n_1096,
-      S(0) => inst_n_1097
+      S(3) => inst_n_1095,
+      S(2) => inst_n_1096,
+      S(1) => inst_n_1097,
+      S(0) => inst_n_1098
     );
 \apply_kernel1/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408383,10 +408464,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel1/im_reg[31]_i_1_n_5\,
       O(1) => \apply_kernel1/im_reg[31]_i_1_n_6\,
       O(0) => \apply_kernel1/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1098,
-      S(2) => inst_n_1099,
-      S(1) => inst_n_1100,
-      S(0) => inst_n_1101
+      S(3) => inst_n_1099,
+      S(2) => inst_n_1100,
+      S(1) => inst_n_1101,
+      S(0) => inst_n_1102
     );
 \apply_kernel1/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408404,10 +408485,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel1/im_reg[35]_i_1_n_5\,
       O(1) => \apply_kernel1/im_reg[35]_i_1_n_6\,
       O(0) => \apply_kernel1/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_1102,
-      S(2) => inst_n_1103,
-      S(1) => inst_n_1104,
-      S(0) => inst_n_1105
+      S(3) => inst_n_1103,
+      S(2) => inst_n_1104,
+      S(1) => inst_n_1105,
+      S(0) => inst_n_1106
     );
 \apply_kernel1/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408425,10 +408506,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel1/im_reg[39]_i_1_n_5\,
       O(1) => \apply_kernel1/im_reg[39]_i_1_n_6\,
       O(0) => \apply_kernel1/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_1106,
-      S(2) => inst_n_1107,
-      S(1) => inst_n_1108,
-      S(0) => inst_n_1109
+      S(3) => inst_n_1107,
+      S(2) => inst_n_1108,
+      S(1) => inst_n_1109,
+      S(0) => inst_n_1110
     );
 \apply_kernel1/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408443,10 +408524,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel1/result_reg[11]_i_1_n_5\,
       O(1) => \apply_kernel1/result_reg[11]_i_1_n_6\,
       O(0) => \apply_kernel1/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_1126,
-      S(2) => inst_n_1127,
-      S(1) => inst_n_1128,
-      S(0) => inst_n_1129
+      S(3) => inst_n_1127,
+      S(2) => inst_n_1128,
+      S(1) => inst_n_1129,
+      S(0) => inst_n_1130
     );
 \apply_kernel1/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408461,10 +408542,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel1/result_reg[15]_i_1_n_5\,
       O(1) => \apply_kernel1/result_reg[15]_i_1_n_6\,
       O(0) => \apply_kernel1/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_1122,
-      S(2) => inst_n_1123,
-      S(1) => inst_n_1124,
-      S(0) => inst_n_1125
+      S(3) => inst_n_1123,
+      S(2) => inst_n_1124,
+      S(1) => inst_n_1125,
+      S(0) => inst_n_1126
     );
 \apply_kernel1/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408479,10 +408560,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel1/result_reg[19]_i_1_n_5\,
       O(1) => \apply_kernel1/result_reg[19]_i_1_n_6\,
       O(0) => \apply_kernel1/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1118,
-      S(2) => inst_n_1119,
-      S(1) => inst_n_1120,
-      S(0) => inst_n_1121
+      S(3) => inst_n_1119,
+      S(2) => inst_n_1120,
+      S(1) => inst_n_1121,
+      S(0) => inst_n_1122
     );
 \apply_kernel1/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408497,10 +408578,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel1/result_reg[23]_i_1_n_5\,
       O(1) => \apply_kernel1/result_reg[23]_i_1_n_6\,
       O(0) => \apply_kernel1/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1114,
-      S(2) => inst_n_1115,
-      S(1) => inst_n_1116,
-      S(0) => inst_n_1117
+      S(3) => inst_n_1115,
+      S(2) => inst_n_1116,
+      S(1) => inst_n_1117,
+      S(0) => inst_n_1118
     );
 \apply_kernel1/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408514,7 +408595,7 @@ GND: unisim.vcomponents.GND
       DI(0) => \apply_kernel1/re\(17),
       O(3 downto 0) => \apply_kernel1/result0\(3 downto 0),
       S(3 downto 1) => \apply_kernel1/re\(20 downto 18),
-      S(0) => inst_n_1159
+      S(0) => inst_n_1160
     );
 \apply_kernel1/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408549,15 +408630,15 @@ GND: unisim.vcomponents.GND
       CO(0) => \apply_kernel1/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_1134,
+      DI(0) => inst_n_1135,
       O(3) => \apply_kernel1/result_reg[3]_i_1_n_4\,
       O(2) => \apply_kernel1/result_reg[3]_i_1_n_5\,
       O(1) => \apply_kernel1/result_reg[3]_i_1_n_6\,
       O(0) => \apply_kernel1/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_1110,
-      S(2) => inst_n_1111,
-      S(1) => inst_n_1112,
-      S(0) => inst_n_1113
+      S(3) => inst_n_1111,
+      S(2) => inst_n_1112,
+      S(1) => inst_n_1113,
+      S(0) => inst_n_1114
     );
 \apply_kernel1/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -408608,10 +408689,10 @@ GND: unisim.vcomponents.GND
       O(2) => \apply_kernel1/result_reg[7]_i_1_n_5\,
       O(1) => \apply_kernel1/result_reg[7]_i_1_n_6\,
       O(0) => \apply_kernel1/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_1130,
-      S(2) => inst_n_1131,
-      S(1) => inst_n_1132,
-      S(0) => inst_n_1133
+      S(3) => inst_n_1131,
+      S(2) => inst_n_1132,
+      S(1) => inst_n_1133,
+      S(0) => inst_n_1134
     );
 inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
      port map (
@@ -408682,31 +408763,31 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       P(2) => inst_n_37,
       P(1) => inst_n_38,
       P(0) => inst_n_39,
-      Q(20) => inst_n_1024,
-      Q(19) => inst_n_1025,
-      Q(18) => inst_n_1026,
-      Q(17) => inst_n_1027,
-      Q(16) => inst_n_1028,
-      Q(15) => inst_n_1029,
-      Q(14) => inst_n_1030,
-      Q(13) => inst_n_1031,
-      Q(12) => inst_n_1032,
-      Q(11) => inst_n_1033,
-      Q(10) => inst_n_1034,
-      Q(9) => inst_n_1035,
-      Q(8) => inst_n_1036,
-      Q(7) => inst_n_1037,
-      Q(6) => inst_n_1038,
-      Q(5) => inst_n_1039,
-      Q(4) => inst_n_1040,
-      Q(3) => inst_n_1041,
-      Q(2) => inst_n_1042,
-      Q(1) => inst_n_1043,
-      Q(0) => inst_n_1044,
-      S(3) => inst_n_980,
-      S(2) => inst_n_981,
-      S(1) => inst_n_982,
-      S(0) => inst_n_983,
+      Q(20) => inst_n_1025,
+      Q(19) => inst_n_1026,
+      Q(18) => inst_n_1027,
+      Q(17) => inst_n_1028,
+      Q(16) => inst_n_1029,
+      Q(15) => inst_n_1030,
+      Q(14) => inst_n_1031,
+      Q(13) => inst_n_1032,
+      Q(12) => inst_n_1033,
+      Q(11) => inst_n_1034,
+      Q(10) => inst_n_1035,
+      Q(9) => inst_n_1036,
+      Q(8) => inst_n_1037,
+      Q(7) => inst_n_1038,
+      Q(6) => inst_n_1039,
+      Q(5) => inst_n_1040,
+      Q(4) => inst_n_1041,
+      Q(3) => inst_n_1042,
+      Q(2) => inst_n_1043,
+      Q(1) => inst_n_1044,
+      Q(0) => inst_n_1045,
+      S(3) => inst_n_981,
+      S(2) => inst_n_982,
+      S(1) => inst_n_983,
+      S(0) => inst_n_984,
       ac_reg(23 downto 0) => \pre_chirp[0].shift_to_zoom/result0\(23 downto 0),
       ac_reg_0(23 downto 0) => \pre_chirp[1].shift_to_zoom/result0\(23 downto 0),
       ad_reg(39) => inst_n_40,
@@ -408869,46 +408950,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_10(2) => inst_n_517,
       ad_reg_10(1) => inst_n_518,
       ad_reg_10(0) => inst_n_519,
-      ad_reg_100(3) => inst_n_1704,
-      ad_reg_100(2) => inst_n_1705,
-      ad_reg_100(1) => inst_n_1706,
-      ad_reg_100(0) => inst_n_1707,
-      ad_reg_101(3) => inst_n_1708,
-      ad_reg_101(2) => inst_n_1709,
-      ad_reg_101(1) => inst_n_1710,
-      ad_reg_101(0) => inst_n_1711,
-      ad_reg_102(3) => inst_n_1712,
-      ad_reg_102(2) => inst_n_1713,
-      ad_reg_102(1) => inst_n_1714,
-      ad_reg_102(0) => inst_n_1715,
-      ad_reg_103(3) => inst_n_1716,
-      ad_reg_103(2) => inst_n_1717,
-      ad_reg_103(1) => inst_n_1718,
-      ad_reg_103(0) => inst_n_1719,
-      ad_reg_104(3) => inst_n_1720,
-      ad_reg_104(2) => inst_n_1721,
-      ad_reg_104(1) => inst_n_1722,
-      ad_reg_104(0) => inst_n_1723,
-      ad_reg_105(3) => inst_n_1724,
-      ad_reg_105(2) => inst_n_1725,
-      ad_reg_105(1) => inst_n_1726,
-      ad_reg_105(0) => inst_n_1727,
-      ad_reg_106(3) => inst_n_1728,
-      ad_reg_106(2) => inst_n_1729,
-      ad_reg_106(1) => inst_n_1730,
-      ad_reg_106(0) => inst_n_1731,
-      ad_reg_107(3) => inst_n_1732,
-      ad_reg_107(2) => inst_n_1733,
-      ad_reg_107(1) => inst_n_1734,
-      ad_reg_107(0) => inst_n_1735,
-      ad_reg_108(3) => inst_n_1736,
-      ad_reg_108(2) => inst_n_1737,
-      ad_reg_108(1) => inst_n_1738,
-      ad_reg_108(0) => inst_n_1739,
-      ad_reg_109(3) => inst_n_1790,
-      ad_reg_109(2) => inst_n_1791,
-      ad_reg_109(1) => inst_n_1792,
-      ad_reg_109(0) => inst_n_1793,
+      ad_reg_100(3) => inst_n_1705,
+      ad_reg_100(2) => inst_n_1706,
+      ad_reg_100(1) => inst_n_1707,
+      ad_reg_100(0) => inst_n_1708,
+      ad_reg_101(3) => inst_n_1709,
+      ad_reg_101(2) => inst_n_1710,
+      ad_reg_101(1) => inst_n_1711,
+      ad_reg_101(0) => inst_n_1712,
+      ad_reg_102(3) => inst_n_1713,
+      ad_reg_102(2) => inst_n_1714,
+      ad_reg_102(1) => inst_n_1715,
+      ad_reg_102(0) => inst_n_1716,
+      ad_reg_103(3) => inst_n_1717,
+      ad_reg_103(2) => inst_n_1718,
+      ad_reg_103(1) => inst_n_1719,
+      ad_reg_103(0) => inst_n_1720,
+      ad_reg_104(3) => inst_n_1721,
+      ad_reg_104(2) => inst_n_1722,
+      ad_reg_104(1) => inst_n_1723,
+      ad_reg_104(0) => inst_n_1724,
+      ad_reg_105(3) => inst_n_1725,
+      ad_reg_105(2) => inst_n_1726,
+      ad_reg_105(1) => inst_n_1727,
+      ad_reg_105(0) => inst_n_1728,
+      ad_reg_106(3) => inst_n_1729,
+      ad_reg_106(2) => inst_n_1730,
+      ad_reg_106(1) => inst_n_1731,
+      ad_reg_106(0) => inst_n_1732,
+      ad_reg_107(3) => inst_n_1733,
+      ad_reg_107(2) => inst_n_1734,
+      ad_reg_107(1) => inst_n_1735,
+      ad_reg_107(0) => inst_n_1736,
+      ad_reg_108(3) => inst_n_1737,
+      ad_reg_108(2) => inst_n_1738,
+      ad_reg_108(1) => inst_n_1739,
+      ad_reg_108(0) => inst_n_1740,
+      ad_reg_109(3) => inst_n_1791,
+      ad_reg_109(2) => inst_n_1792,
+      ad_reg_109(1) => inst_n_1793,
+      ad_reg_109(0) => inst_n_1794,
       ad_reg_11(39) => inst_n_520,
       ad_reg_11(38) => inst_n_521,
       ad_reg_11(37) => inst_n_522,
@@ -408949,46 +409030,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_11(2) => inst_n_557,
       ad_reg_11(1) => inst_n_558,
       ad_reg_11(0) => inst_n_559,
-      ad_reg_110(3) => inst_n_1794,
-      ad_reg_110(2) => inst_n_1795,
-      ad_reg_110(1) => inst_n_1796,
-      ad_reg_110(0) => inst_n_1797,
-      ad_reg_111(3) => inst_n_1798,
-      ad_reg_111(2) => inst_n_1799,
-      ad_reg_111(1) => inst_n_1800,
-      ad_reg_111(0) => inst_n_1801,
-      ad_reg_112(3) => inst_n_1802,
-      ad_reg_112(2) => inst_n_1803,
-      ad_reg_112(1) => inst_n_1804,
-      ad_reg_112(0) => inst_n_1805,
-      ad_reg_113(3) => inst_n_1806,
-      ad_reg_113(2) => inst_n_1807,
-      ad_reg_113(1) => inst_n_1808,
-      ad_reg_113(0) => inst_n_1809,
-      ad_reg_114(3) => inst_n_1810,
-      ad_reg_114(2) => inst_n_1811,
-      ad_reg_114(1) => inst_n_1812,
-      ad_reg_114(0) => inst_n_1813,
-      ad_reg_115(3) => inst_n_1814,
-      ad_reg_115(2) => inst_n_1815,
-      ad_reg_115(1) => inst_n_1816,
-      ad_reg_115(0) => inst_n_1817,
-      ad_reg_116(3) => inst_n_1818,
-      ad_reg_116(2) => inst_n_1819,
-      ad_reg_116(1) => inst_n_1820,
-      ad_reg_116(0) => inst_n_1821,
-      ad_reg_117(3) => inst_n_1822,
-      ad_reg_117(2) => inst_n_1823,
-      ad_reg_117(1) => inst_n_1824,
-      ad_reg_117(0) => inst_n_1825,
-      ad_reg_118(3) => inst_n_1826,
-      ad_reg_118(2) => inst_n_1827,
-      ad_reg_118(1) => inst_n_1828,
-      ad_reg_118(0) => inst_n_1829,
-      ad_reg_119(3) => inst_n_1880,
-      ad_reg_119(2) => inst_n_1881,
-      ad_reg_119(1) => inst_n_1882,
-      ad_reg_119(0) => inst_n_1883,
+      ad_reg_110(3) => inst_n_1795,
+      ad_reg_110(2) => inst_n_1796,
+      ad_reg_110(1) => inst_n_1797,
+      ad_reg_110(0) => inst_n_1798,
+      ad_reg_111(3) => inst_n_1799,
+      ad_reg_111(2) => inst_n_1800,
+      ad_reg_111(1) => inst_n_1801,
+      ad_reg_111(0) => inst_n_1802,
+      ad_reg_112(3) => inst_n_1803,
+      ad_reg_112(2) => inst_n_1804,
+      ad_reg_112(1) => inst_n_1805,
+      ad_reg_112(0) => inst_n_1806,
+      ad_reg_113(3) => inst_n_1807,
+      ad_reg_113(2) => inst_n_1808,
+      ad_reg_113(1) => inst_n_1809,
+      ad_reg_113(0) => inst_n_1810,
+      ad_reg_114(3) => inst_n_1811,
+      ad_reg_114(2) => inst_n_1812,
+      ad_reg_114(1) => inst_n_1813,
+      ad_reg_114(0) => inst_n_1814,
+      ad_reg_115(3) => inst_n_1815,
+      ad_reg_115(2) => inst_n_1816,
+      ad_reg_115(1) => inst_n_1817,
+      ad_reg_115(0) => inst_n_1818,
+      ad_reg_116(3) => inst_n_1819,
+      ad_reg_116(2) => inst_n_1820,
+      ad_reg_116(1) => inst_n_1821,
+      ad_reg_116(0) => inst_n_1822,
+      ad_reg_117(3) => inst_n_1823,
+      ad_reg_117(2) => inst_n_1824,
+      ad_reg_117(1) => inst_n_1825,
+      ad_reg_117(0) => inst_n_1826,
+      ad_reg_118(3) => inst_n_1827,
+      ad_reg_118(2) => inst_n_1828,
+      ad_reg_118(1) => inst_n_1829,
+      ad_reg_118(0) => inst_n_1830,
+      ad_reg_119(3) => inst_n_1881,
+      ad_reg_119(2) => inst_n_1882,
+      ad_reg_119(1) => inst_n_1883,
+      ad_reg_119(0) => inst_n_1884,
       ad_reg_12(39) => inst_n_560,
       ad_reg_12(38) => inst_n_561,
       ad_reg_12(37) => inst_n_562,
@@ -409029,46 +409110,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_12(2) => inst_n_597,
       ad_reg_12(1) => inst_n_598,
       ad_reg_12(0) => inst_n_599,
-      ad_reg_120(3) => inst_n_1884,
-      ad_reg_120(2) => inst_n_1885,
-      ad_reg_120(1) => inst_n_1886,
-      ad_reg_120(0) => inst_n_1887,
-      ad_reg_121(3) => inst_n_1888,
-      ad_reg_121(2) => inst_n_1889,
-      ad_reg_121(1) => inst_n_1890,
-      ad_reg_121(0) => inst_n_1891,
-      ad_reg_122(3) => inst_n_1892,
-      ad_reg_122(2) => inst_n_1893,
-      ad_reg_122(1) => inst_n_1894,
-      ad_reg_122(0) => inst_n_1895,
-      ad_reg_123(3) => inst_n_1896,
-      ad_reg_123(2) => inst_n_1897,
-      ad_reg_123(1) => inst_n_1898,
-      ad_reg_123(0) => inst_n_1899,
-      ad_reg_124(3) => inst_n_1900,
-      ad_reg_124(2) => inst_n_1901,
-      ad_reg_124(1) => inst_n_1902,
-      ad_reg_124(0) => inst_n_1903,
-      ad_reg_125(3) => inst_n_1904,
-      ad_reg_125(2) => inst_n_1905,
-      ad_reg_125(1) => inst_n_1906,
-      ad_reg_125(0) => inst_n_1907,
-      ad_reg_126(3) => inst_n_1908,
-      ad_reg_126(2) => inst_n_1909,
-      ad_reg_126(1) => inst_n_1910,
-      ad_reg_126(0) => inst_n_1911,
-      ad_reg_127(3) => inst_n_1912,
-      ad_reg_127(2) => inst_n_1913,
-      ad_reg_127(1) => inst_n_1914,
-      ad_reg_127(0) => inst_n_1915,
-      ad_reg_128(3) => inst_n_1916,
-      ad_reg_128(2) => inst_n_1917,
-      ad_reg_128(1) => inst_n_1918,
-      ad_reg_128(0) => inst_n_1919,
-      ad_reg_129(3) => inst_n_1970,
-      ad_reg_129(2) => inst_n_1971,
-      ad_reg_129(1) => inst_n_1972,
-      ad_reg_129(0) => inst_n_1973,
+      ad_reg_120(3) => inst_n_1885,
+      ad_reg_120(2) => inst_n_1886,
+      ad_reg_120(1) => inst_n_1887,
+      ad_reg_120(0) => inst_n_1888,
+      ad_reg_121(3) => inst_n_1889,
+      ad_reg_121(2) => inst_n_1890,
+      ad_reg_121(1) => inst_n_1891,
+      ad_reg_121(0) => inst_n_1892,
+      ad_reg_122(3) => inst_n_1893,
+      ad_reg_122(2) => inst_n_1894,
+      ad_reg_122(1) => inst_n_1895,
+      ad_reg_122(0) => inst_n_1896,
+      ad_reg_123(3) => inst_n_1897,
+      ad_reg_123(2) => inst_n_1898,
+      ad_reg_123(1) => inst_n_1899,
+      ad_reg_123(0) => inst_n_1900,
+      ad_reg_124(3) => inst_n_1901,
+      ad_reg_124(2) => inst_n_1902,
+      ad_reg_124(1) => inst_n_1903,
+      ad_reg_124(0) => inst_n_1904,
+      ad_reg_125(3) => inst_n_1905,
+      ad_reg_125(2) => inst_n_1906,
+      ad_reg_125(1) => inst_n_1907,
+      ad_reg_125(0) => inst_n_1908,
+      ad_reg_126(3) => inst_n_1909,
+      ad_reg_126(2) => inst_n_1910,
+      ad_reg_126(1) => inst_n_1911,
+      ad_reg_126(0) => inst_n_1912,
+      ad_reg_127(3) => inst_n_1913,
+      ad_reg_127(2) => inst_n_1914,
+      ad_reg_127(1) => inst_n_1915,
+      ad_reg_127(0) => inst_n_1916,
+      ad_reg_128(3) => inst_n_1917,
+      ad_reg_128(2) => inst_n_1918,
+      ad_reg_128(1) => inst_n_1919,
+      ad_reg_128(0) => inst_n_1920,
+      ad_reg_129(3) => inst_n_1971,
+      ad_reg_129(2) => inst_n_1972,
+      ad_reg_129(1) => inst_n_1973,
+      ad_reg_129(0) => inst_n_1974,
       ad_reg_13(39) => inst_n_600,
       ad_reg_13(38) => inst_n_601,
       ad_reg_13(37) => inst_n_602,
@@ -409109,46 +409190,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_13(2) => inst_n_637,
       ad_reg_13(1) => inst_n_638,
       ad_reg_13(0) => inst_n_639,
-      ad_reg_130(3) => inst_n_1974,
-      ad_reg_130(2) => inst_n_1975,
-      ad_reg_130(1) => inst_n_1976,
-      ad_reg_130(0) => inst_n_1977,
-      ad_reg_131(3) => inst_n_1978,
-      ad_reg_131(2) => inst_n_1979,
-      ad_reg_131(1) => inst_n_1980,
-      ad_reg_131(0) => inst_n_1981,
-      ad_reg_132(3) => inst_n_1982,
-      ad_reg_132(2) => inst_n_1983,
-      ad_reg_132(1) => inst_n_1984,
-      ad_reg_132(0) => inst_n_1985,
-      ad_reg_133(3) => inst_n_1986,
-      ad_reg_133(2) => inst_n_1987,
-      ad_reg_133(1) => inst_n_1988,
-      ad_reg_133(0) => inst_n_1989,
-      ad_reg_134(3) => inst_n_1990,
-      ad_reg_134(2) => inst_n_1991,
-      ad_reg_134(1) => inst_n_1992,
-      ad_reg_134(0) => inst_n_1993,
-      ad_reg_135(3) => inst_n_1994,
-      ad_reg_135(2) => inst_n_1995,
-      ad_reg_135(1) => inst_n_1996,
-      ad_reg_135(0) => inst_n_1997,
-      ad_reg_136(3) => inst_n_1998,
-      ad_reg_136(2) => inst_n_1999,
-      ad_reg_136(1) => inst_n_2000,
-      ad_reg_136(0) => inst_n_2001,
-      ad_reg_137(3) => inst_n_2002,
-      ad_reg_137(2) => inst_n_2003,
-      ad_reg_137(1) => inst_n_2004,
-      ad_reg_137(0) => inst_n_2005,
-      ad_reg_138(3) => inst_n_2006,
-      ad_reg_138(2) => inst_n_2007,
-      ad_reg_138(1) => inst_n_2008,
-      ad_reg_138(0) => inst_n_2009,
-      ad_reg_139(3) => inst_n_2060,
-      ad_reg_139(2) => inst_n_2061,
-      ad_reg_139(1) => inst_n_2062,
-      ad_reg_139(0) => inst_n_2063,
+      ad_reg_130(3) => inst_n_1975,
+      ad_reg_130(2) => inst_n_1976,
+      ad_reg_130(1) => inst_n_1977,
+      ad_reg_130(0) => inst_n_1978,
+      ad_reg_131(3) => inst_n_1979,
+      ad_reg_131(2) => inst_n_1980,
+      ad_reg_131(1) => inst_n_1981,
+      ad_reg_131(0) => inst_n_1982,
+      ad_reg_132(3) => inst_n_1983,
+      ad_reg_132(2) => inst_n_1984,
+      ad_reg_132(1) => inst_n_1985,
+      ad_reg_132(0) => inst_n_1986,
+      ad_reg_133(3) => inst_n_1987,
+      ad_reg_133(2) => inst_n_1988,
+      ad_reg_133(1) => inst_n_1989,
+      ad_reg_133(0) => inst_n_1990,
+      ad_reg_134(3) => inst_n_1991,
+      ad_reg_134(2) => inst_n_1992,
+      ad_reg_134(1) => inst_n_1993,
+      ad_reg_134(0) => inst_n_1994,
+      ad_reg_135(3) => inst_n_1995,
+      ad_reg_135(2) => inst_n_1996,
+      ad_reg_135(1) => inst_n_1997,
+      ad_reg_135(0) => inst_n_1998,
+      ad_reg_136(3) => inst_n_1999,
+      ad_reg_136(2) => inst_n_2000,
+      ad_reg_136(1) => inst_n_2001,
+      ad_reg_136(0) => inst_n_2002,
+      ad_reg_137(3) => inst_n_2003,
+      ad_reg_137(2) => inst_n_2004,
+      ad_reg_137(1) => inst_n_2005,
+      ad_reg_137(0) => inst_n_2006,
+      ad_reg_138(3) => inst_n_2007,
+      ad_reg_138(2) => inst_n_2008,
+      ad_reg_138(1) => inst_n_2009,
+      ad_reg_138(0) => inst_n_2010,
+      ad_reg_139(3) => inst_n_2061,
+      ad_reg_139(2) => inst_n_2062,
+      ad_reg_139(1) => inst_n_2063,
+      ad_reg_139(0) => inst_n_2064,
       ad_reg_14(39) => inst_n_640,
       ad_reg_14(38) => inst_n_641,
       ad_reg_14(37) => inst_n_642,
@@ -409189,46 +409270,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_14(2) => inst_n_677,
       ad_reg_14(1) => inst_n_678,
       ad_reg_14(0) => inst_n_679,
-      ad_reg_140(3) => inst_n_2064,
-      ad_reg_140(2) => inst_n_2065,
-      ad_reg_140(1) => inst_n_2066,
-      ad_reg_140(0) => inst_n_2067,
-      ad_reg_141(3) => inst_n_2068,
-      ad_reg_141(2) => inst_n_2069,
-      ad_reg_141(1) => inst_n_2070,
-      ad_reg_141(0) => inst_n_2071,
-      ad_reg_142(3) => inst_n_2072,
-      ad_reg_142(2) => inst_n_2073,
-      ad_reg_142(1) => inst_n_2074,
-      ad_reg_142(0) => inst_n_2075,
-      ad_reg_143(3) => inst_n_2076,
-      ad_reg_143(2) => inst_n_2077,
-      ad_reg_143(1) => inst_n_2078,
-      ad_reg_143(0) => inst_n_2079,
-      ad_reg_144(3) => inst_n_2080,
-      ad_reg_144(2) => inst_n_2081,
-      ad_reg_144(1) => inst_n_2082,
-      ad_reg_144(0) => inst_n_2083,
-      ad_reg_145(3) => inst_n_2084,
-      ad_reg_145(2) => inst_n_2085,
-      ad_reg_145(1) => inst_n_2086,
-      ad_reg_145(0) => inst_n_2087,
-      ad_reg_146(3) => inst_n_2088,
-      ad_reg_146(2) => inst_n_2089,
-      ad_reg_146(1) => inst_n_2090,
-      ad_reg_146(0) => inst_n_2091,
-      ad_reg_147(3) => inst_n_2092,
-      ad_reg_147(2) => inst_n_2093,
-      ad_reg_147(1) => inst_n_2094,
-      ad_reg_147(0) => inst_n_2095,
-      ad_reg_148(3) => inst_n_2096,
-      ad_reg_148(2) => inst_n_2097,
-      ad_reg_148(1) => inst_n_2098,
-      ad_reg_148(0) => inst_n_2099,
-      ad_reg_149(3) => inst_n_2150,
-      ad_reg_149(2) => inst_n_2151,
-      ad_reg_149(1) => inst_n_2152,
-      ad_reg_149(0) => inst_n_2153,
+      ad_reg_140(3) => inst_n_2065,
+      ad_reg_140(2) => inst_n_2066,
+      ad_reg_140(1) => inst_n_2067,
+      ad_reg_140(0) => inst_n_2068,
+      ad_reg_141(3) => inst_n_2069,
+      ad_reg_141(2) => inst_n_2070,
+      ad_reg_141(1) => inst_n_2071,
+      ad_reg_141(0) => inst_n_2072,
+      ad_reg_142(3) => inst_n_2073,
+      ad_reg_142(2) => inst_n_2074,
+      ad_reg_142(1) => inst_n_2075,
+      ad_reg_142(0) => inst_n_2076,
+      ad_reg_143(3) => inst_n_2077,
+      ad_reg_143(2) => inst_n_2078,
+      ad_reg_143(1) => inst_n_2079,
+      ad_reg_143(0) => inst_n_2080,
+      ad_reg_144(3) => inst_n_2081,
+      ad_reg_144(2) => inst_n_2082,
+      ad_reg_144(1) => inst_n_2083,
+      ad_reg_144(0) => inst_n_2084,
+      ad_reg_145(3) => inst_n_2085,
+      ad_reg_145(2) => inst_n_2086,
+      ad_reg_145(1) => inst_n_2087,
+      ad_reg_145(0) => inst_n_2088,
+      ad_reg_146(3) => inst_n_2089,
+      ad_reg_146(2) => inst_n_2090,
+      ad_reg_146(1) => inst_n_2091,
+      ad_reg_146(0) => inst_n_2092,
+      ad_reg_147(3) => inst_n_2093,
+      ad_reg_147(2) => inst_n_2094,
+      ad_reg_147(1) => inst_n_2095,
+      ad_reg_147(0) => inst_n_2096,
+      ad_reg_148(3) => inst_n_2097,
+      ad_reg_148(2) => inst_n_2098,
+      ad_reg_148(1) => inst_n_2099,
+      ad_reg_148(0) => inst_n_2100,
+      ad_reg_149(3) => inst_n_2151,
+      ad_reg_149(2) => inst_n_2152,
+      ad_reg_149(1) => inst_n_2153,
+      ad_reg_149(0) => inst_n_2154,
       ad_reg_15(39) => inst_n_680,
       ad_reg_15(38) => inst_n_681,
       ad_reg_15(37) => inst_n_682,
@@ -409269,46 +409350,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_15(2) => inst_n_717,
       ad_reg_15(1) => inst_n_718,
       ad_reg_15(0) => inst_n_719,
-      ad_reg_150(3) => inst_n_2154,
-      ad_reg_150(2) => inst_n_2155,
-      ad_reg_150(1) => inst_n_2156,
-      ad_reg_150(0) => inst_n_2157,
-      ad_reg_151(3) => inst_n_2158,
-      ad_reg_151(2) => inst_n_2159,
-      ad_reg_151(1) => inst_n_2160,
-      ad_reg_151(0) => inst_n_2161,
-      ad_reg_152(3) => inst_n_2162,
-      ad_reg_152(2) => inst_n_2163,
-      ad_reg_152(1) => inst_n_2164,
-      ad_reg_152(0) => inst_n_2165,
-      ad_reg_153(3) => inst_n_2166,
-      ad_reg_153(2) => inst_n_2167,
-      ad_reg_153(1) => inst_n_2168,
-      ad_reg_153(0) => inst_n_2169,
-      ad_reg_154(3) => inst_n_2170,
-      ad_reg_154(2) => inst_n_2171,
-      ad_reg_154(1) => inst_n_2172,
-      ad_reg_154(0) => inst_n_2173,
-      ad_reg_155(3) => inst_n_2174,
-      ad_reg_155(2) => inst_n_2175,
-      ad_reg_155(1) => inst_n_2176,
-      ad_reg_155(0) => inst_n_2177,
-      ad_reg_156(3) => inst_n_2178,
-      ad_reg_156(2) => inst_n_2179,
-      ad_reg_156(1) => inst_n_2180,
-      ad_reg_156(0) => inst_n_2181,
-      ad_reg_157(3) => inst_n_2182,
-      ad_reg_157(2) => inst_n_2183,
-      ad_reg_157(1) => inst_n_2184,
-      ad_reg_157(0) => inst_n_2185,
-      ad_reg_158(3) => inst_n_2186,
-      ad_reg_158(2) => inst_n_2187,
-      ad_reg_158(1) => inst_n_2188,
-      ad_reg_158(0) => inst_n_2189,
-      ad_reg_159(3) => inst_n_2240,
-      ad_reg_159(2) => inst_n_2241,
-      ad_reg_159(1) => inst_n_2242,
-      ad_reg_159(0) => inst_n_2243,
+      ad_reg_150(3) => inst_n_2155,
+      ad_reg_150(2) => inst_n_2156,
+      ad_reg_150(1) => inst_n_2157,
+      ad_reg_150(0) => inst_n_2158,
+      ad_reg_151(3) => inst_n_2159,
+      ad_reg_151(2) => inst_n_2160,
+      ad_reg_151(1) => inst_n_2161,
+      ad_reg_151(0) => inst_n_2162,
+      ad_reg_152(3) => inst_n_2163,
+      ad_reg_152(2) => inst_n_2164,
+      ad_reg_152(1) => inst_n_2165,
+      ad_reg_152(0) => inst_n_2166,
+      ad_reg_153(3) => inst_n_2167,
+      ad_reg_153(2) => inst_n_2168,
+      ad_reg_153(1) => inst_n_2169,
+      ad_reg_153(0) => inst_n_2170,
+      ad_reg_154(3) => inst_n_2171,
+      ad_reg_154(2) => inst_n_2172,
+      ad_reg_154(1) => inst_n_2173,
+      ad_reg_154(0) => inst_n_2174,
+      ad_reg_155(3) => inst_n_2175,
+      ad_reg_155(2) => inst_n_2176,
+      ad_reg_155(1) => inst_n_2177,
+      ad_reg_155(0) => inst_n_2178,
+      ad_reg_156(3) => inst_n_2179,
+      ad_reg_156(2) => inst_n_2180,
+      ad_reg_156(1) => inst_n_2181,
+      ad_reg_156(0) => inst_n_2182,
+      ad_reg_157(3) => inst_n_2183,
+      ad_reg_157(2) => inst_n_2184,
+      ad_reg_157(1) => inst_n_2185,
+      ad_reg_157(0) => inst_n_2186,
+      ad_reg_158(3) => inst_n_2187,
+      ad_reg_158(2) => inst_n_2188,
+      ad_reg_158(1) => inst_n_2189,
+      ad_reg_158(0) => inst_n_2190,
+      ad_reg_159(3) => inst_n_2241,
+      ad_reg_159(2) => inst_n_2242,
+      ad_reg_159(1) => inst_n_2243,
+      ad_reg_159(0) => inst_n_2244,
       ad_reg_16(39) => inst_n_720,
       ad_reg_16(38) => inst_n_721,
       ad_reg_16(37) => inst_n_722,
@@ -409349,46 +409430,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_16(2) => inst_n_757,
       ad_reg_16(1) => inst_n_758,
       ad_reg_16(0) => inst_n_759,
-      ad_reg_160(3) => inst_n_2244,
-      ad_reg_160(2) => inst_n_2245,
-      ad_reg_160(1) => inst_n_2246,
-      ad_reg_160(0) => inst_n_2247,
-      ad_reg_161(3) => inst_n_2248,
-      ad_reg_161(2) => inst_n_2249,
-      ad_reg_161(1) => inst_n_2250,
-      ad_reg_161(0) => inst_n_2251,
-      ad_reg_162(3) => inst_n_2252,
-      ad_reg_162(2) => inst_n_2253,
-      ad_reg_162(1) => inst_n_2254,
-      ad_reg_162(0) => inst_n_2255,
-      ad_reg_163(3) => inst_n_2256,
-      ad_reg_163(2) => inst_n_2257,
-      ad_reg_163(1) => inst_n_2258,
-      ad_reg_163(0) => inst_n_2259,
-      ad_reg_164(3) => inst_n_2260,
-      ad_reg_164(2) => inst_n_2261,
-      ad_reg_164(1) => inst_n_2262,
-      ad_reg_164(0) => inst_n_2263,
-      ad_reg_165(3) => inst_n_2264,
-      ad_reg_165(2) => inst_n_2265,
-      ad_reg_165(1) => inst_n_2266,
-      ad_reg_165(0) => inst_n_2267,
-      ad_reg_166(3) => inst_n_2268,
-      ad_reg_166(2) => inst_n_2269,
-      ad_reg_166(1) => inst_n_2270,
-      ad_reg_166(0) => inst_n_2271,
-      ad_reg_167(3) => inst_n_2272,
-      ad_reg_167(2) => inst_n_2273,
-      ad_reg_167(1) => inst_n_2274,
-      ad_reg_167(0) => inst_n_2275,
-      ad_reg_168(3) => inst_n_2276,
-      ad_reg_168(2) => inst_n_2277,
-      ad_reg_168(1) => inst_n_2278,
-      ad_reg_168(0) => inst_n_2279,
-      ad_reg_169(3) => inst_n_2330,
-      ad_reg_169(2) => inst_n_2331,
-      ad_reg_169(1) => inst_n_2332,
-      ad_reg_169(0) => inst_n_2333,
+      ad_reg_160(3) => inst_n_2245,
+      ad_reg_160(2) => inst_n_2246,
+      ad_reg_160(1) => inst_n_2247,
+      ad_reg_160(0) => inst_n_2248,
+      ad_reg_161(3) => inst_n_2249,
+      ad_reg_161(2) => inst_n_2250,
+      ad_reg_161(1) => inst_n_2251,
+      ad_reg_161(0) => inst_n_2252,
+      ad_reg_162(3) => inst_n_2253,
+      ad_reg_162(2) => inst_n_2254,
+      ad_reg_162(1) => inst_n_2255,
+      ad_reg_162(0) => inst_n_2256,
+      ad_reg_163(3) => inst_n_2257,
+      ad_reg_163(2) => inst_n_2258,
+      ad_reg_163(1) => inst_n_2259,
+      ad_reg_163(0) => inst_n_2260,
+      ad_reg_164(3) => inst_n_2261,
+      ad_reg_164(2) => inst_n_2262,
+      ad_reg_164(1) => inst_n_2263,
+      ad_reg_164(0) => inst_n_2264,
+      ad_reg_165(3) => inst_n_2265,
+      ad_reg_165(2) => inst_n_2266,
+      ad_reg_165(1) => inst_n_2267,
+      ad_reg_165(0) => inst_n_2268,
+      ad_reg_166(3) => inst_n_2269,
+      ad_reg_166(2) => inst_n_2270,
+      ad_reg_166(1) => inst_n_2271,
+      ad_reg_166(0) => inst_n_2272,
+      ad_reg_167(3) => inst_n_2273,
+      ad_reg_167(2) => inst_n_2274,
+      ad_reg_167(1) => inst_n_2275,
+      ad_reg_167(0) => inst_n_2276,
+      ad_reg_168(3) => inst_n_2277,
+      ad_reg_168(2) => inst_n_2278,
+      ad_reg_168(1) => inst_n_2279,
+      ad_reg_168(0) => inst_n_2280,
+      ad_reg_169(3) => inst_n_2331,
+      ad_reg_169(2) => inst_n_2332,
+      ad_reg_169(1) => inst_n_2333,
+      ad_reg_169(0) => inst_n_2334,
       ad_reg_17(39) => inst_n_760,
       ad_reg_17(38) => inst_n_761,
       ad_reg_17(37) => inst_n_762,
@@ -409429,46 +409510,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_17(2) => inst_n_797,
       ad_reg_17(1) => inst_n_798,
       ad_reg_17(0) => inst_n_799,
-      ad_reg_170(3) => inst_n_2334,
-      ad_reg_170(2) => inst_n_2335,
-      ad_reg_170(1) => inst_n_2336,
-      ad_reg_170(0) => inst_n_2337,
-      ad_reg_171(3) => inst_n_2338,
-      ad_reg_171(2) => inst_n_2339,
-      ad_reg_171(1) => inst_n_2340,
-      ad_reg_171(0) => inst_n_2341,
-      ad_reg_172(3) => inst_n_2342,
-      ad_reg_172(2) => inst_n_2343,
-      ad_reg_172(1) => inst_n_2344,
-      ad_reg_172(0) => inst_n_2345,
-      ad_reg_173(3) => inst_n_2346,
-      ad_reg_173(2) => inst_n_2347,
-      ad_reg_173(1) => inst_n_2348,
-      ad_reg_173(0) => inst_n_2349,
-      ad_reg_174(3) => inst_n_2350,
-      ad_reg_174(2) => inst_n_2351,
-      ad_reg_174(1) => inst_n_2352,
-      ad_reg_174(0) => inst_n_2353,
-      ad_reg_175(3) => inst_n_2354,
-      ad_reg_175(2) => inst_n_2355,
-      ad_reg_175(1) => inst_n_2356,
-      ad_reg_175(0) => inst_n_2357,
-      ad_reg_176(3) => inst_n_2358,
-      ad_reg_176(2) => inst_n_2359,
-      ad_reg_176(1) => inst_n_2360,
-      ad_reg_176(0) => inst_n_2361,
-      ad_reg_177(3) => inst_n_2362,
-      ad_reg_177(2) => inst_n_2363,
-      ad_reg_177(1) => inst_n_2364,
-      ad_reg_177(0) => inst_n_2365,
-      ad_reg_178(3) => inst_n_2366,
-      ad_reg_178(2) => inst_n_2367,
-      ad_reg_178(1) => inst_n_2368,
-      ad_reg_178(0) => inst_n_2369,
-      ad_reg_179(3) => inst_n_2420,
-      ad_reg_179(2) => inst_n_2421,
-      ad_reg_179(1) => inst_n_2422,
-      ad_reg_179(0) => inst_n_2423,
+      ad_reg_170(3) => inst_n_2335,
+      ad_reg_170(2) => inst_n_2336,
+      ad_reg_170(1) => inst_n_2337,
+      ad_reg_170(0) => inst_n_2338,
+      ad_reg_171(3) => inst_n_2339,
+      ad_reg_171(2) => inst_n_2340,
+      ad_reg_171(1) => inst_n_2341,
+      ad_reg_171(0) => inst_n_2342,
+      ad_reg_172(3) => inst_n_2343,
+      ad_reg_172(2) => inst_n_2344,
+      ad_reg_172(1) => inst_n_2345,
+      ad_reg_172(0) => inst_n_2346,
+      ad_reg_173(3) => inst_n_2347,
+      ad_reg_173(2) => inst_n_2348,
+      ad_reg_173(1) => inst_n_2349,
+      ad_reg_173(0) => inst_n_2350,
+      ad_reg_174(3) => inst_n_2351,
+      ad_reg_174(2) => inst_n_2352,
+      ad_reg_174(1) => inst_n_2353,
+      ad_reg_174(0) => inst_n_2354,
+      ad_reg_175(3) => inst_n_2355,
+      ad_reg_175(2) => inst_n_2356,
+      ad_reg_175(1) => inst_n_2357,
+      ad_reg_175(0) => inst_n_2358,
+      ad_reg_176(3) => inst_n_2359,
+      ad_reg_176(2) => inst_n_2360,
+      ad_reg_176(1) => inst_n_2361,
+      ad_reg_176(0) => inst_n_2362,
+      ad_reg_177(3) => inst_n_2363,
+      ad_reg_177(2) => inst_n_2364,
+      ad_reg_177(1) => inst_n_2365,
+      ad_reg_177(0) => inst_n_2366,
+      ad_reg_178(3) => inst_n_2367,
+      ad_reg_178(2) => inst_n_2368,
+      ad_reg_178(1) => inst_n_2369,
+      ad_reg_178(0) => inst_n_2370,
+      ad_reg_179(3) => inst_n_2421,
+      ad_reg_179(2) => inst_n_2422,
+      ad_reg_179(1) => inst_n_2423,
+      ad_reg_179(0) => inst_n_2424,
       ad_reg_18(39) => inst_n_800,
       ad_reg_18(38) => inst_n_801,
       ad_reg_18(37) => inst_n_802,
@@ -409509,46 +409590,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_18(2) => inst_n_837,
       ad_reg_18(1) => inst_n_838,
       ad_reg_18(0) => inst_n_839,
-      ad_reg_180(3) => inst_n_2424,
-      ad_reg_180(2) => inst_n_2425,
-      ad_reg_180(1) => inst_n_2426,
-      ad_reg_180(0) => inst_n_2427,
-      ad_reg_181(3) => inst_n_2428,
-      ad_reg_181(2) => inst_n_2429,
-      ad_reg_181(1) => inst_n_2430,
-      ad_reg_181(0) => inst_n_2431,
-      ad_reg_182(3) => inst_n_2432,
-      ad_reg_182(2) => inst_n_2433,
-      ad_reg_182(1) => inst_n_2434,
-      ad_reg_182(0) => inst_n_2435,
-      ad_reg_183(3) => inst_n_2436,
-      ad_reg_183(2) => inst_n_2437,
-      ad_reg_183(1) => inst_n_2438,
-      ad_reg_183(0) => inst_n_2439,
-      ad_reg_184(3) => inst_n_2440,
-      ad_reg_184(2) => inst_n_2441,
-      ad_reg_184(1) => inst_n_2442,
-      ad_reg_184(0) => inst_n_2443,
-      ad_reg_185(3) => inst_n_2444,
-      ad_reg_185(2) => inst_n_2445,
-      ad_reg_185(1) => inst_n_2446,
-      ad_reg_185(0) => inst_n_2447,
-      ad_reg_186(3) => inst_n_2448,
-      ad_reg_186(2) => inst_n_2449,
-      ad_reg_186(1) => inst_n_2450,
-      ad_reg_186(0) => inst_n_2451,
-      ad_reg_187(3) => inst_n_2452,
-      ad_reg_187(2) => inst_n_2453,
-      ad_reg_187(1) => inst_n_2454,
-      ad_reg_187(0) => inst_n_2455,
-      ad_reg_188(3) => inst_n_2456,
-      ad_reg_188(2) => inst_n_2457,
-      ad_reg_188(1) => inst_n_2458,
-      ad_reg_188(0) => inst_n_2459,
-      ad_reg_189(3) => inst_n_2510,
-      ad_reg_189(2) => inst_n_2511,
-      ad_reg_189(1) => inst_n_2512,
-      ad_reg_189(0) => inst_n_2513,
+      ad_reg_180(3) => inst_n_2425,
+      ad_reg_180(2) => inst_n_2426,
+      ad_reg_180(1) => inst_n_2427,
+      ad_reg_180(0) => inst_n_2428,
+      ad_reg_181(3) => inst_n_2429,
+      ad_reg_181(2) => inst_n_2430,
+      ad_reg_181(1) => inst_n_2431,
+      ad_reg_181(0) => inst_n_2432,
+      ad_reg_182(3) => inst_n_2433,
+      ad_reg_182(2) => inst_n_2434,
+      ad_reg_182(1) => inst_n_2435,
+      ad_reg_182(0) => inst_n_2436,
+      ad_reg_183(3) => inst_n_2437,
+      ad_reg_183(2) => inst_n_2438,
+      ad_reg_183(1) => inst_n_2439,
+      ad_reg_183(0) => inst_n_2440,
+      ad_reg_184(3) => inst_n_2441,
+      ad_reg_184(2) => inst_n_2442,
+      ad_reg_184(1) => inst_n_2443,
+      ad_reg_184(0) => inst_n_2444,
+      ad_reg_185(3) => inst_n_2445,
+      ad_reg_185(2) => inst_n_2446,
+      ad_reg_185(1) => inst_n_2447,
+      ad_reg_185(0) => inst_n_2448,
+      ad_reg_186(3) => inst_n_2449,
+      ad_reg_186(2) => inst_n_2450,
+      ad_reg_186(1) => inst_n_2451,
+      ad_reg_186(0) => inst_n_2452,
+      ad_reg_187(3) => inst_n_2453,
+      ad_reg_187(2) => inst_n_2454,
+      ad_reg_187(1) => inst_n_2455,
+      ad_reg_187(0) => inst_n_2456,
+      ad_reg_188(3) => inst_n_2457,
+      ad_reg_188(2) => inst_n_2458,
+      ad_reg_188(1) => inst_n_2459,
+      ad_reg_188(0) => inst_n_2460,
+      ad_reg_189(3) => inst_n_2511,
+      ad_reg_189(2) => inst_n_2512,
+      ad_reg_189(1) => inst_n_2513,
+      ad_reg_189(0) => inst_n_2514,
       ad_reg_19(39) => inst_n_840,
       ad_reg_19(38) => inst_n_841,
       ad_reg_19(37) => inst_n_842,
@@ -409589,46 +409670,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_19(2) => inst_n_877,
       ad_reg_19(1) => inst_n_878,
       ad_reg_19(0) => inst_n_879,
-      ad_reg_190(3) => inst_n_2514,
-      ad_reg_190(2) => inst_n_2515,
-      ad_reg_190(1) => inst_n_2516,
-      ad_reg_190(0) => inst_n_2517,
-      ad_reg_191(3) => inst_n_2518,
-      ad_reg_191(2) => inst_n_2519,
-      ad_reg_191(1) => inst_n_2520,
-      ad_reg_191(0) => inst_n_2521,
-      ad_reg_192(3) => inst_n_2522,
-      ad_reg_192(2) => inst_n_2523,
-      ad_reg_192(1) => inst_n_2524,
-      ad_reg_192(0) => inst_n_2525,
-      ad_reg_193(3) => inst_n_2526,
-      ad_reg_193(2) => inst_n_2527,
-      ad_reg_193(1) => inst_n_2528,
-      ad_reg_193(0) => inst_n_2529,
-      ad_reg_194(3) => inst_n_2530,
-      ad_reg_194(2) => inst_n_2531,
-      ad_reg_194(1) => inst_n_2532,
-      ad_reg_194(0) => inst_n_2533,
-      ad_reg_195(3) => inst_n_2534,
-      ad_reg_195(2) => inst_n_2535,
-      ad_reg_195(1) => inst_n_2536,
-      ad_reg_195(0) => inst_n_2537,
-      ad_reg_196(3) => inst_n_2538,
-      ad_reg_196(2) => inst_n_2539,
-      ad_reg_196(1) => inst_n_2540,
-      ad_reg_196(0) => inst_n_2541,
-      ad_reg_197(3) => inst_n_2542,
-      ad_reg_197(2) => inst_n_2543,
-      ad_reg_197(1) => inst_n_2544,
-      ad_reg_197(0) => inst_n_2545,
-      ad_reg_198(3) => inst_n_2546,
-      ad_reg_198(2) => inst_n_2547,
-      ad_reg_198(1) => inst_n_2548,
-      ad_reg_198(0) => inst_n_2549,
-      ad_reg_199(3) => inst_n_2696,
-      ad_reg_199(2) => inst_n_2697,
-      ad_reg_199(1) => inst_n_2698,
-      ad_reg_199(0) => inst_n_2699,
+      ad_reg_190(3) => inst_n_2515,
+      ad_reg_190(2) => inst_n_2516,
+      ad_reg_190(1) => inst_n_2517,
+      ad_reg_190(0) => inst_n_2518,
+      ad_reg_191(3) => inst_n_2519,
+      ad_reg_191(2) => inst_n_2520,
+      ad_reg_191(1) => inst_n_2521,
+      ad_reg_191(0) => inst_n_2522,
+      ad_reg_192(3) => inst_n_2523,
+      ad_reg_192(2) => inst_n_2524,
+      ad_reg_192(1) => inst_n_2525,
+      ad_reg_192(0) => inst_n_2526,
+      ad_reg_193(3) => inst_n_2527,
+      ad_reg_193(2) => inst_n_2528,
+      ad_reg_193(1) => inst_n_2529,
+      ad_reg_193(0) => inst_n_2530,
+      ad_reg_194(3) => inst_n_2531,
+      ad_reg_194(2) => inst_n_2532,
+      ad_reg_194(1) => inst_n_2533,
+      ad_reg_194(0) => inst_n_2534,
+      ad_reg_195(3) => inst_n_2535,
+      ad_reg_195(2) => inst_n_2536,
+      ad_reg_195(1) => inst_n_2537,
+      ad_reg_195(0) => inst_n_2538,
+      ad_reg_196(3) => inst_n_2539,
+      ad_reg_196(2) => inst_n_2540,
+      ad_reg_196(1) => inst_n_2541,
+      ad_reg_196(0) => inst_n_2542,
+      ad_reg_197(3) => inst_n_2543,
+      ad_reg_197(2) => inst_n_2544,
+      ad_reg_197(1) => inst_n_2545,
+      ad_reg_197(0) => inst_n_2546,
+      ad_reg_198(3) => inst_n_2547,
+      ad_reg_198(2) => inst_n_2548,
+      ad_reg_198(1) => inst_n_2549,
+      ad_reg_198(0) => inst_n_2550,
+      ad_reg_199(3) => inst_n_2697,
+      ad_reg_199(2) => inst_n_2698,
+      ad_reg_199(1) => inst_n_2699,
+      ad_reg_199(0) => inst_n_2700,
       ad_reg_2(39) => inst_n_160,
       ad_reg_2(38) => inst_n_161,
       ad_reg_2(37) => inst_n_162,
@@ -409669,204 +409750,204 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_2(2) => inst_n_197,
       ad_reg_2(1) => inst_n_198,
       ad_reg_2(0) => inst_n_199,
-      ad_reg_20(3) => inst_n_984,
-      ad_reg_20(2) => inst_n_985,
-      ad_reg_20(1) => inst_n_986,
-      ad_reg_20(0) => inst_n_987,
-      ad_reg_200(3) => inst_n_2700,
-      ad_reg_200(2) => inst_n_2701,
-      ad_reg_200(1) => inst_n_2702,
-      ad_reg_200(0) => inst_n_2703,
-      ad_reg_201(3) => inst_n_2704,
-      ad_reg_201(2) => inst_n_2705,
-      ad_reg_201(1) => inst_n_2706,
-      ad_reg_201(0) => inst_n_2707,
-      ad_reg_202(3) => inst_n_2708,
-      ad_reg_202(2) => inst_n_2709,
-      ad_reg_202(1) => inst_n_2710,
-      ad_reg_202(0) => inst_n_2711,
-      ad_reg_203(3) => inst_n_2712,
-      ad_reg_203(2) => inst_n_2713,
-      ad_reg_203(1) => inst_n_2714,
-      ad_reg_203(0) => inst_n_2715,
-      ad_reg_204(3) => inst_n_2716,
-      ad_reg_204(2) => inst_n_2717,
-      ad_reg_204(1) => inst_n_2718,
-      ad_reg_204(0) => inst_n_2719,
-      ad_reg_205(3) => inst_n_2720,
-      ad_reg_205(2) => inst_n_2721,
-      ad_reg_205(1) => inst_n_2722,
-      ad_reg_205(0) => inst_n_2723,
-      ad_reg_206(3) => inst_n_2724,
-      ad_reg_206(2) => inst_n_2725,
-      ad_reg_206(1) => inst_n_2726,
-      ad_reg_206(0) => inst_n_2727,
-      ad_reg_207(3) => inst_n_2728,
-      ad_reg_207(2) => inst_n_2729,
-      ad_reg_207(1) => inst_n_2730,
-      ad_reg_207(0) => inst_n_2731,
-      ad_reg_208(3) => inst_n_2732,
-      ad_reg_208(2) => inst_n_2733,
-      ad_reg_208(1) => inst_n_2734,
-      ad_reg_208(0) => inst_n_2735,
-      ad_reg_209(3) => inst_n_2786,
-      ad_reg_209(2) => inst_n_2787,
-      ad_reg_209(1) => inst_n_2788,
-      ad_reg_209(0) => inst_n_2789,
-      ad_reg_21(3) => inst_n_988,
-      ad_reg_21(2) => inst_n_989,
-      ad_reg_21(1) => inst_n_990,
-      ad_reg_21(0) => inst_n_991,
-      ad_reg_210(3) => inst_n_2790,
-      ad_reg_210(2) => inst_n_2791,
-      ad_reg_210(1) => inst_n_2792,
-      ad_reg_210(0) => inst_n_2793,
-      ad_reg_211(3) => inst_n_2794,
-      ad_reg_211(2) => inst_n_2795,
-      ad_reg_211(1) => inst_n_2796,
-      ad_reg_211(0) => inst_n_2797,
-      ad_reg_212(3) => inst_n_2798,
-      ad_reg_212(2) => inst_n_2799,
-      ad_reg_212(1) => inst_n_2800,
-      ad_reg_212(0) => inst_n_2801,
-      ad_reg_213(3) => inst_n_2802,
-      ad_reg_213(2) => inst_n_2803,
-      ad_reg_213(1) => inst_n_2804,
-      ad_reg_213(0) => inst_n_2805,
-      ad_reg_214(3) => inst_n_2806,
-      ad_reg_214(2) => inst_n_2807,
-      ad_reg_214(1) => inst_n_2808,
-      ad_reg_214(0) => inst_n_2809,
-      ad_reg_215(3) => inst_n_2810,
-      ad_reg_215(2) => inst_n_2811,
-      ad_reg_215(1) => inst_n_2812,
-      ad_reg_215(0) => inst_n_2813,
-      ad_reg_216(3) => inst_n_2814,
-      ad_reg_216(2) => inst_n_2815,
-      ad_reg_216(1) => inst_n_2816,
-      ad_reg_216(0) => inst_n_2817,
-      ad_reg_217(3) => inst_n_2818,
-      ad_reg_217(2) => inst_n_2819,
-      ad_reg_217(1) => inst_n_2820,
-      ad_reg_217(0) => inst_n_2821,
-      ad_reg_218(3) => inst_n_2822,
-      ad_reg_218(2) => inst_n_2823,
-      ad_reg_218(1) => inst_n_2824,
-      ad_reg_218(0) => inst_n_2825,
-      ad_reg_219(3) => inst_n_2876,
-      ad_reg_219(2) => inst_n_2877,
-      ad_reg_219(1) => inst_n_2878,
-      ad_reg_219(0) => inst_n_2879,
-      ad_reg_22(3) => inst_n_992,
-      ad_reg_22(2) => inst_n_993,
-      ad_reg_22(1) => inst_n_994,
-      ad_reg_22(0) => inst_n_995,
-      ad_reg_220(3) => inst_n_2880,
-      ad_reg_220(2) => inst_n_2881,
-      ad_reg_220(1) => inst_n_2882,
-      ad_reg_220(0) => inst_n_2883,
-      ad_reg_221(3) => inst_n_2884,
-      ad_reg_221(2) => inst_n_2885,
-      ad_reg_221(1) => inst_n_2886,
-      ad_reg_221(0) => inst_n_2887,
-      ad_reg_222(3) => inst_n_2888,
-      ad_reg_222(2) => inst_n_2889,
-      ad_reg_222(1) => inst_n_2890,
-      ad_reg_222(0) => inst_n_2891,
-      ad_reg_223(3) => inst_n_2892,
-      ad_reg_223(2) => inst_n_2893,
-      ad_reg_223(1) => inst_n_2894,
-      ad_reg_223(0) => inst_n_2895,
-      ad_reg_224(3) => inst_n_2896,
-      ad_reg_224(2) => inst_n_2897,
-      ad_reg_224(1) => inst_n_2898,
-      ad_reg_224(0) => inst_n_2899,
-      ad_reg_225(3) => inst_n_2900,
-      ad_reg_225(2) => inst_n_2901,
-      ad_reg_225(1) => inst_n_2902,
-      ad_reg_225(0) => inst_n_2903,
-      ad_reg_226(3) => inst_n_2904,
-      ad_reg_226(2) => inst_n_2905,
-      ad_reg_226(1) => inst_n_2906,
-      ad_reg_226(0) => inst_n_2907,
-      ad_reg_227(3) => inst_n_2908,
-      ad_reg_227(2) => inst_n_2909,
-      ad_reg_227(1) => inst_n_2910,
-      ad_reg_227(0) => inst_n_2911,
-      ad_reg_228(3) => inst_n_2912,
-      ad_reg_228(2) => inst_n_2913,
-      ad_reg_228(1) => inst_n_2914,
-      ad_reg_228(0) => inst_n_2915,
-      ad_reg_229(3) => inst_n_2966,
-      ad_reg_229(2) => inst_n_2967,
-      ad_reg_229(1) => inst_n_2968,
-      ad_reg_229(0) => inst_n_2969,
-      ad_reg_23(3) => inst_n_996,
-      ad_reg_23(2) => inst_n_997,
-      ad_reg_23(1) => inst_n_998,
-      ad_reg_23(0) => inst_n_999,
-      ad_reg_230(3) => inst_n_2970,
-      ad_reg_230(2) => inst_n_2971,
-      ad_reg_230(1) => inst_n_2972,
-      ad_reg_230(0) => inst_n_2973,
-      ad_reg_231(3) => inst_n_2974,
-      ad_reg_231(2) => inst_n_2975,
-      ad_reg_231(1) => inst_n_2976,
-      ad_reg_231(0) => inst_n_2977,
-      ad_reg_232(3) => inst_n_2978,
-      ad_reg_232(2) => inst_n_2979,
-      ad_reg_232(1) => inst_n_2980,
-      ad_reg_232(0) => inst_n_2981,
-      ad_reg_233(3) => inst_n_2982,
-      ad_reg_233(2) => inst_n_2983,
-      ad_reg_233(1) => inst_n_2984,
-      ad_reg_233(0) => inst_n_2985,
-      ad_reg_234(3) => inst_n_2986,
-      ad_reg_234(2) => inst_n_2987,
-      ad_reg_234(1) => inst_n_2988,
-      ad_reg_234(0) => inst_n_2989,
-      ad_reg_235(3) => inst_n_2990,
-      ad_reg_235(2) => inst_n_2991,
-      ad_reg_235(1) => inst_n_2992,
-      ad_reg_235(0) => inst_n_2993,
-      ad_reg_236(3) => inst_n_2994,
-      ad_reg_236(2) => inst_n_2995,
-      ad_reg_236(1) => inst_n_2996,
-      ad_reg_236(0) => inst_n_2997,
-      ad_reg_237(3) => inst_n_2998,
-      ad_reg_237(2) => inst_n_2999,
-      ad_reg_237(1) => inst_n_3000,
-      ad_reg_237(0) => inst_n_3001,
-      ad_reg_238(3) => inst_n_3002,
-      ad_reg_238(2) => inst_n_3003,
-      ad_reg_238(1) => inst_n_3004,
-      ad_reg_238(0) => inst_n_3005,
+      ad_reg_20(3) => inst_n_985,
+      ad_reg_20(2) => inst_n_986,
+      ad_reg_20(1) => inst_n_987,
+      ad_reg_20(0) => inst_n_988,
+      ad_reg_200(3) => inst_n_2701,
+      ad_reg_200(2) => inst_n_2702,
+      ad_reg_200(1) => inst_n_2703,
+      ad_reg_200(0) => inst_n_2704,
+      ad_reg_201(3) => inst_n_2705,
+      ad_reg_201(2) => inst_n_2706,
+      ad_reg_201(1) => inst_n_2707,
+      ad_reg_201(0) => inst_n_2708,
+      ad_reg_202(3) => inst_n_2709,
+      ad_reg_202(2) => inst_n_2710,
+      ad_reg_202(1) => inst_n_2711,
+      ad_reg_202(0) => inst_n_2712,
+      ad_reg_203(3) => inst_n_2713,
+      ad_reg_203(2) => inst_n_2714,
+      ad_reg_203(1) => inst_n_2715,
+      ad_reg_203(0) => inst_n_2716,
+      ad_reg_204(3) => inst_n_2717,
+      ad_reg_204(2) => inst_n_2718,
+      ad_reg_204(1) => inst_n_2719,
+      ad_reg_204(0) => inst_n_2720,
+      ad_reg_205(3) => inst_n_2721,
+      ad_reg_205(2) => inst_n_2722,
+      ad_reg_205(1) => inst_n_2723,
+      ad_reg_205(0) => inst_n_2724,
+      ad_reg_206(3) => inst_n_2725,
+      ad_reg_206(2) => inst_n_2726,
+      ad_reg_206(1) => inst_n_2727,
+      ad_reg_206(0) => inst_n_2728,
+      ad_reg_207(3) => inst_n_2729,
+      ad_reg_207(2) => inst_n_2730,
+      ad_reg_207(1) => inst_n_2731,
+      ad_reg_207(0) => inst_n_2732,
+      ad_reg_208(3) => inst_n_2733,
+      ad_reg_208(2) => inst_n_2734,
+      ad_reg_208(1) => inst_n_2735,
+      ad_reg_208(0) => inst_n_2736,
+      ad_reg_209(3) => inst_n_2787,
+      ad_reg_209(2) => inst_n_2788,
+      ad_reg_209(1) => inst_n_2789,
+      ad_reg_209(0) => inst_n_2790,
+      ad_reg_21(3) => inst_n_989,
+      ad_reg_21(2) => inst_n_990,
+      ad_reg_21(1) => inst_n_991,
+      ad_reg_21(0) => inst_n_992,
+      ad_reg_210(3) => inst_n_2791,
+      ad_reg_210(2) => inst_n_2792,
+      ad_reg_210(1) => inst_n_2793,
+      ad_reg_210(0) => inst_n_2794,
+      ad_reg_211(3) => inst_n_2795,
+      ad_reg_211(2) => inst_n_2796,
+      ad_reg_211(1) => inst_n_2797,
+      ad_reg_211(0) => inst_n_2798,
+      ad_reg_212(3) => inst_n_2799,
+      ad_reg_212(2) => inst_n_2800,
+      ad_reg_212(1) => inst_n_2801,
+      ad_reg_212(0) => inst_n_2802,
+      ad_reg_213(3) => inst_n_2803,
+      ad_reg_213(2) => inst_n_2804,
+      ad_reg_213(1) => inst_n_2805,
+      ad_reg_213(0) => inst_n_2806,
+      ad_reg_214(3) => inst_n_2807,
+      ad_reg_214(2) => inst_n_2808,
+      ad_reg_214(1) => inst_n_2809,
+      ad_reg_214(0) => inst_n_2810,
+      ad_reg_215(3) => inst_n_2811,
+      ad_reg_215(2) => inst_n_2812,
+      ad_reg_215(1) => inst_n_2813,
+      ad_reg_215(0) => inst_n_2814,
+      ad_reg_216(3) => inst_n_2815,
+      ad_reg_216(2) => inst_n_2816,
+      ad_reg_216(1) => inst_n_2817,
+      ad_reg_216(0) => inst_n_2818,
+      ad_reg_217(3) => inst_n_2819,
+      ad_reg_217(2) => inst_n_2820,
+      ad_reg_217(1) => inst_n_2821,
+      ad_reg_217(0) => inst_n_2822,
+      ad_reg_218(3) => inst_n_2823,
+      ad_reg_218(2) => inst_n_2824,
+      ad_reg_218(1) => inst_n_2825,
+      ad_reg_218(0) => inst_n_2826,
+      ad_reg_219(3) => inst_n_2877,
+      ad_reg_219(2) => inst_n_2878,
+      ad_reg_219(1) => inst_n_2879,
+      ad_reg_219(0) => inst_n_2880,
+      ad_reg_22(3) => inst_n_993,
+      ad_reg_22(2) => inst_n_994,
+      ad_reg_22(1) => inst_n_995,
+      ad_reg_22(0) => inst_n_996,
+      ad_reg_220(3) => inst_n_2881,
+      ad_reg_220(2) => inst_n_2882,
+      ad_reg_220(1) => inst_n_2883,
+      ad_reg_220(0) => inst_n_2884,
+      ad_reg_221(3) => inst_n_2885,
+      ad_reg_221(2) => inst_n_2886,
+      ad_reg_221(1) => inst_n_2887,
+      ad_reg_221(0) => inst_n_2888,
+      ad_reg_222(3) => inst_n_2889,
+      ad_reg_222(2) => inst_n_2890,
+      ad_reg_222(1) => inst_n_2891,
+      ad_reg_222(0) => inst_n_2892,
+      ad_reg_223(3) => inst_n_2893,
+      ad_reg_223(2) => inst_n_2894,
+      ad_reg_223(1) => inst_n_2895,
+      ad_reg_223(0) => inst_n_2896,
+      ad_reg_224(3) => inst_n_2897,
+      ad_reg_224(2) => inst_n_2898,
+      ad_reg_224(1) => inst_n_2899,
+      ad_reg_224(0) => inst_n_2900,
+      ad_reg_225(3) => inst_n_2901,
+      ad_reg_225(2) => inst_n_2902,
+      ad_reg_225(1) => inst_n_2903,
+      ad_reg_225(0) => inst_n_2904,
+      ad_reg_226(3) => inst_n_2905,
+      ad_reg_226(2) => inst_n_2906,
+      ad_reg_226(1) => inst_n_2907,
+      ad_reg_226(0) => inst_n_2908,
+      ad_reg_227(3) => inst_n_2909,
+      ad_reg_227(2) => inst_n_2910,
+      ad_reg_227(1) => inst_n_2911,
+      ad_reg_227(0) => inst_n_2912,
+      ad_reg_228(3) => inst_n_2913,
+      ad_reg_228(2) => inst_n_2914,
+      ad_reg_228(1) => inst_n_2915,
+      ad_reg_228(0) => inst_n_2916,
+      ad_reg_229(3) => inst_n_2967,
+      ad_reg_229(2) => inst_n_2968,
+      ad_reg_229(1) => inst_n_2969,
+      ad_reg_229(0) => inst_n_2970,
+      ad_reg_23(3) => inst_n_997,
+      ad_reg_23(2) => inst_n_998,
+      ad_reg_23(1) => inst_n_999,
+      ad_reg_23(0) => inst_n_1000,
+      ad_reg_230(3) => inst_n_2971,
+      ad_reg_230(2) => inst_n_2972,
+      ad_reg_230(1) => inst_n_2973,
+      ad_reg_230(0) => inst_n_2974,
+      ad_reg_231(3) => inst_n_2975,
+      ad_reg_231(2) => inst_n_2976,
+      ad_reg_231(1) => inst_n_2977,
+      ad_reg_231(0) => inst_n_2978,
+      ad_reg_232(3) => inst_n_2979,
+      ad_reg_232(2) => inst_n_2980,
+      ad_reg_232(1) => inst_n_2981,
+      ad_reg_232(0) => inst_n_2982,
+      ad_reg_233(3) => inst_n_2983,
+      ad_reg_233(2) => inst_n_2984,
+      ad_reg_233(1) => inst_n_2985,
+      ad_reg_233(0) => inst_n_2986,
+      ad_reg_234(3) => inst_n_2987,
+      ad_reg_234(2) => inst_n_2988,
+      ad_reg_234(1) => inst_n_2989,
+      ad_reg_234(0) => inst_n_2990,
+      ad_reg_235(3) => inst_n_2991,
+      ad_reg_235(2) => inst_n_2992,
+      ad_reg_235(1) => inst_n_2993,
+      ad_reg_235(0) => inst_n_2994,
+      ad_reg_236(3) => inst_n_2995,
+      ad_reg_236(2) => inst_n_2996,
+      ad_reg_236(1) => inst_n_2997,
+      ad_reg_236(0) => inst_n_2998,
+      ad_reg_237(3) => inst_n_2999,
+      ad_reg_237(2) => inst_n_3000,
+      ad_reg_237(1) => inst_n_3001,
+      ad_reg_237(0) => inst_n_3002,
+      ad_reg_238(3) => inst_n_3003,
+      ad_reg_238(2) => inst_n_3004,
+      ad_reg_238(1) => inst_n_3005,
+      ad_reg_238(0) => inst_n_3006,
       ad_reg_239(0) => \pre_chirp[0].shift_to_zoom/ad_reg_i_2_n_0\,
-      ad_reg_24(3) => inst_n_1000,
-      ad_reg_24(2) => inst_n_1001,
-      ad_reg_24(1) => inst_n_1002,
-      ad_reg_24(0) => inst_n_1003,
+      ad_reg_24(3) => inst_n_1001,
+      ad_reg_24(2) => inst_n_1002,
+      ad_reg_24(1) => inst_n_1003,
+      ad_reg_24(0) => inst_n_1004,
       ad_reg_240(0) => \pre_chirp[1].shift_to_zoom/ad_reg_i_2_n_0\,
-      ad_reg_25(3) => inst_n_1004,
-      ad_reg_25(2) => inst_n_1005,
-      ad_reg_25(1) => inst_n_1006,
-      ad_reg_25(0) => inst_n_1007,
-      ad_reg_26(3) => inst_n_1008,
-      ad_reg_26(2) => inst_n_1009,
-      ad_reg_26(1) => inst_n_1010,
-      ad_reg_26(0) => inst_n_1011,
-      ad_reg_27(3) => inst_n_1012,
-      ad_reg_27(2) => inst_n_1013,
-      ad_reg_27(1) => inst_n_1014,
-      ad_reg_27(0) => inst_n_1015,
-      ad_reg_28(3) => inst_n_1016,
-      ad_reg_28(2) => inst_n_1017,
-      ad_reg_28(1) => inst_n_1018,
-      ad_reg_28(0) => inst_n_1019,
-      ad_reg_29(3) => inst_n_1070,
-      ad_reg_29(2) => inst_n_1071,
-      ad_reg_29(1) => inst_n_1072,
-      ad_reg_29(0) => inst_n_1073,
+      ad_reg_25(3) => inst_n_1005,
+      ad_reg_25(2) => inst_n_1006,
+      ad_reg_25(1) => inst_n_1007,
+      ad_reg_25(0) => inst_n_1008,
+      ad_reg_26(3) => inst_n_1009,
+      ad_reg_26(2) => inst_n_1010,
+      ad_reg_26(1) => inst_n_1011,
+      ad_reg_26(0) => inst_n_1012,
+      ad_reg_27(3) => inst_n_1013,
+      ad_reg_27(2) => inst_n_1014,
+      ad_reg_27(1) => inst_n_1015,
+      ad_reg_27(0) => inst_n_1016,
+      ad_reg_28(3) => inst_n_1017,
+      ad_reg_28(2) => inst_n_1018,
+      ad_reg_28(1) => inst_n_1019,
+      ad_reg_28(0) => inst_n_1020,
+      ad_reg_29(3) => inst_n_1071,
+      ad_reg_29(2) => inst_n_1072,
+      ad_reg_29(1) => inst_n_1073,
+      ad_reg_29(0) => inst_n_1074,
       ad_reg_3(39) => inst_n_200,
       ad_reg_3(38) => inst_n_201,
       ad_reg_3(37) => inst_n_202,
@@ -409907,46 +409988,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_3(2) => inst_n_237,
       ad_reg_3(1) => inst_n_238,
       ad_reg_3(0) => inst_n_239,
-      ad_reg_30(3) => inst_n_1074,
-      ad_reg_30(2) => inst_n_1075,
-      ad_reg_30(1) => inst_n_1076,
-      ad_reg_30(0) => inst_n_1077,
-      ad_reg_31(3) => inst_n_1078,
-      ad_reg_31(2) => inst_n_1079,
-      ad_reg_31(1) => inst_n_1080,
-      ad_reg_31(0) => inst_n_1081,
-      ad_reg_32(3) => inst_n_1082,
-      ad_reg_32(2) => inst_n_1083,
-      ad_reg_32(1) => inst_n_1084,
-      ad_reg_32(0) => inst_n_1085,
-      ad_reg_33(3) => inst_n_1086,
-      ad_reg_33(2) => inst_n_1087,
-      ad_reg_33(1) => inst_n_1088,
-      ad_reg_33(0) => inst_n_1089,
-      ad_reg_34(3) => inst_n_1090,
-      ad_reg_34(2) => inst_n_1091,
-      ad_reg_34(1) => inst_n_1092,
-      ad_reg_34(0) => inst_n_1093,
-      ad_reg_35(3) => inst_n_1094,
-      ad_reg_35(2) => inst_n_1095,
-      ad_reg_35(1) => inst_n_1096,
-      ad_reg_35(0) => inst_n_1097,
-      ad_reg_36(3) => inst_n_1098,
-      ad_reg_36(2) => inst_n_1099,
-      ad_reg_36(1) => inst_n_1100,
-      ad_reg_36(0) => inst_n_1101,
-      ad_reg_37(3) => inst_n_1102,
-      ad_reg_37(2) => inst_n_1103,
-      ad_reg_37(1) => inst_n_1104,
-      ad_reg_37(0) => inst_n_1105,
-      ad_reg_38(3) => inst_n_1106,
-      ad_reg_38(2) => inst_n_1107,
-      ad_reg_38(1) => inst_n_1108,
-      ad_reg_38(0) => inst_n_1109,
-      ad_reg_39(3) => inst_n_1160,
-      ad_reg_39(2) => inst_n_1161,
-      ad_reg_39(1) => inst_n_1162,
-      ad_reg_39(0) => inst_n_1163,
+      ad_reg_30(3) => inst_n_1075,
+      ad_reg_30(2) => inst_n_1076,
+      ad_reg_30(1) => inst_n_1077,
+      ad_reg_30(0) => inst_n_1078,
+      ad_reg_31(3) => inst_n_1079,
+      ad_reg_31(2) => inst_n_1080,
+      ad_reg_31(1) => inst_n_1081,
+      ad_reg_31(0) => inst_n_1082,
+      ad_reg_32(3) => inst_n_1083,
+      ad_reg_32(2) => inst_n_1084,
+      ad_reg_32(1) => inst_n_1085,
+      ad_reg_32(0) => inst_n_1086,
+      ad_reg_33(3) => inst_n_1087,
+      ad_reg_33(2) => inst_n_1088,
+      ad_reg_33(1) => inst_n_1089,
+      ad_reg_33(0) => inst_n_1090,
+      ad_reg_34(3) => inst_n_1091,
+      ad_reg_34(2) => inst_n_1092,
+      ad_reg_34(1) => inst_n_1093,
+      ad_reg_34(0) => inst_n_1094,
+      ad_reg_35(3) => inst_n_1095,
+      ad_reg_35(2) => inst_n_1096,
+      ad_reg_35(1) => inst_n_1097,
+      ad_reg_35(0) => inst_n_1098,
+      ad_reg_36(3) => inst_n_1099,
+      ad_reg_36(2) => inst_n_1100,
+      ad_reg_36(1) => inst_n_1101,
+      ad_reg_36(0) => inst_n_1102,
+      ad_reg_37(3) => inst_n_1103,
+      ad_reg_37(2) => inst_n_1104,
+      ad_reg_37(1) => inst_n_1105,
+      ad_reg_37(0) => inst_n_1106,
+      ad_reg_38(3) => inst_n_1107,
+      ad_reg_38(2) => inst_n_1108,
+      ad_reg_38(1) => inst_n_1109,
+      ad_reg_38(0) => inst_n_1110,
+      ad_reg_39(3) => inst_n_1161,
+      ad_reg_39(2) => inst_n_1162,
+      ad_reg_39(1) => inst_n_1163,
+      ad_reg_39(0) => inst_n_1164,
       ad_reg_4(39) => inst_n_240,
       ad_reg_4(38) => inst_n_241,
       ad_reg_4(37) => inst_n_242,
@@ -409987,46 +410068,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_4(2) => inst_n_277,
       ad_reg_4(1) => inst_n_278,
       ad_reg_4(0) => inst_n_279,
-      ad_reg_40(3) => inst_n_1164,
-      ad_reg_40(2) => inst_n_1165,
-      ad_reg_40(1) => inst_n_1166,
-      ad_reg_40(0) => inst_n_1167,
-      ad_reg_41(3) => inst_n_1168,
-      ad_reg_41(2) => inst_n_1169,
-      ad_reg_41(1) => inst_n_1170,
-      ad_reg_41(0) => inst_n_1171,
-      ad_reg_42(3) => inst_n_1172,
-      ad_reg_42(2) => inst_n_1173,
-      ad_reg_42(1) => inst_n_1174,
-      ad_reg_42(0) => inst_n_1175,
-      ad_reg_43(3) => inst_n_1176,
-      ad_reg_43(2) => inst_n_1177,
-      ad_reg_43(1) => inst_n_1178,
-      ad_reg_43(0) => inst_n_1179,
-      ad_reg_44(3) => inst_n_1180,
-      ad_reg_44(2) => inst_n_1181,
-      ad_reg_44(1) => inst_n_1182,
-      ad_reg_44(0) => inst_n_1183,
-      ad_reg_45(3) => inst_n_1184,
-      ad_reg_45(2) => inst_n_1185,
-      ad_reg_45(1) => inst_n_1186,
-      ad_reg_45(0) => inst_n_1187,
-      ad_reg_46(3) => inst_n_1188,
-      ad_reg_46(2) => inst_n_1189,
-      ad_reg_46(1) => inst_n_1190,
-      ad_reg_46(0) => inst_n_1191,
-      ad_reg_47(3) => inst_n_1192,
-      ad_reg_47(2) => inst_n_1193,
-      ad_reg_47(1) => inst_n_1194,
-      ad_reg_47(0) => inst_n_1195,
-      ad_reg_48(3) => inst_n_1196,
-      ad_reg_48(2) => inst_n_1197,
-      ad_reg_48(1) => inst_n_1198,
-      ad_reg_48(0) => inst_n_1199,
-      ad_reg_49(3) => inst_n_1250,
-      ad_reg_49(2) => inst_n_1251,
-      ad_reg_49(1) => inst_n_1252,
-      ad_reg_49(0) => inst_n_1253,
+      ad_reg_40(3) => inst_n_1165,
+      ad_reg_40(2) => inst_n_1166,
+      ad_reg_40(1) => inst_n_1167,
+      ad_reg_40(0) => inst_n_1168,
+      ad_reg_41(3) => inst_n_1169,
+      ad_reg_41(2) => inst_n_1170,
+      ad_reg_41(1) => inst_n_1171,
+      ad_reg_41(0) => inst_n_1172,
+      ad_reg_42(3) => inst_n_1173,
+      ad_reg_42(2) => inst_n_1174,
+      ad_reg_42(1) => inst_n_1175,
+      ad_reg_42(0) => inst_n_1176,
+      ad_reg_43(3) => inst_n_1177,
+      ad_reg_43(2) => inst_n_1178,
+      ad_reg_43(1) => inst_n_1179,
+      ad_reg_43(0) => inst_n_1180,
+      ad_reg_44(3) => inst_n_1181,
+      ad_reg_44(2) => inst_n_1182,
+      ad_reg_44(1) => inst_n_1183,
+      ad_reg_44(0) => inst_n_1184,
+      ad_reg_45(3) => inst_n_1185,
+      ad_reg_45(2) => inst_n_1186,
+      ad_reg_45(1) => inst_n_1187,
+      ad_reg_45(0) => inst_n_1188,
+      ad_reg_46(3) => inst_n_1189,
+      ad_reg_46(2) => inst_n_1190,
+      ad_reg_46(1) => inst_n_1191,
+      ad_reg_46(0) => inst_n_1192,
+      ad_reg_47(3) => inst_n_1193,
+      ad_reg_47(2) => inst_n_1194,
+      ad_reg_47(1) => inst_n_1195,
+      ad_reg_47(0) => inst_n_1196,
+      ad_reg_48(3) => inst_n_1197,
+      ad_reg_48(2) => inst_n_1198,
+      ad_reg_48(1) => inst_n_1199,
+      ad_reg_48(0) => inst_n_1200,
+      ad_reg_49(3) => inst_n_1251,
+      ad_reg_49(2) => inst_n_1252,
+      ad_reg_49(1) => inst_n_1253,
+      ad_reg_49(0) => inst_n_1254,
       ad_reg_5(39) => inst_n_280,
       ad_reg_5(38) => inst_n_281,
       ad_reg_5(37) => inst_n_282,
@@ -410067,46 +410148,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_5(2) => inst_n_317,
       ad_reg_5(1) => inst_n_318,
       ad_reg_5(0) => inst_n_319,
-      ad_reg_50(3) => inst_n_1254,
-      ad_reg_50(2) => inst_n_1255,
-      ad_reg_50(1) => inst_n_1256,
-      ad_reg_50(0) => inst_n_1257,
-      ad_reg_51(3) => inst_n_1258,
-      ad_reg_51(2) => inst_n_1259,
-      ad_reg_51(1) => inst_n_1260,
-      ad_reg_51(0) => inst_n_1261,
-      ad_reg_52(3) => inst_n_1262,
-      ad_reg_52(2) => inst_n_1263,
-      ad_reg_52(1) => inst_n_1264,
-      ad_reg_52(0) => inst_n_1265,
-      ad_reg_53(3) => inst_n_1266,
-      ad_reg_53(2) => inst_n_1267,
-      ad_reg_53(1) => inst_n_1268,
-      ad_reg_53(0) => inst_n_1269,
-      ad_reg_54(3) => inst_n_1270,
-      ad_reg_54(2) => inst_n_1271,
-      ad_reg_54(1) => inst_n_1272,
-      ad_reg_54(0) => inst_n_1273,
-      ad_reg_55(3) => inst_n_1274,
-      ad_reg_55(2) => inst_n_1275,
-      ad_reg_55(1) => inst_n_1276,
-      ad_reg_55(0) => inst_n_1277,
-      ad_reg_56(3) => inst_n_1278,
-      ad_reg_56(2) => inst_n_1279,
-      ad_reg_56(1) => inst_n_1280,
-      ad_reg_56(0) => inst_n_1281,
-      ad_reg_57(3) => inst_n_1282,
-      ad_reg_57(2) => inst_n_1283,
-      ad_reg_57(1) => inst_n_1284,
-      ad_reg_57(0) => inst_n_1285,
-      ad_reg_58(3) => inst_n_1286,
-      ad_reg_58(2) => inst_n_1287,
-      ad_reg_58(1) => inst_n_1288,
-      ad_reg_58(0) => inst_n_1289,
-      ad_reg_59(3) => inst_n_1340,
-      ad_reg_59(2) => inst_n_1341,
-      ad_reg_59(1) => inst_n_1342,
-      ad_reg_59(0) => inst_n_1343,
+      ad_reg_50(3) => inst_n_1255,
+      ad_reg_50(2) => inst_n_1256,
+      ad_reg_50(1) => inst_n_1257,
+      ad_reg_50(0) => inst_n_1258,
+      ad_reg_51(3) => inst_n_1259,
+      ad_reg_51(2) => inst_n_1260,
+      ad_reg_51(1) => inst_n_1261,
+      ad_reg_51(0) => inst_n_1262,
+      ad_reg_52(3) => inst_n_1263,
+      ad_reg_52(2) => inst_n_1264,
+      ad_reg_52(1) => inst_n_1265,
+      ad_reg_52(0) => inst_n_1266,
+      ad_reg_53(3) => inst_n_1267,
+      ad_reg_53(2) => inst_n_1268,
+      ad_reg_53(1) => inst_n_1269,
+      ad_reg_53(0) => inst_n_1270,
+      ad_reg_54(3) => inst_n_1271,
+      ad_reg_54(2) => inst_n_1272,
+      ad_reg_54(1) => inst_n_1273,
+      ad_reg_54(0) => inst_n_1274,
+      ad_reg_55(3) => inst_n_1275,
+      ad_reg_55(2) => inst_n_1276,
+      ad_reg_55(1) => inst_n_1277,
+      ad_reg_55(0) => inst_n_1278,
+      ad_reg_56(3) => inst_n_1279,
+      ad_reg_56(2) => inst_n_1280,
+      ad_reg_56(1) => inst_n_1281,
+      ad_reg_56(0) => inst_n_1282,
+      ad_reg_57(3) => inst_n_1283,
+      ad_reg_57(2) => inst_n_1284,
+      ad_reg_57(1) => inst_n_1285,
+      ad_reg_57(0) => inst_n_1286,
+      ad_reg_58(3) => inst_n_1287,
+      ad_reg_58(2) => inst_n_1288,
+      ad_reg_58(1) => inst_n_1289,
+      ad_reg_58(0) => inst_n_1290,
+      ad_reg_59(3) => inst_n_1341,
+      ad_reg_59(2) => inst_n_1342,
+      ad_reg_59(1) => inst_n_1343,
+      ad_reg_59(0) => inst_n_1344,
       ad_reg_6(39) => inst_n_320,
       ad_reg_6(38) => inst_n_321,
       ad_reg_6(37) => inst_n_322,
@@ -410147,46 +410228,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_6(2) => inst_n_357,
       ad_reg_6(1) => inst_n_358,
       ad_reg_6(0) => inst_n_359,
-      ad_reg_60(3) => inst_n_1344,
-      ad_reg_60(2) => inst_n_1345,
-      ad_reg_60(1) => inst_n_1346,
-      ad_reg_60(0) => inst_n_1347,
-      ad_reg_61(3) => inst_n_1348,
-      ad_reg_61(2) => inst_n_1349,
-      ad_reg_61(1) => inst_n_1350,
-      ad_reg_61(0) => inst_n_1351,
-      ad_reg_62(3) => inst_n_1352,
-      ad_reg_62(2) => inst_n_1353,
-      ad_reg_62(1) => inst_n_1354,
-      ad_reg_62(0) => inst_n_1355,
-      ad_reg_63(3) => inst_n_1356,
-      ad_reg_63(2) => inst_n_1357,
-      ad_reg_63(1) => inst_n_1358,
-      ad_reg_63(0) => inst_n_1359,
-      ad_reg_64(3) => inst_n_1360,
-      ad_reg_64(2) => inst_n_1361,
-      ad_reg_64(1) => inst_n_1362,
-      ad_reg_64(0) => inst_n_1363,
-      ad_reg_65(3) => inst_n_1364,
-      ad_reg_65(2) => inst_n_1365,
-      ad_reg_65(1) => inst_n_1366,
-      ad_reg_65(0) => inst_n_1367,
-      ad_reg_66(3) => inst_n_1368,
-      ad_reg_66(2) => inst_n_1369,
-      ad_reg_66(1) => inst_n_1370,
-      ad_reg_66(0) => inst_n_1371,
-      ad_reg_67(3) => inst_n_1372,
-      ad_reg_67(2) => inst_n_1373,
-      ad_reg_67(1) => inst_n_1374,
-      ad_reg_67(0) => inst_n_1375,
-      ad_reg_68(3) => inst_n_1376,
-      ad_reg_68(2) => inst_n_1377,
-      ad_reg_68(1) => inst_n_1378,
-      ad_reg_68(0) => inst_n_1379,
-      ad_reg_69(3) => inst_n_1430,
-      ad_reg_69(2) => inst_n_1431,
-      ad_reg_69(1) => inst_n_1432,
-      ad_reg_69(0) => inst_n_1433,
+      ad_reg_60(3) => inst_n_1345,
+      ad_reg_60(2) => inst_n_1346,
+      ad_reg_60(1) => inst_n_1347,
+      ad_reg_60(0) => inst_n_1348,
+      ad_reg_61(3) => inst_n_1349,
+      ad_reg_61(2) => inst_n_1350,
+      ad_reg_61(1) => inst_n_1351,
+      ad_reg_61(0) => inst_n_1352,
+      ad_reg_62(3) => inst_n_1353,
+      ad_reg_62(2) => inst_n_1354,
+      ad_reg_62(1) => inst_n_1355,
+      ad_reg_62(0) => inst_n_1356,
+      ad_reg_63(3) => inst_n_1357,
+      ad_reg_63(2) => inst_n_1358,
+      ad_reg_63(1) => inst_n_1359,
+      ad_reg_63(0) => inst_n_1360,
+      ad_reg_64(3) => inst_n_1361,
+      ad_reg_64(2) => inst_n_1362,
+      ad_reg_64(1) => inst_n_1363,
+      ad_reg_64(0) => inst_n_1364,
+      ad_reg_65(3) => inst_n_1365,
+      ad_reg_65(2) => inst_n_1366,
+      ad_reg_65(1) => inst_n_1367,
+      ad_reg_65(0) => inst_n_1368,
+      ad_reg_66(3) => inst_n_1369,
+      ad_reg_66(2) => inst_n_1370,
+      ad_reg_66(1) => inst_n_1371,
+      ad_reg_66(0) => inst_n_1372,
+      ad_reg_67(3) => inst_n_1373,
+      ad_reg_67(2) => inst_n_1374,
+      ad_reg_67(1) => inst_n_1375,
+      ad_reg_67(0) => inst_n_1376,
+      ad_reg_68(3) => inst_n_1377,
+      ad_reg_68(2) => inst_n_1378,
+      ad_reg_68(1) => inst_n_1379,
+      ad_reg_68(0) => inst_n_1380,
+      ad_reg_69(3) => inst_n_1431,
+      ad_reg_69(2) => inst_n_1432,
+      ad_reg_69(1) => inst_n_1433,
+      ad_reg_69(0) => inst_n_1434,
       ad_reg_7(39) => inst_n_360,
       ad_reg_7(38) => inst_n_361,
       ad_reg_7(37) => inst_n_362,
@@ -410227,46 +410308,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_7(2) => inst_n_397,
       ad_reg_7(1) => inst_n_398,
       ad_reg_7(0) => inst_n_399,
-      ad_reg_70(3) => inst_n_1434,
-      ad_reg_70(2) => inst_n_1435,
-      ad_reg_70(1) => inst_n_1436,
-      ad_reg_70(0) => inst_n_1437,
-      ad_reg_71(3) => inst_n_1438,
-      ad_reg_71(2) => inst_n_1439,
-      ad_reg_71(1) => inst_n_1440,
-      ad_reg_71(0) => inst_n_1441,
-      ad_reg_72(3) => inst_n_1442,
-      ad_reg_72(2) => inst_n_1443,
-      ad_reg_72(1) => inst_n_1444,
-      ad_reg_72(0) => inst_n_1445,
-      ad_reg_73(3) => inst_n_1446,
-      ad_reg_73(2) => inst_n_1447,
-      ad_reg_73(1) => inst_n_1448,
-      ad_reg_73(0) => inst_n_1449,
-      ad_reg_74(3) => inst_n_1450,
-      ad_reg_74(2) => inst_n_1451,
-      ad_reg_74(1) => inst_n_1452,
-      ad_reg_74(0) => inst_n_1453,
-      ad_reg_75(3) => inst_n_1454,
-      ad_reg_75(2) => inst_n_1455,
-      ad_reg_75(1) => inst_n_1456,
-      ad_reg_75(0) => inst_n_1457,
-      ad_reg_76(3) => inst_n_1458,
-      ad_reg_76(2) => inst_n_1459,
-      ad_reg_76(1) => inst_n_1460,
-      ad_reg_76(0) => inst_n_1461,
-      ad_reg_77(3) => inst_n_1462,
-      ad_reg_77(2) => inst_n_1463,
-      ad_reg_77(1) => inst_n_1464,
-      ad_reg_77(0) => inst_n_1465,
-      ad_reg_78(3) => inst_n_1466,
-      ad_reg_78(2) => inst_n_1467,
-      ad_reg_78(1) => inst_n_1468,
-      ad_reg_78(0) => inst_n_1469,
-      ad_reg_79(3) => inst_n_1520,
-      ad_reg_79(2) => inst_n_1521,
-      ad_reg_79(1) => inst_n_1522,
-      ad_reg_79(0) => inst_n_1523,
+      ad_reg_70(3) => inst_n_1435,
+      ad_reg_70(2) => inst_n_1436,
+      ad_reg_70(1) => inst_n_1437,
+      ad_reg_70(0) => inst_n_1438,
+      ad_reg_71(3) => inst_n_1439,
+      ad_reg_71(2) => inst_n_1440,
+      ad_reg_71(1) => inst_n_1441,
+      ad_reg_71(0) => inst_n_1442,
+      ad_reg_72(3) => inst_n_1443,
+      ad_reg_72(2) => inst_n_1444,
+      ad_reg_72(1) => inst_n_1445,
+      ad_reg_72(0) => inst_n_1446,
+      ad_reg_73(3) => inst_n_1447,
+      ad_reg_73(2) => inst_n_1448,
+      ad_reg_73(1) => inst_n_1449,
+      ad_reg_73(0) => inst_n_1450,
+      ad_reg_74(3) => inst_n_1451,
+      ad_reg_74(2) => inst_n_1452,
+      ad_reg_74(1) => inst_n_1453,
+      ad_reg_74(0) => inst_n_1454,
+      ad_reg_75(3) => inst_n_1455,
+      ad_reg_75(2) => inst_n_1456,
+      ad_reg_75(1) => inst_n_1457,
+      ad_reg_75(0) => inst_n_1458,
+      ad_reg_76(3) => inst_n_1459,
+      ad_reg_76(2) => inst_n_1460,
+      ad_reg_76(1) => inst_n_1461,
+      ad_reg_76(0) => inst_n_1462,
+      ad_reg_77(3) => inst_n_1463,
+      ad_reg_77(2) => inst_n_1464,
+      ad_reg_77(1) => inst_n_1465,
+      ad_reg_77(0) => inst_n_1466,
+      ad_reg_78(3) => inst_n_1467,
+      ad_reg_78(2) => inst_n_1468,
+      ad_reg_78(1) => inst_n_1469,
+      ad_reg_78(0) => inst_n_1470,
+      ad_reg_79(3) => inst_n_1521,
+      ad_reg_79(2) => inst_n_1522,
+      ad_reg_79(1) => inst_n_1523,
+      ad_reg_79(0) => inst_n_1524,
       ad_reg_8(39) => inst_n_400,
       ad_reg_8(38) => inst_n_401,
       ad_reg_8(37) => inst_n_402,
@@ -410307,46 +410388,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_8(2) => inst_n_437,
       ad_reg_8(1) => inst_n_438,
       ad_reg_8(0) => inst_n_439,
-      ad_reg_80(3) => inst_n_1524,
-      ad_reg_80(2) => inst_n_1525,
-      ad_reg_80(1) => inst_n_1526,
-      ad_reg_80(0) => inst_n_1527,
-      ad_reg_81(3) => inst_n_1528,
-      ad_reg_81(2) => inst_n_1529,
-      ad_reg_81(1) => inst_n_1530,
-      ad_reg_81(0) => inst_n_1531,
-      ad_reg_82(3) => inst_n_1532,
-      ad_reg_82(2) => inst_n_1533,
-      ad_reg_82(1) => inst_n_1534,
-      ad_reg_82(0) => inst_n_1535,
-      ad_reg_83(3) => inst_n_1536,
-      ad_reg_83(2) => inst_n_1537,
-      ad_reg_83(1) => inst_n_1538,
-      ad_reg_83(0) => inst_n_1539,
-      ad_reg_84(3) => inst_n_1540,
-      ad_reg_84(2) => inst_n_1541,
-      ad_reg_84(1) => inst_n_1542,
-      ad_reg_84(0) => inst_n_1543,
-      ad_reg_85(3) => inst_n_1544,
-      ad_reg_85(2) => inst_n_1545,
-      ad_reg_85(1) => inst_n_1546,
-      ad_reg_85(0) => inst_n_1547,
-      ad_reg_86(3) => inst_n_1548,
-      ad_reg_86(2) => inst_n_1549,
-      ad_reg_86(1) => inst_n_1550,
-      ad_reg_86(0) => inst_n_1551,
-      ad_reg_87(3) => inst_n_1552,
-      ad_reg_87(2) => inst_n_1553,
-      ad_reg_87(1) => inst_n_1554,
-      ad_reg_87(0) => inst_n_1555,
-      ad_reg_88(3) => inst_n_1556,
-      ad_reg_88(2) => inst_n_1557,
-      ad_reg_88(1) => inst_n_1558,
-      ad_reg_88(0) => inst_n_1559,
-      ad_reg_89(3) => inst_n_1610,
-      ad_reg_89(2) => inst_n_1611,
-      ad_reg_89(1) => inst_n_1612,
-      ad_reg_89(0) => inst_n_1613,
+      ad_reg_80(3) => inst_n_1525,
+      ad_reg_80(2) => inst_n_1526,
+      ad_reg_80(1) => inst_n_1527,
+      ad_reg_80(0) => inst_n_1528,
+      ad_reg_81(3) => inst_n_1529,
+      ad_reg_81(2) => inst_n_1530,
+      ad_reg_81(1) => inst_n_1531,
+      ad_reg_81(0) => inst_n_1532,
+      ad_reg_82(3) => inst_n_1533,
+      ad_reg_82(2) => inst_n_1534,
+      ad_reg_82(1) => inst_n_1535,
+      ad_reg_82(0) => inst_n_1536,
+      ad_reg_83(3) => inst_n_1537,
+      ad_reg_83(2) => inst_n_1538,
+      ad_reg_83(1) => inst_n_1539,
+      ad_reg_83(0) => inst_n_1540,
+      ad_reg_84(3) => inst_n_1541,
+      ad_reg_84(2) => inst_n_1542,
+      ad_reg_84(1) => inst_n_1543,
+      ad_reg_84(0) => inst_n_1544,
+      ad_reg_85(3) => inst_n_1545,
+      ad_reg_85(2) => inst_n_1546,
+      ad_reg_85(1) => inst_n_1547,
+      ad_reg_85(0) => inst_n_1548,
+      ad_reg_86(3) => inst_n_1549,
+      ad_reg_86(2) => inst_n_1550,
+      ad_reg_86(1) => inst_n_1551,
+      ad_reg_86(0) => inst_n_1552,
+      ad_reg_87(3) => inst_n_1553,
+      ad_reg_87(2) => inst_n_1554,
+      ad_reg_87(1) => inst_n_1555,
+      ad_reg_87(0) => inst_n_1556,
+      ad_reg_88(3) => inst_n_1557,
+      ad_reg_88(2) => inst_n_1558,
+      ad_reg_88(1) => inst_n_1559,
+      ad_reg_88(0) => inst_n_1560,
+      ad_reg_89(3) => inst_n_1611,
+      ad_reg_89(2) => inst_n_1612,
+      ad_reg_89(1) => inst_n_1613,
+      ad_reg_89(0) => inst_n_1614,
       ad_reg_9(39) => inst_n_440,
       ad_reg_9(38) => inst_n_441,
       ad_reg_9(37) => inst_n_442,
@@ -410387,46 +410468,46 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       ad_reg_9(2) => inst_n_477,
       ad_reg_9(1) => inst_n_478,
       ad_reg_9(0) => inst_n_479,
-      ad_reg_90(3) => inst_n_1614,
-      ad_reg_90(2) => inst_n_1615,
-      ad_reg_90(1) => inst_n_1616,
-      ad_reg_90(0) => inst_n_1617,
-      ad_reg_91(3) => inst_n_1618,
-      ad_reg_91(2) => inst_n_1619,
-      ad_reg_91(1) => inst_n_1620,
-      ad_reg_91(0) => inst_n_1621,
-      ad_reg_92(3) => inst_n_1622,
-      ad_reg_92(2) => inst_n_1623,
-      ad_reg_92(1) => inst_n_1624,
-      ad_reg_92(0) => inst_n_1625,
-      ad_reg_93(3) => inst_n_1626,
-      ad_reg_93(2) => inst_n_1627,
-      ad_reg_93(1) => inst_n_1628,
-      ad_reg_93(0) => inst_n_1629,
-      ad_reg_94(3) => inst_n_1630,
-      ad_reg_94(2) => inst_n_1631,
-      ad_reg_94(1) => inst_n_1632,
-      ad_reg_94(0) => inst_n_1633,
-      ad_reg_95(3) => inst_n_1634,
-      ad_reg_95(2) => inst_n_1635,
-      ad_reg_95(1) => inst_n_1636,
-      ad_reg_95(0) => inst_n_1637,
-      ad_reg_96(3) => inst_n_1638,
-      ad_reg_96(2) => inst_n_1639,
-      ad_reg_96(1) => inst_n_1640,
-      ad_reg_96(0) => inst_n_1641,
-      ad_reg_97(3) => inst_n_1642,
-      ad_reg_97(2) => inst_n_1643,
-      ad_reg_97(1) => inst_n_1644,
-      ad_reg_97(0) => inst_n_1645,
-      ad_reg_98(3) => inst_n_1646,
-      ad_reg_98(2) => inst_n_1647,
-      ad_reg_98(1) => inst_n_1648,
-      ad_reg_98(0) => inst_n_1649,
-      ad_reg_99(3) => inst_n_1700,
-      ad_reg_99(2) => inst_n_1701,
-      ad_reg_99(1) => inst_n_1702,
-      ad_reg_99(0) => inst_n_1703,
+      ad_reg_90(3) => inst_n_1615,
+      ad_reg_90(2) => inst_n_1616,
+      ad_reg_90(1) => inst_n_1617,
+      ad_reg_90(0) => inst_n_1618,
+      ad_reg_91(3) => inst_n_1619,
+      ad_reg_91(2) => inst_n_1620,
+      ad_reg_91(1) => inst_n_1621,
+      ad_reg_91(0) => inst_n_1622,
+      ad_reg_92(3) => inst_n_1623,
+      ad_reg_92(2) => inst_n_1624,
+      ad_reg_92(1) => inst_n_1625,
+      ad_reg_92(0) => inst_n_1626,
+      ad_reg_93(3) => inst_n_1627,
+      ad_reg_93(2) => inst_n_1628,
+      ad_reg_93(1) => inst_n_1629,
+      ad_reg_93(0) => inst_n_1630,
+      ad_reg_94(3) => inst_n_1631,
+      ad_reg_94(2) => inst_n_1632,
+      ad_reg_94(1) => inst_n_1633,
+      ad_reg_94(0) => inst_n_1634,
+      ad_reg_95(3) => inst_n_1635,
+      ad_reg_95(2) => inst_n_1636,
+      ad_reg_95(1) => inst_n_1637,
+      ad_reg_95(0) => inst_n_1638,
+      ad_reg_96(3) => inst_n_1639,
+      ad_reg_96(2) => inst_n_1640,
+      ad_reg_96(1) => inst_n_1641,
+      ad_reg_96(0) => inst_n_1642,
+      ad_reg_97(3) => inst_n_1643,
+      ad_reg_97(2) => inst_n_1644,
+      ad_reg_97(1) => inst_n_1645,
+      ad_reg_97(0) => inst_n_1646,
+      ad_reg_98(3) => inst_n_1647,
+      ad_reg_98(2) => inst_n_1648,
+      ad_reg_98(1) => inst_n_1649,
+      ad_reg_98(0) => inst_n_1650,
+      ad_reg_99(3) => inst_n_1701,
+      ad_reg_99(2) => inst_n_1702,
+      ad_reg_99(1) => inst_n_1703,
+      ad_reg_99(0) => inst_n_1704,
       adc_clk => adc_clk,
       adc_rst => adc_rst,
       adc_valid_i0 => adc_valid_i0,
@@ -410457,94 +410538,95 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       bc_reg(0) => \pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_7\,
       bd_reg(0) => \pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_0\,
       bd_reg_0(0) => \pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_0\,
-      \im_reg[20]\(3) => inst_n_1020,
-      \im_reg[20]\(2) => inst_n_1021,
-      \im_reg[20]\(1) => inst_n_1022,
-      \im_reg[20]\(0) => inst_n_1023,
-      \im_reg[20]_0\(3) => inst_n_1110,
-      \im_reg[20]_0\(2) => inst_n_1111,
-      \im_reg[20]_0\(1) => inst_n_1112,
-      \im_reg[20]_0\(0) => inst_n_1113,
-      \im_reg[20]_1\(3) => inst_n_1200,
-      \im_reg[20]_1\(2) => inst_n_1201,
-      \im_reg[20]_1\(1) => inst_n_1202,
-      \im_reg[20]_1\(0) => inst_n_1203,
-      \im_reg[20]_10\(3) => inst_n_2010,
-      \im_reg[20]_10\(2) => inst_n_2011,
-      \im_reg[20]_10\(1) => inst_n_2012,
-      \im_reg[20]_10\(0) => inst_n_2013,
-      \im_reg[20]_11\(3) => inst_n_2100,
-      \im_reg[20]_11\(2) => inst_n_2101,
-      \im_reg[20]_11\(1) => inst_n_2102,
-      \im_reg[20]_11\(0) => inst_n_2103,
-      \im_reg[20]_12\(3) => inst_n_2190,
-      \im_reg[20]_12\(2) => inst_n_2191,
-      \im_reg[20]_12\(1) => inst_n_2192,
-      \im_reg[20]_12\(0) => inst_n_2193,
-      \im_reg[20]_13\(3) => inst_n_2280,
-      \im_reg[20]_13\(2) => inst_n_2281,
-      \im_reg[20]_13\(1) => inst_n_2282,
-      \im_reg[20]_13\(0) => inst_n_2283,
-      \im_reg[20]_14\(3) => inst_n_2370,
-      \im_reg[20]_14\(2) => inst_n_2371,
-      \im_reg[20]_14\(1) => inst_n_2372,
-      \im_reg[20]_14\(0) => inst_n_2373,
-      \im_reg[20]_15\(3) => inst_n_2460,
-      \im_reg[20]_15\(2) => inst_n_2461,
-      \im_reg[20]_15\(1) => inst_n_2462,
-      \im_reg[20]_15\(0) => inst_n_2463,
-      \im_reg[20]_16\(3) => inst_n_2550,
-      \im_reg[20]_16\(2) => inst_n_2551,
-      \im_reg[20]_16\(1) => inst_n_2552,
-      \im_reg[20]_16\(0) => inst_n_2553,
-      \im_reg[20]_17\(3) => inst_n_2736,
-      \im_reg[20]_17\(2) => inst_n_2737,
-      \im_reg[20]_17\(1) => inst_n_2738,
-      \im_reg[20]_17\(0) => inst_n_2739,
-      \im_reg[20]_18\(3) => inst_n_2826,
-      \im_reg[20]_18\(2) => inst_n_2827,
-      \im_reg[20]_18\(1) => inst_n_2828,
-      \im_reg[20]_18\(0) => inst_n_2829,
-      \im_reg[20]_19\(3) => inst_n_2916,
-      \im_reg[20]_19\(2) => inst_n_2917,
-      \im_reg[20]_19\(1) => inst_n_2918,
-      \im_reg[20]_19\(0) => inst_n_2919,
-      \im_reg[20]_2\(3) => inst_n_1290,
-      \im_reg[20]_2\(2) => inst_n_1291,
-      \im_reg[20]_2\(1) => inst_n_1292,
-      \im_reg[20]_2\(0) => inst_n_1293,
-      \im_reg[20]_20\(3) => inst_n_3006,
-      \im_reg[20]_20\(2) => inst_n_3007,
-      \im_reg[20]_20\(1) => inst_n_3008,
-      \im_reg[20]_20\(0) => inst_n_3009,
-      \im_reg[20]_3\(3) => inst_n_1380,
-      \im_reg[20]_3\(2) => inst_n_1381,
-      \im_reg[20]_3\(1) => inst_n_1382,
-      \im_reg[20]_3\(0) => inst_n_1383,
-      \im_reg[20]_4\(3) => inst_n_1470,
-      \im_reg[20]_4\(2) => inst_n_1471,
-      \im_reg[20]_4\(1) => inst_n_1472,
-      \im_reg[20]_4\(0) => inst_n_1473,
-      \im_reg[20]_5\(3) => inst_n_1560,
-      \im_reg[20]_5\(2) => inst_n_1561,
-      \im_reg[20]_5\(1) => inst_n_1562,
-      \im_reg[20]_5\(0) => inst_n_1563,
-      \im_reg[20]_6\(3) => inst_n_1650,
-      \im_reg[20]_6\(2) => inst_n_1651,
-      \im_reg[20]_6\(1) => inst_n_1652,
-      \im_reg[20]_6\(0) => inst_n_1653,
-      \im_reg[20]_7\(3) => inst_n_1740,
-      \im_reg[20]_7\(2) => inst_n_1741,
-      \im_reg[20]_7\(1) => inst_n_1742,
-      \im_reg[20]_7\(0) => inst_n_1743,
-      \im_reg[20]_8\(3) => inst_n_1830,
-      \im_reg[20]_8\(2) => inst_n_1831,
-      \im_reg[20]_8\(1) => inst_n_1832,
-      \im_reg[20]_8\(0) => inst_n_1833,
-      \im_reg[20]_9\(3) => inst_n_1920,
-      \im_reg[20]_9\(2) => inst_n_1921,
-      \im_reg[20]_9\(1) => inst_n_1922,
-      \im_reg[20]_9\(0) => inst_n_1923,
+      czt_scope => czt_scope,
+      \im_reg[20]\(3) => inst_n_1021,
+      \im_reg[20]\(2) => inst_n_1022,
+      \im_reg[20]\(1) => inst_n_1023,
+      \im_reg[20]\(0) => inst_n_1024,
+      \im_reg[20]_0\(3) => inst_n_1111,
+      \im_reg[20]_0\(2) => inst_n_1112,
+      \im_reg[20]_0\(1) => inst_n_1113,
+      \im_reg[20]_0\(0) => inst_n_1114,
+      \im_reg[20]_1\(3) => inst_n_1201,
+      \im_reg[20]_1\(2) => inst_n_1202,
+      \im_reg[20]_1\(1) => inst_n_1203,
+      \im_reg[20]_1\(0) => inst_n_1204,
+      \im_reg[20]_10\(3) => inst_n_2011,
+      \im_reg[20]_10\(2) => inst_n_2012,
+      \im_reg[20]_10\(1) => inst_n_2013,
+      \im_reg[20]_10\(0) => inst_n_2014,
+      \im_reg[20]_11\(3) => inst_n_2101,
+      \im_reg[20]_11\(2) => inst_n_2102,
+      \im_reg[20]_11\(1) => inst_n_2103,
+      \im_reg[20]_11\(0) => inst_n_2104,
+      \im_reg[20]_12\(3) => inst_n_2191,
+      \im_reg[20]_12\(2) => inst_n_2192,
+      \im_reg[20]_12\(1) => inst_n_2193,
+      \im_reg[20]_12\(0) => inst_n_2194,
+      \im_reg[20]_13\(3) => inst_n_2281,
+      \im_reg[20]_13\(2) => inst_n_2282,
+      \im_reg[20]_13\(1) => inst_n_2283,
+      \im_reg[20]_13\(0) => inst_n_2284,
+      \im_reg[20]_14\(3) => inst_n_2371,
+      \im_reg[20]_14\(2) => inst_n_2372,
+      \im_reg[20]_14\(1) => inst_n_2373,
+      \im_reg[20]_14\(0) => inst_n_2374,
+      \im_reg[20]_15\(3) => inst_n_2461,
+      \im_reg[20]_15\(2) => inst_n_2462,
+      \im_reg[20]_15\(1) => inst_n_2463,
+      \im_reg[20]_15\(0) => inst_n_2464,
+      \im_reg[20]_16\(3) => inst_n_2551,
+      \im_reg[20]_16\(2) => inst_n_2552,
+      \im_reg[20]_16\(1) => inst_n_2553,
+      \im_reg[20]_16\(0) => inst_n_2554,
+      \im_reg[20]_17\(3) => inst_n_2737,
+      \im_reg[20]_17\(2) => inst_n_2738,
+      \im_reg[20]_17\(1) => inst_n_2739,
+      \im_reg[20]_17\(0) => inst_n_2740,
+      \im_reg[20]_18\(3) => inst_n_2827,
+      \im_reg[20]_18\(2) => inst_n_2828,
+      \im_reg[20]_18\(1) => inst_n_2829,
+      \im_reg[20]_18\(0) => inst_n_2830,
+      \im_reg[20]_19\(3) => inst_n_2917,
+      \im_reg[20]_19\(2) => inst_n_2918,
+      \im_reg[20]_19\(1) => inst_n_2919,
+      \im_reg[20]_19\(0) => inst_n_2920,
+      \im_reg[20]_2\(3) => inst_n_1291,
+      \im_reg[20]_2\(2) => inst_n_1292,
+      \im_reg[20]_2\(1) => inst_n_1293,
+      \im_reg[20]_2\(0) => inst_n_1294,
+      \im_reg[20]_20\(3) => inst_n_3007,
+      \im_reg[20]_20\(2) => inst_n_3008,
+      \im_reg[20]_20\(1) => inst_n_3009,
+      \im_reg[20]_20\(0) => inst_n_3010,
+      \im_reg[20]_3\(3) => inst_n_1381,
+      \im_reg[20]_3\(2) => inst_n_1382,
+      \im_reg[20]_3\(1) => inst_n_1383,
+      \im_reg[20]_3\(0) => inst_n_1384,
+      \im_reg[20]_4\(3) => inst_n_1471,
+      \im_reg[20]_4\(2) => inst_n_1472,
+      \im_reg[20]_4\(1) => inst_n_1473,
+      \im_reg[20]_4\(0) => inst_n_1474,
+      \im_reg[20]_5\(3) => inst_n_1561,
+      \im_reg[20]_5\(2) => inst_n_1562,
+      \im_reg[20]_5\(1) => inst_n_1563,
+      \im_reg[20]_5\(0) => inst_n_1564,
+      \im_reg[20]_6\(3) => inst_n_1651,
+      \im_reg[20]_6\(2) => inst_n_1652,
+      \im_reg[20]_6\(1) => inst_n_1653,
+      \im_reg[20]_6\(0) => inst_n_1654,
+      \im_reg[20]_7\(3) => inst_n_1741,
+      \im_reg[20]_7\(2) => inst_n_1742,
+      \im_reg[20]_7\(1) => inst_n_1743,
+      \im_reg[20]_7\(0) => inst_n_1744,
+      \im_reg[20]_8\(3) => inst_n_1831,
+      \im_reg[20]_8\(2) => inst_n_1832,
+      \im_reg[20]_8\(1) => inst_n_1833,
+      \im_reg[20]_8\(0) => inst_n_1834,
+      \im_reg[20]_9\(3) => inst_n_1921,
+      \im_reg[20]_9\(2) => inst_n_1922,
+      \im_reg[20]_9\(1) => inst_n_1923,
+      \im_reg[20]_9\(0) => inst_n_1924,
       \im_reg[39]\(23) => \lanes[13].butterfly/rotate/im_reg[39]_i_1_n_4\,
       \im_reg[39]\(22) => \lanes[13].butterfly/rotate/im_reg[39]_i_1_n_5\,
       \im_reg[39]\(21) => \lanes[13].butterfly/rotate/im_reg[39]_i_1_n_6\,
@@ -411073,447 +411155,447 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       \im_reg[39]_9\(2) => \lanes[1].butterfly/rotate/im_reg[19]_i_1_n_5\,
       \im_reg[39]_9\(1) => \lanes[1].butterfly/rotate/im_reg[19]_i_1_n_6\,
       \im_reg[39]_9\(0) => \lanes[1].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      \im_reg[40]\(20) => inst_n_1114,
-      \im_reg[40]\(19) => inst_n_1115,
-      \im_reg[40]\(18) => inst_n_1116,
-      \im_reg[40]\(17) => inst_n_1117,
-      \im_reg[40]\(16) => inst_n_1118,
-      \im_reg[40]\(15) => inst_n_1119,
-      \im_reg[40]\(14) => inst_n_1120,
-      \im_reg[40]\(13) => inst_n_1121,
-      \im_reg[40]\(12) => inst_n_1122,
-      \im_reg[40]\(11) => inst_n_1123,
-      \im_reg[40]\(10) => inst_n_1124,
-      \im_reg[40]\(9) => inst_n_1125,
-      \im_reg[40]\(8) => inst_n_1126,
-      \im_reg[40]\(7) => inst_n_1127,
-      \im_reg[40]\(6) => inst_n_1128,
-      \im_reg[40]\(5) => inst_n_1129,
-      \im_reg[40]\(4) => inst_n_1130,
-      \im_reg[40]\(3) => inst_n_1131,
-      \im_reg[40]\(2) => inst_n_1132,
-      \im_reg[40]\(1) => inst_n_1133,
-      \im_reg[40]\(0) => inst_n_1134,
-      \im_reg[40]_0\(20) => inst_n_1204,
-      \im_reg[40]_0\(19) => inst_n_1205,
-      \im_reg[40]_0\(18) => inst_n_1206,
-      \im_reg[40]_0\(17) => inst_n_1207,
-      \im_reg[40]_0\(16) => inst_n_1208,
-      \im_reg[40]_0\(15) => inst_n_1209,
-      \im_reg[40]_0\(14) => inst_n_1210,
-      \im_reg[40]_0\(13) => inst_n_1211,
-      \im_reg[40]_0\(12) => inst_n_1212,
-      \im_reg[40]_0\(11) => inst_n_1213,
-      \im_reg[40]_0\(10) => inst_n_1214,
-      \im_reg[40]_0\(9) => inst_n_1215,
-      \im_reg[40]_0\(8) => inst_n_1216,
-      \im_reg[40]_0\(7) => inst_n_1217,
-      \im_reg[40]_0\(6) => inst_n_1218,
-      \im_reg[40]_0\(5) => inst_n_1219,
-      \im_reg[40]_0\(4) => inst_n_1220,
-      \im_reg[40]_0\(3) => inst_n_1221,
-      \im_reg[40]_0\(2) => inst_n_1222,
-      \im_reg[40]_0\(1) => inst_n_1223,
-      \im_reg[40]_0\(0) => inst_n_1224,
-      \im_reg[40]_1\(20) => inst_n_1294,
-      \im_reg[40]_1\(19) => inst_n_1295,
-      \im_reg[40]_1\(18) => inst_n_1296,
-      \im_reg[40]_1\(17) => inst_n_1297,
-      \im_reg[40]_1\(16) => inst_n_1298,
-      \im_reg[40]_1\(15) => inst_n_1299,
-      \im_reg[40]_1\(14) => inst_n_1300,
-      \im_reg[40]_1\(13) => inst_n_1301,
-      \im_reg[40]_1\(12) => inst_n_1302,
-      \im_reg[40]_1\(11) => inst_n_1303,
-      \im_reg[40]_1\(10) => inst_n_1304,
-      \im_reg[40]_1\(9) => inst_n_1305,
-      \im_reg[40]_1\(8) => inst_n_1306,
-      \im_reg[40]_1\(7) => inst_n_1307,
-      \im_reg[40]_1\(6) => inst_n_1308,
-      \im_reg[40]_1\(5) => inst_n_1309,
-      \im_reg[40]_1\(4) => inst_n_1310,
-      \im_reg[40]_1\(3) => inst_n_1311,
-      \im_reg[40]_1\(2) => inst_n_1312,
-      \im_reg[40]_1\(1) => inst_n_1313,
-      \im_reg[40]_1\(0) => inst_n_1314,
-      \im_reg[40]_10\(20) => inst_n_2104,
-      \im_reg[40]_10\(19) => inst_n_2105,
-      \im_reg[40]_10\(18) => inst_n_2106,
-      \im_reg[40]_10\(17) => inst_n_2107,
-      \im_reg[40]_10\(16) => inst_n_2108,
-      \im_reg[40]_10\(15) => inst_n_2109,
-      \im_reg[40]_10\(14) => inst_n_2110,
-      \im_reg[40]_10\(13) => inst_n_2111,
-      \im_reg[40]_10\(12) => inst_n_2112,
-      \im_reg[40]_10\(11) => inst_n_2113,
-      \im_reg[40]_10\(10) => inst_n_2114,
-      \im_reg[40]_10\(9) => inst_n_2115,
-      \im_reg[40]_10\(8) => inst_n_2116,
-      \im_reg[40]_10\(7) => inst_n_2117,
-      \im_reg[40]_10\(6) => inst_n_2118,
-      \im_reg[40]_10\(5) => inst_n_2119,
-      \im_reg[40]_10\(4) => inst_n_2120,
-      \im_reg[40]_10\(3) => inst_n_2121,
-      \im_reg[40]_10\(2) => inst_n_2122,
-      \im_reg[40]_10\(1) => inst_n_2123,
-      \im_reg[40]_10\(0) => inst_n_2124,
-      \im_reg[40]_11\(20) => inst_n_2194,
-      \im_reg[40]_11\(19) => inst_n_2195,
-      \im_reg[40]_11\(18) => inst_n_2196,
-      \im_reg[40]_11\(17) => inst_n_2197,
-      \im_reg[40]_11\(16) => inst_n_2198,
-      \im_reg[40]_11\(15) => inst_n_2199,
-      \im_reg[40]_11\(14) => inst_n_2200,
-      \im_reg[40]_11\(13) => inst_n_2201,
-      \im_reg[40]_11\(12) => inst_n_2202,
-      \im_reg[40]_11\(11) => inst_n_2203,
-      \im_reg[40]_11\(10) => inst_n_2204,
-      \im_reg[40]_11\(9) => inst_n_2205,
-      \im_reg[40]_11\(8) => inst_n_2206,
-      \im_reg[40]_11\(7) => inst_n_2207,
-      \im_reg[40]_11\(6) => inst_n_2208,
-      \im_reg[40]_11\(5) => inst_n_2209,
-      \im_reg[40]_11\(4) => inst_n_2210,
-      \im_reg[40]_11\(3) => inst_n_2211,
-      \im_reg[40]_11\(2) => inst_n_2212,
-      \im_reg[40]_11\(1) => inst_n_2213,
-      \im_reg[40]_11\(0) => inst_n_2214,
-      \im_reg[40]_12\(20) => inst_n_2284,
-      \im_reg[40]_12\(19) => inst_n_2285,
-      \im_reg[40]_12\(18) => inst_n_2286,
-      \im_reg[40]_12\(17) => inst_n_2287,
-      \im_reg[40]_12\(16) => inst_n_2288,
-      \im_reg[40]_12\(15) => inst_n_2289,
-      \im_reg[40]_12\(14) => inst_n_2290,
-      \im_reg[40]_12\(13) => inst_n_2291,
-      \im_reg[40]_12\(12) => inst_n_2292,
-      \im_reg[40]_12\(11) => inst_n_2293,
-      \im_reg[40]_12\(10) => inst_n_2294,
-      \im_reg[40]_12\(9) => inst_n_2295,
-      \im_reg[40]_12\(8) => inst_n_2296,
-      \im_reg[40]_12\(7) => inst_n_2297,
-      \im_reg[40]_12\(6) => inst_n_2298,
-      \im_reg[40]_12\(5) => inst_n_2299,
-      \im_reg[40]_12\(4) => inst_n_2300,
-      \im_reg[40]_12\(3) => inst_n_2301,
-      \im_reg[40]_12\(2) => inst_n_2302,
-      \im_reg[40]_12\(1) => inst_n_2303,
-      \im_reg[40]_12\(0) => inst_n_2304,
-      \im_reg[40]_13\(20) => inst_n_2374,
-      \im_reg[40]_13\(19) => inst_n_2375,
-      \im_reg[40]_13\(18) => inst_n_2376,
-      \im_reg[40]_13\(17) => inst_n_2377,
-      \im_reg[40]_13\(16) => inst_n_2378,
-      \im_reg[40]_13\(15) => inst_n_2379,
-      \im_reg[40]_13\(14) => inst_n_2380,
-      \im_reg[40]_13\(13) => inst_n_2381,
-      \im_reg[40]_13\(12) => inst_n_2382,
-      \im_reg[40]_13\(11) => inst_n_2383,
-      \im_reg[40]_13\(10) => inst_n_2384,
-      \im_reg[40]_13\(9) => inst_n_2385,
-      \im_reg[40]_13\(8) => inst_n_2386,
-      \im_reg[40]_13\(7) => inst_n_2387,
-      \im_reg[40]_13\(6) => inst_n_2388,
-      \im_reg[40]_13\(5) => inst_n_2389,
-      \im_reg[40]_13\(4) => inst_n_2390,
-      \im_reg[40]_13\(3) => inst_n_2391,
-      \im_reg[40]_13\(2) => inst_n_2392,
-      \im_reg[40]_13\(1) => inst_n_2393,
-      \im_reg[40]_13\(0) => inst_n_2394,
-      \im_reg[40]_14\(20) => inst_n_2464,
-      \im_reg[40]_14\(19) => inst_n_2465,
-      \im_reg[40]_14\(18) => inst_n_2466,
-      \im_reg[40]_14\(17) => inst_n_2467,
-      \im_reg[40]_14\(16) => inst_n_2468,
-      \im_reg[40]_14\(15) => inst_n_2469,
-      \im_reg[40]_14\(14) => inst_n_2470,
-      \im_reg[40]_14\(13) => inst_n_2471,
-      \im_reg[40]_14\(12) => inst_n_2472,
-      \im_reg[40]_14\(11) => inst_n_2473,
-      \im_reg[40]_14\(10) => inst_n_2474,
-      \im_reg[40]_14\(9) => inst_n_2475,
-      \im_reg[40]_14\(8) => inst_n_2476,
-      \im_reg[40]_14\(7) => inst_n_2477,
-      \im_reg[40]_14\(6) => inst_n_2478,
-      \im_reg[40]_14\(5) => inst_n_2479,
-      \im_reg[40]_14\(4) => inst_n_2480,
-      \im_reg[40]_14\(3) => inst_n_2481,
-      \im_reg[40]_14\(2) => inst_n_2482,
-      \im_reg[40]_14\(1) => inst_n_2483,
-      \im_reg[40]_14\(0) => inst_n_2484,
-      \im_reg[40]_15\(20) => inst_n_2554,
-      \im_reg[40]_15\(19) => inst_n_2555,
-      \im_reg[40]_15\(18) => inst_n_2556,
-      \im_reg[40]_15\(17) => inst_n_2557,
-      \im_reg[40]_15\(16) => inst_n_2558,
-      \im_reg[40]_15\(15) => inst_n_2559,
-      \im_reg[40]_15\(14) => inst_n_2560,
-      \im_reg[40]_15\(13) => inst_n_2561,
-      \im_reg[40]_15\(12) => inst_n_2562,
-      \im_reg[40]_15\(11) => inst_n_2563,
-      \im_reg[40]_15\(10) => inst_n_2564,
-      \im_reg[40]_15\(9) => inst_n_2565,
-      \im_reg[40]_15\(8) => inst_n_2566,
-      \im_reg[40]_15\(7) => inst_n_2567,
-      \im_reg[40]_15\(6) => inst_n_2568,
-      \im_reg[40]_15\(5) => inst_n_2569,
-      \im_reg[40]_15\(4) => inst_n_2570,
-      \im_reg[40]_15\(3) => inst_n_2571,
-      \im_reg[40]_15\(2) => inst_n_2572,
-      \im_reg[40]_15\(1) => inst_n_2573,
-      \im_reg[40]_15\(0) => inst_n_2574,
-      \im_reg[40]_16\(20) => inst_n_2740,
-      \im_reg[40]_16\(19) => inst_n_2741,
-      \im_reg[40]_16\(18) => inst_n_2742,
-      \im_reg[40]_16\(17) => inst_n_2743,
-      \im_reg[40]_16\(16) => inst_n_2744,
-      \im_reg[40]_16\(15) => inst_n_2745,
-      \im_reg[40]_16\(14) => inst_n_2746,
-      \im_reg[40]_16\(13) => inst_n_2747,
-      \im_reg[40]_16\(12) => inst_n_2748,
-      \im_reg[40]_16\(11) => inst_n_2749,
-      \im_reg[40]_16\(10) => inst_n_2750,
-      \im_reg[40]_16\(9) => inst_n_2751,
-      \im_reg[40]_16\(8) => inst_n_2752,
-      \im_reg[40]_16\(7) => inst_n_2753,
-      \im_reg[40]_16\(6) => inst_n_2754,
-      \im_reg[40]_16\(5) => inst_n_2755,
-      \im_reg[40]_16\(4) => inst_n_2756,
-      \im_reg[40]_16\(3) => inst_n_2757,
-      \im_reg[40]_16\(2) => inst_n_2758,
-      \im_reg[40]_16\(1) => inst_n_2759,
-      \im_reg[40]_16\(0) => inst_n_2760,
-      \im_reg[40]_17\(20) => inst_n_2830,
-      \im_reg[40]_17\(19) => inst_n_2831,
-      \im_reg[40]_17\(18) => inst_n_2832,
-      \im_reg[40]_17\(17) => inst_n_2833,
-      \im_reg[40]_17\(16) => inst_n_2834,
-      \im_reg[40]_17\(15) => inst_n_2835,
-      \im_reg[40]_17\(14) => inst_n_2836,
-      \im_reg[40]_17\(13) => inst_n_2837,
-      \im_reg[40]_17\(12) => inst_n_2838,
-      \im_reg[40]_17\(11) => inst_n_2839,
-      \im_reg[40]_17\(10) => inst_n_2840,
-      \im_reg[40]_17\(9) => inst_n_2841,
-      \im_reg[40]_17\(8) => inst_n_2842,
-      \im_reg[40]_17\(7) => inst_n_2843,
-      \im_reg[40]_17\(6) => inst_n_2844,
-      \im_reg[40]_17\(5) => inst_n_2845,
-      \im_reg[40]_17\(4) => inst_n_2846,
-      \im_reg[40]_17\(3) => inst_n_2847,
-      \im_reg[40]_17\(2) => inst_n_2848,
-      \im_reg[40]_17\(1) => inst_n_2849,
-      \im_reg[40]_17\(0) => inst_n_2850,
-      \im_reg[40]_18\(20) => inst_n_2920,
-      \im_reg[40]_18\(19) => inst_n_2921,
-      \im_reg[40]_18\(18) => inst_n_2922,
-      \im_reg[40]_18\(17) => inst_n_2923,
-      \im_reg[40]_18\(16) => inst_n_2924,
-      \im_reg[40]_18\(15) => inst_n_2925,
-      \im_reg[40]_18\(14) => inst_n_2926,
-      \im_reg[40]_18\(13) => inst_n_2927,
-      \im_reg[40]_18\(12) => inst_n_2928,
-      \im_reg[40]_18\(11) => inst_n_2929,
-      \im_reg[40]_18\(10) => inst_n_2930,
-      \im_reg[40]_18\(9) => inst_n_2931,
-      \im_reg[40]_18\(8) => inst_n_2932,
-      \im_reg[40]_18\(7) => inst_n_2933,
-      \im_reg[40]_18\(6) => inst_n_2934,
-      \im_reg[40]_18\(5) => inst_n_2935,
-      \im_reg[40]_18\(4) => inst_n_2936,
-      \im_reg[40]_18\(3) => inst_n_2937,
-      \im_reg[40]_18\(2) => inst_n_2938,
-      \im_reg[40]_18\(1) => inst_n_2939,
-      \im_reg[40]_18\(0) => inst_n_2940,
-      \im_reg[40]_19\(20) => inst_n_3010,
-      \im_reg[40]_19\(19) => inst_n_3011,
-      \im_reg[40]_19\(18) => inst_n_3012,
-      \im_reg[40]_19\(17) => inst_n_3013,
-      \im_reg[40]_19\(16) => inst_n_3014,
-      \im_reg[40]_19\(15) => inst_n_3015,
-      \im_reg[40]_19\(14) => inst_n_3016,
-      \im_reg[40]_19\(13) => inst_n_3017,
-      \im_reg[40]_19\(12) => inst_n_3018,
-      \im_reg[40]_19\(11) => inst_n_3019,
-      \im_reg[40]_19\(10) => inst_n_3020,
-      \im_reg[40]_19\(9) => inst_n_3021,
-      \im_reg[40]_19\(8) => inst_n_3022,
-      \im_reg[40]_19\(7) => inst_n_3023,
-      \im_reg[40]_19\(6) => inst_n_3024,
-      \im_reg[40]_19\(5) => inst_n_3025,
-      \im_reg[40]_19\(4) => inst_n_3026,
-      \im_reg[40]_19\(3) => inst_n_3027,
-      \im_reg[40]_19\(2) => inst_n_3028,
-      \im_reg[40]_19\(1) => inst_n_3029,
-      \im_reg[40]_19\(0) => inst_n_3030,
-      \im_reg[40]_2\(20) => inst_n_1384,
-      \im_reg[40]_2\(19) => inst_n_1385,
-      \im_reg[40]_2\(18) => inst_n_1386,
-      \im_reg[40]_2\(17) => inst_n_1387,
-      \im_reg[40]_2\(16) => inst_n_1388,
-      \im_reg[40]_2\(15) => inst_n_1389,
-      \im_reg[40]_2\(14) => inst_n_1390,
-      \im_reg[40]_2\(13) => inst_n_1391,
-      \im_reg[40]_2\(12) => inst_n_1392,
-      \im_reg[40]_2\(11) => inst_n_1393,
-      \im_reg[40]_2\(10) => inst_n_1394,
-      \im_reg[40]_2\(9) => inst_n_1395,
-      \im_reg[40]_2\(8) => inst_n_1396,
-      \im_reg[40]_2\(7) => inst_n_1397,
-      \im_reg[40]_2\(6) => inst_n_1398,
-      \im_reg[40]_2\(5) => inst_n_1399,
-      \im_reg[40]_2\(4) => inst_n_1400,
-      \im_reg[40]_2\(3) => inst_n_1401,
-      \im_reg[40]_2\(2) => inst_n_1402,
-      \im_reg[40]_2\(1) => inst_n_1403,
-      \im_reg[40]_2\(0) => inst_n_1404,
-      \im_reg[40]_3\(20) => inst_n_1474,
-      \im_reg[40]_3\(19) => inst_n_1475,
-      \im_reg[40]_3\(18) => inst_n_1476,
-      \im_reg[40]_3\(17) => inst_n_1477,
-      \im_reg[40]_3\(16) => inst_n_1478,
-      \im_reg[40]_3\(15) => inst_n_1479,
-      \im_reg[40]_3\(14) => inst_n_1480,
-      \im_reg[40]_3\(13) => inst_n_1481,
-      \im_reg[40]_3\(12) => inst_n_1482,
-      \im_reg[40]_3\(11) => inst_n_1483,
-      \im_reg[40]_3\(10) => inst_n_1484,
-      \im_reg[40]_3\(9) => inst_n_1485,
-      \im_reg[40]_3\(8) => inst_n_1486,
-      \im_reg[40]_3\(7) => inst_n_1487,
-      \im_reg[40]_3\(6) => inst_n_1488,
-      \im_reg[40]_3\(5) => inst_n_1489,
-      \im_reg[40]_3\(4) => inst_n_1490,
-      \im_reg[40]_3\(3) => inst_n_1491,
-      \im_reg[40]_3\(2) => inst_n_1492,
-      \im_reg[40]_3\(1) => inst_n_1493,
-      \im_reg[40]_3\(0) => inst_n_1494,
-      \im_reg[40]_4\(20) => inst_n_1564,
-      \im_reg[40]_4\(19) => inst_n_1565,
-      \im_reg[40]_4\(18) => inst_n_1566,
-      \im_reg[40]_4\(17) => inst_n_1567,
-      \im_reg[40]_4\(16) => inst_n_1568,
-      \im_reg[40]_4\(15) => inst_n_1569,
-      \im_reg[40]_4\(14) => inst_n_1570,
-      \im_reg[40]_4\(13) => inst_n_1571,
-      \im_reg[40]_4\(12) => inst_n_1572,
-      \im_reg[40]_4\(11) => inst_n_1573,
-      \im_reg[40]_4\(10) => inst_n_1574,
-      \im_reg[40]_4\(9) => inst_n_1575,
-      \im_reg[40]_4\(8) => inst_n_1576,
-      \im_reg[40]_4\(7) => inst_n_1577,
-      \im_reg[40]_4\(6) => inst_n_1578,
-      \im_reg[40]_4\(5) => inst_n_1579,
-      \im_reg[40]_4\(4) => inst_n_1580,
-      \im_reg[40]_4\(3) => inst_n_1581,
-      \im_reg[40]_4\(2) => inst_n_1582,
-      \im_reg[40]_4\(1) => inst_n_1583,
-      \im_reg[40]_4\(0) => inst_n_1584,
-      \im_reg[40]_5\(20) => inst_n_1654,
-      \im_reg[40]_5\(19) => inst_n_1655,
-      \im_reg[40]_5\(18) => inst_n_1656,
-      \im_reg[40]_5\(17) => inst_n_1657,
-      \im_reg[40]_5\(16) => inst_n_1658,
-      \im_reg[40]_5\(15) => inst_n_1659,
-      \im_reg[40]_5\(14) => inst_n_1660,
-      \im_reg[40]_5\(13) => inst_n_1661,
-      \im_reg[40]_5\(12) => inst_n_1662,
-      \im_reg[40]_5\(11) => inst_n_1663,
-      \im_reg[40]_5\(10) => inst_n_1664,
-      \im_reg[40]_5\(9) => inst_n_1665,
-      \im_reg[40]_5\(8) => inst_n_1666,
-      \im_reg[40]_5\(7) => inst_n_1667,
-      \im_reg[40]_5\(6) => inst_n_1668,
-      \im_reg[40]_5\(5) => inst_n_1669,
-      \im_reg[40]_5\(4) => inst_n_1670,
-      \im_reg[40]_5\(3) => inst_n_1671,
-      \im_reg[40]_5\(2) => inst_n_1672,
-      \im_reg[40]_5\(1) => inst_n_1673,
-      \im_reg[40]_5\(0) => inst_n_1674,
-      \im_reg[40]_6\(20) => inst_n_1744,
-      \im_reg[40]_6\(19) => inst_n_1745,
-      \im_reg[40]_6\(18) => inst_n_1746,
-      \im_reg[40]_6\(17) => inst_n_1747,
-      \im_reg[40]_6\(16) => inst_n_1748,
-      \im_reg[40]_6\(15) => inst_n_1749,
-      \im_reg[40]_6\(14) => inst_n_1750,
-      \im_reg[40]_6\(13) => inst_n_1751,
-      \im_reg[40]_6\(12) => inst_n_1752,
-      \im_reg[40]_6\(11) => inst_n_1753,
-      \im_reg[40]_6\(10) => inst_n_1754,
-      \im_reg[40]_6\(9) => inst_n_1755,
-      \im_reg[40]_6\(8) => inst_n_1756,
-      \im_reg[40]_6\(7) => inst_n_1757,
-      \im_reg[40]_6\(6) => inst_n_1758,
-      \im_reg[40]_6\(5) => inst_n_1759,
-      \im_reg[40]_6\(4) => inst_n_1760,
-      \im_reg[40]_6\(3) => inst_n_1761,
-      \im_reg[40]_6\(2) => inst_n_1762,
-      \im_reg[40]_6\(1) => inst_n_1763,
-      \im_reg[40]_6\(0) => inst_n_1764,
-      \im_reg[40]_7\(20) => inst_n_1834,
-      \im_reg[40]_7\(19) => inst_n_1835,
-      \im_reg[40]_7\(18) => inst_n_1836,
-      \im_reg[40]_7\(17) => inst_n_1837,
-      \im_reg[40]_7\(16) => inst_n_1838,
-      \im_reg[40]_7\(15) => inst_n_1839,
-      \im_reg[40]_7\(14) => inst_n_1840,
-      \im_reg[40]_7\(13) => inst_n_1841,
-      \im_reg[40]_7\(12) => inst_n_1842,
-      \im_reg[40]_7\(11) => inst_n_1843,
-      \im_reg[40]_7\(10) => inst_n_1844,
-      \im_reg[40]_7\(9) => inst_n_1845,
-      \im_reg[40]_7\(8) => inst_n_1846,
-      \im_reg[40]_7\(7) => inst_n_1847,
-      \im_reg[40]_7\(6) => inst_n_1848,
-      \im_reg[40]_7\(5) => inst_n_1849,
-      \im_reg[40]_7\(4) => inst_n_1850,
-      \im_reg[40]_7\(3) => inst_n_1851,
-      \im_reg[40]_7\(2) => inst_n_1852,
-      \im_reg[40]_7\(1) => inst_n_1853,
-      \im_reg[40]_7\(0) => inst_n_1854,
-      \im_reg[40]_8\(20) => inst_n_1924,
-      \im_reg[40]_8\(19) => inst_n_1925,
-      \im_reg[40]_8\(18) => inst_n_1926,
-      \im_reg[40]_8\(17) => inst_n_1927,
-      \im_reg[40]_8\(16) => inst_n_1928,
-      \im_reg[40]_8\(15) => inst_n_1929,
-      \im_reg[40]_8\(14) => inst_n_1930,
-      \im_reg[40]_8\(13) => inst_n_1931,
-      \im_reg[40]_8\(12) => inst_n_1932,
-      \im_reg[40]_8\(11) => inst_n_1933,
-      \im_reg[40]_8\(10) => inst_n_1934,
-      \im_reg[40]_8\(9) => inst_n_1935,
-      \im_reg[40]_8\(8) => inst_n_1936,
-      \im_reg[40]_8\(7) => inst_n_1937,
-      \im_reg[40]_8\(6) => inst_n_1938,
-      \im_reg[40]_8\(5) => inst_n_1939,
-      \im_reg[40]_8\(4) => inst_n_1940,
-      \im_reg[40]_8\(3) => inst_n_1941,
-      \im_reg[40]_8\(2) => inst_n_1942,
-      \im_reg[40]_8\(1) => inst_n_1943,
-      \im_reg[40]_8\(0) => inst_n_1944,
-      \im_reg[40]_9\(20) => inst_n_2014,
-      \im_reg[40]_9\(19) => inst_n_2015,
-      \im_reg[40]_9\(18) => inst_n_2016,
-      \im_reg[40]_9\(17) => inst_n_2017,
-      \im_reg[40]_9\(16) => inst_n_2018,
-      \im_reg[40]_9\(15) => inst_n_2019,
-      \im_reg[40]_9\(14) => inst_n_2020,
-      \im_reg[40]_9\(13) => inst_n_2021,
-      \im_reg[40]_9\(12) => inst_n_2022,
-      \im_reg[40]_9\(11) => inst_n_2023,
-      \im_reg[40]_9\(10) => inst_n_2024,
-      \im_reg[40]_9\(9) => inst_n_2025,
-      \im_reg[40]_9\(8) => inst_n_2026,
-      \im_reg[40]_9\(7) => inst_n_2027,
-      \im_reg[40]_9\(6) => inst_n_2028,
-      \im_reg[40]_9\(5) => inst_n_2029,
-      \im_reg[40]_9\(4) => inst_n_2030,
-      \im_reg[40]_9\(3) => inst_n_2031,
-      \im_reg[40]_9\(2) => inst_n_2032,
-      \im_reg[40]_9\(1) => inst_n_2033,
-      \im_reg[40]_9\(0) => inst_n_2034,
+      \im_reg[40]\(20) => inst_n_1115,
+      \im_reg[40]\(19) => inst_n_1116,
+      \im_reg[40]\(18) => inst_n_1117,
+      \im_reg[40]\(17) => inst_n_1118,
+      \im_reg[40]\(16) => inst_n_1119,
+      \im_reg[40]\(15) => inst_n_1120,
+      \im_reg[40]\(14) => inst_n_1121,
+      \im_reg[40]\(13) => inst_n_1122,
+      \im_reg[40]\(12) => inst_n_1123,
+      \im_reg[40]\(11) => inst_n_1124,
+      \im_reg[40]\(10) => inst_n_1125,
+      \im_reg[40]\(9) => inst_n_1126,
+      \im_reg[40]\(8) => inst_n_1127,
+      \im_reg[40]\(7) => inst_n_1128,
+      \im_reg[40]\(6) => inst_n_1129,
+      \im_reg[40]\(5) => inst_n_1130,
+      \im_reg[40]\(4) => inst_n_1131,
+      \im_reg[40]\(3) => inst_n_1132,
+      \im_reg[40]\(2) => inst_n_1133,
+      \im_reg[40]\(1) => inst_n_1134,
+      \im_reg[40]\(0) => inst_n_1135,
+      \im_reg[40]_0\(20) => inst_n_1205,
+      \im_reg[40]_0\(19) => inst_n_1206,
+      \im_reg[40]_0\(18) => inst_n_1207,
+      \im_reg[40]_0\(17) => inst_n_1208,
+      \im_reg[40]_0\(16) => inst_n_1209,
+      \im_reg[40]_0\(15) => inst_n_1210,
+      \im_reg[40]_0\(14) => inst_n_1211,
+      \im_reg[40]_0\(13) => inst_n_1212,
+      \im_reg[40]_0\(12) => inst_n_1213,
+      \im_reg[40]_0\(11) => inst_n_1214,
+      \im_reg[40]_0\(10) => inst_n_1215,
+      \im_reg[40]_0\(9) => inst_n_1216,
+      \im_reg[40]_0\(8) => inst_n_1217,
+      \im_reg[40]_0\(7) => inst_n_1218,
+      \im_reg[40]_0\(6) => inst_n_1219,
+      \im_reg[40]_0\(5) => inst_n_1220,
+      \im_reg[40]_0\(4) => inst_n_1221,
+      \im_reg[40]_0\(3) => inst_n_1222,
+      \im_reg[40]_0\(2) => inst_n_1223,
+      \im_reg[40]_0\(1) => inst_n_1224,
+      \im_reg[40]_0\(0) => inst_n_1225,
+      \im_reg[40]_1\(20) => inst_n_1295,
+      \im_reg[40]_1\(19) => inst_n_1296,
+      \im_reg[40]_1\(18) => inst_n_1297,
+      \im_reg[40]_1\(17) => inst_n_1298,
+      \im_reg[40]_1\(16) => inst_n_1299,
+      \im_reg[40]_1\(15) => inst_n_1300,
+      \im_reg[40]_1\(14) => inst_n_1301,
+      \im_reg[40]_1\(13) => inst_n_1302,
+      \im_reg[40]_1\(12) => inst_n_1303,
+      \im_reg[40]_1\(11) => inst_n_1304,
+      \im_reg[40]_1\(10) => inst_n_1305,
+      \im_reg[40]_1\(9) => inst_n_1306,
+      \im_reg[40]_1\(8) => inst_n_1307,
+      \im_reg[40]_1\(7) => inst_n_1308,
+      \im_reg[40]_1\(6) => inst_n_1309,
+      \im_reg[40]_1\(5) => inst_n_1310,
+      \im_reg[40]_1\(4) => inst_n_1311,
+      \im_reg[40]_1\(3) => inst_n_1312,
+      \im_reg[40]_1\(2) => inst_n_1313,
+      \im_reg[40]_1\(1) => inst_n_1314,
+      \im_reg[40]_1\(0) => inst_n_1315,
+      \im_reg[40]_10\(20) => inst_n_2105,
+      \im_reg[40]_10\(19) => inst_n_2106,
+      \im_reg[40]_10\(18) => inst_n_2107,
+      \im_reg[40]_10\(17) => inst_n_2108,
+      \im_reg[40]_10\(16) => inst_n_2109,
+      \im_reg[40]_10\(15) => inst_n_2110,
+      \im_reg[40]_10\(14) => inst_n_2111,
+      \im_reg[40]_10\(13) => inst_n_2112,
+      \im_reg[40]_10\(12) => inst_n_2113,
+      \im_reg[40]_10\(11) => inst_n_2114,
+      \im_reg[40]_10\(10) => inst_n_2115,
+      \im_reg[40]_10\(9) => inst_n_2116,
+      \im_reg[40]_10\(8) => inst_n_2117,
+      \im_reg[40]_10\(7) => inst_n_2118,
+      \im_reg[40]_10\(6) => inst_n_2119,
+      \im_reg[40]_10\(5) => inst_n_2120,
+      \im_reg[40]_10\(4) => inst_n_2121,
+      \im_reg[40]_10\(3) => inst_n_2122,
+      \im_reg[40]_10\(2) => inst_n_2123,
+      \im_reg[40]_10\(1) => inst_n_2124,
+      \im_reg[40]_10\(0) => inst_n_2125,
+      \im_reg[40]_11\(20) => inst_n_2195,
+      \im_reg[40]_11\(19) => inst_n_2196,
+      \im_reg[40]_11\(18) => inst_n_2197,
+      \im_reg[40]_11\(17) => inst_n_2198,
+      \im_reg[40]_11\(16) => inst_n_2199,
+      \im_reg[40]_11\(15) => inst_n_2200,
+      \im_reg[40]_11\(14) => inst_n_2201,
+      \im_reg[40]_11\(13) => inst_n_2202,
+      \im_reg[40]_11\(12) => inst_n_2203,
+      \im_reg[40]_11\(11) => inst_n_2204,
+      \im_reg[40]_11\(10) => inst_n_2205,
+      \im_reg[40]_11\(9) => inst_n_2206,
+      \im_reg[40]_11\(8) => inst_n_2207,
+      \im_reg[40]_11\(7) => inst_n_2208,
+      \im_reg[40]_11\(6) => inst_n_2209,
+      \im_reg[40]_11\(5) => inst_n_2210,
+      \im_reg[40]_11\(4) => inst_n_2211,
+      \im_reg[40]_11\(3) => inst_n_2212,
+      \im_reg[40]_11\(2) => inst_n_2213,
+      \im_reg[40]_11\(1) => inst_n_2214,
+      \im_reg[40]_11\(0) => inst_n_2215,
+      \im_reg[40]_12\(20) => inst_n_2285,
+      \im_reg[40]_12\(19) => inst_n_2286,
+      \im_reg[40]_12\(18) => inst_n_2287,
+      \im_reg[40]_12\(17) => inst_n_2288,
+      \im_reg[40]_12\(16) => inst_n_2289,
+      \im_reg[40]_12\(15) => inst_n_2290,
+      \im_reg[40]_12\(14) => inst_n_2291,
+      \im_reg[40]_12\(13) => inst_n_2292,
+      \im_reg[40]_12\(12) => inst_n_2293,
+      \im_reg[40]_12\(11) => inst_n_2294,
+      \im_reg[40]_12\(10) => inst_n_2295,
+      \im_reg[40]_12\(9) => inst_n_2296,
+      \im_reg[40]_12\(8) => inst_n_2297,
+      \im_reg[40]_12\(7) => inst_n_2298,
+      \im_reg[40]_12\(6) => inst_n_2299,
+      \im_reg[40]_12\(5) => inst_n_2300,
+      \im_reg[40]_12\(4) => inst_n_2301,
+      \im_reg[40]_12\(3) => inst_n_2302,
+      \im_reg[40]_12\(2) => inst_n_2303,
+      \im_reg[40]_12\(1) => inst_n_2304,
+      \im_reg[40]_12\(0) => inst_n_2305,
+      \im_reg[40]_13\(20) => inst_n_2375,
+      \im_reg[40]_13\(19) => inst_n_2376,
+      \im_reg[40]_13\(18) => inst_n_2377,
+      \im_reg[40]_13\(17) => inst_n_2378,
+      \im_reg[40]_13\(16) => inst_n_2379,
+      \im_reg[40]_13\(15) => inst_n_2380,
+      \im_reg[40]_13\(14) => inst_n_2381,
+      \im_reg[40]_13\(13) => inst_n_2382,
+      \im_reg[40]_13\(12) => inst_n_2383,
+      \im_reg[40]_13\(11) => inst_n_2384,
+      \im_reg[40]_13\(10) => inst_n_2385,
+      \im_reg[40]_13\(9) => inst_n_2386,
+      \im_reg[40]_13\(8) => inst_n_2387,
+      \im_reg[40]_13\(7) => inst_n_2388,
+      \im_reg[40]_13\(6) => inst_n_2389,
+      \im_reg[40]_13\(5) => inst_n_2390,
+      \im_reg[40]_13\(4) => inst_n_2391,
+      \im_reg[40]_13\(3) => inst_n_2392,
+      \im_reg[40]_13\(2) => inst_n_2393,
+      \im_reg[40]_13\(1) => inst_n_2394,
+      \im_reg[40]_13\(0) => inst_n_2395,
+      \im_reg[40]_14\(20) => inst_n_2465,
+      \im_reg[40]_14\(19) => inst_n_2466,
+      \im_reg[40]_14\(18) => inst_n_2467,
+      \im_reg[40]_14\(17) => inst_n_2468,
+      \im_reg[40]_14\(16) => inst_n_2469,
+      \im_reg[40]_14\(15) => inst_n_2470,
+      \im_reg[40]_14\(14) => inst_n_2471,
+      \im_reg[40]_14\(13) => inst_n_2472,
+      \im_reg[40]_14\(12) => inst_n_2473,
+      \im_reg[40]_14\(11) => inst_n_2474,
+      \im_reg[40]_14\(10) => inst_n_2475,
+      \im_reg[40]_14\(9) => inst_n_2476,
+      \im_reg[40]_14\(8) => inst_n_2477,
+      \im_reg[40]_14\(7) => inst_n_2478,
+      \im_reg[40]_14\(6) => inst_n_2479,
+      \im_reg[40]_14\(5) => inst_n_2480,
+      \im_reg[40]_14\(4) => inst_n_2481,
+      \im_reg[40]_14\(3) => inst_n_2482,
+      \im_reg[40]_14\(2) => inst_n_2483,
+      \im_reg[40]_14\(1) => inst_n_2484,
+      \im_reg[40]_14\(0) => inst_n_2485,
+      \im_reg[40]_15\(20) => inst_n_2555,
+      \im_reg[40]_15\(19) => inst_n_2556,
+      \im_reg[40]_15\(18) => inst_n_2557,
+      \im_reg[40]_15\(17) => inst_n_2558,
+      \im_reg[40]_15\(16) => inst_n_2559,
+      \im_reg[40]_15\(15) => inst_n_2560,
+      \im_reg[40]_15\(14) => inst_n_2561,
+      \im_reg[40]_15\(13) => inst_n_2562,
+      \im_reg[40]_15\(12) => inst_n_2563,
+      \im_reg[40]_15\(11) => inst_n_2564,
+      \im_reg[40]_15\(10) => inst_n_2565,
+      \im_reg[40]_15\(9) => inst_n_2566,
+      \im_reg[40]_15\(8) => inst_n_2567,
+      \im_reg[40]_15\(7) => inst_n_2568,
+      \im_reg[40]_15\(6) => inst_n_2569,
+      \im_reg[40]_15\(5) => inst_n_2570,
+      \im_reg[40]_15\(4) => inst_n_2571,
+      \im_reg[40]_15\(3) => inst_n_2572,
+      \im_reg[40]_15\(2) => inst_n_2573,
+      \im_reg[40]_15\(1) => inst_n_2574,
+      \im_reg[40]_15\(0) => inst_n_2575,
+      \im_reg[40]_16\(20) => inst_n_2741,
+      \im_reg[40]_16\(19) => inst_n_2742,
+      \im_reg[40]_16\(18) => inst_n_2743,
+      \im_reg[40]_16\(17) => inst_n_2744,
+      \im_reg[40]_16\(16) => inst_n_2745,
+      \im_reg[40]_16\(15) => inst_n_2746,
+      \im_reg[40]_16\(14) => inst_n_2747,
+      \im_reg[40]_16\(13) => inst_n_2748,
+      \im_reg[40]_16\(12) => inst_n_2749,
+      \im_reg[40]_16\(11) => inst_n_2750,
+      \im_reg[40]_16\(10) => inst_n_2751,
+      \im_reg[40]_16\(9) => inst_n_2752,
+      \im_reg[40]_16\(8) => inst_n_2753,
+      \im_reg[40]_16\(7) => inst_n_2754,
+      \im_reg[40]_16\(6) => inst_n_2755,
+      \im_reg[40]_16\(5) => inst_n_2756,
+      \im_reg[40]_16\(4) => inst_n_2757,
+      \im_reg[40]_16\(3) => inst_n_2758,
+      \im_reg[40]_16\(2) => inst_n_2759,
+      \im_reg[40]_16\(1) => inst_n_2760,
+      \im_reg[40]_16\(0) => inst_n_2761,
+      \im_reg[40]_17\(20) => inst_n_2831,
+      \im_reg[40]_17\(19) => inst_n_2832,
+      \im_reg[40]_17\(18) => inst_n_2833,
+      \im_reg[40]_17\(17) => inst_n_2834,
+      \im_reg[40]_17\(16) => inst_n_2835,
+      \im_reg[40]_17\(15) => inst_n_2836,
+      \im_reg[40]_17\(14) => inst_n_2837,
+      \im_reg[40]_17\(13) => inst_n_2838,
+      \im_reg[40]_17\(12) => inst_n_2839,
+      \im_reg[40]_17\(11) => inst_n_2840,
+      \im_reg[40]_17\(10) => inst_n_2841,
+      \im_reg[40]_17\(9) => inst_n_2842,
+      \im_reg[40]_17\(8) => inst_n_2843,
+      \im_reg[40]_17\(7) => inst_n_2844,
+      \im_reg[40]_17\(6) => inst_n_2845,
+      \im_reg[40]_17\(5) => inst_n_2846,
+      \im_reg[40]_17\(4) => inst_n_2847,
+      \im_reg[40]_17\(3) => inst_n_2848,
+      \im_reg[40]_17\(2) => inst_n_2849,
+      \im_reg[40]_17\(1) => inst_n_2850,
+      \im_reg[40]_17\(0) => inst_n_2851,
+      \im_reg[40]_18\(20) => inst_n_2921,
+      \im_reg[40]_18\(19) => inst_n_2922,
+      \im_reg[40]_18\(18) => inst_n_2923,
+      \im_reg[40]_18\(17) => inst_n_2924,
+      \im_reg[40]_18\(16) => inst_n_2925,
+      \im_reg[40]_18\(15) => inst_n_2926,
+      \im_reg[40]_18\(14) => inst_n_2927,
+      \im_reg[40]_18\(13) => inst_n_2928,
+      \im_reg[40]_18\(12) => inst_n_2929,
+      \im_reg[40]_18\(11) => inst_n_2930,
+      \im_reg[40]_18\(10) => inst_n_2931,
+      \im_reg[40]_18\(9) => inst_n_2932,
+      \im_reg[40]_18\(8) => inst_n_2933,
+      \im_reg[40]_18\(7) => inst_n_2934,
+      \im_reg[40]_18\(6) => inst_n_2935,
+      \im_reg[40]_18\(5) => inst_n_2936,
+      \im_reg[40]_18\(4) => inst_n_2937,
+      \im_reg[40]_18\(3) => inst_n_2938,
+      \im_reg[40]_18\(2) => inst_n_2939,
+      \im_reg[40]_18\(1) => inst_n_2940,
+      \im_reg[40]_18\(0) => inst_n_2941,
+      \im_reg[40]_19\(20) => inst_n_3011,
+      \im_reg[40]_19\(19) => inst_n_3012,
+      \im_reg[40]_19\(18) => inst_n_3013,
+      \im_reg[40]_19\(17) => inst_n_3014,
+      \im_reg[40]_19\(16) => inst_n_3015,
+      \im_reg[40]_19\(15) => inst_n_3016,
+      \im_reg[40]_19\(14) => inst_n_3017,
+      \im_reg[40]_19\(13) => inst_n_3018,
+      \im_reg[40]_19\(12) => inst_n_3019,
+      \im_reg[40]_19\(11) => inst_n_3020,
+      \im_reg[40]_19\(10) => inst_n_3021,
+      \im_reg[40]_19\(9) => inst_n_3022,
+      \im_reg[40]_19\(8) => inst_n_3023,
+      \im_reg[40]_19\(7) => inst_n_3024,
+      \im_reg[40]_19\(6) => inst_n_3025,
+      \im_reg[40]_19\(5) => inst_n_3026,
+      \im_reg[40]_19\(4) => inst_n_3027,
+      \im_reg[40]_19\(3) => inst_n_3028,
+      \im_reg[40]_19\(2) => inst_n_3029,
+      \im_reg[40]_19\(1) => inst_n_3030,
+      \im_reg[40]_19\(0) => inst_n_3031,
+      \im_reg[40]_2\(20) => inst_n_1385,
+      \im_reg[40]_2\(19) => inst_n_1386,
+      \im_reg[40]_2\(18) => inst_n_1387,
+      \im_reg[40]_2\(17) => inst_n_1388,
+      \im_reg[40]_2\(16) => inst_n_1389,
+      \im_reg[40]_2\(15) => inst_n_1390,
+      \im_reg[40]_2\(14) => inst_n_1391,
+      \im_reg[40]_2\(13) => inst_n_1392,
+      \im_reg[40]_2\(12) => inst_n_1393,
+      \im_reg[40]_2\(11) => inst_n_1394,
+      \im_reg[40]_2\(10) => inst_n_1395,
+      \im_reg[40]_2\(9) => inst_n_1396,
+      \im_reg[40]_2\(8) => inst_n_1397,
+      \im_reg[40]_2\(7) => inst_n_1398,
+      \im_reg[40]_2\(6) => inst_n_1399,
+      \im_reg[40]_2\(5) => inst_n_1400,
+      \im_reg[40]_2\(4) => inst_n_1401,
+      \im_reg[40]_2\(3) => inst_n_1402,
+      \im_reg[40]_2\(2) => inst_n_1403,
+      \im_reg[40]_2\(1) => inst_n_1404,
+      \im_reg[40]_2\(0) => inst_n_1405,
+      \im_reg[40]_3\(20) => inst_n_1475,
+      \im_reg[40]_3\(19) => inst_n_1476,
+      \im_reg[40]_3\(18) => inst_n_1477,
+      \im_reg[40]_3\(17) => inst_n_1478,
+      \im_reg[40]_3\(16) => inst_n_1479,
+      \im_reg[40]_3\(15) => inst_n_1480,
+      \im_reg[40]_3\(14) => inst_n_1481,
+      \im_reg[40]_3\(13) => inst_n_1482,
+      \im_reg[40]_3\(12) => inst_n_1483,
+      \im_reg[40]_3\(11) => inst_n_1484,
+      \im_reg[40]_3\(10) => inst_n_1485,
+      \im_reg[40]_3\(9) => inst_n_1486,
+      \im_reg[40]_3\(8) => inst_n_1487,
+      \im_reg[40]_3\(7) => inst_n_1488,
+      \im_reg[40]_3\(6) => inst_n_1489,
+      \im_reg[40]_3\(5) => inst_n_1490,
+      \im_reg[40]_3\(4) => inst_n_1491,
+      \im_reg[40]_3\(3) => inst_n_1492,
+      \im_reg[40]_3\(2) => inst_n_1493,
+      \im_reg[40]_3\(1) => inst_n_1494,
+      \im_reg[40]_3\(0) => inst_n_1495,
+      \im_reg[40]_4\(20) => inst_n_1565,
+      \im_reg[40]_4\(19) => inst_n_1566,
+      \im_reg[40]_4\(18) => inst_n_1567,
+      \im_reg[40]_4\(17) => inst_n_1568,
+      \im_reg[40]_4\(16) => inst_n_1569,
+      \im_reg[40]_4\(15) => inst_n_1570,
+      \im_reg[40]_4\(14) => inst_n_1571,
+      \im_reg[40]_4\(13) => inst_n_1572,
+      \im_reg[40]_4\(12) => inst_n_1573,
+      \im_reg[40]_4\(11) => inst_n_1574,
+      \im_reg[40]_4\(10) => inst_n_1575,
+      \im_reg[40]_4\(9) => inst_n_1576,
+      \im_reg[40]_4\(8) => inst_n_1577,
+      \im_reg[40]_4\(7) => inst_n_1578,
+      \im_reg[40]_4\(6) => inst_n_1579,
+      \im_reg[40]_4\(5) => inst_n_1580,
+      \im_reg[40]_4\(4) => inst_n_1581,
+      \im_reg[40]_4\(3) => inst_n_1582,
+      \im_reg[40]_4\(2) => inst_n_1583,
+      \im_reg[40]_4\(1) => inst_n_1584,
+      \im_reg[40]_4\(0) => inst_n_1585,
+      \im_reg[40]_5\(20) => inst_n_1655,
+      \im_reg[40]_5\(19) => inst_n_1656,
+      \im_reg[40]_5\(18) => inst_n_1657,
+      \im_reg[40]_5\(17) => inst_n_1658,
+      \im_reg[40]_5\(16) => inst_n_1659,
+      \im_reg[40]_5\(15) => inst_n_1660,
+      \im_reg[40]_5\(14) => inst_n_1661,
+      \im_reg[40]_5\(13) => inst_n_1662,
+      \im_reg[40]_5\(12) => inst_n_1663,
+      \im_reg[40]_5\(11) => inst_n_1664,
+      \im_reg[40]_5\(10) => inst_n_1665,
+      \im_reg[40]_5\(9) => inst_n_1666,
+      \im_reg[40]_5\(8) => inst_n_1667,
+      \im_reg[40]_5\(7) => inst_n_1668,
+      \im_reg[40]_5\(6) => inst_n_1669,
+      \im_reg[40]_5\(5) => inst_n_1670,
+      \im_reg[40]_5\(4) => inst_n_1671,
+      \im_reg[40]_5\(3) => inst_n_1672,
+      \im_reg[40]_5\(2) => inst_n_1673,
+      \im_reg[40]_5\(1) => inst_n_1674,
+      \im_reg[40]_5\(0) => inst_n_1675,
+      \im_reg[40]_6\(20) => inst_n_1745,
+      \im_reg[40]_6\(19) => inst_n_1746,
+      \im_reg[40]_6\(18) => inst_n_1747,
+      \im_reg[40]_6\(17) => inst_n_1748,
+      \im_reg[40]_6\(16) => inst_n_1749,
+      \im_reg[40]_6\(15) => inst_n_1750,
+      \im_reg[40]_6\(14) => inst_n_1751,
+      \im_reg[40]_6\(13) => inst_n_1752,
+      \im_reg[40]_6\(12) => inst_n_1753,
+      \im_reg[40]_6\(11) => inst_n_1754,
+      \im_reg[40]_6\(10) => inst_n_1755,
+      \im_reg[40]_6\(9) => inst_n_1756,
+      \im_reg[40]_6\(8) => inst_n_1757,
+      \im_reg[40]_6\(7) => inst_n_1758,
+      \im_reg[40]_6\(6) => inst_n_1759,
+      \im_reg[40]_6\(5) => inst_n_1760,
+      \im_reg[40]_6\(4) => inst_n_1761,
+      \im_reg[40]_6\(3) => inst_n_1762,
+      \im_reg[40]_6\(2) => inst_n_1763,
+      \im_reg[40]_6\(1) => inst_n_1764,
+      \im_reg[40]_6\(0) => inst_n_1765,
+      \im_reg[40]_7\(20) => inst_n_1835,
+      \im_reg[40]_7\(19) => inst_n_1836,
+      \im_reg[40]_7\(18) => inst_n_1837,
+      \im_reg[40]_7\(17) => inst_n_1838,
+      \im_reg[40]_7\(16) => inst_n_1839,
+      \im_reg[40]_7\(15) => inst_n_1840,
+      \im_reg[40]_7\(14) => inst_n_1841,
+      \im_reg[40]_7\(13) => inst_n_1842,
+      \im_reg[40]_7\(12) => inst_n_1843,
+      \im_reg[40]_7\(11) => inst_n_1844,
+      \im_reg[40]_7\(10) => inst_n_1845,
+      \im_reg[40]_7\(9) => inst_n_1846,
+      \im_reg[40]_7\(8) => inst_n_1847,
+      \im_reg[40]_7\(7) => inst_n_1848,
+      \im_reg[40]_7\(6) => inst_n_1849,
+      \im_reg[40]_7\(5) => inst_n_1850,
+      \im_reg[40]_7\(4) => inst_n_1851,
+      \im_reg[40]_7\(3) => inst_n_1852,
+      \im_reg[40]_7\(2) => inst_n_1853,
+      \im_reg[40]_7\(1) => inst_n_1854,
+      \im_reg[40]_7\(0) => inst_n_1855,
+      \im_reg[40]_8\(20) => inst_n_1925,
+      \im_reg[40]_8\(19) => inst_n_1926,
+      \im_reg[40]_8\(18) => inst_n_1927,
+      \im_reg[40]_8\(17) => inst_n_1928,
+      \im_reg[40]_8\(16) => inst_n_1929,
+      \im_reg[40]_8\(15) => inst_n_1930,
+      \im_reg[40]_8\(14) => inst_n_1931,
+      \im_reg[40]_8\(13) => inst_n_1932,
+      \im_reg[40]_8\(12) => inst_n_1933,
+      \im_reg[40]_8\(11) => inst_n_1934,
+      \im_reg[40]_8\(10) => inst_n_1935,
+      \im_reg[40]_8\(9) => inst_n_1936,
+      \im_reg[40]_8\(8) => inst_n_1937,
+      \im_reg[40]_8\(7) => inst_n_1938,
+      \im_reg[40]_8\(6) => inst_n_1939,
+      \im_reg[40]_8\(5) => inst_n_1940,
+      \im_reg[40]_8\(4) => inst_n_1941,
+      \im_reg[40]_8\(3) => inst_n_1942,
+      \im_reg[40]_8\(2) => inst_n_1943,
+      \im_reg[40]_8\(1) => inst_n_1944,
+      \im_reg[40]_8\(0) => inst_n_1945,
+      \im_reg[40]_9\(20) => inst_n_2015,
+      \im_reg[40]_9\(19) => inst_n_2016,
+      \im_reg[40]_9\(18) => inst_n_2017,
+      \im_reg[40]_9\(17) => inst_n_2018,
+      \im_reg[40]_9\(16) => inst_n_2019,
+      \im_reg[40]_9\(15) => inst_n_2020,
+      \im_reg[40]_9\(14) => inst_n_2021,
+      \im_reg[40]_9\(13) => inst_n_2022,
+      \im_reg[40]_9\(12) => inst_n_2023,
+      \im_reg[40]_9\(11) => inst_n_2024,
+      \im_reg[40]_9\(10) => inst_n_2025,
+      \im_reg[40]_9\(9) => inst_n_2026,
+      \im_reg[40]_9\(8) => inst_n_2027,
+      \im_reg[40]_9\(7) => inst_n_2028,
+      \im_reg[40]_9\(6) => inst_n_2029,
+      \im_reg[40]_9\(5) => inst_n_2030,
+      \im_reg[40]_9\(4) => inst_n_2031,
+      \im_reg[40]_9\(3) => inst_n_2032,
+      \im_reg[40]_9\(2) => inst_n_2033,
+      \im_reg[40]_9\(1) => inst_n_2034,
+      \im_reg[40]_9\(0) => inst_n_2035,
       \im_reg[41]\(0) => \apply_kernel1/im_reg[39]_i_1_n_0\,
       \im_reg[41]_0\(0) => \lanes[0].butterfly/rotate/im_reg[39]_i_1_n_0\,
       \im_reg[41]_1\(0) => \lanes[10].butterfly/rotate/im_reg[39]_i_1_n_0\,
@@ -411540,128 +411622,128 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       \power_reg[49]\(0) => \power_lane0/power_reg[47]_i_1_n_0\,
       \power_reg[49]_0\(0) => \power_lane1/power_reg[47]_i_1_n_0\,
       re2_reg(47 downto 0) => \power_lane0/re2_reg__0\(47 downto 0),
-      \re2_reg[11]\(3) => inst_n_2608,
-      \re2_reg[11]\(2) => inst_n_2609,
-      \re2_reg[11]\(1) => inst_n_2610,
-      \re2_reg[11]\(0) => inst_n_2611,
-      \re2_reg[11]_0\(3) => inst_n_2656,
-      \re2_reg[11]_0\(2) => inst_n_2657,
-      \re2_reg[11]_0\(1) => inst_n_2658,
-      \re2_reg[11]_0\(0) => inst_n_2659,
-      \re2_reg[15]\(3) => inst_n_2612,
-      \re2_reg[15]\(2) => inst_n_2613,
-      \re2_reg[15]\(1) => inst_n_2614,
-      \re2_reg[15]\(0) => inst_n_2615,
-      \re2_reg[15]_0\(3) => inst_n_2660,
-      \re2_reg[15]_0\(2) => inst_n_2661,
-      \re2_reg[15]_0\(1) => inst_n_2662,
-      \re2_reg[15]_0\(0) => inst_n_2663,
-      \re2_reg[3]\(3) => inst_n_2600,
-      \re2_reg[3]\(2) => inst_n_2601,
-      \re2_reg[3]\(1) => inst_n_2602,
-      \re2_reg[3]\(0) => inst_n_2603,
-      \re2_reg[3]_0\(3) => inst_n_2648,
-      \re2_reg[3]_0\(2) => inst_n_2649,
-      \re2_reg[3]_0\(1) => inst_n_2650,
-      \re2_reg[3]_0\(0) => inst_n_2651,
-      \re2_reg[7]\(3) => inst_n_2604,
-      \re2_reg[7]\(2) => inst_n_2605,
-      \re2_reg[7]\(1) => inst_n_2606,
-      \re2_reg[7]\(0) => inst_n_2607,
-      \re2_reg[7]_0\(3) => inst_n_2652,
-      \re2_reg[7]_0\(2) => inst_n_2653,
-      \re2_reg[7]_0\(1) => inst_n_2654,
-      \re2_reg[7]_0\(0) => inst_n_2655,
+      \re2_reg[11]\(3) => inst_n_2609,
+      \re2_reg[11]\(2) => inst_n_2610,
+      \re2_reg[11]\(1) => inst_n_2611,
+      \re2_reg[11]\(0) => inst_n_2612,
+      \re2_reg[11]_0\(3) => inst_n_2657,
+      \re2_reg[11]_0\(2) => inst_n_2658,
+      \re2_reg[11]_0\(1) => inst_n_2659,
+      \re2_reg[11]_0\(0) => inst_n_2660,
+      \re2_reg[15]\(3) => inst_n_2613,
+      \re2_reg[15]\(2) => inst_n_2614,
+      \re2_reg[15]\(1) => inst_n_2615,
+      \re2_reg[15]\(0) => inst_n_2616,
+      \re2_reg[15]_0\(3) => inst_n_2661,
+      \re2_reg[15]_0\(2) => inst_n_2662,
+      \re2_reg[15]_0\(1) => inst_n_2663,
+      \re2_reg[15]_0\(0) => inst_n_2664,
+      \re2_reg[3]\(3) => inst_n_2601,
+      \re2_reg[3]\(2) => inst_n_2602,
+      \re2_reg[3]\(1) => inst_n_2603,
+      \re2_reg[3]\(0) => inst_n_2604,
+      \re2_reg[3]_0\(3) => inst_n_2649,
+      \re2_reg[3]_0\(2) => inst_n_2650,
+      \re2_reg[3]_0\(1) => inst_n_2651,
+      \re2_reg[3]_0\(0) => inst_n_2652,
+      \re2_reg[7]\(3) => inst_n_2605,
+      \re2_reg[7]\(2) => inst_n_2606,
+      \re2_reg[7]\(1) => inst_n_2607,
+      \re2_reg[7]\(0) => inst_n_2608,
+      \re2_reg[7]_0\(3) => inst_n_2653,
+      \re2_reg[7]_0\(2) => inst_n_2654,
+      \re2_reg[7]_0\(1) => inst_n_2655,
+      \re2_reg[7]_0\(0) => inst_n_2656,
       re2_reg_0(47 downto 0) => \power_lane1/re2_reg__0\(47 downto 0),
-      re2_reg_1(3) => inst_n_2616,
-      re2_reg_1(2) => inst_n_2617,
-      re2_reg_1(1) => inst_n_2618,
-      re2_reg_1(0) => inst_n_2619,
-      re2_reg_10(3) => inst_n_2668,
-      re2_reg_10(2) => inst_n_2669,
-      re2_reg_10(1) => inst_n_2670,
-      re2_reg_10(0) => inst_n_2671,
-      re2_reg_11(3) => inst_n_2672,
-      re2_reg_11(2) => inst_n_2673,
-      re2_reg_11(1) => inst_n_2674,
-      re2_reg_11(0) => inst_n_2675,
-      re2_reg_12(3) => inst_n_2676,
-      re2_reg_12(2) => inst_n_2677,
-      re2_reg_12(1) => inst_n_2678,
-      re2_reg_12(0) => inst_n_2679,
-      re2_reg_13(3) => inst_n_2680,
-      re2_reg_13(2) => inst_n_2681,
-      re2_reg_13(1) => inst_n_2682,
-      re2_reg_13(0) => inst_n_2683,
-      re2_reg_14(3) => inst_n_2684,
-      re2_reg_14(2) => inst_n_2685,
-      re2_reg_14(1) => inst_n_2686,
-      re2_reg_14(0) => inst_n_2687,
-      re2_reg_15(3) => inst_n_2688,
-      re2_reg_15(2) => inst_n_2689,
-      re2_reg_15(1) => inst_n_2690,
-      re2_reg_15(0) => inst_n_2691,
-      re2_reg_16(3) => inst_n_2692,
-      re2_reg_16(2) => inst_n_2693,
-      re2_reg_16(1) => inst_n_2694,
-      re2_reg_16(0) => inst_n_2695,
-      re2_reg_2(3) => inst_n_2620,
-      re2_reg_2(2) => inst_n_2621,
-      re2_reg_2(1) => inst_n_2622,
-      re2_reg_2(0) => inst_n_2623,
-      re2_reg_3(3) => inst_n_2624,
-      re2_reg_3(2) => inst_n_2625,
-      re2_reg_3(1) => inst_n_2626,
-      re2_reg_3(0) => inst_n_2627,
-      re2_reg_4(3) => inst_n_2628,
-      re2_reg_4(2) => inst_n_2629,
-      re2_reg_4(1) => inst_n_2630,
-      re2_reg_4(0) => inst_n_2631,
-      re2_reg_5(3) => inst_n_2632,
-      re2_reg_5(2) => inst_n_2633,
-      re2_reg_5(1) => inst_n_2634,
-      re2_reg_5(0) => inst_n_2635,
-      re2_reg_6(3) => inst_n_2636,
-      re2_reg_6(2) => inst_n_2637,
-      re2_reg_6(1) => inst_n_2638,
-      re2_reg_6(0) => inst_n_2639,
-      re2_reg_7(3) => inst_n_2640,
-      re2_reg_7(2) => inst_n_2641,
-      re2_reg_7(1) => inst_n_2642,
-      re2_reg_7(0) => inst_n_2643,
-      re2_reg_8(3) => inst_n_2644,
-      re2_reg_8(2) => inst_n_2645,
-      re2_reg_8(1) => inst_n_2646,
-      re2_reg_8(0) => inst_n_2647,
-      re2_reg_9(3) => inst_n_2664,
-      re2_reg_9(2) => inst_n_2665,
-      re2_reg_9(1) => inst_n_2666,
-      re2_reg_9(0) => inst_n_2667,
-      \re_reg[17]\(0) => inst_n_1069,
-      \re_reg[17]_0\(0) => inst_n_1159,
-      \re_reg[17]_1\(0) => inst_n_1249,
-      \re_reg[17]_10\(0) => inst_n_2059,
-      \re_reg[17]_11\(0) => inst_n_2149,
-      \re_reg[17]_12\(0) => inst_n_2239,
-      \re_reg[17]_13\(0) => inst_n_2329,
-      \re_reg[17]_14\(0) => inst_n_2419,
-      \re_reg[17]_15\(0) => inst_n_2599,
-      \re_reg[17]_16\(0) => inst_n_2785,
-      \re_reg[17]_17\(0) => inst_n_2875,
-      \re_reg[17]_18\(0) => inst_n_2965,
-      \re_reg[17]_19\(0) => inst_n_3055,
-      \re_reg[17]_2\(0) => inst_n_1339,
-      \re_reg[17]_3\(0) => inst_n_1429,
-      \re_reg[17]_4\(0) => inst_n_1519,
-      \re_reg[17]_5\(0) => inst_n_1609,
-      \re_reg[17]_6\(0) => inst_n_1699,
-      \re_reg[17]_7\(0) => inst_n_1789,
-      \re_reg[17]_8\(0) => inst_n_1879,
-      \re_reg[17]_9\(0) => inst_n_1969,
-      \re_reg[20]\(3) => inst_n_2485,
-      \re_reg[20]\(2) => inst_n_2486,
-      \re_reg[20]\(1) => inst_n_2487,
-      \re_reg[20]\(0) => inst_n_2488,
+      re2_reg_1(3) => inst_n_2617,
+      re2_reg_1(2) => inst_n_2618,
+      re2_reg_1(1) => inst_n_2619,
+      re2_reg_1(0) => inst_n_2620,
+      re2_reg_10(3) => inst_n_2669,
+      re2_reg_10(2) => inst_n_2670,
+      re2_reg_10(1) => inst_n_2671,
+      re2_reg_10(0) => inst_n_2672,
+      re2_reg_11(3) => inst_n_2673,
+      re2_reg_11(2) => inst_n_2674,
+      re2_reg_11(1) => inst_n_2675,
+      re2_reg_11(0) => inst_n_2676,
+      re2_reg_12(3) => inst_n_2677,
+      re2_reg_12(2) => inst_n_2678,
+      re2_reg_12(1) => inst_n_2679,
+      re2_reg_12(0) => inst_n_2680,
+      re2_reg_13(3) => inst_n_2681,
+      re2_reg_13(2) => inst_n_2682,
+      re2_reg_13(1) => inst_n_2683,
+      re2_reg_13(0) => inst_n_2684,
+      re2_reg_14(3) => inst_n_2685,
+      re2_reg_14(2) => inst_n_2686,
+      re2_reg_14(1) => inst_n_2687,
+      re2_reg_14(0) => inst_n_2688,
+      re2_reg_15(3) => inst_n_2689,
+      re2_reg_15(2) => inst_n_2690,
+      re2_reg_15(1) => inst_n_2691,
+      re2_reg_15(0) => inst_n_2692,
+      re2_reg_16(3) => inst_n_2693,
+      re2_reg_16(2) => inst_n_2694,
+      re2_reg_16(1) => inst_n_2695,
+      re2_reg_16(0) => inst_n_2696,
+      re2_reg_2(3) => inst_n_2621,
+      re2_reg_2(2) => inst_n_2622,
+      re2_reg_2(1) => inst_n_2623,
+      re2_reg_2(0) => inst_n_2624,
+      re2_reg_3(3) => inst_n_2625,
+      re2_reg_3(2) => inst_n_2626,
+      re2_reg_3(1) => inst_n_2627,
+      re2_reg_3(0) => inst_n_2628,
+      re2_reg_4(3) => inst_n_2629,
+      re2_reg_4(2) => inst_n_2630,
+      re2_reg_4(1) => inst_n_2631,
+      re2_reg_4(0) => inst_n_2632,
+      re2_reg_5(3) => inst_n_2633,
+      re2_reg_5(2) => inst_n_2634,
+      re2_reg_5(1) => inst_n_2635,
+      re2_reg_5(0) => inst_n_2636,
+      re2_reg_6(3) => inst_n_2637,
+      re2_reg_6(2) => inst_n_2638,
+      re2_reg_6(1) => inst_n_2639,
+      re2_reg_6(0) => inst_n_2640,
+      re2_reg_7(3) => inst_n_2641,
+      re2_reg_7(2) => inst_n_2642,
+      re2_reg_7(1) => inst_n_2643,
+      re2_reg_7(0) => inst_n_2644,
+      re2_reg_8(3) => inst_n_2645,
+      re2_reg_8(2) => inst_n_2646,
+      re2_reg_8(1) => inst_n_2647,
+      re2_reg_8(0) => inst_n_2648,
+      re2_reg_9(3) => inst_n_2665,
+      re2_reg_9(2) => inst_n_2666,
+      re2_reg_9(1) => inst_n_2667,
+      re2_reg_9(0) => inst_n_2668,
+      \re_reg[17]\(0) => inst_n_1070,
+      \re_reg[17]_0\(0) => inst_n_1160,
+      \re_reg[17]_1\(0) => inst_n_1250,
+      \re_reg[17]_10\(0) => inst_n_2060,
+      \re_reg[17]_11\(0) => inst_n_2150,
+      \re_reg[17]_12\(0) => inst_n_2240,
+      \re_reg[17]_13\(0) => inst_n_2330,
+      \re_reg[17]_14\(0) => inst_n_2420,
+      \re_reg[17]_15\(0) => inst_n_2600,
+      \re_reg[17]_16\(0) => inst_n_2786,
+      \re_reg[17]_17\(0) => inst_n_2876,
+      \re_reg[17]_18\(0) => inst_n_2966,
+      \re_reg[17]_19\(0) => inst_n_3056,
+      \re_reg[17]_2\(0) => inst_n_1340,
+      \re_reg[17]_3\(0) => inst_n_1430,
+      \re_reg[17]_4\(0) => inst_n_1520,
+      \re_reg[17]_5\(0) => inst_n_1610,
+      \re_reg[17]_6\(0) => inst_n_1700,
+      \re_reg[17]_7\(0) => inst_n_1790,
+      \re_reg[17]_8\(0) => inst_n_1880,
+      \re_reg[17]_9\(0) => inst_n_1970,
+      \re_reg[20]\(3) => inst_n_2486,
+      \re_reg[20]\(2) => inst_n_2487,
+      \re_reg[20]\(1) => inst_n_2488,
+      \re_reg[20]\(0) => inst_n_2489,
       \re_reg[40]\(23 downto 0) => \apply_kernel0/re\(40 downto 17),
       \re_reg[40]_0\(23 downto 0) => \apply_kernel1/re\(40 downto 17),
       \re_reg[40]_1\(23 downto 0) => \transform/lanes[0].butterfly/re\(40 downto 17),
@@ -411670,27 +411752,27 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       \re_reg[40]_12\(23 downto 0) => \transform/lanes[5].butterfly/re\(40 downto 17),
       \re_reg[40]_13\(23 downto 0) => \transform/lanes[6].butterfly/re\(40 downto 17),
       \re_reg[40]_14\(23 downto 0) => \transform/lanes[7].butterfly/re\(40 downto 17),
-      \re_reg[40]_15\(20) => inst_n_2489,
-      \re_reg[40]_15\(19) => inst_n_2490,
-      \re_reg[40]_15\(18) => inst_n_2491,
-      \re_reg[40]_15\(17) => inst_n_2492,
-      \re_reg[40]_15\(16) => inst_n_2493,
-      \re_reg[40]_15\(15) => inst_n_2494,
-      \re_reg[40]_15\(14) => inst_n_2495,
-      \re_reg[40]_15\(13) => inst_n_2496,
-      \re_reg[40]_15\(12) => inst_n_2497,
-      \re_reg[40]_15\(11) => inst_n_2498,
-      \re_reg[40]_15\(10) => inst_n_2499,
-      \re_reg[40]_15\(9) => inst_n_2500,
-      \re_reg[40]_15\(8) => inst_n_2501,
-      \re_reg[40]_15\(7) => inst_n_2502,
-      \re_reg[40]_15\(6) => inst_n_2503,
-      \re_reg[40]_15\(5) => inst_n_2504,
-      \re_reg[40]_15\(4) => inst_n_2505,
-      \re_reg[40]_15\(3) => inst_n_2506,
-      \re_reg[40]_15\(2) => inst_n_2507,
-      \re_reg[40]_15\(1) => inst_n_2508,
-      \re_reg[40]_15\(0) => inst_n_2509,
+      \re_reg[40]_15\(20) => inst_n_2490,
+      \re_reg[40]_15\(19) => inst_n_2491,
+      \re_reg[40]_15\(18) => inst_n_2492,
+      \re_reg[40]_15\(17) => inst_n_2493,
+      \re_reg[40]_15\(16) => inst_n_2494,
+      \re_reg[40]_15\(15) => inst_n_2495,
+      \re_reg[40]_15\(14) => inst_n_2496,
+      \re_reg[40]_15\(13) => inst_n_2497,
+      \re_reg[40]_15\(12) => inst_n_2498,
+      \re_reg[40]_15\(11) => inst_n_2499,
+      \re_reg[40]_15\(10) => inst_n_2500,
+      \re_reg[40]_15\(9) => inst_n_2501,
+      \re_reg[40]_15\(8) => inst_n_2502,
+      \re_reg[40]_15\(7) => inst_n_2503,
+      \re_reg[40]_15\(6) => inst_n_2504,
+      \re_reg[40]_15\(5) => inst_n_2505,
+      \re_reg[40]_15\(4) => inst_n_2506,
+      \re_reg[40]_15\(3) => inst_n_2507,
+      \re_reg[40]_15\(2) => inst_n_2508,
+      \re_reg[40]_15\(1) => inst_n_2509,
+      \re_reg[40]_15\(0) => inst_n_2510,
       \re_reg[40]_16\(23 downto 0) => \transform/lanes[9].butterfly/re\(40 downto 17),
       \re_reg[40]_17\(23 downto 0) => \pre_chirp[0].apply_input_chirp/re\(40 downto 17),
       \re_reg[40]_18\(23 downto 0) => \pre_chirp[0].shift_to_zoom/re\(40 downto 17),
@@ -412285,7 +412367,8 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       s_axi_wdata(1 downto 0) => s_axi_wdata(1 downto 0),
       s_axi_wready => s_axi_wready,
       s_axi_wstrb(0) => s_axi_wstrb(0),
-      s_axi_wvalid => s_axi_wvalid
+      s_axi_wvalid => s_axi_wvalid,
+      trigger_in => trigger_in
     );
 \lanes[0].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412303,10 +412386,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[0].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1176,
-      S(2) => inst_n_1177,
-      S(1) => inst_n_1178,
-      S(0) => inst_n_1179
+      S(3) => inst_n_1177,
+      S(2) => inst_n_1178,
+      S(1) => inst_n_1179,
+      S(0) => inst_n_1180
     );
 \lanes[0].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -412321,10 +412404,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_474,
       DI(0) => inst_n_475,
       O(3 downto 0) => \NLW_lanes[0].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1164,
-      S(2) => inst_n_1165,
-      S(1) => inst_n_1166,
-      S(0) => inst_n_1167
+      S(3) => inst_n_1165,
+      S(2) => inst_n_1166,
+      S(1) => inst_n_1167,
+      S(0) => inst_n_1168
     );
 \lanes[0].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -412339,10 +412422,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_478,
       DI(0) => inst_n_479,
       O(3 downto 0) => \NLW_lanes[0].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1160,
-      S(2) => inst_n_1161,
-      S(1) => inst_n_1162,
-      S(0) => inst_n_1163
+      S(3) => inst_n_1161,
+      S(2) => inst_n_1162,
+      S(1) => inst_n_1163,
+      S(0) => inst_n_1164
     );
 \lanes[0].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -412357,10 +412440,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_466,
       DI(0) => inst_n_467,
       O(3 downto 0) => \NLW_lanes[0].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1172,
-      S(2) => inst_n_1173,
-      S(1) => inst_n_1174,
-      S(0) => inst_n_1175
+      S(3) => inst_n_1173,
+      S(2) => inst_n_1174,
+      S(1) => inst_n_1175,
+      S(0) => inst_n_1176
     );
 \lanes[0].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -412375,10 +412458,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_470,
       DI(0) => inst_n_471,
       O(3 downto 0) => \NLW_lanes[0].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1168,
-      S(2) => inst_n_1169,
-      S(1) => inst_n_1170,
-      S(0) => inst_n_1171
+      S(3) => inst_n_1169,
+      S(2) => inst_n_1170,
+      S(1) => inst_n_1171,
+      S(0) => inst_n_1172
     );
 \lanes[0].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412396,10 +412479,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[0].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1180,
-      S(2) => inst_n_1181,
-      S(1) => inst_n_1182,
-      S(0) => inst_n_1183
+      S(3) => inst_n_1181,
+      S(2) => inst_n_1182,
+      S(1) => inst_n_1183,
+      S(0) => inst_n_1184
     );
 \lanes[0].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412417,10 +412500,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[0].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1184,
-      S(2) => inst_n_1185,
-      S(1) => inst_n_1186,
-      S(0) => inst_n_1187
+      S(3) => inst_n_1185,
+      S(2) => inst_n_1186,
+      S(1) => inst_n_1187,
+      S(0) => inst_n_1188
     );
 \lanes[0].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412438,10 +412521,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[0].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1188,
-      S(2) => inst_n_1189,
-      S(1) => inst_n_1190,
-      S(0) => inst_n_1191
+      S(3) => inst_n_1189,
+      S(2) => inst_n_1190,
+      S(1) => inst_n_1191,
+      S(0) => inst_n_1192
     );
 \lanes[0].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412459,10 +412542,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[0].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_1192,
-      S(2) => inst_n_1193,
-      S(1) => inst_n_1194,
-      S(0) => inst_n_1195
+      S(3) => inst_n_1193,
+      S(2) => inst_n_1194,
+      S(1) => inst_n_1195,
+      S(0) => inst_n_1196
     );
 \lanes[0].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412480,10 +412563,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[0].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_1196,
-      S(2) => inst_n_1197,
-      S(1) => inst_n_1198,
-      S(0) => inst_n_1199
+      S(3) => inst_n_1197,
+      S(2) => inst_n_1198,
+      S(1) => inst_n_1199,
+      S(0) => inst_n_1200
     );
 \lanes[0].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412498,10 +412581,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[0].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_1216,
-      S(2) => inst_n_1217,
-      S(1) => inst_n_1218,
-      S(0) => inst_n_1219
+      S(3) => inst_n_1217,
+      S(2) => inst_n_1218,
+      S(1) => inst_n_1219,
+      S(0) => inst_n_1220
     );
 \lanes[0].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412516,10 +412599,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[0].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_1212,
-      S(2) => inst_n_1213,
-      S(1) => inst_n_1214,
-      S(0) => inst_n_1215
+      S(3) => inst_n_1213,
+      S(2) => inst_n_1214,
+      S(1) => inst_n_1215,
+      S(0) => inst_n_1216
     );
 \lanes[0].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412534,10 +412617,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[0].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1208,
-      S(2) => inst_n_1209,
-      S(1) => inst_n_1210,
-      S(0) => inst_n_1211
+      S(3) => inst_n_1209,
+      S(2) => inst_n_1210,
+      S(1) => inst_n_1211,
+      S(0) => inst_n_1212
     );
 \lanes[0].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412552,10 +412635,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[0].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1204,
-      S(2) => inst_n_1205,
-      S(1) => inst_n_1206,
-      S(0) => inst_n_1207
+      S(3) => inst_n_1205,
+      S(2) => inst_n_1206,
+      S(1) => inst_n_1207,
+      S(0) => inst_n_1208
     );
 \lanes[0].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412569,7 +412652,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[0].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[0].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[0].butterfly/re\(20 downto 18),
-      S(0) => inst_n_1249
+      S(0) => inst_n_1250
     );
 \lanes[0].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412604,15 +412687,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[0].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_1224,
+      DI(0) => inst_n_1225,
       O(3) => \lanes[0].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[0].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_1200,
-      S(2) => inst_n_1201,
-      S(1) => inst_n_1202,
-      S(0) => inst_n_1203
+      S(3) => inst_n_1201,
+      S(2) => inst_n_1202,
+      S(1) => inst_n_1203,
+      S(0) => inst_n_1204
     );
 \lanes[0].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412663,10 +412746,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[0].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[0].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[0].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_1220,
-      S(2) => inst_n_1221,
-      S(1) => inst_n_1222,
-      S(0) => inst_n_1223
+      S(3) => inst_n_1221,
+      S(2) => inst_n_1222,
+      S(1) => inst_n_1223,
+      S(0) => inst_n_1224
     );
 \lanes[10].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412684,10 +412767,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[10].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1266,
-      S(2) => inst_n_1267,
-      S(1) => inst_n_1268,
-      S(0) => inst_n_1269
+      S(3) => inst_n_1267,
+      S(2) => inst_n_1268,
+      S(1) => inst_n_1269,
+      S(0) => inst_n_1270
     );
 \lanes[10].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -412702,10 +412785,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_234,
       DI(0) => inst_n_235,
       O(3 downto 0) => \NLW_lanes[10].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1254,
-      S(2) => inst_n_1255,
-      S(1) => inst_n_1256,
-      S(0) => inst_n_1257
+      S(3) => inst_n_1255,
+      S(2) => inst_n_1256,
+      S(1) => inst_n_1257,
+      S(0) => inst_n_1258
     );
 \lanes[10].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -412720,10 +412803,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_238,
       DI(0) => inst_n_239,
       O(3 downto 0) => \NLW_lanes[10].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1250,
-      S(2) => inst_n_1251,
-      S(1) => inst_n_1252,
-      S(0) => inst_n_1253
+      S(3) => inst_n_1251,
+      S(2) => inst_n_1252,
+      S(1) => inst_n_1253,
+      S(0) => inst_n_1254
     );
 \lanes[10].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -412738,10 +412821,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_226,
       DI(0) => inst_n_227,
       O(3 downto 0) => \NLW_lanes[10].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1262,
-      S(2) => inst_n_1263,
-      S(1) => inst_n_1264,
-      S(0) => inst_n_1265
+      S(3) => inst_n_1263,
+      S(2) => inst_n_1264,
+      S(1) => inst_n_1265,
+      S(0) => inst_n_1266
     );
 \lanes[10].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -412756,10 +412839,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_230,
       DI(0) => inst_n_231,
       O(3 downto 0) => \NLW_lanes[10].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1258,
-      S(2) => inst_n_1259,
-      S(1) => inst_n_1260,
-      S(0) => inst_n_1261
+      S(3) => inst_n_1259,
+      S(2) => inst_n_1260,
+      S(1) => inst_n_1261,
+      S(0) => inst_n_1262
     );
 \lanes[10].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412777,10 +412860,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[10].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1270,
-      S(2) => inst_n_1271,
-      S(1) => inst_n_1272,
-      S(0) => inst_n_1273
+      S(3) => inst_n_1271,
+      S(2) => inst_n_1272,
+      S(1) => inst_n_1273,
+      S(0) => inst_n_1274
     );
 \lanes[10].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412798,10 +412881,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[10].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1274,
-      S(2) => inst_n_1275,
-      S(1) => inst_n_1276,
-      S(0) => inst_n_1277
+      S(3) => inst_n_1275,
+      S(2) => inst_n_1276,
+      S(1) => inst_n_1277,
+      S(0) => inst_n_1278
     );
 \lanes[10].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412819,10 +412902,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[10].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1278,
-      S(2) => inst_n_1279,
-      S(1) => inst_n_1280,
-      S(0) => inst_n_1281
+      S(3) => inst_n_1279,
+      S(2) => inst_n_1280,
+      S(1) => inst_n_1281,
+      S(0) => inst_n_1282
     );
 \lanes[10].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412840,10 +412923,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[10].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_1282,
-      S(2) => inst_n_1283,
-      S(1) => inst_n_1284,
-      S(0) => inst_n_1285
+      S(3) => inst_n_1283,
+      S(2) => inst_n_1284,
+      S(1) => inst_n_1285,
+      S(0) => inst_n_1286
     );
 \lanes[10].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412861,10 +412944,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[10].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_1286,
-      S(2) => inst_n_1287,
-      S(1) => inst_n_1288,
-      S(0) => inst_n_1289
+      S(3) => inst_n_1287,
+      S(2) => inst_n_1288,
+      S(1) => inst_n_1289,
+      S(0) => inst_n_1290
     );
 \lanes[10].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412879,10 +412962,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[10].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_1306,
-      S(2) => inst_n_1307,
-      S(1) => inst_n_1308,
-      S(0) => inst_n_1309
+      S(3) => inst_n_1307,
+      S(2) => inst_n_1308,
+      S(1) => inst_n_1309,
+      S(0) => inst_n_1310
     );
 \lanes[10].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412897,10 +412980,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[10].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_1302,
-      S(2) => inst_n_1303,
-      S(1) => inst_n_1304,
-      S(0) => inst_n_1305
+      S(3) => inst_n_1303,
+      S(2) => inst_n_1304,
+      S(1) => inst_n_1305,
+      S(0) => inst_n_1306
     );
 \lanes[10].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412915,10 +412998,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[10].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1298,
-      S(2) => inst_n_1299,
-      S(1) => inst_n_1300,
-      S(0) => inst_n_1301
+      S(3) => inst_n_1299,
+      S(2) => inst_n_1300,
+      S(1) => inst_n_1301,
+      S(0) => inst_n_1302
     );
 \lanes[10].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412933,10 +413016,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[10].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1294,
-      S(2) => inst_n_1295,
-      S(1) => inst_n_1296,
-      S(0) => inst_n_1297
+      S(3) => inst_n_1295,
+      S(2) => inst_n_1296,
+      S(1) => inst_n_1297,
+      S(0) => inst_n_1298
     );
 \lanes[10].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412950,7 +413033,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[10].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[10].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[10].butterfly/re\(20 downto 18),
-      S(0) => inst_n_1339
+      S(0) => inst_n_1340
     );
 \lanes[10].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -412985,15 +413068,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[10].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_1314,
+      DI(0) => inst_n_1315,
       O(3) => \lanes[10].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[10].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_1290,
-      S(2) => inst_n_1291,
-      S(1) => inst_n_1292,
-      S(0) => inst_n_1293
+      S(3) => inst_n_1291,
+      S(2) => inst_n_1292,
+      S(1) => inst_n_1293,
+      S(0) => inst_n_1294
     );
 \lanes[10].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413044,10 +413127,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[10].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[10].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[10].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_1310,
-      S(2) => inst_n_1311,
-      S(1) => inst_n_1312,
-      S(0) => inst_n_1313
+      S(3) => inst_n_1311,
+      S(2) => inst_n_1312,
+      S(1) => inst_n_1313,
+      S(0) => inst_n_1314
     );
 \lanes[11].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413065,10 +413148,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[11].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1356,
-      S(2) => inst_n_1357,
-      S(1) => inst_n_1358,
-      S(0) => inst_n_1359
+      S(3) => inst_n_1357,
+      S(2) => inst_n_1358,
+      S(1) => inst_n_1359,
+      S(0) => inst_n_1360
     );
 \lanes[11].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -413083,10 +413166,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_194,
       DI(0) => inst_n_195,
       O(3 downto 0) => \NLW_lanes[11].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1344,
-      S(2) => inst_n_1345,
-      S(1) => inst_n_1346,
-      S(0) => inst_n_1347
+      S(3) => inst_n_1345,
+      S(2) => inst_n_1346,
+      S(1) => inst_n_1347,
+      S(0) => inst_n_1348
     );
 \lanes[11].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -413101,10 +413184,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_198,
       DI(0) => inst_n_199,
       O(3 downto 0) => \NLW_lanes[11].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1340,
-      S(2) => inst_n_1341,
-      S(1) => inst_n_1342,
-      S(0) => inst_n_1343
+      S(3) => inst_n_1341,
+      S(2) => inst_n_1342,
+      S(1) => inst_n_1343,
+      S(0) => inst_n_1344
     );
 \lanes[11].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -413119,10 +413202,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_186,
       DI(0) => inst_n_187,
       O(3 downto 0) => \NLW_lanes[11].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1352,
-      S(2) => inst_n_1353,
-      S(1) => inst_n_1354,
-      S(0) => inst_n_1355
+      S(3) => inst_n_1353,
+      S(2) => inst_n_1354,
+      S(1) => inst_n_1355,
+      S(0) => inst_n_1356
     );
 \lanes[11].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -413137,10 +413220,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_190,
       DI(0) => inst_n_191,
       O(3 downto 0) => \NLW_lanes[11].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1348,
-      S(2) => inst_n_1349,
-      S(1) => inst_n_1350,
-      S(0) => inst_n_1351
+      S(3) => inst_n_1349,
+      S(2) => inst_n_1350,
+      S(1) => inst_n_1351,
+      S(0) => inst_n_1352
     );
 \lanes[11].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413158,10 +413241,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[11].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1360,
-      S(2) => inst_n_1361,
-      S(1) => inst_n_1362,
-      S(0) => inst_n_1363
+      S(3) => inst_n_1361,
+      S(2) => inst_n_1362,
+      S(1) => inst_n_1363,
+      S(0) => inst_n_1364
     );
 \lanes[11].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413179,10 +413262,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[11].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1364,
-      S(2) => inst_n_1365,
-      S(1) => inst_n_1366,
-      S(0) => inst_n_1367
+      S(3) => inst_n_1365,
+      S(2) => inst_n_1366,
+      S(1) => inst_n_1367,
+      S(0) => inst_n_1368
     );
 \lanes[11].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413200,10 +413283,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[11].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1368,
-      S(2) => inst_n_1369,
-      S(1) => inst_n_1370,
-      S(0) => inst_n_1371
+      S(3) => inst_n_1369,
+      S(2) => inst_n_1370,
+      S(1) => inst_n_1371,
+      S(0) => inst_n_1372
     );
 \lanes[11].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413221,10 +413304,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[11].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_1372,
-      S(2) => inst_n_1373,
-      S(1) => inst_n_1374,
-      S(0) => inst_n_1375
+      S(3) => inst_n_1373,
+      S(2) => inst_n_1374,
+      S(1) => inst_n_1375,
+      S(0) => inst_n_1376
     );
 \lanes[11].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413242,10 +413325,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[11].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_1376,
-      S(2) => inst_n_1377,
-      S(1) => inst_n_1378,
-      S(0) => inst_n_1379
+      S(3) => inst_n_1377,
+      S(2) => inst_n_1378,
+      S(1) => inst_n_1379,
+      S(0) => inst_n_1380
     );
 \lanes[11].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413260,10 +413343,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[11].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_1396,
-      S(2) => inst_n_1397,
-      S(1) => inst_n_1398,
-      S(0) => inst_n_1399
+      S(3) => inst_n_1397,
+      S(2) => inst_n_1398,
+      S(1) => inst_n_1399,
+      S(0) => inst_n_1400
     );
 \lanes[11].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413278,10 +413361,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[11].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_1392,
-      S(2) => inst_n_1393,
-      S(1) => inst_n_1394,
-      S(0) => inst_n_1395
+      S(3) => inst_n_1393,
+      S(2) => inst_n_1394,
+      S(1) => inst_n_1395,
+      S(0) => inst_n_1396
     );
 \lanes[11].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413296,10 +413379,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[11].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1388,
-      S(2) => inst_n_1389,
-      S(1) => inst_n_1390,
-      S(0) => inst_n_1391
+      S(3) => inst_n_1389,
+      S(2) => inst_n_1390,
+      S(1) => inst_n_1391,
+      S(0) => inst_n_1392
     );
 \lanes[11].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413314,10 +413397,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[11].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1384,
-      S(2) => inst_n_1385,
-      S(1) => inst_n_1386,
-      S(0) => inst_n_1387
+      S(3) => inst_n_1385,
+      S(2) => inst_n_1386,
+      S(1) => inst_n_1387,
+      S(0) => inst_n_1388
     );
 \lanes[11].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413331,7 +413414,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[11].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[11].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[11].butterfly/re\(20 downto 18),
-      S(0) => inst_n_1429
+      S(0) => inst_n_1430
     );
 \lanes[11].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413366,15 +413449,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[11].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_1404,
+      DI(0) => inst_n_1405,
       O(3) => \lanes[11].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[11].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_1380,
-      S(2) => inst_n_1381,
-      S(1) => inst_n_1382,
-      S(0) => inst_n_1383
+      S(3) => inst_n_1381,
+      S(2) => inst_n_1382,
+      S(1) => inst_n_1383,
+      S(0) => inst_n_1384
     );
 \lanes[11].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413425,10 +413508,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[11].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[11].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[11].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_1400,
-      S(2) => inst_n_1401,
-      S(1) => inst_n_1402,
-      S(0) => inst_n_1403
+      S(3) => inst_n_1401,
+      S(2) => inst_n_1402,
+      S(1) => inst_n_1403,
+      S(0) => inst_n_1404
     );
 \lanes[12].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413446,10 +413529,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[12].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1446,
-      S(2) => inst_n_1447,
-      S(1) => inst_n_1448,
-      S(0) => inst_n_1449
+      S(3) => inst_n_1447,
+      S(2) => inst_n_1448,
+      S(1) => inst_n_1449,
+      S(0) => inst_n_1450
     );
 \lanes[12].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -413464,10 +413547,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_114,
       DI(0) => inst_n_115,
       O(3 downto 0) => \NLW_lanes[12].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1434,
-      S(2) => inst_n_1435,
-      S(1) => inst_n_1436,
-      S(0) => inst_n_1437
+      S(3) => inst_n_1435,
+      S(2) => inst_n_1436,
+      S(1) => inst_n_1437,
+      S(0) => inst_n_1438
     );
 \lanes[12].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -413482,10 +413565,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_118,
       DI(0) => inst_n_119,
       O(3 downto 0) => \NLW_lanes[12].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1430,
-      S(2) => inst_n_1431,
-      S(1) => inst_n_1432,
-      S(0) => inst_n_1433
+      S(3) => inst_n_1431,
+      S(2) => inst_n_1432,
+      S(1) => inst_n_1433,
+      S(0) => inst_n_1434
     );
 \lanes[12].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -413500,10 +413583,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_106,
       DI(0) => inst_n_107,
       O(3 downto 0) => \NLW_lanes[12].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1442,
-      S(2) => inst_n_1443,
-      S(1) => inst_n_1444,
-      S(0) => inst_n_1445
+      S(3) => inst_n_1443,
+      S(2) => inst_n_1444,
+      S(1) => inst_n_1445,
+      S(0) => inst_n_1446
     );
 \lanes[12].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -413518,10 +413601,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_110,
       DI(0) => inst_n_111,
       O(3 downto 0) => \NLW_lanes[12].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1438,
-      S(2) => inst_n_1439,
-      S(1) => inst_n_1440,
-      S(0) => inst_n_1441
+      S(3) => inst_n_1439,
+      S(2) => inst_n_1440,
+      S(1) => inst_n_1441,
+      S(0) => inst_n_1442
     );
 \lanes[12].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413539,10 +413622,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[12].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1450,
-      S(2) => inst_n_1451,
-      S(1) => inst_n_1452,
-      S(0) => inst_n_1453
+      S(3) => inst_n_1451,
+      S(2) => inst_n_1452,
+      S(1) => inst_n_1453,
+      S(0) => inst_n_1454
     );
 \lanes[12].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413560,10 +413643,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[12].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1454,
-      S(2) => inst_n_1455,
-      S(1) => inst_n_1456,
-      S(0) => inst_n_1457
+      S(3) => inst_n_1455,
+      S(2) => inst_n_1456,
+      S(1) => inst_n_1457,
+      S(0) => inst_n_1458
     );
 \lanes[12].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413581,10 +413664,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[12].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1458,
-      S(2) => inst_n_1459,
-      S(1) => inst_n_1460,
-      S(0) => inst_n_1461
+      S(3) => inst_n_1459,
+      S(2) => inst_n_1460,
+      S(1) => inst_n_1461,
+      S(0) => inst_n_1462
     );
 \lanes[12].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413602,10 +413685,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[12].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_1462,
-      S(2) => inst_n_1463,
-      S(1) => inst_n_1464,
-      S(0) => inst_n_1465
+      S(3) => inst_n_1463,
+      S(2) => inst_n_1464,
+      S(1) => inst_n_1465,
+      S(0) => inst_n_1466
     );
 \lanes[12].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413623,10 +413706,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[12].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_1466,
-      S(2) => inst_n_1467,
-      S(1) => inst_n_1468,
-      S(0) => inst_n_1469
+      S(3) => inst_n_1467,
+      S(2) => inst_n_1468,
+      S(1) => inst_n_1469,
+      S(0) => inst_n_1470
     );
 \lanes[12].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413641,10 +413724,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[12].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_1486,
-      S(2) => inst_n_1487,
-      S(1) => inst_n_1488,
-      S(0) => inst_n_1489
+      S(3) => inst_n_1487,
+      S(2) => inst_n_1488,
+      S(1) => inst_n_1489,
+      S(0) => inst_n_1490
     );
 \lanes[12].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413659,10 +413742,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[12].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_1482,
-      S(2) => inst_n_1483,
-      S(1) => inst_n_1484,
-      S(0) => inst_n_1485
+      S(3) => inst_n_1483,
+      S(2) => inst_n_1484,
+      S(1) => inst_n_1485,
+      S(0) => inst_n_1486
     );
 \lanes[12].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413677,10 +413760,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[12].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1478,
-      S(2) => inst_n_1479,
-      S(1) => inst_n_1480,
-      S(0) => inst_n_1481
+      S(3) => inst_n_1479,
+      S(2) => inst_n_1480,
+      S(1) => inst_n_1481,
+      S(0) => inst_n_1482
     );
 \lanes[12].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413695,10 +413778,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[12].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1474,
-      S(2) => inst_n_1475,
-      S(1) => inst_n_1476,
-      S(0) => inst_n_1477
+      S(3) => inst_n_1475,
+      S(2) => inst_n_1476,
+      S(1) => inst_n_1477,
+      S(0) => inst_n_1478
     );
 \lanes[12].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413712,7 +413795,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/re\(17),
       O(3 downto 0) => \transform/result0\(3 downto 0),
       S(3 downto 1) => \transform/re\(20 downto 18),
-      S(0) => inst_n_1519
+      S(0) => inst_n_1520
     );
 \lanes[12].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413747,15 +413830,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[12].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_1494,
+      DI(0) => inst_n_1495,
       O(3) => \lanes[12].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[12].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_1470,
-      S(2) => inst_n_1471,
-      S(1) => inst_n_1472,
-      S(0) => inst_n_1473
+      S(3) => inst_n_1471,
+      S(2) => inst_n_1472,
+      S(1) => inst_n_1473,
+      S(0) => inst_n_1474
     );
 \lanes[12].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413806,10 +413889,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[12].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[12].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[12].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_1490,
-      S(2) => inst_n_1491,
-      S(1) => inst_n_1492,
-      S(0) => inst_n_1493
+      S(3) => inst_n_1491,
+      S(2) => inst_n_1492,
+      S(1) => inst_n_1493,
+      S(0) => inst_n_1494
     );
 \lanes[13].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413827,10 +413910,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[13].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1536,
-      S(2) => inst_n_1537,
-      S(1) => inst_n_1538,
-      S(0) => inst_n_1539
+      S(3) => inst_n_1537,
+      S(2) => inst_n_1538,
+      S(1) => inst_n_1539,
+      S(0) => inst_n_1540
     );
 \lanes[13].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -413845,10 +413928,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_34,
       DI(0) => inst_n_35,
       O(3 downto 0) => \NLW_lanes[13].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1524,
-      S(2) => inst_n_1525,
-      S(1) => inst_n_1526,
-      S(0) => inst_n_1527
+      S(3) => inst_n_1525,
+      S(2) => inst_n_1526,
+      S(1) => inst_n_1527,
+      S(0) => inst_n_1528
     );
 \lanes[13].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -413863,10 +413946,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_38,
       DI(0) => inst_n_39,
       O(3 downto 0) => \NLW_lanes[13].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1520,
-      S(2) => inst_n_1521,
-      S(1) => inst_n_1522,
-      S(0) => inst_n_1523
+      S(3) => inst_n_1521,
+      S(2) => inst_n_1522,
+      S(1) => inst_n_1523,
+      S(0) => inst_n_1524
     );
 \lanes[13].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -413881,10 +413964,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_26,
       DI(0) => inst_n_27,
       O(3 downto 0) => \NLW_lanes[13].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1532,
-      S(2) => inst_n_1533,
-      S(1) => inst_n_1534,
-      S(0) => inst_n_1535
+      S(3) => inst_n_1533,
+      S(2) => inst_n_1534,
+      S(1) => inst_n_1535,
+      S(0) => inst_n_1536
     );
 \lanes[13].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -413899,10 +413982,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_30,
       DI(0) => inst_n_31,
       O(3 downto 0) => \NLW_lanes[13].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1528,
-      S(2) => inst_n_1529,
-      S(1) => inst_n_1530,
-      S(0) => inst_n_1531
+      S(3) => inst_n_1529,
+      S(2) => inst_n_1530,
+      S(1) => inst_n_1531,
+      S(0) => inst_n_1532
     );
 \lanes[13].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413920,10 +414003,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[13].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1540,
-      S(2) => inst_n_1541,
-      S(1) => inst_n_1542,
-      S(0) => inst_n_1543
+      S(3) => inst_n_1541,
+      S(2) => inst_n_1542,
+      S(1) => inst_n_1543,
+      S(0) => inst_n_1544
     );
 \lanes[13].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413941,10 +414024,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[13].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1544,
-      S(2) => inst_n_1545,
-      S(1) => inst_n_1546,
-      S(0) => inst_n_1547
+      S(3) => inst_n_1545,
+      S(2) => inst_n_1546,
+      S(1) => inst_n_1547,
+      S(0) => inst_n_1548
     );
 \lanes[13].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413962,10 +414045,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[13].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1548,
-      S(2) => inst_n_1549,
-      S(1) => inst_n_1550,
-      S(0) => inst_n_1551
+      S(3) => inst_n_1549,
+      S(2) => inst_n_1550,
+      S(1) => inst_n_1551,
+      S(0) => inst_n_1552
     );
 \lanes[13].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -413983,10 +414066,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[13].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_1552,
-      S(2) => inst_n_1553,
-      S(1) => inst_n_1554,
-      S(0) => inst_n_1555
+      S(3) => inst_n_1553,
+      S(2) => inst_n_1554,
+      S(1) => inst_n_1555,
+      S(0) => inst_n_1556
     );
 \lanes[13].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414004,10 +414087,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[13].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_1556,
-      S(2) => inst_n_1557,
-      S(1) => inst_n_1558,
-      S(0) => inst_n_1559
+      S(3) => inst_n_1557,
+      S(2) => inst_n_1558,
+      S(1) => inst_n_1559,
+      S(0) => inst_n_1560
     );
 \lanes[13].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414022,10 +414105,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[13].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_1576,
-      S(2) => inst_n_1577,
-      S(1) => inst_n_1578,
-      S(0) => inst_n_1579
+      S(3) => inst_n_1577,
+      S(2) => inst_n_1578,
+      S(1) => inst_n_1579,
+      S(0) => inst_n_1580
     );
 \lanes[13].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414040,10 +414123,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[13].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_1572,
-      S(2) => inst_n_1573,
-      S(1) => inst_n_1574,
-      S(0) => inst_n_1575
+      S(3) => inst_n_1573,
+      S(2) => inst_n_1574,
+      S(1) => inst_n_1575,
+      S(0) => inst_n_1576
     );
 \lanes[13].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414058,10 +414141,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[13].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1568,
-      S(2) => inst_n_1569,
-      S(1) => inst_n_1570,
-      S(0) => inst_n_1571
+      S(3) => inst_n_1569,
+      S(2) => inst_n_1570,
+      S(1) => inst_n_1571,
+      S(0) => inst_n_1572
     );
 \lanes[13].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414076,10 +414159,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[13].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1564,
-      S(2) => inst_n_1565,
-      S(1) => inst_n_1566,
-      S(0) => inst_n_1567
+      S(3) => inst_n_1565,
+      S(2) => inst_n_1566,
+      S(1) => inst_n_1567,
+      S(0) => inst_n_1568
     );
 \lanes[13].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414093,7 +414176,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[13].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[13].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[13].butterfly/re\(20 downto 18),
-      S(0) => inst_n_1609
+      S(0) => inst_n_1610
     );
 \lanes[13].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414128,15 +414211,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[13].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_1584,
+      DI(0) => inst_n_1585,
       O(3) => \lanes[13].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[13].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_1560,
-      S(2) => inst_n_1561,
-      S(1) => inst_n_1562,
-      S(0) => inst_n_1563
+      S(3) => inst_n_1561,
+      S(2) => inst_n_1562,
+      S(1) => inst_n_1563,
+      S(0) => inst_n_1564
     );
 \lanes[13].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414187,10 +414270,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[13].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[13].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[13].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_1580,
-      S(2) => inst_n_1581,
-      S(1) => inst_n_1582,
-      S(0) => inst_n_1583
+      S(3) => inst_n_1581,
+      S(2) => inst_n_1582,
+      S(1) => inst_n_1583,
+      S(0) => inst_n_1584
     );
 \lanes[14].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414208,10 +414291,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[14].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1626,
-      S(2) => inst_n_1627,
-      S(1) => inst_n_1628,
-      S(0) => inst_n_1629
+      S(3) => inst_n_1627,
+      S(2) => inst_n_1628,
+      S(1) => inst_n_1629,
+      S(0) => inst_n_1630
     );
 \lanes[14].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -414226,10 +414309,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_554,
       DI(0) => inst_n_555,
       O(3 downto 0) => \NLW_lanes[14].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1614,
-      S(2) => inst_n_1615,
-      S(1) => inst_n_1616,
-      S(0) => inst_n_1617
+      S(3) => inst_n_1615,
+      S(2) => inst_n_1616,
+      S(1) => inst_n_1617,
+      S(0) => inst_n_1618
     );
 \lanes[14].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -414244,10 +414327,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_558,
       DI(0) => inst_n_559,
       O(3 downto 0) => \NLW_lanes[14].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1610,
-      S(2) => inst_n_1611,
-      S(1) => inst_n_1612,
-      S(0) => inst_n_1613
+      S(3) => inst_n_1611,
+      S(2) => inst_n_1612,
+      S(1) => inst_n_1613,
+      S(0) => inst_n_1614
     );
 \lanes[14].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -414262,10 +414345,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_546,
       DI(0) => inst_n_547,
       O(3 downto 0) => \NLW_lanes[14].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1622,
-      S(2) => inst_n_1623,
-      S(1) => inst_n_1624,
-      S(0) => inst_n_1625
+      S(3) => inst_n_1623,
+      S(2) => inst_n_1624,
+      S(1) => inst_n_1625,
+      S(0) => inst_n_1626
     );
 \lanes[14].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -414280,10 +414363,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_550,
       DI(0) => inst_n_551,
       O(3 downto 0) => \NLW_lanes[14].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1618,
-      S(2) => inst_n_1619,
-      S(1) => inst_n_1620,
-      S(0) => inst_n_1621
+      S(3) => inst_n_1619,
+      S(2) => inst_n_1620,
+      S(1) => inst_n_1621,
+      S(0) => inst_n_1622
     );
 \lanes[14].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414301,10 +414384,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[14].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1630,
-      S(2) => inst_n_1631,
-      S(1) => inst_n_1632,
-      S(0) => inst_n_1633
+      S(3) => inst_n_1631,
+      S(2) => inst_n_1632,
+      S(1) => inst_n_1633,
+      S(0) => inst_n_1634
     );
 \lanes[14].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414322,10 +414405,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[14].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1634,
-      S(2) => inst_n_1635,
-      S(1) => inst_n_1636,
-      S(0) => inst_n_1637
+      S(3) => inst_n_1635,
+      S(2) => inst_n_1636,
+      S(1) => inst_n_1637,
+      S(0) => inst_n_1638
     );
 \lanes[14].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414343,10 +414426,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[14].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1638,
-      S(2) => inst_n_1639,
-      S(1) => inst_n_1640,
-      S(0) => inst_n_1641
+      S(3) => inst_n_1639,
+      S(2) => inst_n_1640,
+      S(1) => inst_n_1641,
+      S(0) => inst_n_1642
     );
 \lanes[14].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414364,10 +414447,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[14].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_1642,
-      S(2) => inst_n_1643,
-      S(1) => inst_n_1644,
-      S(0) => inst_n_1645
+      S(3) => inst_n_1643,
+      S(2) => inst_n_1644,
+      S(1) => inst_n_1645,
+      S(0) => inst_n_1646
     );
 \lanes[14].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414385,10 +414468,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[14].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_1646,
-      S(2) => inst_n_1647,
-      S(1) => inst_n_1648,
-      S(0) => inst_n_1649
+      S(3) => inst_n_1647,
+      S(2) => inst_n_1648,
+      S(1) => inst_n_1649,
+      S(0) => inst_n_1650
     );
 \lanes[14].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414403,10 +414486,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[14].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_1666,
-      S(2) => inst_n_1667,
-      S(1) => inst_n_1668,
-      S(0) => inst_n_1669
+      S(3) => inst_n_1667,
+      S(2) => inst_n_1668,
+      S(1) => inst_n_1669,
+      S(0) => inst_n_1670
     );
 \lanes[14].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414421,10 +414504,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[14].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_1662,
-      S(2) => inst_n_1663,
-      S(1) => inst_n_1664,
-      S(0) => inst_n_1665
+      S(3) => inst_n_1663,
+      S(2) => inst_n_1664,
+      S(1) => inst_n_1665,
+      S(0) => inst_n_1666
     );
 \lanes[14].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414439,10 +414522,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[14].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1658,
-      S(2) => inst_n_1659,
-      S(1) => inst_n_1660,
-      S(0) => inst_n_1661
+      S(3) => inst_n_1659,
+      S(2) => inst_n_1660,
+      S(1) => inst_n_1661,
+      S(0) => inst_n_1662
     );
 \lanes[14].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414457,10 +414540,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[14].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1654,
-      S(2) => inst_n_1655,
-      S(1) => inst_n_1656,
-      S(0) => inst_n_1657
+      S(3) => inst_n_1655,
+      S(2) => inst_n_1656,
+      S(1) => inst_n_1657,
+      S(0) => inst_n_1658
     );
 \lanes[14].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414474,7 +414557,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[14].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[14].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[14].butterfly/re\(20 downto 18),
-      S(0) => inst_n_1699
+      S(0) => inst_n_1700
     );
 \lanes[14].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414509,15 +414592,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[14].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_1674,
+      DI(0) => inst_n_1675,
       O(3) => \lanes[14].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[14].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_1650,
-      S(2) => inst_n_1651,
-      S(1) => inst_n_1652,
-      S(0) => inst_n_1653
+      S(3) => inst_n_1651,
+      S(2) => inst_n_1652,
+      S(1) => inst_n_1653,
+      S(0) => inst_n_1654
     );
 \lanes[14].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414568,10 +414651,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[14].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[14].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[14].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_1670,
-      S(2) => inst_n_1671,
-      S(1) => inst_n_1672,
-      S(0) => inst_n_1673
+      S(3) => inst_n_1671,
+      S(2) => inst_n_1672,
+      S(1) => inst_n_1673,
+      S(0) => inst_n_1674
     );
 \lanes[15].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414589,10 +414672,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[15].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1716,
-      S(2) => inst_n_1717,
-      S(1) => inst_n_1718,
-      S(0) => inst_n_1719
+      S(3) => inst_n_1717,
+      S(2) => inst_n_1718,
+      S(1) => inst_n_1719,
+      S(0) => inst_n_1720
     );
 \lanes[15].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -414607,10 +414690,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_514,
       DI(0) => inst_n_515,
       O(3 downto 0) => \NLW_lanes[15].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1704,
-      S(2) => inst_n_1705,
-      S(1) => inst_n_1706,
-      S(0) => inst_n_1707
+      S(3) => inst_n_1705,
+      S(2) => inst_n_1706,
+      S(1) => inst_n_1707,
+      S(0) => inst_n_1708
     );
 \lanes[15].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -414625,10 +414708,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_518,
       DI(0) => inst_n_519,
       O(3 downto 0) => \NLW_lanes[15].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1700,
-      S(2) => inst_n_1701,
-      S(1) => inst_n_1702,
-      S(0) => inst_n_1703
+      S(3) => inst_n_1701,
+      S(2) => inst_n_1702,
+      S(1) => inst_n_1703,
+      S(0) => inst_n_1704
     );
 \lanes[15].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -414643,10 +414726,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_506,
       DI(0) => inst_n_507,
       O(3 downto 0) => \NLW_lanes[15].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1712,
-      S(2) => inst_n_1713,
-      S(1) => inst_n_1714,
-      S(0) => inst_n_1715
+      S(3) => inst_n_1713,
+      S(2) => inst_n_1714,
+      S(1) => inst_n_1715,
+      S(0) => inst_n_1716
     );
 \lanes[15].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -414661,10 +414744,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_510,
       DI(0) => inst_n_511,
       O(3 downto 0) => \NLW_lanes[15].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1708,
-      S(2) => inst_n_1709,
-      S(1) => inst_n_1710,
-      S(0) => inst_n_1711
+      S(3) => inst_n_1709,
+      S(2) => inst_n_1710,
+      S(1) => inst_n_1711,
+      S(0) => inst_n_1712
     );
 \lanes[15].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414682,10 +414765,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[15].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1720,
-      S(2) => inst_n_1721,
-      S(1) => inst_n_1722,
-      S(0) => inst_n_1723
+      S(3) => inst_n_1721,
+      S(2) => inst_n_1722,
+      S(1) => inst_n_1723,
+      S(0) => inst_n_1724
     );
 \lanes[15].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414703,10 +414786,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[15].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1724,
-      S(2) => inst_n_1725,
-      S(1) => inst_n_1726,
-      S(0) => inst_n_1727
+      S(3) => inst_n_1725,
+      S(2) => inst_n_1726,
+      S(1) => inst_n_1727,
+      S(0) => inst_n_1728
     );
 \lanes[15].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414724,10 +414807,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[15].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1728,
-      S(2) => inst_n_1729,
-      S(1) => inst_n_1730,
-      S(0) => inst_n_1731
+      S(3) => inst_n_1729,
+      S(2) => inst_n_1730,
+      S(1) => inst_n_1731,
+      S(0) => inst_n_1732
     );
 \lanes[15].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414745,10 +414828,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[15].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_1732,
-      S(2) => inst_n_1733,
-      S(1) => inst_n_1734,
-      S(0) => inst_n_1735
+      S(3) => inst_n_1733,
+      S(2) => inst_n_1734,
+      S(1) => inst_n_1735,
+      S(0) => inst_n_1736
     );
 \lanes[15].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414766,10 +414849,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[15].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_1736,
-      S(2) => inst_n_1737,
-      S(1) => inst_n_1738,
-      S(0) => inst_n_1739
+      S(3) => inst_n_1737,
+      S(2) => inst_n_1738,
+      S(1) => inst_n_1739,
+      S(0) => inst_n_1740
     );
 \lanes[15].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414784,10 +414867,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[15].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_1756,
-      S(2) => inst_n_1757,
-      S(1) => inst_n_1758,
-      S(0) => inst_n_1759
+      S(3) => inst_n_1757,
+      S(2) => inst_n_1758,
+      S(1) => inst_n_1759,
+      S(0) => inst_n_1760
     );
 \lanes[15].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414802,10 +414885,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[15].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_1752,
-      S(2) => inst_n_1753,
-      S(1) => inst_n_1754,
-      S(0) => inst_n_1755
+      S(3) => inst_n_1753,
+      S(2) => inst_n_1754,
+      S(1) => inst_n_1755,
+      S(0) => inst_n_1756
     );
 \lanes[15].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414820,10 +414903,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[15].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1748,
-      S(2) => inst_n_1749,
-      S(1) => inst_n_1750,
-      S(0) => inst_n_1751
+      S(3) => inst_n_1749,
+      S(2) => inst_n_1750,
+      S(1) => inst_n_1751,
+      S(0) => inst_n_1752
     );
 \lanes[15].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414838,10 +414921,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[15].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1744,
-      S(2) => inst_n_1745,
-      S(1) => inst_n_1746,
-      S(0) => inst_n_1747
+      S(3) => inst_n_1745,
+      S(2) => inst_n_1746,
+      S(1) => inst_n_1747,
+      S(0) => inst_n_1748
     );
 \lanes[15].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414855,7 +414938,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[15].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[15].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[15].butterfly/re\(20 downto 18),
-      S(0) => inst_n_1789
+      S(0) => inst_n_1790
     );
 \lanes[15].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414890,15 +414973,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[15].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_1764,
+      DI(0) => inst_n_1765,
       O(3) => \lanes[15].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[15].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_1740,
-      S(2) => inst_n_1741,
-      S(1) => inst_n_1742,
-      S(0) => inst_n_1743
+      S(3) => inst_n_1741,
+      S(2) => inst_n_1742,
+      S(1) => inst_n_1743,
+      S(0) => inst_n_1744
     );
 \lanes[15].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414949,10 +415032,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[15].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[15].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[15].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_1760,
-      S(2) => inst_n_1761,
-      S(1) => inst_n_1762,
-      S(0) => inst_n_1763
+      S(3) => inst_n_1761,
+      S(2) => inst_n_1762,
+      S(1) => inst_n_1763,
+      S(0) => inst_n_1764
     );
 \lanes[1].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -414970,10 +415053,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[1].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1806,
-      S(2) => inst_n_1807,
-      S(1) => inst_n_1808,
-      S(0) => inst_n_1809
+      S(3) => inst_n_1807,
+      S(2) => inst_n_1808,
+      S(1) => inst_n_1809,
+      S(0) => inst_n_1810
     );
 \lanes[1].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -414988,10 +415071,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_434,
       DI(0) => inst_n_435,
       O(3 downto 0) => \NLW_lanes[1].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1794,
-      S(2) => inst_n_1795,
-      S(1) => inst_n_1796,
-      S(0) => inst_n_1797
+      S(3) => inst_n_1795,
+      S(2) => inst_n_1796,
+      S(1) => inst_n_1797,
+      S(0) => inst_n_1798
     );
 \lanes[1].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -415006,10 +415089,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_438,
       DI(0) => inst_n_439,
       O(3 downto 0) => \NLW_lanes[1].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1790,
-      S(2) => inst_n_1791,
-      S(1) => inst_n_1792,
-      S(0) => inst_n_1793
+      S(3) => inst_n_1791,
+      S(2) => inst_n_1792,
+      S(1) => inst_n_1793,
+      S(0) => inst_n_1794
     );
 \lanes[1].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -415024,10 +415107,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_426,
       DI(0) => inst_n_427,
       O(3 downto 0) => \NLW_lanes[1].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1802,
-      S(2) => inst_n_1803,
-      S(1) => inst_n_1804,
-      S(0) => inst_n_1805
+      S(3) => inst_n_1803,
+      S(2) => inst_n_1804,
+      S(1) => inst_n_1805,
+      S(0) => inst_n_1806
     );
 \lanes[1].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -415042,10 +415125,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_430,
       DI(0) => inst_n_431,
       O(3 downto 0) => \NLW_lanes[1].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1798,
-      S(2) => inst_n_1799,
-      S(1) => inst_n_1800,
-      S(0) => inst_n_1801
+      S(3) => inst_n_1799,
+      S(2) => inst_n_1800,
+      S(1) => inst_n_1801,
+      S(0) => inst_n_1802
     );
 \lanes[1].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415063,10 +415146,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[1].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1810,
-      S(2) => inst_n_1811,
-      S(1) => inst_n_1812,
-      S(0) => inst_n_1813
+      S(3) => inst_n_1811,
+      S(2) => inst_n_1812,
+      S(1) => inst_n_1813,
+      S(0) => inst_n_1814
     );
 \lanes[1].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415084,10 +415167,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[1].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1814,
-      S(2) => inst_n_1815,
-      S(1) => inst_n_1816,
-      S(0) => inst_n_1817
+      S(3) => inst_n_1815,
+      S(2) => inst_n_1816,
+      S(1) => inst_n_1817,
+      S(0) => inst_n_1818
     );
 \lanes[1].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415105,10 +415188,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[1].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1818,
-      S(2) => inst_n_1819,
-      S(1) => inst_n_1820,
-      S(0) => inst_n_1821
+      S(3) => inst_n_1819,
+      S(2) => inst_n_1820,
+      S(1) => inst_n_1821,
+      S(0) => inst_n_1822
     );
 \lanes[1].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415126,10 +415209,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[1].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_1822,
-      S(2) => inst_n_1823,
-      S(1) => inst_n_1824,
-      S(0) => inst_n_1825
+      S(3) => inst_n_1823,
+      S(2) => inst_n_1824,
+      S(1) => inst_n_1825,
+      S(0) => inst_n_1826
     );
 \lanes[1].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415147,10 +415230,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[1].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_1826,
-      S(2) => inst_n_1827,
-      S(1) => inst_n_1828,
-      S(0) => inst_n_1829
+      S(3) => inst_n_1827,
+      S(2) => inst_n_1828,
+      S(1) => inst_n_1829,
+      S(0) => inst_n_1830
     );
 \lanes[1].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415165,10 +415248,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[1].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_1846,
-      S(2) => inst_n_1847,
-      S(1) => inst_n_1848,
-      S(0) => inst_n_1849
+      S(3) => inst_n_1847,
+      S(2) => inst_n_1848,
+      S(1) => inst_n_1849,
+      S(0) => inst_n_1850
     );
 \lanes[1].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415183,10 +415266,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[1].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_1842,
-      S(2) => inst_n_1843,
-      S(1) => inst_n_1844,
-      S(0) => inst_n_1845
+      S(3) => inst_n_1843,
+      S(2) => inst_n_1844,
+      S(1) => inst_n_1845,
+      S(0) => inst_n_1846
     );
 \lanes[1].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415201,10 +415284,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[1].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1838,
-      S(2) => inst_n_1839,
-      S(1) => inst_n_1840,
-      S(0) => inst_n_1841
+      S(3) => inst_n_1839,
+      S(2) => inst_n_1840,
+      S(1) => inst_n_1841,
+      S(0) => inst_n_1842
     );
 \lanes[1].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415219,10 +415302,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[1].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1834,
-      S(2) => inst_n_1835,
-      S(1) => inst_n_1836,
-      S(0) => inst_n_1837
+      S(3) => inst_n_1835,
+      S(2) => inst_n_1836,
+      S(1) => inst_n_1837,
+      S(0) => inst_n_1838
     );
 \lanes[1].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415236,7 +415319,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[1].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[1].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[1].butterfly/re\(20 downto 18),
-      S(0) => inst_n_1879
+      S(0) => inst_n_1880
     );
 \lanes[1].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415271,15 +415354,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[1].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_1854,
+      DI(0) => inst_n_1855,
       O(3) => \lanes[1].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[1].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_1830,
-      S(2) => inst_n_1831,
-      S(1) => inst_n_1832,
-      S(0) => inst_n_1833
+      S(3) => inst_n_1831,
+      S(2) => inst_n_1832,
+      S(1) => inst_n_1833,
+      S(0) => inst_n_1834
     );
 \lanes[1].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415330,10 +415413,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[1].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[1].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[1].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_1850,
-      S(2) => inst_n_1851,
-      S(1) => inst_n_1852,
-      S(0) => inst_n_1853
+      S(3) => inst_n_1851,
+      S(2) => inst_n_1852,
+      S(1) => inst_n_1853,
+      S(0) => inst_n_1854
     );
 \lanes[2].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415351,10 +415434,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[2].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1896,
-      S(2) => inst_n_1897,
-      S(1) => inst_n_1898,
-      S(0) => inst_n_1899
+      S(3) => inst_n_1897,
+      S(2) => inst_n_1898,
+      S(1) => inst_n_1899,
+      S(0) => inst_n_1900
     );
 \lanes[2].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -415369,10 +415452,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_74,
       DI(0) => inst_n_75,
       O(3 downto 0) => \NLW_lanes[2].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1884,
-      S(2) => inst_n_1885,
-      S(1) => inst_n_1886,
-      S(0) => inst_n_1887
+      S(3) => inst_n_1885,
+      S(2) => inst_n_1886,
+      S(1) => inst_n_1887,
+      S(0) => inst_n_1888
     );
 \lanes[2].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -415387,10 +415470,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_78,
       DI(0) => inst_n_79,
       O(3 downto 0) => \NLW_lanes[2].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1880,
-      S(2) => inst_n_1881,
-      S(1) => inst_n_1882,
-      S(0) => inst_n_1883
+      S(3) => inst_n_1881,
+      S(2) => inst_n_1882,
+      S(1) => inst_n_1883,
+      S(0) => inst_n_1884
     );
 \lanes[2].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -415405,10 +415488,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_66,
       DI(0) => inst_n_67,
       O(3 downto 0) => \NLW_lanes[2].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1892,
-      S(2) => inst_n_1893,
-      S(1) => inst_n_1894,
-      S(0) => inst_n_1895
+      S(3) => inst_n_1893,
+      S(2) => inst_n_1894,
+      S(1) => inst_n_1895,
+      S(0) => inst_n_1896
     );
 \lanes[2].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -415423,10 +415506,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_70,
       DI(0) => inst_n_71,
       O(3 downto 0) => \NLW_lanes[2].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1888,
-      S(2) => inst_n_1889,
-      S(1) => inst_n_1890,
-      S(0) => inst_n_1891
+      S(3) => inst_n_1889,
+      S(2) => inst_n_1890,
+      S(1) => inst_n_1891,
+      S(0) => inst_n_1892
     );
 \lanes[2].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415444,10 +415527,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[2].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1900,
-      S(2) => inst_n_1901,
-      S(1) => inst_n_1902,
-      S(0) => inst_n_1903
+      S(3) => inst_n_1901,
+      S(2) => inst_n_1902,
+      S(1) => inst_n_1903,
+      S(0) => inst_n_1904
     );
 \lanes[2].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415465,10 +415548,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[2].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1904,
-      S(2) => inst_n_1905,
-      S(1) => inst_n_1906,
-      S(0) => inst_n_1907
+      S(3) => inst_n_1905,
+      S(2) => inst_n_1906,
+      S(1) => inst_n_1907,
+      S(0) => inst_n_1908
     );
 \lanes[2].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415486,10 +415569,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[2].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1908,
-      S(2) => inst_n_1909,
-      S(1) => inst_n_1910,
-      S(0) => inst_n_1911
+      S(3) => inst_n_1909,
+      S(2) => inst_n_1910,
+      S(1) => inst_n_1911,
+      S(0) => inst_n_1912
     );
 \lanes[2].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415507,10 +415590,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[2].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_1912,
-      S(2) => inst_n_1913,
-      S(1) => inst_n_1914,
-      S(0) => inst_n_1915
+      S(3) => inst_n_1913,
+      S(2) => inst_n_1914,
+      S(1) => inst_n_1915,
+      S(0) => inst_n_1916
     );
 \lanes[2].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415528,10 +415611,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[2].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_1916,
-      S(2) => inst_n_1917,
-      S(1) => inst_n_1918,
-      S(0) => inst_n_1919
+      S(3) => inst_n_1917,
+      S(2) => inst_n_1918,
+      S(1) => inst_n_1919,
+      S(0) => inst_n_1920
     );
 \lanes[2].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415546,10 +415629,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[2].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_1936,
-      S(2) => inst_n_1937,
-      S(1) => inst_n_1938,
-      S(0) => inst_n_1939
+      S(3) => inst_n_1937,
+      S(2) => inst_n_1938,
+      S(1) => inst_n_1939,
+      S(0) => inst_n_1940
     );
 \lanes[2].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415564,10 +415647,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[2].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_1932,
-      S(2) => inst_n_1933,
-      S(1) => inst_n_1934,
-      S(0) => inst_n_1935
+      S(3) => inst_n_1933,
+      S(2) => inst_n_1934,
+      S(1) => inst_n_1935,
+      S(0) => inst_n_1936
     );
 \lanes[2].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415582,10 +415665,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[2].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1928,
-      S(2) => inst_n_1929,
-      S(1) => inst_n_1930,
-      S(0) => inst_n_1931
+      S(3) => inst_n_1929,
+      S(2) => inst_n_1930,
+      S(1) => inst_n_1931,
+      S(0) => inst_n_1932
     );
 \lanes[2].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415600,10 +415683,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[2].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1924,
-      S(2) => inst_n_1925,
-      S(1) => inst_n_1926,
-      S(0) => inst_n_1927
+      S(3) => inst_n_1925,
+      S(2) => inst_n_1926,
+      S(1) => inst_n_1927,
+      S(0) => inst_n_1928
     );
 \lanes[2].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415617,7 +415700,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[2].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[2].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[2].butterfly/re\(20 downto 18),
-      S(0) => inst_n_1969
+      S(0) => inst_n_1970
     );
 \lanes[2].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415652,15 +415735,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[2].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_1944,
+      DI(0) => inst_n_1945,
       O(3) => \lanes[2].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[2].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_1920,
-      S(2) => inst_n_1921,
-      S(1) => inst_n_1922,
-      S(0) => inst_n_1923
+      S(3) => inst_n_1921,
+      S(2) => inst_n_1922,
+      S(1) => inst_n_1923,
+      S(0) => inst_n_1924
     );
 \lanes[2].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415711,10 +415794,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[2].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[2].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[2].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_1940,
-      S(2) => inst_n_1941,
-      S(1) => inst_n_1942,
-      S(0) => inst_n_1943
+      S(3) => inst_n_1941,
+      S(2) => inst_n_1942,
+      S(1) => inst_n_1943,
+      S(0) => inst_n_1944
     );
 \lanes[3].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415732,10 +415815,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[3].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_1986,
-      S(2) => inst_n_1987,
-      S(1) => inst_n_1988,
-      S(0) => inst_n_1989
+      S(3) => inst_n_1987,
+      S(2) => inst_n_1988,
+      S(1) => inst_n_1989,
+      S(0) => inst_n_1990
     );
 \lanes[3].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -415750,10 +415833,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_394,
       DI(0) => inst_n_395,
       O(3 downto 0) => \NLW_lanes[3].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1974,
-      S(2) => inst_n_1975,
-      S(1) => inst_n_1976,
-      S(0) => inst_n_1977
+      S(3) => inst_n_1975,
+      S(2) => inst_n_1976,
+      S(1) => inst_n_1977,
+      S(0) => inst_n_1978
     );
 \lanes[3].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -415768,10 +415851,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_398,
       DI(0) => inst_n_399,
       O(3 downto 0) => \NLW_lanes[3].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1970,
-      S(2) => inst_n_1971,
-      S(1) => inst_n_1972,
-      S(0) => inst_n_1973
+      S(3) => inst_n_1971,
+      S(2) => inst_n_1972,
+      S(1) => inst_n_1973,
+      S(0) => inst_n_1974
     );
 \lanes[3].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -415786,10 +415869,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_386,
       DI(0) => inst_n_387,
       O(3 downto 0) => \NLW_lanes[3].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1982,
-      S(2) => inst_n_1983,
-      S(1) => inst_n_1984,
-      S(0) => inst_n_1985
+      S(3) => inst_n_1983,
+      S(2) => inst_n_1984,
+      S(1) => inst_n_1985,
+      S(0) => inst_n_1986
     );
 \lanes[3].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -415804,10 +415887,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_390,
       DI(0) => inst_n_391,
       O(3 downto 0) => \NLW_lanes[3].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_1978,
-      S(2) => inst_n_1979,
-      S(1) => inst_n_1980,
-      S(0) => inst_n_1981
+      S(3) => inst_n_1979,
+      S(2) => inst_n_1980,
+      S(1) => inst_n_1981,
+      S(0) => inst_n_1982
     );
 \lanes[3].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415825,10 +415908,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[3].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_1990,
-      S(2) => inst_n_1991,
-      S(1) => inst_n_1992,
-      S(0) => inst_n_1993
+      S(3) => inst_n_1991,
+      S(2) => inst_n_1992,
+      S(1) => inst_n_1993,
+      S(0) => inst_n_1994
     );
 \lanes[3].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415846,10 +415929,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[3].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_1994,
-      S(2) => inst_n_1995,
-      S(1) => inst_n_1996,
-      S(0) => inst_n_1997
+      S(3) => inst_n_1995,
+      S(2) => inst_n_1996,
+      S(1) => inst_n_1997,
+      S(0) => inst_n_1998
     );
 \lanes[3].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415867,10 +415950,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[3].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_1998,
-      S(2) => inst_n_1999,
-      S(1) => inst_n_2000,
-      S(0) => inst_n_2001
+      S(3) => inst_n_1999,
+      S(2) => inst_n_2000,
+      S(1) => inst_n_2001,
+      S(0) => inst_n_2002
     );
 \lanes[3].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415888,10 +415971,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[3].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_2002,
-      S(2) => inst_n_2003,
-      S(1) => inst_n_2004,
-      S(0) => inst_n_2005
+      S(3) => inst_n_2003,
+      S(2) => inst_n_2004,
+      S(1) => inst_n_2005,
+      S(0) => inst_n_2006
     );
 \lanes[3].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415909,10 +415992,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[3].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_2006,
-      S(2) => inst_n_2007,
-      S(1) => inst_n_2008,
-      S(0) => inst_n_2009
+      S(3) => inst_n_2007,
+      S(2) => inst_n_2008,
+      S(1) => inst_n_2009,
+      S(0) => inst_n_2010
     );
 \lanes[3].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415927,10 +416010,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[3].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_2026,
-      S(2) => inst_n_2027,
-      S(1) => inst_n_2028,
-      S(0) => inst_n_2029
+      S(3) => inst_n_2027,
+      S(2) => inst_n_2028,
+      S(1) => inst_n_2029,
+      S(0) => inst_n_2030
     );
 \lanes[3].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415945,10 +416028,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[3].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_2022,
-      S(2) => inst_n_2023,
-      S(1) => inst_n_2024,
-      S(0) => inst_n_2025
+      S(3) => inst_n_2023,
+      S(2) => inst_n_2024,
+      S(1) => inst_n_2025,
+      S(0) => inst_n_2026
     );
 \lanes[3].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415963,10 +416046,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[3].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2018,
-      S(2) => inst_n_2019,
-      S(1) => inst_n_2020,
-      S(0) => inst_n_2021
+      S(3) => inst_n_2019,
+      S(2) => inst_n_2020,
+      S(1) => inst_n_2021,
+      S(0) => inst_n_2022
     );
 \lanes[3].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415981,10 +416064,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[3].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2014,
-      S(2) => inst_n_2015,
-      S(1) => inst_n_2016,
-      S(0) => inst_n_2017
+      S(3) => inst_n_2015,
+      S(2) => inst_n_2016,
+      S(1) => inst_n_2017,
+      S(0) => inst_n_2018
     );
 \lanes[3].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -415998,7 +416081,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[3].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[3].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[3].butterfly/re\(20 downto 18),
-      S(0) => inst_n_2059
+      S(0) => inst_n_2060
     );
 \lanes[3].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416033,15 +416116,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[3].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_2034,
+      DI(0) => inst_n_2035,
       O(3) => \lanes[3].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[3].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_2010,
-      S(2) => inst_n_2011,
-      S(1) => inst_n_2012,
-      S(0) => inst_n_2013
+      S(3) => inst_n_2011,
+      S(2) => inst_n_2012,
+      S(1) => inst_n_2013,
+      S(0) => inst_n_2014
     );
 \lanes[3].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416092,10 +416175,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[3].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[3].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[3].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_2030,
-      S(2) => inst_n_2031,
-      S(1) => inst_n_2032,
-      S(0) => inst_n_2033
+      S(3) => inst_n_2031,
+      S(2) => inst_n_2032,
+      S(1) => inst_n_2033,
+      S(0) => inst_n_2034
     );
 \lanes[4].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416113,10 +416196,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[4].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2076,
-      S(2) => inst_n_2077,
-      S(1) => inst_n_2078,
-      S(0) => inst_n_2079
+      S(3) => inst_n_2077,
+      S(2) => inst_n_2078,
+      S(1) => inst_n_2079,
+      S(0) => inst_n_2080
     );
 \lanes[4].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -416131,10 +416214,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_314,
       DI(0) => inst_n_315,
       O(3 downto 0) => \NLW_lanes[4].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2064,
-      S(2) => inst_n_2065,
-      S(1) => inst_n_2066,
-      S(0) => inst_n_2067
+      S(3) => inst_n_2065,
+      S(2) => inst_n_2066,
+      S(1) => inst_n_2067,
+      S(0) => inst_n_2068
     );
 \lanes[4].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -416149,10 +416232,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_318,
       DI(0) => inst_n_319,
       O(3 downto 0) => \NLW_lanes[4].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2060,
-      S(2) => inst_n_2061,
-      S(1) => inst_n_2062,
-      S(0) => inst_n_2063
+      S(3) => inst_n_2061,
+      S(2) => inst_n_2062,
+      S(1) => inst_n_2063,
+      S(0) => inst_n_2064
     );
 \lanes[4].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -416167,10 +416250,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_306,
       DI(0) => inst_n_307,
       O(3 downto 0) => \NLW_lanes[4].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2072,
-      S(2) => inst_n_2073,
-      S(1) => inst_n_2074,
-      S(0) => inst_n_2075
+      S(3) => inst_n_2073,
+      S(2) => inst_n_2074,
+      S(1) => inst_n_2075,
+      S(0) => inst_n_2076
     );
 \lanes[4].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -416185,10 +416268,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_310,
       DI(0) => inst_n_311,
       O(3 downto 0) => \NLW_lanes[4].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2068,
-      S(2) => inst_n_2069,
-      S(1) => inst_n_2070,
-      S(0) => inst_n_2071
+      S(3) => inst_n_2069,
+      S(2) => inst_n_2070,
+      S(1) => inst_n_2071,
+      S(0) => inst_n_2072
     );
 \lanes[4].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416206,10 +416289,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[4].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2080,
-      S(2) => inst_n_2081,
-      S(1) => inst_n_2082,
-      S(0) => inst_n_2083
+      S(3) => inst_n_2081,
+      S(2) => inst_n_2082,
+      S(1) => inst_n_2083,
+      S(0) => inst_n_2084
     );
 \lanes[4].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416227,10 +416310,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[4].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_2084,
-      S(2) => inst_n_2085,
-      S(1) => inst_n_2086,
-      S(0) => inst_n_2087
+      S(3) => inst_n_2085,
+      S(2) => inst_n_2086,
+      S(1) => inst_n_2087,
+      S(0) => inst_n_2088
     );
 \lanes[4].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416248,10 +416331,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[4].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_2088,
-      S(2) => inst_n_2089,
-      S(1) => inst_n_2090,
-      S(0) => inst_n_2091
+      S(3) => inst_n_2089,
+      S(2) => inst_n_2090,
+      S(1) => inst_n_2091,
+      S(0) => inst_n_2092
     );
 \lanes[4].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416269,10 +416352,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[4].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_2092,
-      S(2) => inst_n_2093,
-      S(1) => inst_n_2094,
-      S(0) => inst_n_2095
+      S(3) => inst_n_2093,
+      S(2) => inst_n_2094,
+      S(1) => inst_n_2095,
+      S(0) => inst_n_2096
     );
 \lanes[4].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416290,10 +416373,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[4].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_2096,
-      S(2) => inst_n_2097,
-      S(1) => inst_n_2098,
-      S(0) => inst_n_2099
+      S(3) => inst_n_2097,
+      S(2) => inst_n_2098,
+      S(1) => inst_n_2099,
+      S(0) => inst_n_2100
     );
 \lanes[4].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416308,10 +416391,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[4].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_2116,
-      S(2) => inst_n_2117,
-      S(1) => inst_n_2118,
-      S(0) => inst_n_2119
+      S(3) => inst_n_2117,
+      S(2) => inst_n_2118,
+      S(1) => inst_n_2119,
+      S(0) => inst_n_2120
     );
 \lanes[4].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416326,10 +416409,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[4].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_2112,
-      S(2) => inst_n_2113,
-      S(1) => inst_n_2114,
-      S(0) => inst_n_2115
+      S(3) => inst_n_2113,
+      S(2) => inst_n_2114,
+      S(1) => inst_n_2115,
+      S(0) => inst_n_2116
     );
 \lanes[4].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416344,10 +416427,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[4].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2108,
-      S(2) => inst_n_2109,
-      S(1) => inst_n_2110,
-      S(0) => inst_n_2111
+      S(3) => inst_n_2109,
+      S(2) => inst_n_2110,
+      S(1) => inst_n_2111,
+      S(0) => inst_n_2112
     );
 \lanes[4].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416362,10 +416445,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[4].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2104,
-      S(2) => inst_n_2105,
-      S(1) => inst_n_2106,
-      S(0) => inst_n_2107
+      S(3) => inst_n_2105,
+      S(2) => inst_n_2106,
+      S(1) => inst_n_2107,
+      S(0) => inst_n_2108
     );
 \lanes[4].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416379,7 +416462,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[4].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[4].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[4].butterfly/re\(20 downto 18),
-      S(0) => inst_n_2149
+      S(0) => inst_n_2150
     );
 \lanes[4].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416414,15 +416497,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[4].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_2124,
+      DI(0) => inst_n_2125,
       O(3) => \lanes[4].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[4].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_2100,
-      S(2) => inst_n_2101,
-      S(1) => inst_n_2102,
-      S(0) => inst_n_2103
+      S(3) => inst_n_2101,
+      S(2) => inst_n_2102,
+      S(1) => inst_n_2103,
+      S(0) => inst_n_2104
     );
 \lanes[4].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416473,10 +416556,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[4].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[4].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[4].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_2120,
-      S(2) => inst_n_2121,
-      S(1) => inst_n_2122,
-      S(0) => inst_n_2123
+      S(3) => inst_n_2121,
+      S(2) => inst_n_2122,
+      S(1) => inst_n_2123,
+      S(0) => inst_n_2124
     );
 \lanes[5].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416494,10 +416577,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[5].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2166,
-      S(2) => inst_n_2167,
-      S(1) => inst_n_2168,
-      S(0) => inst_n_2169
+      S(3) => inst_n_2167,
+      S(2) => inst_n_2168,
+      S(1) => inst_n_2169,
+      S(0) => inst_n_2170
     );
 \lanes[5].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -416512,10 +416595,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_354,
       DI(0) => inst_n_355,
       O(3 downto 0) => \NLW_lanes[5].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2154,
-      S(2) => inst_n_2155,
-      S(1) => inst_n_2156,
-      S(0) => inst_n_2157
+      S(3) => inst_n_2155,
+      S(2) => inst_n_2156,
+      S(1) => inst_n_2157,
+      S(0) => inst_n_2158
     );
 \lanes[5].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -416530,10 +416613,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_358,
       DI(0) => inst_n_359,
       O(3 downto 0) => \NLW_lanes[5].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2150,
-      S(2) => inst_n_2151,
-      S(1) => inst_n_2152,
-      S(0) => inst_n_2153
+      S(3) => inst_n_2151,
+      S(2) => inst_n_2152,
+      S(1) => inst_n_2153,
+      S(0) => inst_n_2154
     );
 \lanes[5].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -416548,10 +416631,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_346,
       DI(0) => inst_n_347,
       O(3 downto 0) => \NLW_lanes[5].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2162,
-      S(2) => inst_n_2163,
-      S(1) => inst_n_2164,
-      S(0) => inst_n_2165
+      S(3) => inst_n_2163,
+      S(2) => inst_n_2164,
+      S(1) => inst_n_2165,
+      S(0) => inst_n_2166
     );
 \lanes[5].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -416566,10 +416649,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_350,
       DI(0) => inst_n_351,
       O(3 downto 0) => \NLW_lanes[5].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2158,
-      S(2) => inst_n_2159,
-      S(1) => inst_n_2160,
-      S(0) => inst_n_2161
+      S(3) => inst_n_2159,
+      S(2) => inst_n_2160,
+      S(1) => inst_n_2161,
+      S(0) => inst_n_2162
     );
 \lanes[5].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416587,10 +416670,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[5].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2170,
-      S(2) => inst_n_2171,
-      S(1) => inst_n_2172,
-      S(0) => inst_n_2173
+      S(3) => inst_n_2171,
+      S(2) => inst_n_2172,
+      S(1) => inst_n_2173,
+      S(0) => inst_n_2174
     );
 \lanes[5].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416608,10 +416691,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[5].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_2174,
-      S(2) => inst_n_2175,
-      S(1) => inst_n_2176,
-      S(0) => inst_n_2177
+      S(3) => inst_n_2175,
+      S(2) => inst_n_2176,
+      S(1) => inst_n_2177,
+      S(0) => inst_n_2178
     );
 \lanes[5].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416629,10 +416712,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[5].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_2178,
-      S(2) => inst_n_2179,
-      S(1) => inst_n_2180,
-      S(0) => inst_n_2181
+      S(3) => inst_n_2179,
+      S(2) => inst_n_2180,
+      S(1) => inst_n_2181,
+      S(0) => inst_n_2182
     );
 \lanes[5].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416650,10 +416733,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[5].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_2182,
-      S(2) => inst_n_2183,
-      S(1) => inst_n_2184,
-      S(0) => inst_n_2185
+      S(3) => inst_n_2183,
+      S(2) => inst_n_2184,
+      S(1) => inst_n_2185,
+      S(0) => inst_n_2186
     );
 \lanes[5].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416671,10 +416754,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[5].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_2186,
-      S(2) => inst_n_2187,
-      S(1) => inst_n_2188,
-      S(0) => inst_n_2189
+      S(3) => inst_n_2187,
+      S(2) => inst_n_2188,
+      S(1) => inst_n_2189,
+      S(0) => inst_n_2190
     );
 \lanes[5].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416689,10 +416772,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[5].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_2206,
-      S(2) => inst_n_2207,
-      S(1) => inst_n_2208,
-      S(0) => inst_n_2209
+      S(3) => inst_n_2207,
+      S(2) => inst_n_2208,
+      S(1) => inst_n_2209,
+      S(0) => inst_n_2210
     );
 \lanes[5].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416707,10 +416790,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[5].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_2202,
-      S(2) => inst_n_2203,
-      S(1) => inst_n_2204,
-      S(0) => inst_n_2205
+      S(3) => inst_n_2203,
+      S(2) => inst_n_2204,
+      S(1) => inst_n_2205,
+      S(0) => inst_n_2206
     );
 \lanes[5].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416725,10 +416808,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[5].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2198,
-      S(2) => inst_n_2199,
-      S(1) => inst_n_2200,
-      S(0) => inst_n_2201
+      S(3) => inst_n_2199,
+      S(2) => inst_n_2200,
+      S(1) => inst_n_2201,
+      S(0) => inst_n_2202
     );
 \lanes[5].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416743,10 +416826,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[5].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2194,
-      S(2) => inst_n_2195,
-      S(1) => inst_n_2196,
-      S(0) => inst_n_2197
+      S(3) => inst_n_2195,
+      S(2) => inst_n_2196,
+      S(1) => inst_n_2197,
+      S(0) => inst_n_2198
     );
 \lanes[5].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416760,7 +416843,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[5].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[5].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[5].butterfly/re\(20 downto 18),
-      S(0) => inst_n_2239
+      S(0) => inst_n_2240
     );
 \lanes[5].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416795,15 +416878,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[5].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_2214,
+      DI(0) => inst_n_2215,
       O(3) => \lanes[5].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[5].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_2190,
-      S(2) => inst_n_2191,
-      S(1) => inst_n_2192,
-      S(0) => inst_n_2193
+      S(3) => inst_n_2191,
+      S(2) => inst_n_2192,
+      S(1) => inst_n_2193,
+      S(0) => inst_n_2194
     );
 \lanes[5].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416854,10 +416937,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[5].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[5].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[5].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_2210,
-      S(2) => inst_n_2211,
-      S(1) => inst_n_2212,
-      S(0) => inst_n_2213
+      S(3) => inst_n_2211,
+      S(2) => inst_n_2212,
+      S(1) => inst_n_2213,
+      S(0) => inst_n_2214
     );
 \lanes[6].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416875,10 +416958,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[6].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2256,
-      S(2) => inst_n_2257,
-      S(1) => inst_n_2258,
-      S(0) => inst_n_2259
+      S(3) => inst_n_2257,
+      S(2) => inst_n_2258,
+      S(1) => inst_n_2259,
+      S(0) => inst_n_2260
     );
 \lanes[6].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -416893,10 +416976,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_634,
       DI(0) => inst_n_635,
       O(3 downto 0) => \NLW_lanes[6].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2244,
-      S(2) => inst_n_2245,
-      S(1) => inst_n_2246,
-      S(0) => inst_n_2247
+      S(3) => inst_n_2245,
+      S(2) => inst_n_2246,
+      S(1) => inst_n_2247,
+      S(0) => inst_n_2248
     );
 \lanes[6].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -416911,10 +416994,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_638,
       DI(0) => inst_n_639,
       O(3 downto 0) => \NLW_lanes[6].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2240,
-      S(2) => inst_n_2241,
-      S(1) => inst_n_2242,
-      S(0) => inst_n_2243
+      S(3) => inst_n_2241,
+      S(2) => inst_n_2242,
+      S(1) => inst_n_2243,
+      S(0) => inst_n_2244
     );
 \lanes[6].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -416929,10 +417012,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_626,
       DI(0) => inst_n_627,
       O(3 downto 0) => \NLW_lanes[6].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2252,
-      S(2) => inst_n_2253,
-      S(1) => inst_n_2254,
-      S(0) => inst_n_2255
+      S(3) => inst_n_2253,
+      S(2) => inst_n_2254,
+      S(1) => inst_n_2255,
+      S(0) => inst_n_2256
     );
 \lanes[6].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -416947,10 +417030,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_630,
       DI(0) => inst_n_631,
       O(3 downto 0) => \NLW_lanes[6].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2248,
-      S(2) => inst_n_2249,
-      S(1) => inst_n_2250,
-      S(0) => inst_n_2251
+      S(3) => inst_n_2249,
+      S(2) => inst_n_2250,
+      S(1) => inst_n_2251,
+      S(0) => inst_n_2252
     );
 \lanes[6].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416968,10 +417051,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[6].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2260,
-      S(2) => inst_n_2261,
-      S(1) => inst_n_2262,
-      S(0) => inst_n_2263
+      S(3) => inst_n_2261,
+      S(2) => inst_n_2262,
+      S(1) => inst_n_2263,
+      S(0) => inst_n_2264
     );
 \lanes[6].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -416989,10 +417072,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[6].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_2264,
-      S(2) => inst_n_2265,
-      S(1) => inst_n_2266,
-      S(0) => inst_n_2267
+      S(3) => inst_n_2265,
+      S(2) => inst_n_2266,
+      S(1) => inst_n_2267,
+      S(0) => inst_n_2268
     );
 \lanes[6].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417010,10 +417093,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[6].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_2268,
-      S(2) => inst_n_2269,
-      S(1) => inst_n_2270,
-      S(0) => inst_n_2271
+      S(3) => inst_n_2269,
+      S(2) => inst_n_2270,
+      S(1) => inst_n_2271,
+      S(0) => inst_n_2272
     );
 \lanes[6].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417031,10 +417114,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[6].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_2272,
-      S(2) => inst_n_2273,
-      S(1) => inst_n_2274,
-      S(0) => inst_n_2275
+      S(3) => inst_n_2273,
+      S(2) => inst_n_2274,
+      S(1) => inst_n_2275,
+      S(0) => inst_n_2276
     );
 \lanes[6].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417052,10 +417135,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[6].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_2276,
-      S(2) => inst_n_2277,
-      S(1) => inst_n_2278,
-      S(0) => inst_n_2279
+      S(3) => inst_n_2277,
+      S(2) => inst_n_2278,
+      S(1) => inst_n_2279,
+      S(0) => inst_n_2280
     );
 \lanes[6].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417070,10 +417153,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[6].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_2296,
-      S(2) => inst_n_2297,
-      S(1) => inst_n_2298,
-      S(0) => inst_n_2299
+      S(3) => inst_n_2297,
+      S(2) => inst_n_2298,
+      S(1) => inst_n_2299,
+      S(0) => inst_n_2300
     );
 \lanes[6].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417088,10 +417171,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[6].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_2292,
-      S(2) => inst_n_2293,
-      S(1) => inst_n_2294,
-      S(0) => inst_n_2295
+      S(3) => inst_n_2293,
+      S(2) => inst_n_2294,
+      S(1) => inst_n_2295,
+      S(0) => inst_n_2296
     );
 \lanes[6].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417106,10 +417189,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[6].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2288,
-      S(2) => inst_n_2289,
-      S(1) => inst_n_2290,
-      S(0) => inst_n_2291
+      S(3) => inst_n_2289,
+      S(2) => inst_n_2290,
+      S(1) => inst_n_2291,
+      S(0) => inst_n_2292
     );
 \lanes[6].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417124,10 +417207,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[6].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2284,
-      S(2) => inst_n_2285,
-      S(1) => inst_n_2286,
-      S(0) => inst_n_2287
+      S(3) => inst_n_2285,
+      S(2) => inst_n_2286,
+      S(1) => inst_n_2287,
+      S(0) => inst_n_2288
     );
 \lanes[6].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417141,7 +417224,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[6].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[6].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[6].butterfly/re\(20 downto 18),
-      S(0) => inst_n_2329
+      S(0) => inst_n_2330
     );
 \lanes[6].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417176,15 +417259,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[6].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_2304,
+      DI(0) => inst_n_2305,
       O(3) => \lanes[6].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[6].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_2280,
-      S(2) => inst_n_2281,
-      S(1) => inst_n_2282,
-      S(0) => inst_n_2283
+      S(3) => inst_n_2281,
+      S(2) => inst_n_2282,
+      S(1) => inst_n_2283,
+      S(0) => inst_n_2284
     );
 \lanes[6].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417235,10 +417318,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[6].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[6].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[6].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_2300,
-      S(2) => inst_n_2301,
-      S(1) => inst_n_2302,
-      S(0) => inst_n_2303
+      S(3) => inst_n_2301,
+      S(2) => inst_n_2302,
+      S(1) => inst_n_2303,
+      S(0) => inst_n_2304
     );
 \lanes[7].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417256,10 +417339,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[7].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2346,
-      S(2) => inst_n_2347,
-      S(1) => inst_n_2348,
-      S(0) => inst_n_2349
+      S(3) => inst_n_2347,
+      S(2) => inst_n_2348,
+      S(1) => inst_n_2349,
+      S(0) => inst_n_2350
     );
 \lanes[7].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -417274,10 +417357,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_594,
       DI(0) => inst_n_595,
       O(3 downto 0) => \NLW_lanes[7].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2334,
-      S(2) => inst_n_2335,
-      S(1) => inst_n_2336,
-      S(0) => inst_n_2337
+      S(3) => inst_n_2335,
+      S(2) => inst_n_2336,
+      S(1) => inst_n_2337,
+      S(0) => inst_n_2338
     );
 \lanes[7].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -417292,10 +417375,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_598,
       DI(0) => inst_n_599,
       O(3 downto 0) => \NLW_lanes[7].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2330,
-      S(2) => inst_n_2331,
-      S(1) => inst_n_2332,
-      S(0) => inst_n_2333
+      S(3) => inst_n_2331,
+      S(2) => inst_n_2332,
+      S(1) => inst_n_2333,
+      S(0) => inst_n_2334
     );
 \lanes[7].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -417310,10 +417393,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_586,
       DI(0) => inst_n_587,
       O(3 downto 0) => \NLW_lanes[7].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2342,
-      S(2) => inst_n_2343,
-      S(1) => inst_n_2344,
-      S(0) => inst_n_2345
+      S(3) => inst_n_2343,
+      S(2) => inst_n_2344,
+      S(1) => inst_n_2345,
+      S(0) => inst_n_2346
     );
 \lanes[7].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -417328,10 +417411,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_590,
       DI(0) => inst_n_591,
       O(3 downto 0) => \NLW_lanes[7].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2338,
-      S(2) => inst_n_2339,
-      S(1) => inst_n_2340,
-      S(0) => inst_n_2341
+      S(3) => inst_n_2339,
+      S(2) => inst_n_2340,
+      S(1) => inst_n_2341,
+      S(0) => inst_n_2342
     );
 \lanes[7].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417349,10 +417432,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[7].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2350,
-      S(2) => inst_n_2351,
-      S(1) => inst_n_2352,
-      S(0) => inst_n_2353
+      S(3) => inst_n_2351,
+      S(2) => inst_n_2352,
+      S(1) => inst_n_2353,
+      S(0) => inst_n_2354
     );
 \lanes[7].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417370,10 +417453,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[7].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_2354,
-      S(2) => inst_n_2355,
-      S(1) => inst_n_2356,
-      S(0) => inst_n_2357
+      S(3) => inst_n_2355,
+      S(2) => inst_n_2356,
+      S(1) => inst_n_2357,
+      S(0) => inst_n_2358
     );
 \lanes[7].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417391,10 +417474,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[7].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_2358,
-      S(2) => inst_n_2359,
-      S(1) => inst_n_2360,
-      S(0) => inst_n_2361
+      S(3) => inst_n_2359,
+      S(2) => inst_n_2360,
+      S(1) => inst_n_2361,
+      S(0) => inst_n_2362
     );
 \lanes[7].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417412,10 +417495,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[7].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_2362,
-      S(2) => inst_n_2363,
-      S(1) => inst_n_2364,
-      S(0) => inst_n_2365
+      S(3) => inst_n_2363,
+      S(2) => inst_n_2364,
+      S(1) => inst_n_2365,
+      S(0) => inst_n_2366
     );
 \lanes[7].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417433,10 +417516,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[7].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_2366,
-      S(2) => inst_n_2367,
-      S(1) => inst_n_2368,
-      S(0) => inst_n_2369
+      S(3) => inst_n_2367,
+      S(2) => inst_n_2368,
+      S(1) => inst_n_2369,
+      S(0) => inst_n_2370
     );
 \lanes[7].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417451,10 +417534,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[7].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_2386,
-      S(2) => inst_n_2387,
-      S(1) => inst_n_2388,
-      S(0) => inst_n_2389
+      S(3) => inst_n_2387,
+      S(2) => inst_n_2388,
+      S(1) => inst_n_2389,
+      S(0) => inst_n_2390
     );
 \lanes[7].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417469,10 +417552,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[7].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_2382,
-      S(2) => inst_n_2383,
-      S(1) => inst_n_2384,
-      S(0) => inst_n_2385
+      S(3) => inst_n_2383,
+      S(2) => inst_n_2384,
+      S(1) => inst_n_2385,
+      S(0) => inst_n_2386
     );
 \lanes[7].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417487,10 +417570,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[7].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2378,
-      S(2) => inst_n_2379,
-      S(1) => inst_n_2380,
-      S(0) => inst_n_2381
+      S(3) => inst_n_2379,
+      S(2) => inst_n_2380,
+      S(1) => inst_n_2381,
+      S(0) => inst_n_2382
     );
 \lanes[7].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417505,10 +417588,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[7].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2374,
-      S(2) => inst_n_2375,
-      S(1) => inst_n_2376,
-      S(0) => inst_n_2377
+      S(3) => inst_n_2375,
+      S(2) => inst_n_2376,
+      S(1) => inst_n_2377,
+      S(0) => inst_n_2378
     );
 \lanes[7].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417522,7 +417605,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[7].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[7].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[7].butterfly/re\(20 downto 18),
-      S(0) => inst_n_2419
+      S(0) => inst_n_2420
     );
 \lanes[7].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417557,15 +417640,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[7].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_2394,
+      DI(0) => inst_n_2395,
       O(3) => \lanes[7].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[7].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_2370,
-      S(2) => inst_n_2371,
-      S(1) => inst_n_2372,
-      S(0) => inst_n_2373
+      S(3) => inst_n_2371,
+      S(2) => inst_n_2372,
+      S(1) => inst_n_2373,
+      S(0) => inst_n_2374
     );
 \lanes[7].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417616,10 +417699,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[7].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[7].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[7].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_2390,
-      S(2) => inst_n_2391,
-      S(1) => inst_n_2392,
-      S(0) => inst_n_2393
+      S(3) => inst_n_2391,
+      S(2) => inst_n_2392,
+      S(1) => inst_n_2393,
+      S(0) => inst_n_2394
     );
 \lanes[8].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417637,10 +417720,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2436,
-      S(2) => inst_n_2437,
-      S(1) => inst_n_2438,
-      S(0) => inst_n_2439
+      S(3) => inst_n_2437,
+      S(2) => inst_n_2438,
+      S(1) => inst_n_2439,
+      S(0) => inst_n_2440
     );
 \lanes[8].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -417655,10 +417738,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_154,
       DI(0) => inst_n_155,
       O(3 downto 0) => \NLW_lanes[8].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2424,
-      S(2) => inst_n_2425,
-      S(1) => inst_n_2426,
-      S(0) => inst_n_2427
+      S(3) => inst_n_2425,
+      S(2) => inst_n_2426,
+      S(1) => inst_n_2427,
+      S(0) => inst_n_2428
     );
 \lanes[8].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -417673,10 +417756,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_158,
       DI(0) => inst_n_159,
       O(3 downto 0) => \NLW_lanes[8].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2420,
-      S(2) => inst_n_2421,
-      S(1) => inst_n_2422,
-      S(0) => inst_n_2423
+      S(3) => inst_n_2421,
+      S(2) => inst_n_2422,
+      S(1) => inst_n_2423,
+      S(0) => inst_n_2424
     );
 \lanes[8].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -417691,10 +417774,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_146,
       DI(0) => inst_n_147,
       O(3 downto 0) => \NLW_lanes[8].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2432,
-      S(2) => inst_n_2433,
-      S(1) => inst_n_2434,
-      S(0) => inst_n_2435
+      S(3) => inst_n_2433,
+      S(2) => inst_n_2434,
+      S(1) => inst_n_2435,
+      S(0) => inst_n_2436
     );
 \lanes[8].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -417709,10 +417792,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_150,
       DI(0) => inst_n_151,
       O(3 downto 0) => \NLW_lanes[8].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2428,
-      S(2) => inst_n_2429,
-      S(1) => inst_n_2430,
-      S(0) => inst_n_2431
+      S(3) => inst_n_2429,
+      S(2) => inst_n_2430,
+      S(1) => inst_n_2431,
+      S(0) => inst_n_2432
     );
 \lanes[8].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417730,10 +417813,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2440,
-      S(2) => inst_n_2441,
-      S(1) => inst_n_2442,
-      S(0) => inst_n_2443
+      S(3) => inst_n_2441,
+      S(2) => inst_n_2442,
+      S(1) => inst_n_2443,
+      S(0) => inst_n_2444
     );
 \lanes[8].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417751,10 +417834,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_2444,
-      S(2) => inst_n_2445,
-      S(1) => inst_n_2446,
-      S(0) => inst_n_2447
+      S(3) => inst_n_2445,
+      S(2) => inst_n_2446,
+      S(1) => inst_n_2447,
+      S(0) => inst_n_2448
     );
 \lanes[8].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417772,10 +417855,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_2448,
-      S(2) => inst_n_2449,
-      S(1) => inst_n_2450,
-      S(0) => inst_n_2451
+      S(3) => inst_n_2449,
+      S(2) => inst_n_2450,
+      S(1) => inst_n_2451,
+      S(0) => inst_n_2452
     );
 \lanes[8].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417793,10 +417876,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_2452,
-      S(2) => inst_n_2453,
-      S(1) => inst_n_2454,
-      S(0) => inst_n_2455
+      S(3) => inst_n_2453,
+      S(2) => inst_n_2454,
+      S(1) => inst_n_2455,
+      S(0) => inst_n_2456
     );
 \lanes[8].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417814,10 +417897,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_2456,
-      S(2) => inst_n_2457,
-      S(1) => inst_n_2458,
-      S(0) => inst_n_2459
+      S(3) => inst_n_2457,
+      S(2) => inst_n_2458,
+      S(1) => inst_n_2459,
+      S(0) => inst_n_2460
     );
 \lanes[8].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417832,10 +417915,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_2476,
-      S(2) => inst_n_2477,
-      S(1) => inst_n_2478,
-      S(0) => inst_n_2479
+      S(3) => inst_n_2477,
+      S(2) => inst_n_2478,
+      S(1) => inst_n_2479,
+      S(0) => inst_n_2480
     );
 \lanes[8].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417850,10 +417933,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_2472,
-      S(2) => inst_n_2473,
-      S(1) => inst_n_2474,
-      S(0) => inst_n_2475
+      S(3) => inst_n_2473,
+      S(2) => inst_n_2474,
+      S(1) => inst_n_2475,
+      S(0) => inst_n_2476
     );
 \lanes[8].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417868,10 +417951,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2468,
-      S(2) => inst_n_2469,
-      S(1) => inst_n_2470,
-      S(0) => inst_n_2471
+      S(3) => inst_n_2469,
+      S(2) => inst_n_2470,
+      S(1) => inst_n_2471,
+      S(0) => inst_n_2472
     );
 \lanes[8].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417886,10 +417969,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2464,
-      S(2) => inst_n_2465,
-      S(1) => inst_n_2466,
-      S(0) => inst_n_2467
+      S(3) => inst_n_2465,
+      S(2) => inst_n_2466,
+      S(1) => inst_n_2467,
+      S(0) => inst_n_2468
     );
 \lanes[8].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417900,15 +417983,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[8].butterfly/rotate/result_reg[28]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_2509,
+      DI(0) => inst_n_2510,
       O(3) => \lanes[8].butterfly/rotate/result_reg[28]_i_1_n_4\,
       O(2) => \lanes[8].butterfly/rotate/result_reg[28]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[28]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[28]_i_1_n_7\,
-      S(3) => inst_n_2485,
-      S(2) => inst_n_2486,
-      S(1) => inst_n_2487,
-      S(0) => inst_n_2488
+      S(3) => inst_n_2486,
+      S(2) => inst_n_2487,
+      S(1) => inst_n_2488,
+      S(0) => inst_n_2489
     );
 \lanes[8].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417923,10 +418006,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/result_reg[32]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[32]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[32]_i_1_n_7\,
-      S(3) => inst_n_2505,
-      S(2) => inst_n_2506,
-      S(1) => inst_n_2507,
-      S(0) => inst_n_2508
+      S(3) => inst_n_2506,
+      S(2) => inst_n_2507,
+      S(1) => inst_n_2508,
+      S(0) => inst_n_2509
     );
 \lanes[8].butterfly/rotate/result_reg[36]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417941,10 +418024,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/result_reg[36]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[36]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[36]_i_1_n_7\,
-      S(3) => inst_n_2501,
-      S(2) => inst_n_2502,
-      S(1) => inst_n_2503,
-      S(0) => inst_n_2504
+      S(3) => inst_n_2502,
+      S(2) => inst_n_2503,
+      S(1) => inst_n_2504,
+      S(0) => inst_n_2505
     );
 \lanes[8].butterfly/rotate/result_reg[3]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417955,15 +418038,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[8].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_2484,
+      DI(0) => inst_n_2485,
       O(3) => \lanes[8].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[8].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_2460,
-      S(2) => inst_n_2461,
-      S(1) => inst_n_2462,
-      S(0) => inst_n_2463
+      S(3) => inst_n_2461,
+      S(2) => inst_n_2462,
+      S(1) => inst_n_2463,
+      S(0) => inst_n_2464
     );
 \lanes[8].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417978,10 +418061,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/result_reg[40]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[40]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[40]_i_1_n_7\,
-      S(3) => inst_n_2497,
-      S(2) => inst_n_2498,
-      S(1) => inst_n_2499,
-      S(0) => inst_n_2500
+      S(3) => inst_n_2498,
+      S(2) => inst_n_2499,
+      S(1) => inst_n_2500,
+      S(0) => inst_n_2501
     );
 \lanes[8].butterfly/rotate/result_reg[44]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -417996,10 +418079,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/result_reg[44]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[44]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[44]_i_1_n_7\,
-      S(3) => inst_n_2493,
-      S(2) => inst_n_2494,
-      S(1) => inst_n_2495,
-      S(0) => inst_n_2496
+      S(3) => inst_n_2494,
+      S(2) => inst_n_2495,
+      S(1) => inst_n_2496,
+      S(0) => inst_n_2497
     );
 \lanes[8].butterfly/rotate/result_reg[48]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418014,10 +418097,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/result_reg[48]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[48]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[48]_i_1_n_7\,
-      S(3) => inst_n_2489,
-      S(2) => inst_n_2490,
-      S(1) => inst_n_2491,
-      S(0) => inst_n_2492
+      S(3) => inst_n_2490,
+      S(2) => inst_n_2491,
+      S(1) => inst_n_2492,
+      S(0) => inst_n_2493
     );
 \lanes[8].butterfly/rotate/result_reg[7]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418032,10 +418115,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[8].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[8].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[8].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_2480,
-      S(2) => inst_n_2481,
-      S(1) => inst_n_2482,
-      S(0) => inst_n_2483
+      S(3) => inst_n_2481,
+      S(2) => inst_n_2482,
+      S(1) => inst_n_2483,
+      S(0) => inst_n_2484
     );
 \lanes[9].butterfly/rotate/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418053,10 +418136,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[9].butterfly/rotate/im_reg[19]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/im_reg[19]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2526,
-      S(2) => inst_n_2527,
-      S(1) => inst_n_2528,
-      S(0) => inst_n_2529
+      S(3) => inst_n_2527,
+      S(2) => inst_n_2528,
+      S(1) => inst_n_2529,
+      S(0) => inst_n_2530
     );
 \lanes[9].butterfly/rotate/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -418071,10 +418154,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_274,
       DI(0) => inst_n_275,
       O(3 downto 0) => \NLW_lanes[9].butterfly/rotate/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2514,
-      S(2) => inst_n_2515,
-      S(1) => inst_n_2516,
-      S(0) => inst_n_2517
+      S(3) => inst_n_2515,
+      S(2) => inst_n_2516,
+      S(1) => inst_n_2517,
+      S(0) => inst_n_2518
     );
 \lanes[9].butterfly/rotate/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -418089,10 +418172,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_278,
       DI(0) => inst_n_279,
       O(3 downto 0) => \NLW_lanes[9].butterfly/rotate/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2510,
-      S(2) => inst_n_2511,
-      S(1) => inst_n_2512,
-      S(0) => inst_n_2513
+      S(3) => inst_n_2511,
+      S(2) => inst_n_2512,
+      S(1) => inst_n_2513,
+      S(0) => inst_n_2514
     );
 \lanes[9].butterfly/rotate/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -418107,10 +418190,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_266,
       DI(0) => inst_n_267,
       O(3 downto 0) => \NLW_lanes[9].butterfly/rotate/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2522,
-      S(2) => inst_n_2523,
-      S(1) => inst_n_2524,
-      S(0) => inst_n_2525
+      S(3) => inst_n_2523,
+      S(2) => inst_n_2524,
+      S(1) => inst_n_2525,
+      S(0) => inst_n_2526
     );
 \lanes[9].butterfly/rotate/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -418125,10 +418208,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_270,
       DI(0) => inst_n_271,
       O(3 downto 0) => \NLW_lanes[9].butterfly/rotate/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2518,
-      S(2) => inst_n_2519,
-      S(1) => inst_n_2520,
-      S(0) => inst_n_2521
+      S(3) => inst_n_2519,
+      S(2) => inst_n_2520,
+      S(1) => inst_n_2521,
+      S(0) => inst_n_2522
     );
 \lanes[9].butterfly/rotate/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418146,10 +418229,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[9].butterfly/rotate/im_reg[23]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/im_reg[23]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2530,
-      S(2) => inst_n_2531,
-      S(1) => inst_n_2532,
-      S(0) => inst_n_2533
+      S(3) => inst_n_2531,
+      S(2) => inst_n_2532,
+      S(1) => inst_n_2533,
+      S(0) => inst_n_2534
     );
 \lanes[9].butterfly/rotate/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418167,10 +418250,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[9].butterfly/rotate/im_reg[27]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/im_reg[27]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_2534,
-      S(2) => inst_n_2535,
-      S(1) => inst_n_2536,
-      S(0) => inst_n_2537
+      S(3) => inst_n_2535,
+      S(2) => inst_n_2536,
+      S(1) => inst_n_2537,
+      S(0) => inst_n_2538
     );
 \lanes[9].butterfly/rotate/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418188,10 +418271,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[9].butterfly/rotate/im_reg[31]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/im_reg[31]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_2538,
-      S(2) => inst_n_2539,
-      S(1) => inst_n_2540,
-      S(0) => inst_n_2541
+      S(3) => inst_n_2539,
+      S(2) => inst_n_2540,
+      S(1) => inst_n_2541,
+      S(0) => inst_n_2542
     );
 \lanes[9].butterfly/rotate/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418209,10 +418292,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[9].butterfly/rotate/im_reg[35]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/im_reg[35]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_2542,
-      S(2) => inst_n_2543,
-      S(1) => inst_n_2544,
-      S(0) => inst_n_2545
+      S(3) => inst_n_2543,
+      S(2) => inst_n_2544,
+      S(1) => inst_n_2545,
+      S(0) => inst_n_2546
     );
 \lanes[9].butterfly/rotate/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418230,10 +418313,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[9].butterfly/rotate/im_reg[39]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/im_reg[39]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_2546,
-      S(2) => inst_n_2547,
-      S(1) => inst_n_2548,
-      S(0) => inst_n_2549
+      S(3) => inst_n_2547,
+      S(2) => inst_n_2548,
+      S(1) => inst_n_2549,
+      S(0) => inst_n_2550
     );
 \lanes[9].butterfly/rotate/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418248,10 +418331,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[9].butterfly/rotate/result_reg[11]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/result_reg[11]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_2566,
-      S(2) => inst_n_2567,
-      S(1) => inst_n_2568,
-      S(0) => inst_n_2569
+      S(3) => inst_n_2567,
+      S(2) => inst_n_2568,
+      S(1) => inst_n_2569,
+      S(0) => inst_n_2570
     );
 \lanes[9].butterfly/rotate/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418266,10 +418349,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[9].butterfly/rotate/result_reg[15]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/result_reg[15]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_2562,
-      S(2) => inst_n_2563,
-      S(1) => inst_n_2564,
-      S(0) => inst_n_2565
+      S(3) => inst_n_2563,
+      S(2) => inst_n_2564,
+      S(1) => inst_n_2565,
+      S(0) => inst_n_2566
     );
 \lanes[9].butterfly/rotate/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418284,10 +418367,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[9].butterfly/rotate/result_reg[19]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/result_reg[19]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2558,
-      S(2) => inst_n_2559,
-      S(1) => inst_n_2560,
-      S(0) => inst_n_2561
+      S(3) => inst_n_2559,
+      S(2) => inst_n_2560,
+      S(1) => inst_n_2561,
+      S(0) => inst_n_2562
     );
 \lanes[9].butterfly/rotate/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418302,10 +418385,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[9].butterfly/rotate/result_reg[23]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/result_reg[23]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2554,
-      S(2) => inst_n_2555,
-      S(1) => inst_n_2556,
-      S(0) => inst_n_2557
+      S(3) => inst_n_2555,
+      S(2) => inst_n_2556,
+      S(1) => inst_n_2557,
+      S(0) => inst_n_2558
     );
 \lanes[9].butterfly/rotate/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418319,7 +418402,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \transform/lanes[9].butterfly/re\(17),
       O(3 downto 0) => \transform/lanes[9].butterfly/result0\(3 downto 0),
       S(3 downto 1) => \transform/lanes[9].butterfly/re\(20 downto 18),
-      S(0) => inst_n_2599
+      S(0) => inst_n_2600
     );
 \lanes[9].butterfly/rotate/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418354,15 +418437,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \lanes[9].butterfly/rotate/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_2574,
+      DI(0) => inst_n_2575,
       O(3) => \lanes[9].butterfly/rotate/result_reg[3]_i_1_n_4\,
       O(2) => \lanes[9].butterfly/rotate/result_reg[3]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/result_reg[3]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_2550,
-      S(2) => inst_n_2551,
-      S(1) => inst_n_2552,
-      S(0) => inst_n_2553
+      S(3) => inst_n_2551,
+      S(2) => inst_n_2552,
+      S(1) => inst_n_2553,
+      S(0) => inst_n_2554
     );
 \lanes[9].butterfly/rotate/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418413,10 +418496,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \lanes[9].butterfly/rotate/result_reg[7]_i_1_n_5\,
       O(1) => \lanes[9].butterfly/rotate/result_reg[7]_i_1_n_6\,
       O(0) => \lanes[9].butterfly/rotate/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_2570,
-      S(2) => inst_n_2571,
-      S(1) => inst_n_2572,
-      S(0) => inst_n_2573
+      S(3) => inst_n_2571,
+      S(2) => inst_n_2572,
+      S(1) => inst_n_2573,
+      S(0) => inst_n_2574
     );
 \power_lane0/power_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418428,10 +418511,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(11 downto 8),
       O(3 downto 0) => \power_lane0/p_0_in\(11 downto 8),
-      S(3) => inst_n_2608,
-      S(2) => inst_n_2609,
-      S(1) => inst_n_2610,
-      S(0) => inst_n_2611
+      S(3) => inst_n_2609,
+      S(2) => inst_n_2610,
+      S(1) => inst_n_2611,
+      S(0) => inst_n_2612
     );
 \power_lane0/power_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418443,10 +418526,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(15 downto 12),
       O(3 downto 0) => \power_lane0/p_0_in\(15 downto 12),
-      S(3) => inst_n_2612,
-      S(2) => inst_n_2613,
-      S(1) => inst_n_2614,
-      S(0) => inst_n_2615
+      S(3) => inst_n_2613,
+      S(2) => inst_n_2614,
+      S(1) => inst_n_2615,
+      S(0) => inst_n_2616
     );
 \power_lane0/power_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418458,10 +418541,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(19 downto 16),
       O(3 downto 0) => \power_lane0/p_0_in\(19 downto 16),
-      S(3) => inst_n_2616,
-      S(2) => inst_n_2617,
-      S(1) => inst_n_2618,
-      S(0) => inst_n_2619
+      S(3) => inst_n_2617,
+      S(2) => inst_n_2618,
+      S(1) => inst_n_2619,
+      S(0) => inst_n_2620
     );
 \power_lane0/power_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418473,10 +418556,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(23 downto 20),
       O(3 downto 0) => \power_lane0/p_0_in\(23 downto 20),
-      S(3) => inst_n_2620,
-      S(2) => inst_n_2621,
-      S(1) => inst_n_2622,
-      S(0) => inst_n_2623
+      S(3) => inst_n_2621,
+      S(2) => inst_n_2622,
+      S(1) => inst_n_2623,
+      S(0) => inst_n_2624
     );
 \power_lane0/power_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418488,10 +418571,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(27 downto 24),
       O(3 downto 0) => \power_lane0/p_0_in\(27 downto 24),
-      S(3) => inst_n_2624,
-      S(2) => inst_n_2625,
-      S(1) => inst_n_2626,
-      S(0) => inst_n_2627
+      S(3) => inst_n_2625,
+      S(2) => inst_n_2626,
+      S(1) => inst_n_2627,
+      S(0) => inst_n_2628
     );
 \power_lane0/power_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418503,10 +418586,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(31 downto 28),
       O(3 downto 0) => \power_lane0/p_0_in\(31 downto 28),
-      S(3) => inst_n_2628,
-      S(2) => inst_n_2629,
-      S(1) => inst_n_2630,
-      S(0) => inst_n_2631
+      S(3) => inst_n_2629,
+      S(2) => inst_n_2630,
+      S(1) => inst_n_2631,
+      S(0) => inst_n_2632
     );
 \power_lane0/power_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418518,10 +418601,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(35 downto 32),
       O(3 downto 0) => \power_lane0/p_0_in\(35 downto 32),
-      S(3) => inst_n_2632,
-      S(2) => inst_n_2633,
-      S(1) => inst_n_2634,
-      S(0) => inst_n_2635
+      S(3) => inst_n_2633,
+      S(2) => inst_n_2634,
+      S(1) => inst_n_2635,
+      S(0) => inst_n_2636
     );
 \power_lane0/power_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418533,10 +418616,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(39 downto 36),
       O(3 downto 0) => \power_lane0/p_0_in\(39 downto 36),
-      S(3) => inst_n_2636,
-      S(2) => inst_n_2637,
-      S(1) => inst_n_2638,
-      S(0) => inst_n_2639
+      S(3) => inst_n_2637,
+      S(2) => inst_n_2638,
+      S(1) => inst_n_2639,
+      S(0) => inst_n_2640
     );
 \power_lane0/power_reg[3]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418548,10 +418631,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(3 downto 0),
       O(3 downto 0) => \power_lane0/p_0_in\(3 downto 0),
-      S(3) => inst_n_2600,
-      S(2) => inst_n_2601,
-      S(1) => inst_n_2602,
-      S(0) => inst_n_2603
+      S(3) => inst_n_2601,
+      S(2) => inst_n_2602,
+      S(1) => inst_n_2603,
+      S(0) => inst_n_2604
     );
 \power_lane0/power_reg[43]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418563,10 +418646,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(43 downto 40),
       O(3 downto 0) => \power_lane0/p_0_in\(43 downto 40),
-      S(3) => inst_n_2640,
-      S(2) => inst_n_2641,
-      S(1) => inst_n_2642,
-      S(0) => inst_n_2643
+      S(3) => inst_n_2641,
+      S(2) => inst_n_2642,
+      S(1) => inst_n_2643,
+      S(0) => inst_n_2644
     );
 \power_lane0/power_reg[47]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418578,10 +418661,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(47 downto 44),
       O(3 downto 0) => \power_lane0/p_0_in\(47 downto 44),
-      S(3) => inst_n_2644,
-      S(2) => inst_n_2645,
-      S(1) => inst_n_2646,
-      S(0) => inst_n_2647
+      S(3) => inst_n_2645,
+      S(2) => inst_n_2646,
+      S(1) => inst_n_2647,
+      S(0) => inst_n_2648
     );
 \power_lane0/power_reg[7]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418593,10 +418676,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane0/re2_reg__0\(7 downto 4),
       O(3 downto 0) => \power_lane0/p_0_in\(7 downto 4),
-      S(3) => inst_n_2604,
-      S(2) => inst_n_2605,
-      S(1) => inst_n_2606,
-      S(0) => inst_n_2607
+      S(3) => inst_n_2605,
+      S(2) => inst_n_2606,
+      S(1) => inst_n_2607,
+      S(0) => inst_n_2608
     );
 \power_lane1/power_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418608,10 +418691,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(11 downto 8),
       O(3 downto 0) => \power_lane1/p_0_in\(11 downto 8),
-      S(3) => inst_n_2656,
-      S(2) => inst_n_2657,
-      S(1) => inst_n_2658,
-      S(0) => inst_n_2659
+      S(3) => inst_n_2657,
+      S(2) => inst_n_2658,
+      S(1) => inst_n_2659,
+      S(0) => inst_n_2660
     );
 \power_lane1/power_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418623,10 +418706,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(15 downto 12),
       O(3 downto 0) => \power_lane1/p_0_in\(15 downto 12),
-      S(3) => inst_n_2660,
-      S(2) => inst_n_2661,
-      S(1) => inst_n_2662,
-      S(0) => inst_n_2663
+      S(3) => inst_n_2661,
+      S(2) => inst_n_2662,
+      S(1) => inst_n_2663,
+      S(0) => inst_n_2664
     );
 \power_lane1/power_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418638,10 +418721,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(19 downto 16),
       O(3 downto 0) => \power_lane1/p_0_in\(19 downto 16),
-      S(3) => inst_n_2664,
-      S(2) => inst_n_2665,
-      S(1) => inst_n_2666,
-      S(0) => inst_n_2667
+      S(3) => inst_n_2665,
+      S(2) => inst_n_2666,
+      S(1) => inst_n_2667,
+      S(0) => inst_n_2668
     );
 \power_lane1/power_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418653,10 +418736,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(23 downto 20),
       O(3 downto 0) => \power_lane1/p_0_in\(23 downto 20),
-      S(3) => inst_n_2668,
-      S(2) => inst_n_2669,
-      S(1) => inst_n_2670,
-      S(0) => inst_n_2671
+      S(3) => inst_n_2669,
+      S(2) => inst_n_2670,
+      S(1) => inst_n_2671,
+      S(0) => inst_n_2672
     );
 \power_lane1/power_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418668,10 +418751,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(27 downto 24),
       O(3 downto 0) => \power_lane1/p_0_in\(27 downto 24),
-      S(3) => inst_n_2672,
-      S(2) => inst_n_2673,
-      S(1) => inst_n_2674,
-      S(0) => inst_n_2675
+      S(3) => inst_n_2673,
+      S(2) => inst_n_2674,
+      S(1) => inst_n_2675,
+      S(0) => inst_n_2676
     );
 \power_lane1/power_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418683,10 +418766,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(31 downto 28),
       O(3 downto 0) => \power_lane1/p_0_in\(31 downto 28),
-      S(3) => inst_n_2676,
-      S(2) => inst_n_2677,
-      S(1) => inst_n_2678,
-      S(0) => inst_n_2679
+      S(3) => inst_n_2677,
+      S(2) => inst_n_2678,
+      S(1) => inst_n_2679,
+      S(0) => inst_n_2680
     );
 \power_lane1/power_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418698,10 +418781,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(35 downto 32),
       O(3 downto 0) => \power_lane1/p_0_in\(35 downto 32),
-      S(3) => inst_n_2680,
-      S(2) => inst_n_2681,
-      S(1) => inst_n_2682,
-      S(0) => inst_n_2683
+      S(3) => inst_n_2681,
+      S(2) => inst_n_2682,
+      S(1) => inst_n_2683,
+      S(0) => inst_n_2684
     );
 \power_lane1/power_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418713,10 +418796,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(39 downto 36),
       O(3 downto 0) => \power_lane1/p_0_in\(39 downto 36),
-      S(3) => inst_n_2684,
-      S(2) => inst_n_2685,
-      S(1) => inst_n_2686,
-      S(0) => inst_n_2687
+      S(3) => inst_n_2685,
+      S(2) => inst_n_2686,
+      S(1) => inst_n_2687,
+      S(0) => inst_n_2688
     );
 \power_lane1/power_reg[3]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418728,10 +418811,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(3 downto 0),
       O(3 downto 0) => \power_lane1/p_0_in\(3 downto 0),
-      S(3) => inst_n_2648,
-      S(2) => inst_n_2649,
-      S(1) => inst_n_2650,
-      S(0) => inst_n_2651
+      S(3) => inst_n_2649,
+      S(2) => inst_n_2650,
+      S(1) => inst_n_2651,
+      S(0) => inst_n_2652
     );
 \power_lane1/power_reg[43]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418743,10 +418826,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(43 downto 40),
       O(3 downto 0) => \power_lane1/p_0_in\(43 downto 40),
-      S(3) => inst_n_2688,
-      S(2) => inst_n_2689,
-      S(1) => inst_n_2690,
-      S(0) => inst_n_2691
+      S(3) => inst_n_2689,
+      S(2) => inst_n_2690,
+      S(1) => inst_n_2691,
+      S(0) => inst_n_2692
     );
 \power_lane1/power_reg[47]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418758,10 +418841,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(47 downto 44),
       O(3 downto 0) => \power_lane1/p_0_in\(47 downto 44),
-      S(3) => inst_n_2692,
-      S(2) => inst_n_2693,
-      S(1) => inst_n_2694,
-      S(0) => inst_n_2695
+      S(3) => inst_n_2693,
+      S(2) => inst_n_2694,
+      S(1) => inst_n_2695,
+      S(0) => inst_n_2696
     );
 \power_lane1/power_reg[7]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418773,10 +418856,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CYINIT => '0',
       DI(3 downto 0) => \power_lane1/re2_reg__0\(7 downto 4),
       O(3 downto 0) => \power_lane1/p_0_in\(7 downto 4),
-      S(3) => inst_n_2652,
-      S(2) => inst_n_2653,
-      S(1) => inst_n_2654,
-      S(0) => inst_n_2655
+      S(3) => inst_n_2653,
+      S(2) => inst_n_2654,
+      S(1) => inst_n_2655,
+      S(0) => inst_n_2656
     );
 \pre_chirp[0].apply_input_chirp/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418794,10 +418877,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].apply_input_chirp/im_reg[19]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/im_reg[19]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2712,
-      S(2) => inst_n_2713,
-      S(1) => inst_n_2714,
-      S(0) => inst_n_2715
+      S(3) => inst_n_2713,
+      S(2) => inst_n_2714,
+      S(1) => inst_n_2715,
+      S(0) => inst_n_2716
     );
 \pre_chirp[0].apply_input_chirp/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -418812,10 +418895,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_714,
       DI(0) => inst_n_715,
       O(3 downto 0) => \NLW_pre_chirp[0].apply_input_chirp/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2700,
-      S(2) => inst_n_2701,
-      S(1) => inst_n_2702,
-      S(0) => inst_n_2703
+      S(3) => inst_n_2701,
+      S(2) => inst_n_2702,
+      S(1) => inst_n_2703,
+      S(0) => inst_n_2704
     );
 \pre_chirp[0].apply_input_chirp/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -418830,10 +418913,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_718,
       DI(0) => inst_n_719,
       O(3 downto 0) => \NLW_pre_chirp[0].apply_input_chirp/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2696,
-      S(2) => inst_n_2697,
-      S(1) => inst_n_2698,
-      S(0) => inst_n_2699
+      S(3) => inst_n_2697,
+      S(2) => inst_n_2698,
+      S(1) => inst_n_2699,
+      S(0) => inst_n_2700
     );
 \pre_chirp[0].apply_input_chirp/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -418848,10 +418931,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_706,
       DI(0) => inst_n_707,
       O(3 downto 0) => \NLW_pre_chirp[0].apply_input_chirp/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2708,
-      S(2) => inst_n_2709,
-      S(1) => inst_n_2710,
-      S(0) => inst_n_2711
+      S(3) => inst_n_2709,
+      S(2) => inst_n_2710,
+      S(1) => inst_n_2711,
+      S(0) => inst_n_2712
     );
 \pre_chirp[0].apply_input_chirp/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -418866,10 +418949,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_710,
       DI(0) => inst_n_711,
       O(3 downto 0) => \NLW_pre_chirp[0].apply_input_chirp/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2704,
-      S(2) => inst_n_2705,
-      S(1) => inst_n_2706,
-      S(0) => inst_n_2707
+      S(3) => inst_n_2705,
+      S(2) => inst_n_2706,
+      S(1) => inst_n_2707,
+      S(0) => inst_n_2708
     );
 \pre_chirp[0].apply_input_chirp/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418887,10 +418970,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].apply_input_chirp/im_reg[23]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/im_reg[23]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2716,
-      S(2) => inst_n_2717,
-      S(1) => inst_n_2718,
-      S(0) => inst_n_2719
+      S(3) => inst_n_2717,
+      S(2) => inst_n_2718,
+      S(1) => inst_n_2719,
+      S(0) => inst_n_2720
     );
 \pre_chirp[0].apply_input_chirp/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418908,10 +418991,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].apply_input_chirp/im_reg[27]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/im_reg[27]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_2720,
-      S(2) => inst_n_2721,
-      S(1) => inst_n_2722,
-      S(0) => inst_n_2723
+      S(3) => inst_n_2721,
+      S(2) => inst_n_2722,
+      S(1) => inst_n_2723,
+      S(0) => inst_n_2724
     );
 \pre_chirp[0].apply_input_chirp/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418929,10 +419012,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].apply_input_chirp/im_reg[31]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/im_reg[31]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_2724,
-      S(2) => inst_n_2725,
-      S(1) => inst_n_2726,
-      S(0) => inst_n_2727
+      S(3) => inst_n_2725,
+      S(2) => inst_n_2726,
+      S(1) => inst_n_2727,
+      S(0) => inst_n_2728
     );
 \pre_chirp[0].apply_input_chirp/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418950,10 +419033,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].apply_input_chirp/im_reg[35]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/im_reg[35]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_2728,
-      S(2) => inst_n_2729,
-      S(1) => inst_n_2730,
-      S(0) => inst_n_2731
+      S(3) => inst_n_2729,
+      S(2) => inst_n_2730,
+      S(1) => inst_n_2731,
+      S(0) => inst_n_2732
     );
 \pre_chirp[0].apply_input_chirp/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418971,10 +419054,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].apply_input_chirp/im_reg[39]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/im_reg[39]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_2732,
-      S(2) => inst_n_2733,
-      S(1) => inst_n_2734,
-      S(0) => inst_n_2735
+      S(3) => inst_n_2733,
+      S(2) => inst_n_2734,
+      S(1) => inst_n_2735,
+      S(0) => inst_n_2736
     );
 \pre_chirp[0].apply_input_chirp/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -418989,10 +419072,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].apply_input_chirp/result_reg[11]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/result_reg[11]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_2752,
-      S(2) => inst_n_2753,
-      S(1) => inst_n_2754,
-      S(0) => inst_n_2755
+      S(3) => inst_n_2753,
+      S(2) => inst_n_2754,
+      S(1) => inst_n_2755,
+      S(0) => inst_n_2756
     );
 \pre_chirp[0].apply_input_chirp/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419007,10 +419090,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].apply_input_chirp/result_reg[15]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/result_reg[15]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_2748,
-      S(2) => inst_n_2749,
-      S(1) => inst_n_2750,
-      S(0) => inst_n_2751
+      S(3) => inst_n_2749,
+      S(2) => inst_n_2750,
+      S(1) => inst_n_2751,
+      S(0) => inst_n_2752
     );
 \pre_chirp[0].apply_input_chirp/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419025,10 +419108,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].apply_input_chirp/result_reg[19]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/result_reg[19]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2744,
-      S(2) => inst_n_2745,
-      S(1) => inst_n_2746,
-      S(0) => inst_n_2747
+      S(3) => inst_n_2745,
+      S(2) => inst_n_2746,
+      S(1) => inst_n_2747,
+      S(0) => inst_n_2748
     );
 \pre_chirp[0].apply_input_chirp/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419043,10 +419126,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].apply_input_chirp/result_reg[23]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/result_reg[23]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2740,
-      S(2) => inst_n_2741,
-      S(1) => inst_n_2742,
-      S(0) => inst_n_2743
+      S(3) => inst_n_2741,
+      S(2) => inst_n_2742,
+      S(1) => inst_n_2743,
+      S(0) => inst_n_2744
     );
 \pre_chirp[0].apply_input_chirp/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419060,7 +419143,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \pre_chirp[0].apply_input_chirp/re\(17),
       O(3 downto 0) => \pre_chirp[0].apply_input_chirp/result0\(3 downto 0),
       S(3 downto 1) => \pre_chirp[0].apply_input_chirp/re\(20 downto 18),
-      S(0) => inst_n_2785
+      S(0) => inst_n_2786
     );
 \pre_chirp[0].apply_input_chirp/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419095,15 +419178,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_2760,
+      DI(0) => inst_n_2761,
       O(3) => \pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_4\,
       O(2) => \pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_2736,
-      S(2) => inst_n_2737,
-      S(1) => inst_n_2738,
-      S(0) => inst_n_2739
+      S(3) => inst_n_2737,
+      S(2) => inst_n_2738,
+      S(1) => inst_n_2739,
+      S(0) => inst_n_2740
     );
 \pre_chirp[0].apply_input_chirp/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419154,10 +419237,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].apply_input_chirp/result_reg[7]_i_1_n_5\,
       O(1) => \pre_chirp[0].apply_input_chirp/result_reg[7]_i_1_n_6\,
       O(0) => \pre_chirp[0].apply_input_chirp/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_2756,
-      S(2) => inst_n_2757,
-      S(1) => inst_n_2758,
-      S(0) => inst_n_2759
+      S(3) => inst_n_2757,
+      S(2) => inst_n_2758,
+      S(1) => inst_n_2759,
+      S(0) => inst_n_2760
     );
 \pre_chirp[0].shift_to_zoom/ad_reg_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -419231,7 +419314,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \pre_chirp[0].shift_to_zoom/re\(17),
       O(3 downto 0) => \pre_chirp[0].shift_to_zoom/result0\(3 downto 0),
       S(3 downto 1) => \pre_chirp[0].shift_to_zoom/re\(20 downto 18),
-      S(0) => inst_n_2875
+      S(0) => inst_n_2876
     );
 \pre_chirp[0].shift_to_zoom/bc_reg_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -419246,10 +419329,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/bc_reg_i_2_n_7\,
-      S(3) => inst_n_2830,
-      S(2) => inst_n_2831,
-      S(1) => inst_n_2832,
-      S(0) => inst_n_2833
+      S(3) => inst_n_2831,
+      S(2) => inst_n_2832,
+      S(1) => inst_n_2833,
+      S(0) => inst_n_2834
     );
 \pre_chirp[0].shift_to_zoom/bc_reg_i_3\: unisim.vcomponents.CARRY4
      port map (
@@ -419264,10 +419347,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/bc_reg_i_3_n_7\,
-      S(3) => inst_n_2834,
-      S(2) => inst_n_2835,
-      S(1) => inst_n_2836,
-      S(0) => inst_n_2837
+      S(3) => inst_n_2835,
+      S(2) => inst_n_2836,
+      S(1) => inst_n_2837,
+      S(0) => inst_n_2838
     );
 \pre_chirp[0].shift_to_zoom/bc_reg_i_4\: unisim.vcomponents.CARRY4
      port map (
@@ -419282,10 +419365,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/bc_reg_i_4_n_7\,
-      S(3) => inst_n_2838,
-      S(2) => inst_n_2839,
-      S(1) => inst_n_2840,
-      S(0) => inst_n_2841
+      S(3) => inst_n_2839,
+      S(2) => inst_n_2840,
+      S(1) => inst_n_2841,
+      S(0) => inst_n_2842
     );
 \pre_chirp[0].shift_to_zoom/bc_reg_i_5\: unisim.vcomponents.CARRY4
      port map (
@@ -419300,10 +419383,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/bc_reg_i_5_n_7\,
-      S(3) => inst_n_2842,
-      S(2) => inst_n_2843,
-      S(1) => inst_n_2844,
-      S(0) => inst_n_2845
+      S(3) => inst_n_2843,
+      S(2) => inst_n_2844,
+      S(1) => inst_n_2845,
+      S(0) => inst_n_2846
     );
 \pre_chirp[0].shift_to_zoom/bc_reg_i_6\: unisim.vcomponents.CARRY4
      port map (
@@ -419318,10 +419401,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/bc_reg_i_6_n_7\,
-      S(3) => inst_n_2846,
-      S(2) => inst_n_2847,
-      S(1) => inst_n_2848,
-      S(0) => inst_n_2849
+      S(3) => inst_n_2847,
+      S(2) => inst_n_2848,
+      S(1) => inst_n_2849,
+      S(0) => inst_n_2850
     );
 \pre_chirp[0].shift_to_zoom/bc_reg_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -419332,15 +419415,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_2850,
+      DI(0) => inst_n_2851,
       O(3) => \pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_4\,
       O(2) => \pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/bc_reg_i_7_n_7\,
-      S(3) => inst_n_2826,
-      S(2) => inst_n_2827,
-      S(1) => inst_n_2828,
-      S(0) => inst_n_2829
+      S(3) => inst_n_2827,
+      S(2) => inst_n_2828,
+      S(1) => inst_n_2829,
+      S(0) => inst_n_2830
     );
 \pre_chirp[0].shift_to_zoom/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419358,10 +419441,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].shift_to_zoom/im_reg[19]_i_1_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/im_reg[19]_i_1_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2802,
-      S(2) => inst_n_2803,
-      S(1) => inst_n_2804,
-      S(0) => inst_n_2805
+      S(3) => inst_n_2803,
+      S(2) => inst_n_2804,
+      S(1) => inst_n_2805,
+      S(0) => inst_n_2806
     );
 \pre_chirp[0].shift_to_zoom/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -419376,10 +419459,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_674,
       DI(0) => inst_n_675,
       O(3 downto 0) => \NLW_pre_chirp[0].shift_to_zoom/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2790,
-      S(2) => inst_n_2791,
-      S(1) => inst_n_2792,
-      S(0) => inst_n_2793
+      S(3) => inst_n_2791,
+      S(2) => inst_n_2792,
+      S(1) => inst_n_2793,
+      S(0) => inst_n_2794
     );
 \pre_chirp[0].shift_to_zoom/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -419394,10 +419477,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_678,
       DI(0) => inst_n_679,
       O(3 downto 0) => \NLW_pre_chirp[0].shift_to_zoom/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2786,
-      S(2) => inst_n_2787,
-      S(1) => inst_n_2788,
-      S(0) => inst_n_2789
+      S(3) => inst_n_2787,
+      S(2) => inst_n_2788,
+      S(1) => inst_n_2789,
+      S(0) => inst_n_2790
     );
 \pre_chirp[0].shift_to_zoom/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -419412,10 +419495,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_666,
       DI(0) => inst_n_667,
       O(3 downto 0) => \NLW_pre_chirp[0].shift_to_zoom/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2798,
-      S(2) => inst_n_2799,
-      S(1) => inst_n_2800,
-      S(0) => inst_n_2801
+      S(3) => inst_n_2799,
+      S(2) => inst_n_2800,
+      S(1) => inst_n_2801,
+      S(0) => inst_n_2802
     );
 \pre_chirp[0].shift_to_zoom/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -419430,10 +419513,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_670,
       DI(0) => inst_n_671,
       O(3 downto 0) => \NLW_pre_chirp[0].shift_to_zoom/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2794,
-      S(2) => inst_n_2795,
-      S(1) => inst_n_2796,
-      S(0) => inst_n_2797
+      S(3) => inst_n_2795,
+      S(2) => inst_n_2796,
+      S(1) => inst_n_2797,
+      S(0) => inst_n_2798
     );
 \pre_chirp[0].shift_to_zoom/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419451,10 +419534,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].shift_to_zoom/im_reg[23]_i_1_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/im_reg[23]_i_1_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2806,
-      S(2) => inst_n_2807,
-      S(1) => inst_n_2808,
-      S(0) => inst_n_2809
+      S(3) => inst_n_2807,
+      S(2) => inst_n_2808,
+      S(1) => inst_n_2809,
+      S(0) => inst_n_2810
     );
 \pre_chirp[0].shift_to_zoom/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419472,10 +419555,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].shift_to_zoom/im_reg[27]_i_1_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/im_reg[27]_i_1_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_2810,
-      S(2) => inst_n_2811,
-      S(1) => inst_n_2812,
-      S(0) => inst_n_2813
+      S(3) => inst_n_2811,
+      S(2) => inst_n_2812,
+      S(1) => inst_n_2813,
+      S(0) => inst_n_2814
     );
 \pre_chirp[0].shift_to_zoom/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419493,10 +419576,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].shift_to_zoom/im_reg[31]_i_1_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/im_reg[31]_i_1_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_2814,
-      S(2) => inst_n_2815,
-      S(1) => inst_n_2816,
-      S(0) => inst_n_2817
+      S(3) => inst_n_2815,
+      S(2) => inst_n_2816,
+      S(1) => inst_n_2817,
+      S(0) => inst_n_2818
     );
 \pre_chirp[0].shift_to_zoom/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419514,10 +419597,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].shift_to_zoom/im_reg[35]_i_1_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/im_reg[35]_i_1_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_2818,
-      S(2) => inst_n_2819,
-      S(1) => inst_n_2820,
-      S(0) => inst_n_2821
+      S(3) => inst_n_2819,
+      S(2) => inst_n_2820,
+      S(1) => inst_n_2821,
+      S(0) => inst_n_2822
     );
 \pre_chirp[0].shift_to_zoom/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419535,10 +419618,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[0].shift_to_zoom/im_reg[39]_i_1_n_5\,
       O(1) => \pre_chirp[0].shift_to_zoom/im_reg[39]_i_1_n_6\,
       O(0) => \pre_chirp[0].shift_to_zoom/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_2822,
-      S(2) => inst_n_2823,
-      S(1) => inst_n_2824,
-      S(0) => inst_n_2825
+      S(3) => inst_n_2823,
+      S(2) => inst_n_2824,
+      S(1) => inst_n_2825,
+      S(0) => inst_n_2826
     );
 \pre_chirp[1].apply_input_chirp/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419556,10 +419639,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].apply_input_chirp/im_reg[19]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/im_reg[19]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2892,
-      S(2) => inst_n_2893,
-      S(1) => inst_n_2894,
-      S(0) => inst_n_2895
+      S(3) => inst_n_2893,
+      S(2) => inst_n_2894,
+      S(1) => inst_n_2895,
+      S(0) => inst_n_2896
     );
 \pre_chirp[1].apply_input_chirp/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -419574,10 +419657,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_794,
       DI(0) => inst_n_795,
       O(3 downto 0) => \NLW_pre_chirp[1].apply_input_chirp/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2880,
-      S(2) => inst_n_2881,
-      S(1) => inst_n_2882,
-      S(0) => inst_n_2883
+      S(3) => inst_n_2881,
+      S(2) => inst_n_2882,
+      S(1) => inst_n_2883,
+      S(0) => inst_n_2884
     );
 \pre_chirp[1].apply_input_chirp/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -419592,10 +419675,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_798,
       DI(0) => inst_n_799,
       O(3 downto 0) => \NLW_pre_chirp[1].apply_input_chirp/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2876,
-      S(2) => inst_n_2877,
-      S(1) => inst_n_2878,
-      S(0) => inst_n_2879
+      S(3) => inst_n_2877,
+      S(2) => inst_n_2878,
+      S(1) => inst_n_2879,
+      S(0) => inst_n_2880
     );
 \pre_chirp[1].apply_input_chirp/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -419610,10 +419693,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_786,
       DI(0) => inst_n_787,
       O(3 downto 0) => \NLW_pre_chirp[1].apply_input_chirp/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2888,
-      S(2) => inst_n_2889,
-      S(1) => inst_n_2890,
-      S(0) => inst_n_2891
+      S(3) => inst_n_2889,
+      S(2) => inst_n_2890,
+      S(1) => inst_n_2891,
+      S(0) => inst_n_2892
     );
 \pre_chirp[1].apply_input_chirp/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -419628,10 +419711,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_790,
       DI(0) => inst_n_791,
       O(3 downto 0) => \NLW_pre_chirp[1].apply_input_chirp/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2884,
-      S(2) => inst_n_2885,
-      S(1) => inst_n_2886,
-      S(0) => inst_n_2887
+      S(3) => inst_n_2885,
+      S(2) => inst_n_2886,
+      S(1) => inst_n_2887,
+      S(0) => inst_n_2888
     );
 \pre_chirp[1].apply_input_chirp/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419649,10 +419732,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].apply_input_chirp/im_reg[23]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/im_reg[23]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2896,
-      S(2) => inst_n_2897,
-      S(1) => inst_n_2898,
-      S(0) => inst_n_2899
+      S(3) => inst_n_2897,
+      S(2) => inst_n_2898,
+      S(1) => inst_n_2899,
+      S(0) => inst_n_2900
     );
 \pre_chirp[1].apply_input_chirp/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419670,10 +419753,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].apply_input_chirp/im_reg[27]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/im_reg[27]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_2900,
-      S(2) => inst_n_2901,
-      S(1) => inst_n_2902,
-      S(0) => inst_n_2903
+      S(3) => inst_n_2901,
+      S(2) => inst_n_2902,
+      S(1) => inst_n_2903,
+      S(0) => inst_n_2904
     );
 \pre_chirp[1].apply_input_chirp/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419691,10 +419774,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].apply_input_chirp/im_reg[31]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/im_reg[31]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_2904,
-      S(2) => inst_n_2905,
-      S(1) => inst_n_2906,
-      S(0) => inst_n_2907
+      S(3) => inst_n_2905,
+      S(2) => inst_n_2906,
+      S(1) => inst_n_2907,
+      S(0) => inst_n_2908
     );
 \pre_chirp[1].apply_input_chirp/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419712,10 +419795,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].apply_input_chirp/im_reg[35]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/im_reg[35]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_2908,
-      S(2) => inst_n_2909,
-      S(1) => inst_n_2910,
-      S(0) => inst_n_2911
+      S(3) => inst_n_2909,
+      S(2) => inst_n_2910,
+      S(1) => inst_n_2911,
+      S(0) => inst_n_2912
     );
 \pre_chirp[1].apply_input_chirp/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419733,10 +419816,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].apply_input_chirp/im_reg[39]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/im_reg[39]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_2912,
-      S(2) => inst_n_2913,
-      S(1) => inst_n_2914,
-      S(0) => inst_n_2915
+      S(3) => inst_n_2913,
+      S(2) => inst_n_2914,
+      S(1) => inst_n_2915,
+      S(0) => inst_n_2916
     );
 \pre_chirp[1].apply_input_chirp/result_reg[11]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419751,10 +419834,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].apply_input_chirp/result_reg[11]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/result_reg[11]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/result_reg[11]_i_1_n_7\,
-      S(3) => inst_n_2932,
-      S(2) => inst_n_2933,
-      S(1) => inst_n_2934,
-      S(0) => inst_n_2935
+      S(3) => inst_n_2933,
+      S(2) => inst_n_2934,
+      S(1) => inst_n_2935,
+      S(0) => inst_n_2936
     );
 \pre_chirp[1].apply_input_chirp/result_reg[15]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419769,10 +419852,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].apply_input_chirp/result_reg[15]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/result_reg[15]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/result_reg[15]_i_1_n_7\,
-      S(3) => inst_n_2928,
-      S(2) => inst_n_2929,
-      S(1) => inst_n_2930,
-      S(0) => inst_n_2931
+      S(3) => inst_n_2929,
+      S(2) => inst_n_2930,
+      S(1) => inst_n_2931,
+      S(0) => inst_n_2932
     );
 \pre_chirp[1].apply_input_chirp/result_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419787,10 +419870,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].apply_input_chirp/result_reg[19]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/result_reg[19]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/result_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2924,
-      S(2) => inst_n_2925,
-      S(1) => inst_n_2926,
-      S(0) => inst_n_2927
+      S(3) => inst_n_2925,
+      S(2) => inst_n_2926,
+      S(1) => inst_n_2927,
+      S(0) => inst_n_2928
     );
 \pre_chirp[1].apply_input_chirp/result_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419805,10 +419888,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].apply_input_chirp/result_reg[23]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/result_reg[23]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/result_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2920,
-      S(2) => inst_n_2921,
-      S(1) => inst_n_2922,
-      S(0) => inst_n_2923
+      S(3) => inst_n_2921,
+      S(2) => inst_n_2922,
+      S(1) => inst_n_2923,
+      S(0) => inst_n_2924
     );
 \pre_chirp[1].apply_input_chirp/result_reg[28]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419822,7 +419905,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \pre_chirp[1].apply_input_chirp/re\(17),
       O(3 downto 0) => \pre_chirp[1].apply_input_chirp/result0\(3 downto 0),
       S(3 downto 1) => \pre_chirp[1].apply_input_chirp/re\(20 downto 18),
-      S(0) => inst_n_2965
+      S(0) => inst_n_2966
     );
 \pre_chirp[1].apply_input_chirp/result_reg[32]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419857,15 +419940,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_2940,
+      DI(0) => inst_n_2941,
       O(3) => \pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_4\,
       O(2) => \pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/result_reg[3]_i_1_n_7\,
-      S(3) => inst_n_2916,
-      S(2) => inst_n_2917,
-      S(1) => inst_n_2918,
-      S(0) => inst_n_2919
+      S(3) => inst_n_2917,
+      S(2) => inst_n_2918,
+      S(1) => inst_n_2919,
+      S(0) => inst_n_2920
     );
 \pre_chirp[1].apply_input_chirp/result_reg[40]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -419916,10 +419999,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].apply_input_chirp/result_reg[7]_i_1_n_5\,
       O(1) => \pre_chirp[1].apply_input_chirp/result_reg[7]_i_1_n_6\,
       O(0) => \pre_chirp[1].apply_input_chirp/result_reg[7]_i_1_n_7\,
-      S(3) => inst_n_2936,
-      S(2) => inst_n_2937,
-      S(1) => inst_n_2938,
-      S(0) => inst_n_2939
+      S(3) => inst_n_2937,
+      S(2) => inst_n_2938,
+      S(1) => inst_n_2939,
+      S(0) => inst_n_2940
     );
 \pre_chirp[1].shift_to_zoom/ad_reg_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -419993,7 +420076,7 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(0) => \pre_chirp[1].shift_to_zoom/re\(17),
       O(3 downto 0) => \pre_chirp[1].shift_to_zoom/result0\(3 downto 0),
       S(3 downto 1) => \pre_chirp[1].shift_to_zoom/re\(20 downto 18),
-      S(0) => inst_n_3055
+      S(0) => inst_n_3056
     );
 \pre_chirp[1].shift_to_zoom/bc_reg_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -420008,10 +420091,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/bc_reg_i_2_n_7\,
-      S(3) => inst_n_3010,
-      S(2) => inst_n_3011,
-      S(1) => inst_n_3012,
-      S(0) => inst_n_3013
+      S(3) => inst_n_3011,
+      S(2) => inst_n_3012,
+      S(1) => inst_n_3013,
+      S(0) => inst_n_3014
     );
 \pre_chirp[1].shift_to_zoom/bc_reg_i_3\: unisim.vcomponents.CARRY4
      port map (
@@ -420026,10 +420109,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/bc_reg_i_3_n_7\,
-      S(3) => inst_n_3014,
-      S(2) => inst_n_3015,
-      S(1) => inst_n_3016,
-      S(0) => inst_n_3017
+      S(3) => inst_n_3015,
+      S(2) => inst_n_3016,
+      S(1) => inst_n_3017,
+      S(0) => inst_n_3018
     );
 \pre_chirp[1].shift_to_zoom/bc_reg_i_4\: unisim.vcomponents.CARRY4
      port map (
@@ -420044,10 +420127,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/bc_reg_i_4_n_7\,
-      S(3) => inst_n_3018,
-      S(2) => inst_n_3019,
-      S(1) => inst_n_3020,
-      S(0) => inst_n_3021
+      S(3) => inst_n_3019,
+      S(2) => inst_n_3020,
+      S(1) => inst_n_3021,
+      S(0) => inst_n_3022
     );
 \pre_chirp[1].shift_to_zoom/bc_reg_i_5\: unisim.vcomponents.CARRY4
      port map (
@@ -420062,10 +420145,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/bc_reg_i_5_n_7\,
-      S(3) => inst_n_3022,
-      S(2) => inst_n_3023,
-      S(1) => inst_n_3024,
-      S(0) => inst_n_3025
+      S(3) => inst_n_3023,
+      S(2) => inst_n_3024,
+      S(1) => inst_n_3025,
+      S(0) => inst_n_3026
     );
 \pre_chirp[1].shift_to_zoom/bc_reg_i_6\: unisim.vcomponents.CARRY4
      port map (
@@ -420080,10 +420163,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/bc_reg_i_6_n_7\,
-      S(3) => inst_n_3026,
-      S(2) => inst_n_3027,
-      S(1) => inst_n_3028,
-      S(0) => inst_n_3029
+      S(3) => inst_n_3027,
+      S(2) => inst_n_3028,
+      S(1) => inst_n_3029,
+      S(0) => inst_n_3030
     );
 \pre_chirp[1].shift_to_zoom/bc_reg_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -420094,15 +420177,15 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       CO(0) => \pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_3\,
       CYINIT => '0',
       DI(3 downto 1) => B"000",
-      DI(0) => inst_n_3030,
+      DI(0) => inst_n_3031,
       O(3) => \pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_4\,
       O(2) => \pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/bc_reg_i_7_n_7\,
-      S(3) => inst_n_3006,
-      S(2) => inst_n_3007,
-      S(1) => inst_n_3008,
-      S(0) => inst_n_3009
+      S(3) => inst_n_3007,
+      S(2) => inst_n_3008,
+      S(1) => inst_n_3009,
+      S(0) => inst_n_3010
     );
 \pre_chirp[1].shift_to_zoom/im_reg[19]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -420120,10 +420203,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].shift_to_zoom/im_reg[19]_i_1_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/im_reg[19]_i_1_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/im_reg[19]_i_1_n_7\,
-      S(3) => inst_n_2982,
-      S(2) => inst_n_2983,
-      S(1) => inst_n_2984,
-      S(0) => inst_n_2985
+      S(3) => inst_n_2983,
+      S(2) => inst_n_2984,
+      S(1) => inst_n_2985,
+      S(0) => inst_n_2986
     );
 \pre_chirp[1].shift_to_zoom/im_reg[19]_i_12\: unisim.vcomponents.CARRY4
      port map (
@@ -420138,10 +420221,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_754,
       DI(0) => inst_n_755,
       O(3 downto 0) => \NLW_pre_chirp[1].shift_to_zoom/im_reg[19]_i_12_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2970,
-      S(2) => inst_n_2971,
-      S(1) => inst_n_2972,
-      S(0) => inst_n_2973
+      S(3) => inst_n_2971,
+      S(2) => inst_n_2972,
+      S(1) => inst_n_2973,
+      S(0) => inst_n_2974
     );
 \pre_chirp[1].shift_to_zoom/im_reg[19]_i_17\: unisim.vcomponents.CARRY4
      port map (
@@ -420156,10 +420239,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_758,
       DI(0) => inst_n_759,
       O(3 downto 0) => \NLW_pre_chirp[1].shift_to_zoom/im_reg[19]_i_17_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2966,
-      S(2) => inst_n_2967,
-      S(1) => inst_n_2968,
-      S(0) => inst_n_2969
+      S(3) => inst_n_2967,
+      S(2) => inst_n_2968,
+      S(1) => inst_n_2969,
+      S(0) => inst_n_2970
     );
 \pre_chirp[1].shift_to_zoom/im_reg[19]_i_2\: unisim.vcomponents.CARRY4
      port map (
@@ -420174,10 +420257,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_746,
       DI(0) => inst_n_747,
       O(3 downto 0) => \NLW_pre_chirp[1].shift_to_zoom/im_reg[19]_i_2_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2978,
-      S(2) => inst_n_2979,
-      S(1) => inst_n_2980,
-      S(0) => inst_n_2981
+      S(3) => inst_n_2979,
+      S(2) => inst_n_2980,
+      S(1) => inst_n_2981,
+      S(0) => inst_n_2982
     );
 \pre_chirp[1].shift_to_zoom/im_reg[19]_i_7\: unisim.vcomponents.CARRY4
      port map (
@@ -420192,10 +420275,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       DI(1) => inst_n_750,
       DI(0) => inst_n_751,
       O(3 downto 0) => \NLW_pre_chirp[1].shift_to_zoom/im_reg[19]_i_7_O_UNCONNECTED\(3 downto 0),
-      S(3) => inst_n_2974,
-      S(2) => inst_n_2975,
-      S(1) => inst_n_2976,
-      S(0) => inst_n_2977
+      S(3) => inst_n_2975,
+      S(2) => inst_n_2976,
+      S(1) => inst_n_2977,
+      S(0) => inst_n_2978
     );
 \pre_chirp[1].shift_to_zoom/im_reg[23]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -420213,10 +420296,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].shift_to_zoom/im_reg[23]_i_1_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/im_reg[23]_i_1_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/im_reg[23]_i_1_n_7\,
-      S(3) => inst_n_2986,
-      S(2) => inst_n_2987,
-      S(1) => inst_n_2988,
-      S(0) => inst_n_2989
+      S(3) => inst_n_2987,
+      S(2) => inst_n_2988,
+      S(1) => inst_n_2989,
+      S(0) => inst_n_2990
     );
 \pre_chirp[1].shift_to_zoom/im_reg[27]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -420234,10 +420317,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].shift_to_zoom/im_reg[27]_i_1_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/im_reg[27]_i_1_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/im_reg[27]_i_1_n_7\,
-      S(3) => inst_n_2990,
-      S(2) => inst_n_2991,
-      S(1) => inst_n_2992,
-      S(0) => inst_n_2993
+      S(3) => inst_n_2991,
+      S(2) => inst_n_2992,
+      S(1) => inst_n_2993,
+      S(0) => inst_n_2994
     );
 \pre_chirp[1].shift_to_zoom/im_reg[31]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -420255,10 +420338,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].shift_to_zoom/im_reg[31]_i_1_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/im_reg[31]_i_1_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/im_reg[31]_i_1_n_7\,
-      S(3) => inst_n_2994,
-      S(2) => inst_n_2995,
-      S(1) => inst_n_2996,
-      S(0) => inst_n_2997
+      S(3) => inst_n_2995,
+      S(2) => inst_n_2996,
+      S(1) => inst_n_2997,
+      S(0) => inst_n_2998
     );
 \pre_chirp[1].shift_to_zoom/im_reg[35]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -420276,10 +420359,10 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].shift_to_zoom/im_reg[35]_i_1_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/im_reg[35]_i_1_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/im_reg[35]_i_1_n_7\,
-      S(3) => inst_n_2998,
-      S(2) => inst_n_2999,
-      S(1) => inst_n_3000,
-      S(0) => inst_n_3001
+      S(3) => inst_n_2999,
+      S(2) => inst_n_3000,
+      S(1) => inst_n_3001,
+      S(0) => inst_n_3002
     );
 \pre_chirp[1].shift_to_zoom/im_reg[39]_i_1\: unisim.vcomponents.CARRY4
      port map (
@@ -420297,9 +420380,9 @@ inst: entity work.system_iq_fft_czt_axi_0_0_iq_fft_czt_axi
       O(2) => \pre_chirp[1].shift_to_zoom/im_reg[39]_i_1_n_5\,
       O(1) => \pre_chirp[1].shift_to_zoom/im_reg[39]_i_1_n_6\,
       O(0) => \pre_chirp[1].shift_to_zoom/im_reg[39]_i_1_n_7\,
-      S(3) => inst_n_3002,
-      S(2) => inst_n_3003,
-      S(1) => inst_n_3004,
-      S(0) => inst_n_3005
+      S(3) => inst_n_3003,
+      S(2) => inst_n_3004,
+      S(1) => inst_n_3005,
+      S(0) => inst_n_3006
     );
 end STRUCTURE;

@@ -222,6 +222,10 @@ set rc [catch {
   create_msg_db place_design.pb
 OPTRACE "read constraints: place_design" START { }
 OPTRACE "read constraints: place_design" END { }
+OPTRACE "read incremental checkpoint" START { }
+  read_checkpoint -auto_incremental  -incremental C:/Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.srcs/utils_1/imports/impl_1/system_top_routed.dcp
+  catch { report_incremental_reuse -file system_top_incremental_reuse_pre_placed.rpt }
+OPTRACE "read incremental checkpoint" END { }
   if { [llength [get_debug_cores -quiet] ] > 0 }  { 
 OPTRACE "implement_debug_core" START { }
     implement_debug_core 
