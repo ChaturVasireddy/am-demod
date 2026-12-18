@@ -138,15 +138,19 @@ module tb_iq_fft_czt_axi;
     endtask
 
     task automatic run_tone(input real hz, input integer level, input integer mirror,
-                            input real max_error);
+                            input real max_error, input bit hardware_start);
         reg [31:0] status, frequency, amplitude, bin_word, cycles;
         real freq_error, amp_error;
         begin
             first_sample_ns = 0;
             scope_rise_ns = 0;
             scope_fall_ns = 0;
-            @(posedge trigger_in);
-            wait (dut.capture_request);
+            if (hardware_start) begin
+                @(posedge trigger_in);
+                wait (dut.capture_request);
+            end else begin
+                axi_write(0, 1, 4'hf, 0, 1);
+            end
             axi_read(4, 0, status);
             if (status !== 5) $fatal(1, "expected BUSY and ACQUIRING, got %h", status);
             if (czt_scope !== 0) $fatal(1, "Scope marker rose before the first sample");
@@ -209,18 +213,16 @@ module tb_iq_fft_czt_axi;
         axi_write(0, 1, 4'h0, 0, 0);
         axi_read(4, 0, data);
         if (data !== 0) $fatal(1, "START with disabled strobe changed the state");
-        axi_write(0, 1, 4'hf, 2, 1);
-        axi_read(4, 0, data);
-        if (data !== 0) $fatal(1, "Rejected PS START changed the idle state");
+        run_tone(499013.6, 12000, 0, 6.0, 0);
+        run_tone(200032.7, 8000, 0, 6.0, 0);
+        run_tone(1799976.3, 11000, 0, 6.0, 0);
+        // A stronger negative-frequency image stays outside the search band.
+        run_tone(1021370.1, 6000, 13000, 6.0, 0);
+        run_tone(1267164.2, 32000, 0, 6.0, 0);
+        run_tone(0.0, 0, 0, 0.0, 0);
         @(negedge clk);
         #1 trigger_resetn = 1;
-        run_tone(499013.6, 12000, 0, 6.0);
-        run_tone(200032.7, 8000, 0, 6.0);
-        run_tone(1799976.3, 11000, 0, 6.0);
-        // A stronger negative-frequency image stays outside the search band.
-        run_tone(1021370.1, 6000, 13000, 6.0);
-        run_tone(1267164.2, 32000, 0, 6.0);
-        run_tone(0.0, 0, 0, 0.0);
+        run_tone(499013.6, 12000, 0, 6.0, 1);
         repeat (10) @(negedge clk);
         if (!trigger_in || dut.busy)
             $fatal(1, "A held-high trigger started a second frame");
@@ -235,7 +237,7 @@ module tb_iq_fft_czt_axi;
     end
 
     initial begin
-        #7000000;
+        #4000000;
         $fatal(1, "simulation timeout");
     end
 endmodule

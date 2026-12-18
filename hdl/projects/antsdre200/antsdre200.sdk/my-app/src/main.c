@@ -429,6 +429,7 @@ struct ad9361_rf_phy *ad9361_phy_b;
 #endif
 
 #define CZT_BASEADDR     0x43C00000U
+#define CZT_CONTROL      (CZT_BASEADDR + 0x00U)
 #define CZT_STATUS       (CZT_BASEADDR + 0x04U)
 #define CZT_FREQUENCY    (CZT_BASEADDR + 0x08U)
 #define CZT_AMPLITUDE    (CZT_BASEADDR + 0x0CU)
@@ -439,24 +440,23 @@ struct ad9361_rf_phy *ad9361_phy_b;
 
 static int czt_print_peak(void)
 {
-	uint32_t status = 0;
-	uint32_t freq_millihz, amp_q8;
-	unsigned int poll;
+	uint32_t status = Xil_In32(CZT_STATUS);
 
-	for (poll = 0; poll < 2000; ++poll) {
-		status = Xil_In32(CZT_STATUS);
-		if ((status & (CZT_BUSY | CZT_DONE)) == CZT_DONE) {
-			freq_millihz = Xil_In32(CZT_FREQUENCY);
-			amp_q8 = Xil_In32(CZT_AMPLITUDE);
-			/* Retry if the next hardware capture began during the reads. */
-			if (Xil_In32(CZT_STATUS) == status)
-				break;
-		}
-		no_os_udelay(50);
+	if (status & CZT_BUSY) {
+		printf("CZT busy (status 0x%08" PRIx32 ")\r\n", status);
+		return 1;
 	}
 
-	if (poll == 2000) {
-		printf("Timed out waiting for a hardware-triggered CZT result (status 0x%08" PRIx32 ")\r\n", status);
+	Xil_Out32(CZT_CONTROL, 1U);
+	for (unsigned int ms = 0; ms < 100; ++ms) {
+		status = Xil_In32(CZT_STATUS);
+		if (status & CZT_DONE)
+			break;
+		no_os_mdelay(1);
+	}
+
+	if (!(status & CZT_DONE)) {
+		printf("CZT capture timed out (status 0x%08" PRIx32 ")\r\n", status);
 		return 1;
 	}
 	if (!(status & CZT_RESULT_VALID)) {
@@ -464,6 +464,8 @@ static int czt_print_peak(void)
 		return 0;
 	}
 
+	const uint32_t freq_millihz = Xil_In32(CZT_FREQUENCY);
+	const uint32_t amp_q8 = Xil_In32(CZT_AMPLITUDE);
 	const uint32_t amp_fraction = ((amp_q8 % 256U) * 1000U + 128U) / 256U;
 
 	printf("Frequency %" PRIu32 ".%03" PRIu32 " Hz (baseband), "
