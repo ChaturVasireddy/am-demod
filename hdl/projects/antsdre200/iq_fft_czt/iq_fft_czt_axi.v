@@ -143,16 +143,18 @@ module iq_fft_czt_axi (
         PREP_RESULT = 14, SQRT_RESULT = 15, PUBLISH = 16;
     reg [4:0] state;
     wire busy = state != IDLE || capture_ack_sync[1];
-    reg result_done, result_valid;
-    reg [31:0] frequency_millihz;
-    reg [24:0] amplitude_q8;
-    reg [10:0] coarse_bin;
-    reg [9:0] fine_bin;
-    reg [31:0] elapsed, processing_cycles;
+    reg second_frame;
+    reg result_done;
+    reg [31:0] result_sequence, elapsed;
+    // Save the first result until the complete pair can be published.
+    reg [127:0] first_frame_result, result1, result2;
+    reg first_frame_valid, valid1, valid2;
     reg [10:0] coarse_peak;
 
     localparam [5:0] CONTROL = 6'h00, STATUS = 6'h04, FREQUENCY = 6'h08,
-        AMPLITUDE = 6'h0c, BINS = 6'h10, CYCLES = 6'h14, CORE_ID = 6'h18;
+        AMPLITUDE = 6'h0c, BINS = 6'h10, CYCLES = 6'h14, CORE_ID = 6'h18,
+        FREQUENCY2 = 6'h20, AMPLITUDE2 = 6'h24,
+        BINS2 = 6'h28, CYCLES2 = 6'h2c, RESULT_SEQUENCE = 6'h30;
     reg aw_pending, w_pending, command_strobed;
     reg [5:0] write_address;
     reg [1:0] command;
@@ -196,7 +198,7 @@ module iq_fft_czt_axi (
                 w_pending <= 0;
                 s_axi_bvalid <= 1;
                 s_axi_bresp <= write_address != CONTROL ||
-                    (command_strobed && command[0] && busy) ? 2'b10 : 2'b00;
+                    (software_start && busy) ? 2'b10 : 2'b00;
             end
 
             if (s_axi_rvalid && s_axi_rready) s_axi_rvalid <= 0;
@@ -205,12 +207,18 @@ module iq_fft_czt_axi (
                 s_axi_rresp <= 0;
                 case (s_axi_araddr)
                     CONTROL: s_axi_rdata <= 0;
-                    STATUS: s_axi_rdata <= {28'b0, result_valid, state == ACQUIRE, result_done, busy};
-                    FREQUENCY: s_axi_rdata <= frequency_millihz;
-                    AMPLITUDE: s_axi_rdata <= {7'b0, amplitude_q8};
-                    BINS: s_axi_rdata <= {6'b0, fine_bin, 5'b0, coarse_bin};
-                    CYCLES: s_axi_rdata <= processing_cycles;
-                    CORE_ID: s_axi_rdata <= 32'h435a5401;
+                    STATUS: s_axi_rdata <= {27'b0, valid2, valid1,
+                                            state == ACQUIRE, result_done, busy};
+                    FREQUENCY: s_axi_rdata <= result1[31:0];
+                    AMPLITUDE: s_axi_rdata <= result1[63:32];
+                    BINS: s_axi_rdata <= result1[95:64];
+                    CYCLES: s_axi_rdata <= result1[127:96];
+                    CORE_ID: s_axi_rdata <= 32'h435a5403;
+                    FREQUENCY2: s_axi_rdata <= result2[31:0];
+                    AMPLITUDE2: s_axi_rdata <= result2[63:32];
+                    BINS2: s_axi_rdata <= result2[95:64];
+                    CYCLES2: s_axi_rdata <= result2[127:96];
+                    RESULT_SEQUENCE: s_axi_rdata <= result_sequence;
                     default: begin
                         s_axi_rdata <= 0;
                         s_axi_rresp <= 2'b10;
@@ -284,7 +292,7 @@ module iq_fft_czt_axi (
     reg [9:0] host_tag [0:6];
     wire scanning = state == SCAN_COARSE || state == SCAN_FINE;
     wire kernel_pass = state == APPLY_KERNEL;
-    wire [9:0] host_stop = state == SCAN_COARSE ? 10'd460 :
+    wire [9:0] host_stop = state == SCAN_COARSE ? 10'd230 :
                            state == SCAN_FINE ? 10'd511 : 10'd1023;
     wire host_issue = (scanning || kernel_pass) && host_count <= {1'b0, host_stop};
     wire [49:0] fft_q0, fft_q1;
@@ -325,10 +333,10 @@ module iq_fft_czt_axi (
     wire [10:0] index1 = {host_tag[5], 1'b1};
     // At either band edge the CZT grid crosses the requested passband.
     // Restrict the peak comparison to points inside 200 kHz..1.8 MHz.
-    wire [10:0] scan_min = state == SCAN_COARSE ? 11'd103 :
-                          coarse_peak == 103 ? 11'd205 : 11'd0;
-    wire [10:0] scan_max = state == SCAN_COARSE ? 11'd921 :
-                          coarse_peak == 921 ? 11'd818 : 11'd1023;
+    wire [10:0] scan_min = state == SCAN_COARSE ? 11'd52 :
+                          coarse_peak == 52 ? 11'd103 : 11'd0;
+    wire [10:0] scan_max = state == SCAN_COARSE ? 11'd460 :
+                          coarse_peak == 460 ? 11'd920 : 11'd1023;
     wire accept0 = index0 >= scan_min && index0 <= scan_max;
     wire accept1 = index1 >= scan_min && index1 <= scan_max;
     reg [49:0] pair_power, peak_power;
@@ -345,8 +353,13 @@ module iq_fft_czt_axi (
     wire [26:0] sqrt_trial = {sqrt_root, 2'b01};
     wire sqrt_bit = sqrt_shifted >= sqrt_trial;
     reg [31:0] coarse_millihz;
-    reg [37:0] fine_millihz_q16;
-    wire [37:0] fine_millihz_round = fine_millihz_q16 + 38'd32768;
+    reg [38:0] fine_millihz_q16;
+    wire [38:0] fine_millihz_round = fine_millihz_q16 + 39'd32768;
+    wire [31:0] frame_frequency = peak_power != 0 ?
+        coarse_millihz + {9'b0, fine_millihz_round[38:16]} : 32'b0;
+    wire [31:0] frame_bins = {6'b0, peak_bin[9:0], 5'b0, coarse_peak};
+    wire [31:0] frame_cycles = elapsed + 1'b1;
+    wire [127:0] frame_result = {frame_cycles, frame_bins, 7'b0, sqrt_root, frame_frequency};
 
     integer p;
     always @(posedge clk) begin
@@ -382,16 +395,17 @@ module iq_fft_czt_axi (
             state <= IDLE;
             capture_request <= 0;
             czt_scope <= 0;
+            second_frame <= 0;
             result_done <= 0;
-            result_valid <= 0;
-            frequency_millihz <= 0;
-            amplitude_q8 <= 0;
-            coarse_bin <= 0;
-            fine_bin <= 0;
-            processing_cycles <= 0;
+            result_sequence <= 0;
+            valid1 <= 0;
+            valid2 <= 0;
+            result1 <= 0;
+            result2 <= 0;
         end else begin
             if (clear_done) result_done <= 0;
-            if (state != IDLE && state != ACQUIRE) elapsed <= elapsed + 1'b1;
+            if (state >= LOAD_COARSE && state <= SQRT_RESULT)
+                elapsed <= elapsed + 1'b1;
             if (load_issue) load_count <= load_count + 1'b1;
             if (pre_issue) begin
                 phase_even <= phase_even + phase_step;
@@ -405,8 +419,8 @@ module iq_fft_czt_axi (
             case (state)
                 IDLE: if (start) begin
                     capture_request <= 1;
+                    second_frame <= 0;
                     result_done <= 0;
-                    result_valid <= 0;
                     state <= ACQUIRE;
                 end
                 ACQUIRE: begin
@@ -421,7 +435,7 @@ module iq_fft_czt_axi (
                 LOAD_COARSE: if (coarse_write && load_tag[0] == 511) state <= START_COARSE;
                 START_COARSE: state <= FFT_COARSE;
                 FFT_COARSE: if (fft_done) begin
-                    host_count <= 11'd51;
+                    host_count <= 11'd26;
                     peak_bin <= 2047;
                     peak_power <= 0;
                     state <= SCAN_COARSE;
@@ -455,8 +469,10 @@ module iq_fft_czt_axi (
                     sqrt_step <= 0;
                     sqrt_root <= 0;
                     sqrt_remainder <= 0;
-                    coarse_millihz <= zoom_start * 21'd1953125;
-                    fine_millihz_q16 <= peak_bin[9:0] * 28'd250244379;
+                    // At 8 MSPS, the coarse spacing is 3906250 mHz
+                    // and the fine spacing is 7812500 / 1023 mHz (Q16).
+                    coarse_millihz <= zoom_start * 22'd3906250;
+                    fine_millihz_q16 <= peak_bin[9:0] * 29'd500488759;
                     state <= SQRT_RESULT;
                 end
                 SQRT_RESULT: begin
@@ -467,16 +483,24 @@ module iq_fft_czt_axi (
                     if (sqrt_step == 24) state <= PUBLISH;
                 end
                 PUBLISH: begin
-                    czt_scope <= 0;
-                    result_valid <= |peak_power;
-                    frequency_millihz <= peak_power != 0 ?
-                        coarse_millihz + {10'b0, fine_millihz_round[37:16]} : 32'b0;
-                    amplitude_q8 <= sqrt_root;
-                    coarse_bin <= coarse_peak;
-                    fine_bin <= peak_bin[9:0];
-                    processing_cycles <= elapsed + 1'b1;
-                    result_done <= 1;
-                    state <= IDLE;
+                    if (!second_frame) begin
+                        if (!capture_ack_sync[1]) begin
+                            first_frame_result <= frame_result;
+                            first_frame_valid <= |peak_power;
+                            capture_request <= 1;
+                            second_frame <= 1;
+                            state <= ACQUIRE;
+                        end
+                    end else begin
+                        result1 <= first_frame_result;
+                        result2 <= frame_result;
+                        valid1 <= first_frame_valid;
+                        valid2 <= |peak_power;
+                        result_sequence <= result_sequence + 1'b1;
+                        result_done <= 1;
+                        czt_scope <= 0;
+                        state <= IDLE;
+                    end
                 end
                 default: state <= IDLE;
             endcase

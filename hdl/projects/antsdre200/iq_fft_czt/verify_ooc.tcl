@@ -1,7 +1,7 @@
 # Run from a Vivado command prompt. See README.md for arguments and limits.
 set source_dir [file dirname [file normalize [info script]]]
 set output_dir [file normalize [expr {$argc > 0 ? [lindex $argv 0] : "iq_czt_ooc"}]]
-set adc_period [expr {$argc > 1 ? [lindex $argv 1] : 62.5}]
+set adc_period [expr {$argc > 1 ? [lindex $argv 1] : 31.25}]
 if {![string is double -strict $adc_period] || $adc_period <= 0} {
     error "ADC clock period must be positive and expressed in ns"
 }

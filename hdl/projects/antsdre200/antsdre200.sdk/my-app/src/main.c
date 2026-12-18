@@ -428,48 +428,43 @@ struct ad9361_rf_phy *ad9361_phy;
 struct ad9361_rf_phy *ad9361_phy_b;
 #endif
 
-#define CZT_BASEADDR     0x43C00000U
-#define CZT_STATUS       (CZT_BASEADDR + 0x04U)
-#define CZT_FREQUENCY    (CZT_BASEADDR + 0x08U)
-#define CZT_AMPLITUDE    (CZT_BASEADDR + 0x0CU)
-#define CZT_CORE_ID      (CZT_BASEADDR + 0x18U)
-#define CZT_BUSY         (1U << 0)
-#define CZT_DONE         (1U << 1)
-#define CZT_RESULT_VALID (1U << 3)
+#define CZT_BASEADDR   0x43C00000U
+#define CZT_FREQ1      (CZT_BASEADDR + 0x08U)
+#define CZT_AMP1       (CZT_BASEADDR + 0x0CU)
+#define CZT_CORE_ID    (CZT_BASEADDR + 0x18U)
+#define CZT_FREQ2      (CZT_BASEADDR + 0x20U)
+#define CZT_AMP2       (CZT_BASEADDR + 0x24U)
+#define CZT_SEQUENCE   (CZT_BASEADDR + 0x30U)
 
 static int czt_print_peak(void)
 {
-	uint32_t status = 0;
-	uint32_t freq_millihz = 0, amp_q8 = 0;
-	unsigned int poll;
+	static uint32_t last_sequence;
 
-	for (poll = 0; poll < 2000; ++poll) {
-		status = Xil_In32(CZT_STATUS);
-		if ((status & (CZT_BUSY | CZT_DONE)) == CZT_DONE) {
-			freq_millihz = Xil_In32(CZT_FREQUENCY);
-			amp_q8 = Xil_In32(CZT_AMPLITUDE);
-			/* Retry if a new capture started during the result reads. */
-			if (Xil_In32(CZT_STATUS) == status)
-				break;
+	for (unsigned int poll = 0; poll < 2000; ++poll) {
+		const uint32_t sequence = Xil_In32(CZT_SEQUENCE);
+		if (sequence != last_sequence) {
+			const uint32_t amp1 = Xil_In32(CZT_AMP1);
+			const uint32_t freq1 = Xil_In32(CZT_FREQ1);
+			const uint32_t amp2 = Xil_In32(CZT_AMP2);
+			const uint32_t freq2 = Xil_In32(CZT_FREQ2);
+
+			/* Retry if the FPGA published a new pair during the reads. */
+			if (Xil_In32(CZT_SEQUENCE) == sequence) {
+				last_sequence = sequence;
+				printf("AMP1=%" PRIu32 ".%03" PRIu32 " FREQ1=%" PRIu32 ".%03" PRIu32
+				       " AMP2=%" PRIu32 ".%03" PRIu32 " FREQ2=%" PRIu32 ".%03" PRIu32 "\r\n",
+				       amp1 / 256U, ((amp1 % 256U) * 1000U + 128U) / 256U,
+				       freq1 / 1000U, freq1 % 1000U,
+				       amp2 / 256U, ((amp2 % 256U) * 1000U + 128U) / 256U,
+				       freq2 / 1000U, freq2 % 1000U);
+				return 0;
+			}
 		}
 		no_os_udelay(50);
 	}
 
-	if (poll == 2000) {
-		printf("Timed out waiting for a hardware-triggered CZT result (status 0x%08" PRIx32 ")\r\n", status);
-		return 1;
-	}
-	if (!(status & CZT_RESULT_VALID)) {
-		printf("No peak in this capture\r\n");
-		return 0;
-	}
-
-	const uint32_t amp_fraction = ((amp_q8 % 256U) * 1000U + 128U) / 256U;
-
-	printf("Frequency %" PRIu32 ".%03" PRIu32 " Hz (baseband), "
-	       "amplitude %" PRIu32 ".%03" PRIu32 " ADC counts	 gain 50	",
-	       freq_millihz / 1000U, freq_millihz % 1000U, amp_q8 / 256U, amp_fraction);
-	return 0;
+	printf("Timed out waiting for a CZT result pair\r\n");
+	return 1;
 }
 
 int main(void)
@@ -566,26 +561,6 @@ int main(void)
 		printf("RX LO frequency: %" PRIu64 " Hz\n", rx_lo_freq_hz);
 	}
 
-	for (uint8_t rx_channel = 0; rx_channel < 2; rx_channel++)
-	{
-		status = ad9361_set_rx_gain_control_mode(ad9361_phy, rx_channel,
-												 RF_GAIN_MGC);
-		if (status < 0)
-		{
-			printf("Failed to set RX%u manual gain mode: %" PRIi32 "\n",
-				   rx_channel + 1, status);
-			return status;
-		}
-
-		status = ad9361_set_rx_rf_gain(ad9361_phy, rx_channel, 50);
-		if (status < 0)
-		{
-			printf("Failed to set RX%u gain to 50 dB: %" PRIi32 "\n",
-				   rx_channel + 1, status);
-			return status;
-		}
-	}
-
 	status = ad9361_set_rx_quad_track_en_dis(ad9361_phy, 0);
 	if (status < 0)
 	{
@@ -608,20 +583,6 @@ int main(void)
 		printf("Failed to disable RX baseband DC tracking: %" PRIi32 "\n",
 			   status);
 		return status;
-	}
-	uint8_t rx1_gain_control_mode;
-	status = ad9361_get_rx_gain_control_mode(ad9361_phy, 0, &rx1_gain_control_mode);
-	if (status < 0)
-	{
-		printf("Failed to read RX1 gain control mode: %" PRIi32 "\n", status);
-	}
-	else
-	{
-		printf("RX1 gain control mode: %s\n",
-			   rx1_gain_control_mode == RF_GAIN_MGC ? "manual" : rx1_gain_control_mode == RF_GAIN_FASTATTACK_AGC ? "fast AGC"
-															 : rx1_gain_control_mode == RF_GAIN_SLOWATTACK_AGC	 ? "slow AGC"
-															 : rx1_gain_control_mode == RF_GAIN_HYBRID_AGC		 ? "hybrid AGC"
-																												 : "unknown");
 	}
 
 	uint8_t rx_quad_track_enabled;
@@ -688,8 +649,22 @@ int main(void)
 		return 1;
 	}
 
+	/* ad9361_init configures MGC for RX1 and RX2. Verify the chip register. */
+	status = ad9361_spi_read(ad9361_phy->spi, REG_AGC_CONFIG_1);
+	if (status < 0) {
+		printf("Failed to read AD9361 gain control mode: %" PRIi32 "\r\n", status);
+		return status;
+	}
+	if ((status & (RX1_GAIN_CTRL_SETUP(RX_GAIN_CTL_MASK) |
+		       RX2_GAIN_CTRL_SETUP(RX_GAIN_CTL_MASK))) !=
+	    (RX1_GAIN_CTRL_SETUP(RX_GAIN_CTL_MGC) | RX2_GAIN_CTRL_SETUP(RX_GAIN_CTL_MGC))) {
+		printf("Expected MGC on AD9361 RX1 and RX2 (AGC_CONFIG_1=0x%02" PRIx32 ")\r\n",
+		       (uint32_t)status);
+		return 1;
+	}
+
 	const uint32_t core_id = Xil_In32(CZT_CORE_ID);
-	if (core_id != 0x435A5401U) {
+	if (core_id != 0x435A5403U) {
 		printf("Unexpected CZT core ID 0x%08" PRIx32 "\r\n", core_id);
 		return 1;
 	}

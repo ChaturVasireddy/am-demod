@@ -3,7 +3,7 @@
 module tb_iq_fft_czt_axi;
     reg clk = 0, adc_clk = 0, rst_n = 0, adc_rst = 1;
     always #3.333 clk = ~clk;
-    always #12.5 adc_clk = ~adc_clk;
+    always #15.625 adc_clk = ~adc_clk;
 
     reg vi = 0, vq = 0;
     reg [15:0] i_data = 0, q_data = 0;
@@ -19,7 +19,7 @@ module tb_iq_fft_czt_axi;
     czt_trigger_1khz trigger_generator (
         .clk(clk), .resetn(trigger_resetn), .trigger_out(trigger_in)
     );
-    realtime first_sample_ns, scope_rise_ns, scope_fall_ns;
+    realtime first_sample_ns, last_sample_ns, scope_rise_ns, scope_fall_ns;
 
     iq_fft_czt_axi dut (
         .s_axi_aclk(clk), .s_axi_aresetn(rst_n), .adc_clk(adc_clk), .adc_rst(adc_rst),
@@ -32,8 +32,10 @@ module tb_iq_fft_czt_axi;
         .s_axi_rdata(rdata), .s_axi_rresp(rresp), .s_axi_rvalid(rvalid), .s_axi_rready(rready)
     );
 
-    always @(posedge adc_clk)
+    always @(posedge adc_clk) begin
         if (dut.capture_beat && dut.capture_index == 0) first_sample_ns = $realtime;
+        if (dut.capture_beat && dut.capture_index == 1023) last_sample_ns = $realtime;
+    end
     always @(posedge czt_scope) begin
         scope_rise_ns = $realtime;
         if (first_sample_ns == 0 || scope_rise_ns < first_sample_ns ||
@@ -110,20 +112,16 @@ module tb_iq_fft_czt_axi;
             @(negedge adc_clk);
             vq = 0;
             for (n = 0; n < 1024; n = n + 1) begin
-                // Invalid beats between the two samples of a packed pair
-                // must leave the first sample and the frame index intact.
                 @(negedge adc_clk);
-                if (n % 32 == 1 || n % 32 == 3) begin
-                    i_data = 16'h8000;
-                    q_data = 16'h7fff;
-                    vi = n % 32 == 1;
-                    vq = n % 32 == 3;
-                end
+                i_data = 16'h8000;
+                q_data = 16'h7fff;
+                vi = n % 32 == 1;
+                vq = n % 32 == 3;
                 @(negedge adc_clk);
                 vi = 0;
                 vq = 0;
-                repeat (7) @(negedge adc_clk);
-                phase = 6.283185307179586 * hz * n / 4000000.0 + 0.23;
+                @(negedge adc_clk);
+                phase = 6.283185307179586 * hz * n / 8000000.0 + 0.23;
                 v_i = $rtoi((level + mirror) * $cos(phase));
                 v_q = $rtoi((level - mirror) * $sin(phase));
                 i_data = v_i[15:0];
@@ -134,17 +132,45 @@ module tb_iq_fft_czt_axi;
                 vi = 0;
                 vq = 0;
             end
+            if (last_sample_ns - first_sample_ns != 127875.0)
+                $fatal(1, "Capture did not take 1024 valid samples at 8 MSPS");
         end
     endtask
 
-    task automatic run_tone(input real hz, input integer level, input integer mirror,
-                            input real max_error, input bit hardware_start);
-        reg [31:0] status, frequency, amplitude, bin_word, cycles;
+    task automatic check_peak(input [5:0] base, input real hz, input integer level,
+                              input bit valid);
+        reg [31:0] frequency, amplitude, bin_word, cycles;
         real freq_error, amp_error;
+        begin
+            axi_read(base, 0, frequency);
+            axi_read(base + 4, 0, amplitude);
+            axi_read(base + 8, 0, bin_word);
+            axi_read(base + 12, 0, cycles);
+            $display("input %.3f Hz, result %.3f Hz, magnitude %.3f counts, bins %0d/%0d, cycles %0d",
+                hz, frequency / 1000.0, amplitude / 256.0, bin_word[10:0], bin_word[25:16], cycles);
+            if (cycles == 0 || cycles >= 7500) $fatal(1, "processing exceeded cycle budget");
+            if (level != 0) begin
+                freq_error = frequency / 1000.0 - hz;
+                amp_error = amplitude / 256.0 - level;
+                if (!valid || freq_error > 12.0 || freq_error < -12.0 ||
+                    amp_error < -10.0 || amp_error > 10.0)
+                    $fatal(1, "incorrect tone result");
+            end else if (valid || frequency !== 0 || amplitude !== 0) begin
+                $fatal(1, "incorrect result for a zero frame");
+            end
+        end
+    endtask
+
+    integer completed_pairs = 0;
+    task automatic run_pair(input real low_hz, input integer low_level, input integer low_mirror,
+                            input real high_hz, input integer high_level, input integer high_mirror,
+                            input bit hardware_start);
+        reg [31:0] status, seq, previous_low, current_low;
         begin
             first_sample_ns = 0;
             scope_rise_ns = 0;
             scope_fall_ns = 0;
+            axi_read(8, 0, previous_low);
             if (hardware_start) begin
                 @(posedge trigger_in);
                 wait (dut.capture_request);
@@ -152,36 +178,33 @@ module tb_iq_fft_czt_axi;
                 axi_write(0, 1, 4'hf, 0, 1);
             end
             axi_read(4, 0, status);
-            if (status !== 5) $fatal(1, "expected BUSY and ACQUIRING, got %h", status);
+            if (status[2:0] !== 5) $fatal(1, "expected BUSY and ACQUIRING, got %h", status);
             if (czt_scope !== 0) $fatal(1, "Scope marker rose before the first sample");
             axi_write(0, 1, 4'hf, 2, 0);
-            frame(hz, level, mirror);
+            frame(low_hz, low_level, low_mirror);
             wait (!dut.capture_request);
             axi_read(4, 0, status);
-            if (status !== 1) $fatal(1, "expected BUSY during processing, got %h", status);
-            if (czt_scope !== 1) $fatal(1, "Scope marker is low during processing");
+            if (status[2:0] !== 1 || czt_scope !== 1)
+                $fatal(1, "expected BUSY and scope high during first processing");
+            wait (dut.capture_request);
+            axi_read(8, 0, current_low);
+            axi_read('h30, 0, seq);
+            if (current_low !== previous_low || seq !== completed_pairs || dut.result_done)
+                $fatal(1, "published an incomplete result pair");
+            frame(high_hz, high_level, high_mirror);
+            wait (!dut.capture_request);
             wait (dut.result_done);
             @(negedge clk);
             if (czt_scope !== 0 || scope_fall_ns == 0)
                 $fatal(1, "Scope marker did not fall when DONE was published");
-            $display("scope pulse %.3f us", (scope_fall_ns - scope_rise_ns) / 1000.0);
+            $display("pair scope pulse %.3f us", (scope_fall_ns - scope_rise_ns) / 1000.0);
             axi_read(4, 0, status);
-            axi_read(8, 0, frequency);
-            axi_read(12, 0, amplitude);
-            axi_read(16, 0, bin_word);
-            axi_read(20, 0, cycles);
-            $display("input %.3f Hz, result %.3f Hz, magnitude %.3f counts, bins %0d/%0d, cycles %0d",
-                hz, frequency / 1000.0, amplitude / 256.0, bin_word[10:0], bin_word[25:16], cycles);
-            if (cycles == 0 || cycles >= 7500) $fatal(1, "processing exceeded cycle budget");
-            if (level != 0) begin
-                freq_error = frequency / 1000.0 - hz;
-                amp_error = amplitude / 256.0 - level;
-                if (status !== 10 || freq_error > max_error || freq_error < -max_error ||
-                    amp_error < -10.0 || amp_error > 10.0)
-                    $fatal(1, "incorrect tone result");
-            end else if (status !== 2 || frequency !== 0 || amplitude !== 0) begin
-                $fatal(1, "incorrect result for a zero frame");
-            end
+            if (status[2:0] !== 2) $fatal(1, "incorrect status after pair completion");
+            check_peak('h08, low_hz, low_level, status[3]);
+            check_peak('h20, high_hz, high_level, status[4]);
+            completed_pairs = completed_pairs + 1;
+            axi_read('h30, 0, seq);
+            if (seq !== completed_pairs) $fatal(1, "sequence did not advance once per pair");
             axi_write(0, 2, 4'h1, 0, 0);
             axi_read(4, 0, status);
             if (status[1:0] !== 0) $fatal(1, "DONE did not clear");
@@ -207,22 +230,21 @@ module tb_iq_fft_czt_axi;
         rst_n = 1;
         adc_rst = 0;
         axi_read(24, 0, data);
-        if (data !== 32'h435a5401) $fatal(1, "incorrect core ID");
+        if (data !== 32'h435a5403) $fatal(1, "incorrect core ID");
         axi_read(28, 2, data);
+        axi_write(28, 0, 4'hf, 2, 0);
+        axi_read('h34, 2, data);
         axi_write(4, 0, 4'hf, 2, 0);
         axi_write(0, 1, 4'h0, 0, 0);
         axi_read(4, 0, data);
         if (data !== 0) $fatal(1, "START with disabled strobe changed the state");
-        run_tone(499013.6, 12000, 0, 6.0, 0);
-        run_tone(200032.7, 8000, 0, 6.0, 0);
-        run_tone(1799976.3, 11000, 0, 6.0, 0);
+        run_pair(499013.6, 12000, 0, 1267164.2, 32000, 0, 0);
+        run_pair(200032.7, 8000, 0, 1799976.3, 11000, 0, 0);
         // A stronger negative-frequency image stays outside the search band.
-        run_tone(1021370.1, 6000, 13000, 6.0, 0);
-        run_tone(1267164.2, 32000, 0, 6.0, 0);
-        run_tone(0.0, 0, 0, 0.0, 0);
+        run_pair(1021370.1, 6000, 13000, 0.0, 0, 0, 0);
         @(negedge clk);
         #1 trigger_resetn = 1;
-        run_tone(499013.6, 12000, 0, 6.0, 1);
+        run_pair(0.0, 0, 0, 499013.6, 12000, 0, 1);
         repeat (10) @(negedge clk);
         if (!trigger_in || dut.busy)
             $fatal(1, "A held-high trigger started a second frame");
