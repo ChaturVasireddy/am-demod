@@ -104,3 +104,6 @@ create_clock -name rx_clk       -period  4 [get_ports rx_clk_in_p]
 
 # J30 scope marker. Match the I/O standard of the other Bank 13 pins.
 set_property -dict {PACKAGE_PIN V5 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports czt_scope]
+
+# J30 pin 4, free-running 1 kHz capture trigger.
+set_property -dict {PACKAGE_PIN U7 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports czt_trigger_1khz]

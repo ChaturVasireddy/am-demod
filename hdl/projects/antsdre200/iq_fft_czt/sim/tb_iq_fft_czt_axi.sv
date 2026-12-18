@@ -14,13 +14,13 @@ module tb_iq_fft_czt_axi;
     wire awready, wready, bvalid, arready, rvalid;
     wire [31:0] rdata;
     wire [1:0] bresp, rresp;
-    wire czt_scope;
+    wire czt_scope, czt_trigger_1khz;
     realtime first_sample_ns, scope_rise_ns, scope_fall_ns;
 
     iq_fft_czt_axi dut (
         .s_axi_aclk(clk), .s_axi_aresetn(rst_n), .adc_clk(adc_clk), .adc_rst(adc_rst),
         .adc_valid_i0(vi), .adc_valid_q0(vq), .adc_data_i0(i_data), .adc_data_q0(q_data),
-        .czt_scope(czt_scope),
+        .czt_scope(czt_scope), .czt_trigger_1khz(czt_trigger_1khz),
         .s_axi_awaddr(awaddr), .s_axi_awprot(3'b0), .s_axi_awvalid(awvalid), .s_axi_awready(awready),
         .s_axi_wdata(wdata), .s_axi_wstrb(wstrb), .s_axi_wvalid(wvalid), .s_axi_wready(wready),
         .s_axi_bresp(bresp), .s_axi_bvalid(bvalid), .s_axi_bready(bready),
@@ -180,7 +180,10 @@ module tb_iq_fft_czt_axi;
     endtask
 
     reg [31:0] data;
+    realtime trigger_rise_ns;
     initial begin
+        // Keep periodic starts out of the software START regression.
+        force dut.trigger_count = 17'd0;
         repeat (5) @(negedge adc_clk);
         rst_n = 1;
         adc_rst = 0;
@@ -198,12 +201,36 @@ module tb_iq_fft_czt_axi;
         run_tone(1021370.1, 6000, 13000, 6.0);
         run_tone(1267164.2, 32000, 0, 6.0);
         run_tone(0.0, 0, 0, 0.0);
+        @(negedge clk);
+        rst_n = 0;
+        release dut.trigger_count;
+        repeat (5) @(negedge clk);
+        rst_n = 1;
+        @(posedge czt_trigger_1khz);
+        trigger_rise_ns = $realtime;
+        @(negedge clk);
+        if (!dut.capture_request) $fatal(1, "Trigger did not request capture");
+        frame(499013.6, 12000, 0);
+        wait (dut.result_done);
+        axi_read(8, 0, data);
+        if (data < 499007600 || data > 499019600)
+            $fatal(1, "Incorrect frequency from triggered frame");
+        @(negedge czt_trigger_1khz);
+        if ($rtoi($realtime - trigger_rise_ns + 0.5) != 499950)
+            $fatal(1, "Incorrect trigger high time");
+        @(negedge clk);
+        if (dut.busy) $fatal(1, "Falling edge started a capture");
+        @(posedge czt_trigger_1khz);
+        if ($rtoi($realtime - trigger_rise_ns + 0.5) != 999900)
+            $fatal(1, "Incorrect trigger period");
+        @(negedge clk);
+        if (!dut.capture_request) $fatal(1, "Second trigger did not request capture");
         $display("PASS");
         $finish;
     end
 
     initial begin
-        #2000000;
+        #4000000;
         $fatal(1, "simulation timeout");
     end
 endmodule

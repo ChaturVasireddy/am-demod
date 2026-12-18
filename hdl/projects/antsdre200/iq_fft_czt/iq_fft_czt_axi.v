@@ -18,6 +18,8 @@ module iq_fft_czt_axi (
     input wire [15:0] adc_data_q0,
     (* X_INTERFACE_IGNORE = "true" *)
     output reg czt_scope,
+    (* X_INTERFACE_IGNORE = "true" *)
+    output reg czt_trigger_1khz,
 
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 s_axi_aclk CLK" *)
     (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axi_aclk, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 150000000" *)
@@ -67,6 +69,25 @@ module iq_fft_czt_axi (
 );
     wire clk = s_axi_aclk;
     wire reset = !s_axi_aresetn;
+
+    // 150 MHz / (2 * 75,000) = 1 kHz. Use the rising-edge enable
+    // in the AXI domain and the existing handshake to start ADC capture.
+    localparam [16:0] TRIGGER_HALF_PERIOD_LAST = 17'd74999;
+    reg [16:0] trigger_count;
+    wire trigger_toggle = trigger_count == TRIGGER_HALF_PERIOD_LAST;
+    wire trigger_rise = trigger_toggle && !czt_trigger_1khz;
+
+    always @(posedge clk) begin
+        if (reset) begin
+            trigger_count <= 0;
+            czt_trigger_1khz <= 0;
+        end else if (trigger_toggle) begin
+            trigger_count <= 0;
+            czt_trigger_1khz <= ~czt_trigger_1khz;
+        end else begin
+            trigger_count <= trigger_count + 1'b1;
+        end
+    end
 
     // Capture handshake. The ADC writes the dual-clock RAM only while a frame
     // is requested. The processor reads it only after the completion crosses.
@@ -154,7 +175,8 @@ module iq_fft_czt_axi (
     reg [5:0] write_address;
     reg [1:0] command;
     wire commit = aw_pending && w_pending && !s_axi_bvalid;
-    wire start = commit && write_address == CONTROL && command_strobed && command[0] && !busy;
+    wire software_start = commit && write_address == CONTROL && command_strobed && command[0];
+    wire start = !busy && (software_start || trigger_rise);
     wire clear_done = commit && write_address == CONTROL && command_strobed && command[1];
 
     assign s_axi_awready = !reset && !aw_pending && !s_axi_bvalid;
