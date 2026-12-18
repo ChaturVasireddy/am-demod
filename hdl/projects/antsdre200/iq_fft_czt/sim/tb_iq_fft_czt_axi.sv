@@ -15,6 +15,12 @@ module tb_iq_fft_czt_axi;
     wire [31:0] rdata;
     wire [1:0] bresp, rresp;
     wire czt_scope, trigger_in;
+    wire spi_owner, spi_csn, spi_clk, spi_mosi;
+    reg spi_miso = 0;
+    reg [7:0] radio_gain = 8'h80;
+    reg corrupt_readback = 0;
+    reg [23:0] spi_word;
+    integer spi_bits, gain_writes = 0;
     reg trigger_resetn = 0;
     czt_trigger_1khz trigger_generator (
         .clk(clk), .resetn(trigger_resetn), .trigger_out(trigger_in)
@@ -25,6 +31,8 @@ module tb_iq_fft_czt_axi;
         .s_axi_aclk(clk), .s_axi_aresetn(rst_n), .adc_clk(adc_clk), .adc_rst(adc_rst),
         .adc_valid_i0(vi), .adc_valid_q0(vq), .adc_data_i0(i_data), .adc_data_q0(q_data),
         .czt_scope(czt_scope), .trigger_in(trigger_in),
+        .czt_spi_owner(spi_owner), .czt_spi_csn(spi_csn), .czt_spi_clk(spi_clk),
+        .czt_spi_mosi(spi_mosi), .czt_spi_miso(spi_miso),
         .s_axi_awaddr(awaddr), .s_axi_awprot(3'b0), .s_axi_awvalid(awvalid), .s_axi_awready(awready),
         .s_axi_wdata(wdata), .s_axi_wstrb(wstrb), .s_axi_wvalid(wvalid), .s_axi_wready(wready),
         .s_axi_bresp(bresp), .s_axi_bvalid(bvalid), .s_axi_bready(bready),
@@ -32,7 +40,42 @@ module tb_iq_fft_czt_axi;
         .s_axi_rdata(rdata), .s_axi_rresp(rresp), .s_axi_rvalid(rvalid), .s_axi_rready(rready)
     );
 
+    always @(negedge spi_csn) begin
+        if (!spi_owner || spi_clk) $fatal(1, "Bad SPI ownership or clock idle state");
+        spi_bits = 0;
+        spi_word = 0;
+    end
+
+    always @(posedge spi_clk)
+        if (!spi_csn && spi_bits >= 16)
+            spi_miso <= (corrupt_readback && spi_bits == 23) ?
+                        !radio_gain[23-spi_bits] : radio_gain[23-spi_bits];
+
+    always @(negedge spi_clk)
+        if (!spi_csn) begin
+            spi_word = {spi_word[22:0], spi_mosi};
+            spi_bits = spi_bits + 1;
+        end
+
+    always @(posedge spi_csn)
+        if (rst_n && spi_owner) begin
+            if (spi_bits != 24) $fatal(1, "Wrong SPI transfer length: %0d", spi_bits);
+            case (spi_word[23:8])
+                16'h0109: ;
+                16'h8109: begin
+                    if (spi_word[7] !== 1 || (spi_word[6:0] != 18 && spi_word[6:0] != 53))
+                        $fatal(1, "Unexpected gain write %h", spi_word);
+                    radio_gain = spi_word[7:0];
+                    gain_writes = gain_writes + 1;
+                end
+                default: $fatal(1, "Bad SPI command %h", spi_word);
+            endcase
+        end
+
     always @(posedge adc_clk) begin
+        if (dut.capture_beat &&
+            radio_gain[6:0] !== (dut.second_frame ? 7'd53 : 7'd18))
+            $fatal(1, "Sampling at the wrong RX1 gain index");
         if (dut.capture_beat && dut.capture_index == 0) first_sample_ns = $realtime;
         if (dut.capture_beat && dut.capture_index == 1023) last_sample_ns = $realtime;
     end
@@ -166,7 +209,9 @@ module tb_iq_fft_czt_axi;
                             input real high_hz, input integer high_level, input integer high_mirror,
                             input bit hardware_start);
         reg [31:0] status, seq, previous_low, current_low;
+        integer prior_writes;
         begin
+            prior_writes = gain_writes;
             first_sample_ns = 0;
             scope_rise_ns = 0;
             scope_fall_ns = 0;
@@ -195,6 +240,8 @@ module tb_iq_fft_czt_axi;
             wait (!dut.capture_request);
             wait (dut.result_done);
             @(negedge clk);
+            if (gain_writes != prior_writes + 2 || radio_gain[6:0] !== 7'd18)
+                $fatal(1, "Expected one switch to 50 dB and one restore to 15 dB");
             if (czt_scope !== 0 || scope_fall_ns == 0)
                 $fatal(1, "Scope marker did not fall when DONE was published");
             $display("pair scope pulse %.3f us", (scope_fall_ns - scope_rise_ns) / 1000.0);
@@ -230,9 +277,14 @@ module tb_iq_fft_czt_axi;
         rst_n = 1;
         adc_rst = 0;
         axi_read(24, 0, data);
-        if (data !== 32'h435a5403) $fatal(1, "incorrect core ID");
-        axi_read(28, 2, data);
-        axi_write(28, 0, 4'hf, 2, 0);
+        if (data !== 32'h435a5404) $fatal(1, "incorrect core ID");
+        axi_read(28, 0, data);
+        if (data !== 0 || spi_owner) $fatal(1, "PS must start with SPI ownership");
+        axi_write(0, 1, 4'hf, 2, 0);
+        axi_write(28, 1, 4'h1, 0, 0);
+        wait (dut.gain_ready);
+        if (!spi_owner || gain_writes != 1 || radio_gain[6:0] !== 7'd18)
+            $fatal(1, "Expected verified 15 dB gain before accepting triggers");
         axi_read('h34, 2, data);
         axi_write(4, 0, 4'hf, 2, 0);
         axi_write(0, 1, 4'h0, 0, 0);
@@ -254,6 +306,38 @@ module tb_iq_fft_czt_axi;
         @(posedge trigger_in);
         repeat (2) @(negedge clk);
         if (!dut.capture_request) $fatal(1, "The next rising edge did not start a frame");
+
+        // Reset in the middle of a capture and check that AXI waits for
+        // the locally registered reset before serving a new request.
+        rst_n = 0;
+        trigger_resetn = 0;
+        repeat (4) @(negedge clk);
+        if (awready || wready || arready || dut.capture_request)
+            $fatal(1, "AXI or capture active during reset");
+        rst_n = 1;
+        #1;
+        if (awready || wready || arready)
+            $fatal(1, "AXI ready before the local reset was released");
+        axi_read('h18, 0, data);
+        if (data !== 32'h435a5404) $fatal(1, "incorrect core ID after reset");
+        axi_read('h30, 0, data);
+        if (data !== 0) $fatal(1, "result sequence survived reset");
+
+        corrupt_readback = 1;
+        axi_write(28, 1, 4'h1, 0, 0);
+        wait (dut.gain_error);
+        axi_read(28, 0, data);
+        if (data !== 5 || dut.capture_request)
+            $fatal(1, "Failed gain readback must prevent capture");
+        axi_write(28, 0, 4'h1, 0, 0);
+        wait (!spi_owner);
+        corrupt_readback = 0;
+        axi_write(28, 1, 4'h1, 0, 0);
+        wait (!spi_csn);
+        axi_write(28, 0, 4'h1, 0, 0);
+        if (!spi_owner) $fatal(1, "Releasing SPI during an FPGA transaction");
+        wait (!spi_owner);
+        if (!spi_csn || spi_clk) $fatal(1, "Released an active SPI bus");
         $display("PASS");
         $finish;
     end

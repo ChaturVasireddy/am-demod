@@ -19,6 +19,11 @@ module system_wrapper
     RGMII_tx_ctl,
     RGMII_txc,
     czt_scope,
+    czt_spi_owner,
+    czt_spi_csn,
+    czt_spi_clk,
+    czt_spi_mosi,
+    czt_spi_miso,
     czt_trigger,
     ddr_addr,
     ddr_ba,
@@ -102,6 +107,11 @@ module system_wrapper
   output RGMII_tx_ctl;
   output RGMII_txc;
   output czt_scope;
+  output czt_spi_owner;
+  output czt_spi_csn;
+  output czt_spi_clk;
+  output czt_spi_mosi;
+  input czt_spi_miso;
   output czt_trigger;
   inout [14:0]ddr_addr;
   inout [2:0]ddr_ba;
@@ -189,6 +199,11 @@ module system_wrapper
   wire RGMII_tx_ctl;
   wire RGMII_txc;
   wire czt_scope;
+  wire czt_spi_owner;
+  wire czt_spi_csn;
+  wire czt_spi_clk;
+  wire czt_spi_mosi;
+  wire czt_spi_miso;
   wire czt_trigger;
   wire [14:0]ddr_addr;
   wire [2:0]ddr_ba;
@@ -297,6 +312,11 @@ module system_wrapper
         .RGMII_tx_ctl(RGMII_tx_ctl),
         .RGMII_txc(RGMII_txc),
         .czt_scope(czt_scope),
+        .czt_spi_owner(czt_spi_owner),
+        .czt_spi_csn(czt_spi_csn),
+        .czt_spi_clk(czt_spi_clk),
+        .czt_spi_mosi(czt_spi_mosi),
+        .czt_spi_miso(czt_spi_miso),
         .czt_trigger(czt_trigger),
         .ddr_addr(ddr_addr),
         .ddr_ba(ddr_ba),

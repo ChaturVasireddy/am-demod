@@ -21,6 +21,16 @@ module iq_fft_czt_axi (
     // Driven by the divider in the s_axi_aclk domain.
     (* X_INTERFACE_IGNORE = "true" *)
     input wire trigger_in,
+    (* X_INTERFACE_IGNORE = "true" *)
+    output wire czt_spi_owner,
+    (* X_INTERFACE_IGNORE = "true" *)
+    output wire czt_spi_csn,
+    (* X_INTERFACE_IGNORE = "true" *)
+    output wire czt_spi_clk,
+    (* X_INTERFACE_IGNORE = "true" *)
+    output wire czt_spi_mosi,
+    (* X_INTERFACE_IGNORE = "true" *)
+    input wire czt_spi_miso,
 
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 s_axi_aclk CLK" *)
     (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axi_aclk, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 150000000" *)
@@ -69,12 +79,19 @@ module iq_fft_czt_axi (
     input wire s_axi_rready
 );
     wire clk = s_axi_aclk;
-    wire reset = !s_axi_aresetn;
+    wire axi_reset = !s_axi_aresetn;
+    // The peripheral reset is synchronous to clk. Register it locally
+    // before driving the high-fanout datapath and state-machine resets.
+    (* max_fanout = 64 *) reg reset = 1'b1;
+    always @(posedge clk) reset <= axi_reset;
+    reg spi_enabled = 1'b0;
+    (* max_fanout = 64 *) reg run_reset = 1'b1;
+    always @(posedge clk) run_reset <= reset || !spi_enabled;
 
     // Capture handshake. The ADC writes the dual-clock RAM only while a frame
     // is requested. The processor reads it only after the completion crosses.
     reg capture_request, capture_ack;
-    wire capture_reset = adc_rst || !s_axi_aresetn;
+    wire capture_reset = adc_rst || axi_reset;
     (* ASYNC_REG = "TRUE" *) reg [1:0] adc_reset_sync;
     reg adc_capture_reset;
     (* ASYNC_REG = "TRUE" *) reg [1:0] adc_request_sync;
@@ -144,6 +161,22 @@ module iq_fft_czt_axi (
     reg [4:0] state;
     wire busy = state != IDLE || capture_ack_sync[1];
     reg second_frame;
+    reg initial_gain_requested;
+    wire gain_busy, gain_error, spi_release;
+    wire gain_ready = spi_enabled && !run_reset && initial_gain_requested &&
+                      !gain_busy && !gain_error;
+    wire capture_finished = state == ACQUIRE && capture_ack_sync[1];
+    wire gain_start = spi_enabled && !run_reset && !spi_release &&
+                      (!initial_gain_requested || capture_finished);
+    // Keep ownership until the last SPI operation has finished, even if
+    // software requests the bus back while the FPGA is using it.
+    assign czt_spi_owner = spi_enabled || gain_busy;
+    czt_ad9361_gain_spi gain_spi (
+        .clk(clk), .reset(reset), .enabled(spi_enabled),
+        .start(gain_start), .high_gain(capture_finished && !second_frame),
+        .busy(gain_busy), .error(gain_error),
+        .csn(czt_spi_csn), .sclk(czt_spi_clk), .mosi(czt_spi_mosi), .miso(czt_spi_miso)
+    );
     reg result_done;
     reg [31:0] result_sequence, elapsed;
     // Save the first result until the complete pair can be published.
@@ -153,12 +186,15 @@ module iq_fft_czt_axi (
 
     localparam [5:0] CONTROL = 6'h00, STATUS = 6'h04, FREQUENCY = 6'h08,
         AMPLITUDE = 6'h0c, BINS = 6'h10, CYCLES = 6'h14, CORE_ID = 6'h18,
+        SPI_CONTROL = 6'h1c,
         FREQUENCY2 = 6'h20, AMPLITUDE2 = 6'h24,
         BINS2 = 6'h28, CYCLES2 = 6'h2c, RESULT_SEQUENCE = 6'h30;
     reg aw_pending, w_pending, command_strobed;
     reg [5:0] write_address;
     reg [1:0] command;
     wire commit = aw_pending && w_pending && !s_axi_bvalid;
+    assign spi_release = commit && write_address == SPI_CONTROL &&
+                         command_strobed && !command[0];
     reg trigger_previous;
     always @(posedge clk)
         if (reset) trigger_previous <= 0;
@@ -166,15 +202,16 @@ module iq_fft_czt_axi (
 
     wire software_start = commit && write_address == CONTROL && command_strobed && command[0];
     wire trigger_rising = trigger_in && !trigger_previous;
-    wire start = !busy && (software_start || trigger_rising);
+    wire start = !busy && gain_ready && !spi_release && (software_start || trigger_rising);
     wire clear_done = commit && write_address == CONTROL && command_strobed && command[1];
 
-    assign s_axi_awready = !reset && !aw_pending && !s_axi_bvalid;
-    assign s_axi_wready = !reset && !w_pending && !s_axi_bvalid;
-    assign s_axi_arready = !reset && !s_axi_rvalid;
+    wire axi_active = !axi_reset && !reset;
+    assign s_axi_awready = axi_active && !aw_pending && !s_axi_bvalid;
+    assign s_axi_wready = axi_active && !w_pending && !s_axi_bvalid;
+    assign s_axi_arready = axi_active && !s_axi_rvalid;
 
     always @(posedge clk) begin
-        if (reset) begin
+        if (!axi_active) begin
             aw_pending <= 0;
             w_pending <= 0;
             s_axi_bvalid <= 0;
@@ -182,6 +219,7 @@ module iq_fft_czt_axi (
             s_axi_rvalid <= 0;
             s_axi_rdata <= 0;
             s_axi_rresp <= 0;
+            spi_enabled <= 0;
         end else begin
             if (s_axi_awvalid && s_axi_awready) begin
                 aw_pending <= 1;
@@ -197,8 +235,10 @@ module iq_fft_czt_axi (
                 aw_pending <= 0;
                 w_pending <= 0;
                 s_axi_bvalid <= 1;
-                s_axi_bresp <= write_address != CONTROL ||
-                    (software_start && busy) ? 2'b10 : 2'b00;
+                s_axi_bresp <= (write_address != CONTROL && write_address != SPI_CONTROL) ||
+                    (software_start && !start) ? 2'b10 : 2'b00;
+                if (write_address == SPI_CONTROL && command_strobed)
+                    spi_enabled <= command[0];
             end
 
             if (s_axi_rvalid && s_axi_rready) s_axi_rvalid <= 0;
@@ -213,7 +253,8 @@ module iq_fft_czt_axi (
                     AMPLITUDE: s_axi_rdata <= result1[63:32];
                     BINS: s_axi_rdata <= result1[95:64];
                     CYCLES: s_axi_rdata <= result1[127:96];
-                    CORE_ID: s_axi_rdata <= 32'h435a5403;
+                    CORE_ID: s_axi_rdata <= 32'h435a5404;
+                    SPI_CONTROL: s_axi_rdata <= {29'b0, gain_error, gain_ready, czt_spi_owner};
                     FREQUENCY2: s_axi_rdata <= result2[31:0];
                     AMPLITUDE2: s_axi_rdata <= result2[63:32];
                     BINS2: s_axi_rdata <= result2[95:64];
@@ -313,7 +354,7 @@ module iq_fft_czt_axi (
     iq_czt_cmul apply_kernel0 (clk, kernel_pass, fft_q0, kernel_coeff[71:36], kernel_product0);
     iq_czt_cmul apply_kernel1 (clk, kernel_pass, fft_q1, kernel_coeff[35:0], kernel_product1);
     iq_czt_fft2048 transform (
-        .clk(clk), .reset(reset), .start(fft_start), .mode_dif(state == START_FINE),
+        .clk(clk), .reset(run_reset), .start(fft_start), .mode_dif(state == START_FINE),
         .mode_unscaled(state == START_INVERSE), .done(fft_done),
         .host_re(host_issue), .host_read_group(host_count[9:0]), .host_q0(fft_q0), .host_q1(fft_q1),
         .host_we(coarse_write || fine_write || (kernel_pass && host_valid[6])),
@@ -363,7 +404,7 @@ module iq_fft_czt_axi (
 
     integer p;
     always @(posedge clk) begin
-        if (reset) begin
+        if (run_reset) begin
             load_valid <= 0;
             host_valid <= 0;
             pair_valid <= 0;
@@ -391,11 +432,12 @@ module iq_fft_czt_axi (
     end
 
     always @(posedge clk) begin
-        if (reset) begin
+        if (run_reset) begin
             state <= IDLE;
             capture_request <= 0;
             czt_scope <= 0;
             second_frame <= 0;
+            initial_gain_requested <= 0;
             result_done <= 0;
             result_sequence <= 0;
             valid1 <= 0;
@@ -403,6 +445,7 @@ module iq_fft_czt_axi (
             result1 <= 0;
             result2 <= 0;
         end else begin
+            if (gain_start) initial_gain_requested <= 1;
             if (clear_done) result_done <= 0;
             if (state >= LOAD_COARSE && state <= SQRT_RESULT)
                 elapsed <= elapsed + 1'b1;
@@ -425,7 +468,7 @@ module iq_fft_czt_axi (
                 end
                 ACQUIRE: begin
                     if (capture_started_sync[1]) czt_scope <= 1;
-                    if (capture_ack_sync[1]) begin
+                    if (capture_finished) begin
                         capture_request <= 0;
                         elapsed <= 0;
                         load_count <= 0;
@@ -484,14 +527,14 @@ module iq_fft_czt_axi (
                 end
                 PUBLISH: begin
                     if (!second_frame) begin
-                        if (!capture_ack_sync[1]) begin
+                        if (gain_ready && !capture_ack_sync[1]) begin
                             first_frame_result <= frame_result;
                             first_frame_valid <= |peak_power;
                             capture_request <= 1;
                             second_frame <= 1;
                             state <= ACQUIRE;
                         end
-                    end else begin
+                    end else if (gain_ready) begin
                         result1 <= first_frame_result;
                         result2 <= frame_result;
                         valid1 <= first_frame_valid;
@@ -501,6 +544,98 @@ module iq_fft_czt_axi (
                         czt_scope <= 0;
                         state <= IDLE;
                     end
+                end
+                default: state <= IDLE;
+            endcase
+        end
+    end
+endmodule
+
+// AD9361 4-wire SPI, mode 1. Read RX1's manual gain register, preserve its
+// unrelated high bit, write the full-table gain index, and verify readback.
+module czt_ad9361_gain_spi (
+    input wire clk, reset, enabled, start, high_gain,
+    output wire busy,
+    output reg error, csn, sclk, mosi,
+    input wire miso
+);
+    localparam [2:0] IDLE = 0, SHIFT = 1, HOLD_CS = 2, CS_GAP = 3, SETTLE = 4;
+    localparam [15:0] READ_GAIN = 16'h0109, WRITE_GAIN = 16'h8109;
+    // At the application's 999 MHz LO, the 0–1.3 GHz full gain table
+    // maps 15 and 50 dB to indices 18 and 53 respectively.
+    localparam [6:0] GAIN_15_DB = 7'd18, GAIN_50_DB = 7'd53;
+    reg [2:0] state = IDLE;
+    reg [1:0] operation;
+    reg [6:0] gain_index;
+    reg [7:0] write_value, rx_shift;
+    reg [23:0] tx_shift;
+    reg [4:0] bits_left;
+    reg [2:0] divider;
+    reg [10:0] settle_count;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] miso_sync;
+    assign busy = state != IDLE;
+
+    // MISO changes after the external rising SCLK edge. Sample it through
+    // two fabric clocks before consuming it on the falling edge.
+    always @(posedge clk) miso_sync <= {miso_sync[0], miso};
+
+    always @(posedge clk) begin
+        if (reset) begin
+            state <= IDLE;
+            csn <= 1;
+            sclk <= 0;
+            mosi <= 0;
+            error <= 0;
+        end else begin
+            if (!enabled) error <= 0;
+            if (state != IDLE) divider <= divider - 1'b1;
+            case (state)
+                IDLE: if (start && !error) begin
+                    gain_index <= high_gain ? GAIN_50_DB : GAIN_15_DB;
+                    operation <= 0;
+                    tx_shift <= {READ_GAIN, 8'b0};
+                    bits_left <= 24;
+                    divider <= 7;
+                    csn <= 0;
+                    state <= SHIFT;
+                end
+                SHIFT: if (divider == 0) begin
+                    // Eight 150 MHz clocks per half period give 9.375 MHz.
+                    sclk <= !sclk;
+                    if (!sclk) begin
+                        mosi <= tx_shift[23];
+                        tx_shift <= {tx_shift[22:0], 1'b0};
+                    end else begin
+                        rx_shift <= {rx_shift[6:0], miso_sync[1]};
+                        bits_left <= bits_left - 1'b1;
+                        if (bits_left == 1) state <= HOLD_CS;
+                    end
+                end
+                HOLD_CS: if (divider == 0) begin
+                    csn <= 1;
+                    if (operation == 2) begin
+                        if (rx_shift == write_value) begin
+                            settle_count <= 1499; // 10 us at 150 MHz
+                            state <= SETTLE;
+                        end else begin
+                            error <= 1;
+                            state <= IDLE;
+                        end
+                    end else begin
+                        if (operation == 0) write_value <= {rx_shift[7], gain_index};
+                        operation <= operation + 1'b1;
+                        state <= CS_GAP;
+                    end
+                end
+                CS_GAP: if (divider == 0) begin
+                    tx_shift <= operation == 1 ? {WRITE_GAIN, write_value} : {READ_GAIN, 8'b0};
+                    bits_left <= 24;
+                    csn <= 0;
+                    state <= SHIFT;
+                end
+                SETTLE: begin
+                    settle_count <= settle_count - 1'b1;
+                    if (settle_count == 0) state <= IDLE;
                 end
                 default: state <= IDLE;
             endcase

@@ -21,6 +21,21 @@ if {[llength $scope_net] == 0} {
     error "The czt_scope external port is already connected to a different net."
 }
 set czt_cell iq_fft_czt_axi_0
+foreach {port direction} {
+    czt_spi_owner O czt_spi_csn O czt_spi_clk O czt_spi_mosi O czt_spi_miso I
+} {
+    set pin [get_bd_pins $czt_cell/$port]
+    set external [get_bd_ports -quiet $port]
+    if {[llength $external] == 0} {
+        set external [create_bd_port -dir $direction $port]
+    }
+    set net [get_bd_nets -quiet -of_objects $external]
+    if {[llength $net] == 0} {
+        connect_bd_net $pin $external
+    } elseif {$net ne [get_bd_nets -quiet -of_objects $pin]} {
+        error "$port is already connected to a different net."
+    }
+}
 set trigger_cell czt_trigger_1khz_0
 if {[llength [get_bd_cells -quiet $trigger_cell]] == 0} {
     create_bd_cell -type module -reference czt_trigger_1khz $trigger_cell

@@ -125,6 +125,12 @@ module system_top (
   wire    [63:0]  gpio_t;
   wire    [85:0]  gp_out;
   wire   [85:0]  gp_in;
+  wire            ps_spi_csn, ps_spi_clk, ps_spi_mosi;
+  wire            czt_spi_owner, czt_spi_csn, czt_spi_clk, czt_spi_mosi;
+
+  assign spi_csn  = czt_spi_owner ? czt_spi_csn  : ps_spi_csn;
+  assign spi_clk  = czt_spi_owner ? czt_spi_clk  : ps_spi_clk;
+  assign spi_mosi = czt_spi_owner ? czt_spi_mosi : ps_spi_mosi;
 
   wire            ref_sel;
   wire            ext_ref;
@@ -194,6 +200,11 @@ module system_top (
   system_wrapper i_system_wrapper (
     .czt_scope(czt_scope),
     .czt_trigger(czt_trigger),
+    .czt_spi_owner(czt_spi_owner),
+    .czt_spi_csn(czt_spi_csn),
+    .czt_spi_clk(czt_spi_clk),
+    .czt_spi_mosi(czt_spi_mosi),
+    .czt_spi_miso(spi_miso),
     .MDIO_PHY_mdc(MDIO_PHY_mdc),
     .MDIO_PHY_mdio_io(MDIO_PHY_mdio_io),
     .RGMII_rd(RGMII_rd),
@@ -246,14 +257,14 @@ module system_top (
     .rx_frame_in_n (rx_frame_in_n),
     .rx_frame_in_p (rx_frame_in_p),
     .spi0_clk_i (1'b0),
-    .spi0_clk_o (spi_clk),
-    .spi0_csn_0_o (spi_csn),
+    .spi0_clk_o (ps_spi_clk),
+    .spi0_csn_0_o (ps_spi_csn),
     .spi0_csn_1_o (),
     .spi0_csn_2_o (),
     .spi0_csn_i (1'b1),
     .spi0_sdi_i (spi_miso),
     .spi0_sdo_i (1'b0),
-    .spi0_sdo_o (spi_mosi),
+    .spi0_sdo_o (ps_spi_mosi),
     .spi1_clk_i (1'b0),
     .spi1_clk_o (),
     .spi1_csn_0_o (),

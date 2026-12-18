@@ -322,6 +322,21 @@
         "left": "5",
         "right": "0"
       },
+      "czt_spi_owner": {
+        "direction": "O"
+      },
+      "czt_spi_csn": {
+        "direction": "O"
+      },
+      "czt_spi_clk": {
+        "direction": "O"
+      },
+      "czt_spi_mosi": {
+        "direction": "O"
+      },
+      "czt_spi_miso": {
+        "direction": "I"
+      },
       "czt_scope": {
         "direction": "O"
       },
@@ -2755,6 +2770,21 @@
             "left": "15",
             "right": "0"
           },
+          "czt_spi_owner": {
+            "direction": "O"
+          },
+          "czt_spi_csn": {
+            "direction": "O"
+          },
+          "czt_spi_clk": {
+            "direction": "O"
+          },
+          "czt_spi_mosi": {
+            "direction": "O"
+          },
+          "czt_spi_miso": {
+            "direction": "I"
+          },
           "czt_scope": {
             "direction": "O"
           },
@@ -3088,6 +3118,36 @@
         "ports": [
           "gps_pps",
           "axi_ad9361/gps_pps"
+        ]
+      },
+      "czt_spi_owner": {
+        "ports": [
+          "czt_spi_owner",
+          "iq_fft_czt_axi_0/czt_spi_owner"
+        ]
+      },
+      "czt_spi_csn": {
+        "ports": [
+          "czt_spi_csn",
+          "iq_fft_czt_axi_0/czt_spi_csn"
+        ]
+      },
+      "czt_spi_clk": {
+        "ports": [
+          "czt_spi_clk",
+          "iq_fft_czt_axi_0/czt_spi_clk"
+        ]
+      },
+      "czt_spi_mosi": {
+        "ports": [
+          "czt_spi_mosi",
+          "iq_fft_czt_axi_0/czt_spi_mosi"
+        ]
+      },
+      "czt_spi_miso": {
+        "ports": [
+          "czt_spi_miso",
+          "iq_fft_czt_axi_0/czt_spi_miso"
         ]
       },
       "iq_fft_czt_axi_0_czt_scope": {

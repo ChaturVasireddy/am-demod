@@ -432,15 +432,22 @@ struct ad9361_rf_phy *ad9361_phy_b;
 #define CZT_FREQ1      (CZT_BASEADDR + 0x08U)
 #define CZT_AMP1       (CZT_BASEADDR + 0x0CU)
 #define CZT_CORE_ID    (CZT_BASEADDR + 0x18U)
+#define CZT_SPI        (CZT_BASEADDR + 0x1CU)
 #define CZT_FREQ2      (CZT_BASEADDR + 0x20U)
 #define CZT_AMP2       (CZT_BASEADDR + 0x24U)
 #define CZT_SEQUENCE   (CZT_BASEADDR + 0x30U)
+#define CZT_SPI_OWNER  (1U << 0)
+#define CZT_GAIN_ERROR (1U << 2)
 
 static int czt_print_peak(void)
 {
 	static uint32_t last_sequence;
 
 	for (unsigned int poll = 0; poll < 2000; ++poll) {
+		if (Xil_In32(CZT_SPI) & CZT_GAIN_ERROR) {
+			printf("FPGA AD9361 gain readback failed\r\n");
+			return -EIO;
+		}
 		const uint32_t sequence = Xil_In32(CZT_SEQUENCE);
 		if (sequence != last_sequence) {
 			const uint32_t amp1 = Xil_In32(CZT_AMP1);
@@ -496,6 +503,24 @@ int main(void)
 
 	Xil_ICacheEnable();
 	Xil_DCacheDisable();
+
+	const uint32_t core_id = Xil_In32(CZT_CORE_ID);
+	if (core_id != 0x435A5404U) {
+		printf("Unexpected CZT core ID 0x%08" PRIx32 "\r\n", core_id);
+		return 1;
+	}
+
+	/* A CPU-only restart may leave the FPGA in control. Take SPI back
+	 * before calling any AD9361 driver function. */
+	Xil_Out32(CZT_SPI, 0);
+	for (unsigned int poll = 0; Xil_In32(CZT_SPI) & CZT_SPI_OWNER; ++poll) {
+		if (poll == 1000) {
+			printf("Timed out waiting for FPGA to release AD9361 SPI\r\n");
+			return 1;
+		}
+		no_os_udelay(10);
+	}
+
 	default_init_param.spi_param.extra = &xil_spi_param;
 	default_init_param.spi_param.platform_ops = &xil_spi_ops;
 
@@ -555,6 +580,7 @@ int main(void)
 	if (status < 0)
 	{
 		printf("Failed to read RX LO frequency: %" PRIi32 "\n", status);
+		return status;
 	}
 	else
 	{
@@ -663,32 +689,18 @@ int main(void)
 		return 1;
 	}
 
-	const uint32_t core_id = Xil_In32(CZT_CORE_ID);
-	if (core_id != 0x435A5403U) {
-		printf("Unexpected CZT core ID 0x%08" PRIx32 "\r\n", core_id);
+	status = ad9361_spi_read(ad9361_phy->spi, REG_AGC_CONFIG_2);
+	if (status < 0 || !(status & AGC_USE_FULL_GAIN_TABLE) ||
+	    (status & MAN_GAIN_CTRL_RX1) || rx_lo_freq_hz == 0 || rx_lo_freq_hz > 1300000000ULL) {
+		printf("FPGA switching requires RX1 SPI gain control and the lowest full gain table\r\n");
 		return 1;
 	}
 
-	for (;;)
-	{
-		struct rf_rssi rx1_rssi = {0};
-		status = ad9361_get_rx_rssi(ad9361_phy, 0, &rx1_rssi);
-		printf("RSSI %" PRIu32 ".%02" PRIu32 " dB		", rx1_rssi.symbol / (uint32_t)rx1_rssi.multiplier, (rx1_rssi.symbol % (uint32_t)rx1_rssi.multiplier) * 100 / (uint32_t)rx1_rssi.multiplier);
-
-		int32_t temperature_millidegrees_c;
-		status = ad9361_get_temperature(ad9361_phy, &temperature_millidegrees_c);
+	/* From this point all radio gain writes come from the FPGA. */
+	Xil_Out32(CZT_SPI, CZT_SPI_OWNER);
+	for (;;) {
+		status = czt_print_peak();
 		if (status < 0)
-		{
-			printf("Failed to read AD9361 temperature: %" PRIi32 "\n", status);
-		}
-		else
-		{
-			int64_t temperature_abs = temperature_millidegrees_c < 0 ? -(int64_t)temperature_millidegrees_c : temperature_millidegrees_c;
-			printf("temp %s%" PRIi64 ".%03" PRIi64 " C\n", temperature_millidegrees_c < 0 ? "-" : "", temperature_abs / 1000, temperature_abs % 1000);
-		}
-		czt_print_peak();
-		// no_os_mdelay(7);
+			return status;
 	}
-
-	return 1;
 }
