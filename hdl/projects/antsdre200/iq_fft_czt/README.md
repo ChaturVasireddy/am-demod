@@ -1,6 +1,6 @@
 # AD9361 IQ peak estimator for Zynq-7020
 
-`iq_fft_czt_axi` captures one frame per accepted hardware trigger or software START and publishes one peak through AXI4-Lite. Add the three Verilog source files in this folder to Vivado. The ROMs are part of the Verilog sources, so the build needs no coefficient files on a separate search path.
+`iq_fft_czt_axi` captures one frame per accepted hardware trigger and publishes one peak through AXI4-Lite. Add the three Verilog source files in this folder to Vivado. The ROMs are part of the Verilog sources, so the build needs no coefficient files on a separate search path.
 
 ## Algorithm and timing
 
@@ -51,7 +51,7 @@ Probe J30 pin 3 (FPGA V5) with respect to board ground and trigger on the rising
    | `adc_data_i0[15:0]` | `adc_data_i0[15:0]` |
    | `adc_data_q0[15:0]` | `adc_data_q0[15:0]` |
 
-4. Configure the AD9361 RX stream for **4 MS/s**. This is the rate of valid IQ pairs, which can differ from the frequency of `l_clk`. The frequency grid assumes this exact sample rate. START waits in ACQUIRING for a complete valid frame. If the valid signals stop, capture waits until they resume or the peripheral is reset.
+4. Configure the AD9361 RX stream for **4 MS/s**. This is the rate of valid IQ pairs, which can differ from the frequency of `l_clk`. The frequency grid assumes this exact sample rate. A hardware trigger enters ACQUIRING and waits for a complete valid frame. If the valid signals stop, capture waits until they resume or the peripheral is reset.
 5. Connect `s_axi_aclk` to a **150 MHz** fabric clock and `s_axi_aresetn` to an active-low peripheral reset synchronized to it. One option is a Clocking Wizard driven by the existing fabric clock, with a Processor System Reset block driven by the 150 MHz output and qualified by the wizard's `locked` signal. Connect `S_AXI` to the PS GP0 AXI fabric. If the GP0 fabric remains at 100 MHz, put an AXI Clock Converter between the 100 MHz interconnect output and the new 150 MHz slave, with each side's own clock/reset.
 6. In **Address Editor**, assign an unused base address to the new slave and record it for Vitis. Validate the design and generate output products. Adapt the synchronizer exceptions in `capture_cdc.xdc` to the instance's synthesized hierarchy and add the file as an implementation-only constraint. After synthesis and routing, check 150 MHz setup and hold slack, resource use and **Report CDC** at system level.
 
@@ -61,15 +61,15 @@ Offsets are byte offsets from the base address assigned in Vivado. Use aligned 3
 
 | Offset | Name | Fields |
 |---:|---|---|
-| `0x00` | CONTROL | Write bit 0 = START, bit 1 = clear sticky DONE. Commands require byte strobe 0. START while BUSY returns a slave error. Reads return zero. |
-| `0x04` | STATUS | Bit 0 BUSY, bit 1 DONE, bit 2 ACQUIRING, bit 3 RESULT_VALID. An accepted START clears DONE and RESULT_VALID. A zero-power frame completes with RESULT_VALID clear. |
+| `0x00` | CONTROL | Write bit 1 with byte strobe 0 to clear DONE. A strobed write with bit 0 set returns a slave error. Reads return zero. |
+| `0x04` | STATUS | Bit 0 BUSY, bit 1 DONE, bit 2 ACQUIRING, bit 3 RESULT_VALID. An accepted hardware trigger clears DONE and RESULT_VALID. A zero-power frame completes with RESULT_VALID clear. |
 | `0x08` | FREQUENCY_MILLIHZ | Unsigned millihertz. Divide by 1,000 for Hz. |
 | `0x0C` | AMPLITUDE_Q8 | Unsigned amplitude in ADC counts × 256. Divide by 256 for ADC counts. |
 | `0x10` | BINS | Coarse bin in bits [10:0]. Fine bin in bits [25:16]. |
 | `0x14` | PROCESSING_CYCLES | Clock cycles at `s_axi_aclk` for the completed frame after capture. |
 | `0x18` | CORE_ID | `0x435A5401` for this register map. |
 
-With periodic triggering, the PS can poll DONE and read STATUS and the result registers before the next accepted trigger clears DONE. For software-triggered operation with the trigger input held low, wait for BUSY to clear, write 1 to CONTROL, and poll DONE. The result registers update together on completion. Vitis application changes are outside this block.
+The Vitis application polls STATUS through M03_AXI and reads frequency and amplitude when DONE is set and BUSY is clear. The 1 kHz generator controls acquisition, and the result registers update together on completion.
 
 ## Reproduce the checks
 

@@ -162,10 +162,10 @@ module iq_fft_czt_axi (
         if (reset) trigger_previous <= 0;
         else trigger_previous <= trigger_in;
 
-    wire software_start = commit && write_address == CONTROL && command_strobed && command[0];
     wire trigger_rising = trigger_in && !trigger_previous;
-    wire start = !busy && (software_start || trigger_rising);
-    wire clear_done = commit && write_address == CONTROL && command_strobed && command[1];
+    wire start = !busy && trigger_rising;
+    wire clear_done = commit && write_address == CONTROL && command_strobed &&
+                      !command[0] && command[1];
 
     assign s_axi_awready = !reset && !aw_pending && !s_axi_bvalid;
     assign s_axi_wready = !reset && !w_pending && !s_axi_bvalid;
@@ -196,7 +196,7 @@ module iq_fft_czt_axi (
                 w_pending <= 0;
                 s_axi_bvalid <= 1;
                 s_axi_bresp <= write_address != CONTROL ||
-                    (command_strobed && command[0] && busy) ? 2'b10 : 2'b00;
+                    (command_strobed && command[0]) ? 2'b10 : 2'b00;
             end
 
             if (s_axi_rvalid && s_axi_rready) s_axi_rvalid <= 0;
