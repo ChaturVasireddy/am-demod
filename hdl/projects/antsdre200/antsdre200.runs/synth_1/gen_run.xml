@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7z020clg400-2" LaunchTime="1797579189" LaunchIncrCheckpoint="$PPRDIR/../../../../../../../Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.srcs/utils_1/imports/synth_1/system_top.dcp" LaunchWriteIncrSynthDcp="true">
+<GenRun Id="synth_1" LaunchPart="xc7z020clg400-2" LaunchTime="1797597630" LaunchIncrCheckpoint="$PPRDIR/../../../../../../../Mac/Home/Documents/Projects/am-demod/hdl/projects/antsdre200/antsdre200.srcs/utils_1/imports/synth_1/system_top.dcp" LaunchWriteIncrSynthDcp="true">
   <File Type="PA-TCL" Name="system_top.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="system_top_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="system_top_reports.tcl"/>
@@ -11,6 +11,13 @@
   <File Type="VDS-TIMING-PB" Name="system_top_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
+    <File Path="$PPRDIR/iq_fft_czt/czt_trigger_1khz.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <File Path="$PPRDIR/iq_fft_czt/iq_czt_fft2048.v">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -26,13 +33,6 @@
       </FileInfo>
     </File>
     <File Path="$PPRDIR/iq_fft_czt/iq_fft_czt_axi.v">
-      <FileInfo>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="implementation"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PPRDIR/iq_fft_czt/czt_trigger_1khz.v">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>

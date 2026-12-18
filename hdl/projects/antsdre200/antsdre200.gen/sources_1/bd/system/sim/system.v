@@ -1,7 +1,7 @@
 //Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-//Date        : Fri Dec 18 13:02:56 2026
+//Date        : Fri Dec 18 18:09:37 2026
 //Host        : meow running 64-bit major release  (build 9200)
 //Command     : generate_target system.bd
 //Design      : system
@@ -1259,11 +1259,11 @@ module system
     RGMII_tx_ctl,
     RGMII_txc,
     czt_scope,
-    czt_spi_owner,
-    czt_spi_csn,
     czt_spi_clk,
-    czt_spi_mosi,
+    czt_spi_csn,
     czt_spi_miso,
+    czt_spi_mosi,
+    czt_spi_owner,
     czt_trigger,
     ddr_addr,
     ddr_ba,
@@ -1353,11 +1353,11 @@ module system
   (* X_INTERFACE_INFO = "xilinx.com:interface:rgmii:1.0 RGMII TX_CTL" *) output RGMII_tx_ctl;
   (* X_INTERFACE_INFO = "xilinx.com:interface:rgmii:1.0 RGMII TXC" *) output RGMII_txc;
   output czt_scope;
-  output czt_spi_owner;
-  output czt_spi_csn;
   output czt_spi_clk;
-  output czt_spi_mosi;
+  output czt_spi_csn;
   input czt_spi_miso;
+  output czt_spi_mosi;
+  output czt_spi_owner;
   output czt_trigger;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 ddr ADDR" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ddr, AXI_ARBITRATION_SCHEME TDM, BURST_LENGTH 8, CAN_DEBUG false, CAS_LATENCY 11, CAS_WRITE_LATENCY 11, CS_ENABLED true, DATA_MASK_ENABLED true, DATA_WIDTH 8, MEMORY_TYPE COMPONENTS, MEM_ADDR_MAP ROW_COLUMN_BANK, SLOT Single, TIMEPERIOD_PS 1250" *) inout [14:0]ddr_addr;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 ddr BA" *) inout [2:0]ddr_ba;
@@ -1599,6 +1599,7 @@ module system
   wire [8:0]axi_sysid_0_rom_addr;
   wire clk_wiz_0_clk_out1;
   wire clk_wiz_0_locked;
+  wire czt_spi_miso_1;
   wire czt_trigger_1khz_0_trigger_out;
   wire [31:0]gp_in_0_1;
   wire [31:0]gp_in_1_1;
@@ -1607,11 +1608,10 @@ module system
   wire [63:0]gpio_i_1;
   wire gps_pps_1;
   wire iq_fft_czt_axi_0_czt_scope;
-  wire iq_fft_czt_axi_0_czt_spi_owner;
-  wire iq_fft_czt_axi_0_czt_spi_csn;
   wire iq_fft_czt_axi_0_czt_spi_clk;
+  wire iq_fft_czt_axi_0_czt_spi_csn;
   wire iq_fft_czt_axi_0_czt_spi_mosi;
-  wire czt_spi_miso;
+  wire iq_fft_czt_axi_0_czt_spi_owner;
   wire otg_vbusoc_1;
   wire [31:0]rom_sys_0_rom_data;
   wire [0:0]rst_czt_150m_peripheral_aresetn;
@@ -1708,10 +1708,11 @@ module system
   assign axi_iic_main_IIC_SCL_I = iic_main_scl_i;
   assign axi_iic_main_IIC_SDA_I = iic_main_sda_i;
   assign czt_scope = iq_fft_czt_axi_0_czt_scope;
-  assign czt_spi_owner = iq_fft_czt_axi_0_czt_spi_owner;
-  assign czt_spi_csn = iq_fft_czt_axi_0_czt_spi_csn;
   assign czt_spi_clk = iq_fft_czt_axi_0_czt_spi_clk;
+  assign czt_spi_csn = iq_fft_czt_axi_0_czt_spi_csn;
+  assign czt_spi_miso_1 = czt_spi_miso;
   assign czt_spi_mosi = iq_fft_czt_axi_0_czt_spi_mosi;
+  assign czt_spi_owner = iq_fft_czt_axi_0_czt_spi_owner;
   assign czt_trigger = czt_trigger_1khz_0_trigger_out;
   assign enable = axi_ad9361_enable;
   assign gp_in_0_1 = gp_in_0[31:0];
@@ -2087,11 +2088,11 @@ module system
         .adc_valid_i0(axi_ad9361_adc_valid_i0),
         .adc_valid_q0(axi_ad9361_adc_valid_q0),
         .czt_scope(iq_fft_czt_axi_0_czt_scope),
-        .czt_spi_owner(iq_fft_czt_axi_0_czt_spi_owner),
-        .czt_spi_csn(iq_fft_czt_axi_0_czt_spi_csn),
         .czt_spi_clk(iq_fft_czt_axi_0_czt_spi_clk),
+        .czt_spi_csn(iq_fft_czt_axi_0_czt_spi_csn),
+        .czt_spi_miso(czt_spi_miso_1),
         .czt_spi_mosi(iq_fft_czt_axi_0_czt_spi_mosi),
-        .czt_spi_miso(czt_spi_miso),
+        .czt_spi_owner(iq_fft_czt_axi_0_czt_spi_owner),
         .s_axi_aclk(clk_wiz_0_clk_out1),
         .s_axi_araddr(axi_cpu_interconnect_M03_AXI_ARADDR),
         .s_axi_aresetn(rst_czt_150m_peripheral_aresetn),

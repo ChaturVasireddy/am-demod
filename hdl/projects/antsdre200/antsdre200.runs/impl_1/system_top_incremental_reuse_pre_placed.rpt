@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date         : Fri Dec 18 13:13:16 2026
+| Date         : Fri Dec 18 18:19:38 2026
 | Host         : meow running 64-bit major release  (build 9200)
 | Command      : report_incremental_reuse -file system_top_incremental_reuse_pre_placed.rpt
 | Design       : system_top
@@ -46,12 +46,11 @@ Table of Contents
 +-------+----------------------+----------------------------+--------------------+--------+
 |  Type | Matched % (of Total) | Current Reuse % (of Total) | Fixed % (of Total) |  Total |
 +-------+----------------------+----------------------------+--------------------+--------+
-| Cells |                99.96 |                      99.97 |               0.41 |  61599 |
-| Nets  |                99.99 |                      99.83 |               0.00 |  52478 |
-| Pins  |                    - |                      99.93 |                  - | 230870 |
+| Cells |                99.45 |                      99.24 |               0.40 |  62184 |
+| Nets  |                99.47 |                      98.17 |               0.00 |  53024 |
+| Pins  |                    - |                      96.82 |                  - | 233219 |
 | Ports |               100.00 |                     100.00 |             100.00 |    210 |
 +-------+----------------------+----------------------------+--------------------+--------+
-* Reused % can exceed matched % when unmatched cells take their placement directly from other cells that have been matched
 
 
 3. Reference Checkpoint Information
@@ -67,8 +66,8 @@ Table of Contents
 +--------------------------------+----------------------------+
 | Vivado Version                 |                     2021.1 |
 | DCP State                      |                 POST_ROUTE |
-| Recorded WNS                   |                      0.135 |
-| Recorded WHS                   |                      0.102 |
+| Recorded WNS                   |                     -0.015 |
+| Recorded WHS                   |                      0.026 |
 | Reference Speed File Version   | PRODUCTION 1.12 2019-11-22 |
 | Incremental Speed File Version | PRODUCTION 1.12 2019-11-22 |
 +--------------------------------+----------------------------+
@@ -86,9 +85,9 @@ Table of Contents
 | synth_design    |             |             |     < 1 min |     < 1 min |     < 1 min |     < 1 min |
 | opt_design      |             |             |       00:01 |       00:01 |       00:01 |       00:01 |
 | read_checkpoint |             |             |       00:01 |       00:01 |       00:01 |       00:01 |
-| place_design    |       0.119 |             |       00:02 |             |       00:03 |             |
-| phys_opt_design |       0.119 |             |     < 1 min |             |     < 1 min |             |
-| route_design    |       0.135 |             |       00:02 |             |       00:01 |             |
+| place_design    |      -2.459 |             |       00:03 |             |       00:04 |             |
+| phys_opt_design |       0.002 |             |     < 1 min |             |     < 1 min |             |
+| route_design    |      -0.015 |             |       00:07 |             |       00:06 |             |
 +-----------------+-------------+-------------+-------------+-------------+-------------+-------------+
 
 
@@ -154,11 +153,12 @@ read_checkpoint -directive RuntimeOptimized  -incremental -auto_incremental C:/M
 +------------------------------------------------------+------+
 |                         Type                         |   %  |
 +------------------------------------------------------+------+
-| Non-Reused Cells                                     | 0.02 |
-|   New                                                | 0.02 |
-|   Discarded illegal placement due to netlist changes | 0.01 |
-| Partially reused nets                                | 0.09 |
-| Non-Reused nets                                      | 0.06 |
+| Non-Reused Cells                                     | 0.75 |
+|   New                                                | 0.50 |
+|   Discarded illegal placement due to netlist changes | 0.24 |
+|   Discarded to improve timing                        | 0.01 |
+| Partially reused nets                                | 0.59 |
+| Non-Reused nets                                      | 1.23 |
 | Non-Reused Ports                                     | 0.00 |
 +------------------------------------------------------+------+
 

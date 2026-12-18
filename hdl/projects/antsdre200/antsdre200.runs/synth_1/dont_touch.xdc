@@ -56,11 +56,11 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_clk_
 # IP: bd/system/ip/system_proc_sys_reset_0_0/system_proc_sys_reset_0_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_proc_sys_reset_0_0 || ORIG_REF_NAME==system_proc_sys_reset_0_0} -quiet] -quiet
 
-# IP: bd/system/ip/system_iq_fft_czt_axi_0_0/system_iq_fft_czt_axi_0_0.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_iq_fft_czt_axi_0_0 || ORIG_REF_NAME==system_iq_fft_czt_axi_0_0} -quiet] -quiet
-
 # IP: bd/system/ip/system_czt_trigger_1khz_0_0/system_czt_trigger_1khz_0_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_czt_trigger_1khz_0_0 || ORIG_REF_NAME==system_czt_trigger_1khz_0_0} -quiet] -quiet
+
+# IP: bd/system/ip/system_iq_fft_czt_axi_0_0/system_iq_fft_czt_axi_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_iq_fft_czt_axi_0_0 || ORIG_REF_NAME==system_iq_fft_czt_axi_0_0} -quiet] -quiet
 
 # IP: bd/system/ip/system_auto_pc_0/system_auto_pc_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==system_auto_pc_0 || ORIG_REF_NAME==system_auto_pc_0} -quiet] -quiet

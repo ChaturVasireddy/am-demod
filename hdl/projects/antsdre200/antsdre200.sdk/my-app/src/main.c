@@ -458,12 +458,11 @@ static int czt_print_peak(void)
 			/* Retry if the FPGA published a new pair during the reads. */
 			if (Xil_In32(CZT_SEQUENCE) == sequence) {
 				last_sequence = sequence;
-				printf("AMP1=%" PRIu32 ".%03" PRIu32 " FREQ1=%" PRIu32 ".%03" PRIu32
-				       " AMP2=%" PRIu32 ".%03" PRIu32 " FREQ2=%" PRIu32 ".%03" PRIu32 "\r\n",
-				       amp1 / 256U, ((amp1 % 256U) * 1000U + 128U) / 256U,
-				       freq1 / 1000U, freq1 % 1000U,
-				       amp2 / 256U, ((amp2 % 256U) * 1000U + 128U) / 256U,
-				       freq2 / 1000U, freq2 % 1000U);
+				printf("AMP1=%u.%03u\tFREQ1=%u.%03u\tAMP2=%u.%03u\tFREQ2=%u.%03u\r\n",
+       (unsigned)(amp1 / 256U), (unsigned)(((amp1 % 256U) * 1000U + 128U) / 256U),
+       (unsigned)(freq1 / 1000U), (unsigned)(freq1 % 1000U),
+       (unsigned)(amp2 / 256U), (unsigned)(((amp2 % 256U) * 1000U + 128U) / 256U),
+       (unsigned)(freq2 / 1000U), (unsigned)(freq2 % 1000U));
 				return 0;
 			}
 		}

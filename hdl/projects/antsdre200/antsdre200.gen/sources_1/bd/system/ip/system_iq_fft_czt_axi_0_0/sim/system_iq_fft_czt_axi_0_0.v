@@ -62,12 +62,12 @@ module system_iq_fft_czt_axi_0_0 (
   adc_data_i0,
   adc_data_q0,
   czt_scope,
+  trigger_in,
   czt_spi_owner,
   czt_spi_csn,
   czt_spi_clk,
   czt_spi_mosi,
   czt_spi_miso,
-  trigger_in,
   s_axi_aclk,
   s_axi_aresetn,
   s_axi_awaddr,
@@ -102,12 +102,14 @@ input wire adc_valid_q0;
 input wire [15 : 0] adc_data_i0;
 input wire [15 : 0] adc_data_q0;
 output wire czt_scope;
+input wire trigger_in;
 output wire czt_spi_owner;
 output wire czt_spi_csn;
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME czt_spi_clk, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN system_iq_fft_czt_axi_0_0_czt_spi_clk, INSERT_VIP 0" *)
+(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 czt_spi_clk CLK" *)
 output wire czt_spi_clk;
 output wire czt_spi_mosi;
 input wire czt_spi_miso;
-input wire trigger_in;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axi_aclk, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 150000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN system_sys_ps7_0_FCLK_CLK0, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 s_axi_aclk CLK" *)
 input wire s_axi_aclk;
@@ -163,12 +165,12 @@ input wire s_axi_rready;
     .adc_data_i0(adc_data_i0),
     .adc_data_q0(adc_data_q0),
     .czt_scope(czt_scope),
+    .trigger_in(trigger_in),
     .czt_spi_owner(czt_spi_owner),
     .czt_spi_csn(czt_spi_csn),
     .czt_spi_clk(czt_spi_clk),
     .czt_spi_mosi(czt_spi_mosi),
     .czt_spi_miso(czt_spi_miso),
-    .trigger_in(trigger_in),
     .s_axi_aclk(s_axi_aclk),
     .s_axi_aresetn(s_axi_aresetn),
     .s_axi_awaddr(s_axi_awaddr),

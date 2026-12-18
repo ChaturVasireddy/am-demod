@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x8A71F79C599EABFB",
+      "boundary_crc": "0xB242DD782B7AD9F8",
       "device": "xc7z020clg400-2",
       "gen_directory": "../../../../antsdre200.gen/sources_1/bd/system",
       "name": "system",
@@ -322,6 +322,12 @@
         "left": "5",
         "right": "0"
       },
+      "czt_scope": {
+        "direction": "O"
+      },
+      "czt_trigger": {
+        "direction": "O"
+      },
       "czt_spi_owner": {
         "direction": "O"
       },
@@ -329,19 +335,27 @@
         "direction": "O"
       },
       "czt_spi_clk": {
-        "direction": "O"
+        "direction": "O",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "system_iq_fft_czt_axi_0_0_czt_spi_clk",
+            "value_src": "default_prop"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default_prop"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default_prop"
+          }
+        }
       },
       "czt_spi_mosi": {
         "direction": "O"
       },
       "czt_spi_miso": {
         "direction": "I"
-      },
-      "czt_scope": {
-        "direction": "O"
-      },
-      "czt_trigger": {
-        "direction": "O"
       }
     },
     "components": {
@@ -2770,6 +2784,12 @@
             "left": "15",
             "right": "0"
           },
+          "czt_scope": {
+            "direction": "O"
+          },
+          "trigger_in": {
+            "direction": "I"
+          },
           "czt_spi_owner": {
             "direction": "O"
           },
@@ -2777,18 +2797,13 @@
             "direction": "O"
           },
           "czt_spi_clk": {
+            "type": "clk",
             "direction": "O"
           },
           "czt_spi_mosi": {
             "direction": "O"
           },
           "czt_spi_miso": {
-            "direction": "I"
-          },
-          "czt_scope": {
-            "direction": "O"
-          },
-          "trigger_in": {
             "direction": "I"
           },
           "s_axi_aclk": {
@@ -3077,6 +3092,12 @@
           "rst_czt_150m/dcm_locked"
         ]
       },
+      "czt_spi_miso_1": {
+        "ports": [
+          "czt_spi_miso",
+          "iq_fft_czt_axi_0/czt_spi_miso"
+        ]
+      },
       "czt_trigger_1khz_0_trigger_out": {
         "ports": [
           "czt_trigger_1khz_0/trigger_out",
@@ -3120,40 +3141,34 @@
           "axi_ad9361/gps_pps"
         ]
       },
-      "czt_spi_owner": {
-        "ports": [
-          "czt_spi_owner",
-          "iq_fft_czt_axi_0/czt_spi_owner"
-        ]
-      },
-      "czt_spi_csn": {
-        "ports": [
-          "czt_spi_csn",
-          "iq_fft_czt_axi_0/czt_spi_csn"
-        ]
-      },
-      "czt_spi_clk": {
-        "ports": [
-          "czt_spi_clk",
-          "iq_fft_czt_axi_0/czt_spi_clk"
-        ]
-      },
-      "czt_spi_mosi": {
-        "ports": [
-          "czt_spi_mosi",
-          "iq_fft_czt_axi_0/czt_spi_mosi"
-        ]
-      },
-      "czt_spi_miso": {
-        "ports": [
-          "czt_spi_miso",
-          "iq_fft_czt_axi_0/czt_spi_miso"
-        ]
-      },
       "iq_fft_czt_axi_0_czt_scope": {
         "ports": [
           "iq_fft_czt_axi_0/czt_scope",
           "czt_scope"
+        ]
+      },
+      "iq_fft_czt_axi_0_czt_spi_clk": {
+        "ports": [
+          "iq_fft_czt_axi_0/czt_spi_clk",
+          "czt_spi_clk"
+        ]
+      },
+      "iq_fft_czt_axi_0_czt_spi_csn": {
+        "ports": [
+          "iq_fft_czt_axi_0/czt_spi_csn",
+          "czt_spi_csn"
+        ]
+      },
+      "iq_fft_czt_axi_0_czt_spi_mosi": {
+        "ports": [
+          "iq_fft_czt_axi_0/czt_spi_mosi",
+          "czt_spi_mosi"
+        ]
+      },
+      "iq_fft_czt_axi_0_czt_spi_owner": {
+        "ports": [
+          "iq_fft_czt_axi_0/czt_spi_owner",
+          "czt_spi_owner"
         ]
       },
       "otg_vbusoc_1": {
