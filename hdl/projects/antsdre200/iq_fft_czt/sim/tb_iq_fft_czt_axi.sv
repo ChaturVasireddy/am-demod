@@ -14,16 +14,30 @@ module tb_iq_fft_czt_axi;
     wire awready, wready, bvalid, arready, rvalid;
     wire [31:0] rdata;
     wire [1:0] bresp, rresp;
+    wire czt_scope;
+    realtime first_sample_ns, scope_rise_ns, scope_fall_ns;
 
     iq_fft_czt_axi dut (
         .s_axi_aclk(clk), .s_axi_aresetn(rst_n), .adc_clk(adc_clk), .adc_rst(adc_rst),
         .adc_valid_i0(vi), .adc_valid_q0(vq), .adc_data_i0(i_data), .adc_data_q0(q_data),
+        .czt_scope(czt_scope),
         .s_axi_awaddr(awaddr), .s_axi_awprot(3'b0), .s_axi_awvalid(awvalid), .s_axi_awready(awready),
         .s_axi_wdata(wdata), .s_axi_wstrb(wstrb), .s_axi_wvalid(wvalid), .s_axi_wready(wready),
         .s_axi_bresp(bresp), .s_axi_bvalid(bvalid), .s_axi_bready(bready),
         .s_axi_araddr(araddr), .s_axi_arprot(3'b0), .s_axi_arvalid(arvalid), .s_axi_arready(arready),
         .s_axi_rdata(rdata), .s_axi_rresp(rresp), .s_axi_rvalid(rvalid), .s_axi_rready(rready)
     );
+
+    always @(posedge adc_clk)
+        if (dut.capture_beat && dut.capture_index == 0) first_sample_ns = $realtime;
+    always @(posedge czt_scope) begin
+        scope_rise_ns = $realtime;
+        if (first_sample_ns == 0 || scope_rise_ns < first_sample_ns ||
+            scope_rise_ns - first_sample_ns >= 20.0)
+            $fatal(1, "Scope marker did not rise within three AXI clocks of the first sample");
+    end
+    always @(negedge czt_scope)
+        if (rst_n) scope_fall_ns = $realtime;
 
     // The block RAM banks rely on collision-free scheduling.
     for (genvar bank = 0; bank < 32; bank++) begin : check_bank
@@ -124,15 +138,24 @@ module tb_iq_fft_czt_axi;
         reg [31:0] status, frequency, amplitude, bin_word, cycles;
         real freq_error, amp_error;
         begin
+            first_sample_ns = 0;
+            scope_rise_ns = 0;
+            scope_fall_ns = 0;
             axi_write(0, 1, 4'hf, 0, 1);
             axi_read(4, 0, status);
             if (status !== 5) $fatal(1, "expected BUSY and ACQUIRING, got %h", status);
+            if (czt_scope !== 0) $fatal(1, "Scope marker rose before the first sample");
             axi_write(0, 1, 4'hf, 2, 0);
             frame(hz, level, mirror);
             wait (!dut.capture_request);
             axi_read(4, 0, status);
             if (status !== 1) $fatal(1, "expected BUSY during processing, got %h", status);
+            if (czt_scope !== 1) $fatal(1, "Scope marker is low during processing");
             wait (dut.result_done);
+            @(negedge clk);
+            if (czt_scope !== 0 || scope_fall_ns == 0)
+                $fatal(1, "Scope marker did not fall when DONE was published");
+            $display("scope pulse %.3f us", (scope_fall_ns - scope_rise_ns) / 1000.0);
             axi_read(4, 0, status);
             axi_read(8, 0, frequency);
             axi_read(12, 0, amplitude);

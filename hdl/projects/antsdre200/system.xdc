@@ -101,3 +101,6 @@ set_property  -dict {PACKAGE_PIN  U17  IOSTANDARD LVDS_25}     [get_ports tx_dat
 # clocks
 
 create_clock -name rx_clk       -period  4 [get_ports rx_clk_in_p]
+
+# J30 scope marker. Match the I/O standard of the other Bank 13 pins.
+set_property -dict {PACKAGE_PIN V5 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports czt_scope]

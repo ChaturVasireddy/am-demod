@@ -16,6 +16,8 @@ module iq_fft_czt_axi (
     input wire [15:0] adc_data_i0,
     (* X_INTERFACE_IGNORE = "true" *)
     input wire [15:0] adc_data_q0,
+    (* X_INTERFACE_IGNORE = "true" *)
+    output reg czt_scope,
 
     (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 s_axi_aclk CLK" *)
     (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axi_aclk, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 150000000" *)
@@ -74,6 +76,8 @@ module iq_fft_czt_axi (
     reg adc_capture_reset;
     (* ASYNC_REG = "TRUE" *) reg [1:0] adc_request_sync;
     (* ASYNC_REG = "TRUE" *) reg [1:0] capture_ack_sync;
+    reg capture_started;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] capture_started_sync;
     reg [9:0] capture_index;
     reg [31:0] first_sample;
     (* ram_style = "block" *) reg [63:0] input_frame [0:511];
@@ -112,9 +116,22 @@ module iq_fft_czt_axi (
             input_frame[capture_index[9:1]] <= {first_sample, adc_data_i0, adc_data_q0};
     end
 
-    always @(posedge clk)
-        if (reset) capture_ack_sync <= 0;
-        else capture_ack_sync <= {capture_ack_sync[0], capture_ack};
+    // Hold the first-sample indication long enough to cross into s_axi_aclk.
+    always @(posedge adc_clk)
+        if (adc_capture_reset || !adc_request_sync[1] || capture_ack)
+            capture_started <= 0;
+        else if (capture_beat)
+            capture_started <= 1;
+
+    always @(posedge clk) begin
+        if (reset) begin
+            capture_ack_sync <= 0;
+            capture_started_sync <= 0;
+        end else begin
+            capture_ack_sync <= {capture_ack_sync[0], capture_ack};
+            capture_started_sync <= {capture_started_sync[0], capture_started};
+        end
+    end
 
     localparam [4:0] IDLE = 0, ACQUIRE = 1, LOAD_COARSE = 2,
         START_COARSE = 3, FFT_COARSE = 4, SCAN_COARSE = 5, PICK_COARSE = 6,
@@ -354,6 +371,7 @@ module iq_fft_czt_axi (
         if (reset) begin
             state <= IDLE;
             capture_request <= 0;
+            czt_scope <= 0;
             result_done <= 0;
             result_valid <= 0;
             frequency_millihz <= 0;
@@ -381,11 +399,14 @@ module iq_fft_czt_axi (
                     result_valid <= 0;
                     state <= ACQUIRE;
                 end
-                ACQUIRE: if (capture_ack_sync[1]) begin
-                    capture_request <= 0;
-                    elapsed <= 0;
-                    load_count <= 0;
-                    state <= LOAD_COARSE;
+                ACQUIRE: begin
+                    if (capture_started_sync[1]) czt_scope <= 1;
+                    if (capture_ack_sync[1]) begin
+                        capture_request <= 0;
+                        elapsed <= 0;
+                        load_count <= 0;
+                        state <= LOAD_COARSE;
+                    end
                 end
                 LOAD_COARSE: if (coarse_write && load_tag[0] == 511) state <= START_COARSE;
                 START_COARSE: state <= FFT_COARSE;
@@ -436,6 +457,7 @@ module iq_fft_czt_axi (
                     if (sqrt_step == 24) state <= PUBLISH;
                 end
                 PUBLISH: begin
+                    czt_scope <= 0;
                     result_valid <= |peak_power;
                     frequency_millihz <= peak_power != 0 ?
                         coarse_millihz + {10'b0, fine_millihz_round[37:16]} : 32'b0;
