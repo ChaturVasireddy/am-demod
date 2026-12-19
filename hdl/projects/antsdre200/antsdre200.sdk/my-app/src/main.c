@@ -433,9 +433,47 @@ struct ad9361_rf_phy *ad9361_phy_b;
 #define CZT_FREQUENCY    (CZT_BASEADDR + 0x08U)
 #define CZT_AMPLITUDE    (CZT_BASEADDR + 0x0CU)
 #define CZT_CORE_ID      (CZT_BASEADDR + 0x18U)
+#define CZT_SEARCH_LOW   (CZT_BASEADDR + 0x1CU)
+#define CZT_SEARCH_HIGH  (CZT_BASEADDR + 0x20U)
 #define CZT_BUSY         (1U << 0)
 #define CZT_DONE         (1U << 1)
 #define CZT_RESULT_VALID (1U << 3)
+
+// Inclusive baseband limits in Hz. The main loop also picks up debugger edits.
+volatile uint32_t search_freq_low = 400000U;
+volatile uint32_t search_freq_high = 1400000U;
+
+static uint32_t previous_low = UINT32_MAX, previous_high = UINT32_MAX;
+
+int czt_set_search_band(uint32_t low, uint32_t high)
+{
+	// At 4 MS/s one FFT bin is 15625/8 Hz. Keep the +/-1 bin zoom
+	// inside DC..Nyquist and round both coarse edges inward.
+	if (low >= high || high > 2000000U)
+		return -1;
+	uint32_t first = (low * 8U + 15624U) / 15625U;
+	uint32_t last = high * 8U / 15625U;
+	if (first == 0U) first = 1U;
+	if (last > 1023U) last = 1023U;
+	if (first > last)
+		return -1;
+
+	// The fine grid spans two bins in 1023 intervals from (winner - 1).
+	uint32_t left = (low * 8U - (first - 1U) * 15625U) * 1023U;
+	uint32_t right = (high * 8U - (last - 1U) * 15625U) * 1023U;
+	uint32_t fine_low = (left + 31249U) / 31250U;
+	uint32_t fine_high = right / 31250U;
+	if (first == last && fine_low > fine_high)
+		return -1;
+
+	Xil_Out32(CZT_SEARCH_LOW, (fine_low << 10) | first);
+	Xil_Out32(CZT_SEARCH_HIGH, (fine_high << 10) | last);
+	previous_low = low;
+	previous_high = high;
+	search_freq_low = low;
+	search_freq_high = high;
+	return 0;
+}
 
 static int czt_print_peak(void)
 {
@@ -689,13 +727,22 @@ int main(void)
 	}
 
 	const uint32_t core_id = Xil_In32(CZT_CORE_ID);
-	if (core_id != 0x435A5401U) {
+	if (core_id != 0x435A5402U) {
 		printf("Unexpected CZT core ID 0x%08" PRIx32 "\r\n", core_id);
 		return 1;
 	}
 
 	for (;;)
 	{
+		uint32_t low = search_freq_low, high = search_freq_high;
+		if (low != previous_low || high != previous_high) {
+			if (czt_set_search_band(low, high) != 0) {
+				printf("Invalid CZT search band, keeping previous settings\r\n");
+				previous_low = low;
+				previous_high = high;
+			}
+		}
+
 		struct rf_rssi rx1_rssi = {0};
 		status = ad9361_get_rx_rssi(ad9361_phy, 0, &rx1_rssi);
 		printf("RSSI %" PRIu32 ".%02" PRIu32 " dB		", rx1_rssi.symbol / (uint32_t)rx1_rssi.multiplier, (rx1_rssi.symbol % (uint32_t)rx1_rssi.multiplier) * 100 / (uint32_t)rx1_rssi.multiplier);

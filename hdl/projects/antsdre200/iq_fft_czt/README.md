@@ -5,8 +5,8 @@
 ## Algorithm and timing
 
 1. Capture 1,024 signed 16-bit I/Q pairs on `adc_clk` at a valid sample rate of **4 MS/s**. Each pair becomes one complex sample, **I + jQ**. An acquisition takes about **256 µs** once valid samples arrive.
-2. Zero-pad to 2,048 points and run a coarse FFT. Compare squared magnitudes at positive-frequency bins 103 through 921, the bins inside **200 kHz–1.8 MHz**. The coarse spacing is **1,953.125 Hz**.
-3. Use the original, unpadded frame for a 1,024-point Bluestein CZT. If the coarse winner is bin *b*, the CZT starts at bin *b − 1* and ends at bin *b + 1*, inclusive. The exact spacing is `3906.25 / 1023 Hz` (approximately **3.818426 Hz**). The peak scan considers only grid points inside the requested 200 kHz–1.8 MHz passband.
+2. Zero-pad to 2,048 points and run a coarse FFT. Compare squared magnitudes at positive-frequency bins selected by the PS. The defaults are bins 103 through 921 inside **200 kHz–1.8 MHz**. The coarse spacing is **1,953.125 Hz**.
+3. Use the original, unpadded frame for a 1,024-point Bluestein CZT. If the coarse winner is bin *b*, the CZT starts at bin *b − 1* and ends at bin *b + 1*, inclusive. The exact spacing is `3906.25 / 1023 Hz` (approximately **3.818426 Hz**). The peak scan considers only grid points inside the programmed passband.
 4. Publish the winning frequency and magnitude together. Magnitude is `abs(sum of IQ demodulated at the winning frequency) / 1024` in ADC counts. This is a rectangular-window peak estimate. The CZT grid spacing is distinct from the accuracy on noisy or interfering signals and from the ability to resolve nearby tones. Frequency is positive complex baseband relative to the receiver LO.
 
 One 16-lane, radix-2 FFT engine performs the coarse DIT FFT, the CZT DIF FFT and the inverse DIT FFT. Each stage processes 64 batches of 16 butterflies through a 32-bank in-place store inferred as block RAM. This halves the butterfly datapaths and the bank-routing width compared with the previous 32-lane design. The ADC capture RAM packs consecutive IQ samples in pairs. The coarse load writes two bit-reversed samples per clock and the fine load writes two chirped samples per clock. Both forward transforms supply zero padding directly in their first butterfly stage, so they can begin as soon as loading finishes.
@@ -67,9 +67,15 @@ Offsets are byte offsets from the base address assigned in Vivado. Use aligned 3
 | `0x0C` | AMPLITUDE_Q8 | Unsigned amplitude in ADC counts × 256. Divide by 256 for ADC counts. |
 | `0x10` | BINS | Coarse bin in bits [10:0]. Fine bin in bits [25:16]. |
 | `0x14` | PROCESSING_CYCLES | Clock cycles at `s_axi_aclk` for the completed frame after capture. |
-| `0x18` | CORE_ID | `0x435A5401` for this register map. |
+| `0x18` | CORE_ID | `0x435A5402` for this register map. |
+| `0x1C` | SEARCH_LOW | Stage the first coarse bin [9:0] and minimum fine index [19:10]. |
+| `0x20` | SEARCH_HIGH | Write the last coarse bin [9:0] and maximum fine index [19:10] to commit both edges. |
 
-With periodic triggering, the PS can poll DONE and read STATUS and the result registers before the next accepted trigger clears DONE. For software-triggered operation with the trigger input held low, wait for BUSY to clear, write 1 to CONTROL, and poll DONE. The result registers update together on completion. Vitis application changes are outside this block.
+In Vitis, call `czt_set_search_band(100000U, 1900000U)` to program inclusive limits in Hz. The main loop also checks `search_freq_low` and `search_freq_high` for changes. Use the setter to change both together. It returns -1 and leaves the hardware unchanged for unordered limits, frequencies outside 0–2 MHz, or a range containing no usable coarse bin (1–1023) or fine point.
+
+Use full-word writes in LOW then HIGH order. Reads return the committed pair. Each frame samples the last committed pair at start, so a simultaneous commit applies to the following frame. Fine limits apply only when the corresponding coarse edge wins. A completed result may still belong to the prior band.
+
+With periodic triggering, the PS can poll DONE and read STATUS and the result registers before the next accepted trigger clears DONE. For software-triggered operation with the trigger input held low, wait for BUSY to clear, write 1 to CONTROL, and poll DONE. The result registers update together on completion.
 
 ## Reproduce the checks
 

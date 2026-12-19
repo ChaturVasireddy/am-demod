@@ -152,10 +152,15 @@ module iq_fft_czt_axi (
     reg [10:0] coarse_peak;
 
     localparam [5:0] CONTROL = 6'h00, STATUS = 6'h04, FREQUENCY = 6'h08,
-        AMPLITUDE = 6'h0c, BINS = 6'h10, CYCLES = 6'h14, CORE_ID = 6'h18;
+        AMPLITUDE = 6'h0c, BINS = 6'h10, CYCLES = 6'h14, CORE_ID = 6'h18,
+        SEARCH_LOW = 6'h1c, SEARCH_HIGH = 6'h20;
+    // Each edge packs {fine cut-off, coarse bin}. HIGH commits both edges.
+    reg [19:0] staged_low, configured_low, configured_high;
+    reg [9:0] coarse_min, coarse_max, fine_min, fine_max;
     reg aw_pending, w_pending, command_strobed;
     reg [5:0] write_address;
-    reg [1:0] command;
+    reg [19:0] command;
+    reg full_write;
     wire commit = aw_pending && w_pending && !s_axi_bvalid;
     reg trigger_previous;
     always @(posedge clk)
@@ -173,6 +178,9 @@ module iq_fft_czt_axi (
 
     always @(posedge clk) begin
         if (reset) begin
+            staged_low <= {10'd205, 10'd103};
+            configured_low <= {10'd205, 10'd103};
+            configured_high <= {10'd818, 10'd921};
             aw_pending <= 0;
             w_pending <= 0;
             s_axi_bvalid <= 0;
@@ -187,7 +195,8 @@ module iq_fft_czt_axi (
             end
             if (s_axi_wvalid && s_axi_wready) begin
                 w_pending <= 1;
-                command <= s_axi_wdata[1:0];
+                command <= s_axi_wdata[19:0];
+                full_write <= &s_axi_wstrb;
                 command_strobed <= s_axi_wstrb[0];
             end
             if (s_axi_bvalid && s_axi_bready) s_axi_bvalid <= 0;
@@ -195,8 +204,24 @@ module iq_fft_czt_axi (
                 aw_pending <= 0;
                 w_pending <= 0;
                 s_axi_bvalid <= 1;
-                s_axi_bresp <= write_address != CONTROL ||
-                    (command_strobed && command[0] && busy) ? 2'b10 : 2'b00;
+                s_axi_bresp <= 2'b00;
+                case (write_address)
+                    CONTROL: if (software_start && busy) s_axi_bresp <= 2'b10;
+                    SEARCH_LOW: begin
+                        if (full_write && command[9:0] != 0)
+                            staged_low <= command;
+                        else s_axi_bresp <= 2'b10;
+                    end
+                    SEARCH_HIGH: begin
+                        if (full_write && command[9:0] >= staged_low[9:0] &&
+                            (command[9:0] != staged_low[9:0] ||
+                             command[19:10] >= staged_low[19:10])) begin
+                            configured_low <= staged_low;
+                            configured_high <= command;
+                        end else s_axi_bresp <= 2'b10;
+                    end
+                    default: s_axi_bresp <= 2'b10;
+                endcase
             end
 
             if (s_axi_rvalid && s_axi_rready) s_axi_rvalid <= 0;
@@ -210,7 +235,9 @@ module iq_fft_czt_axi (
                     AMPLITUDE: s_axi_rdata <= {7'b0, amplitude_q8};
                     BINS: s_axi_rdata <= {6'b0, fine_bin, 5'b0, coarse_bin};
                     CYCLES: s_axi_rdata <= processing_cycles;
-                    CORE_ID: s_axi_rdata <= 32'h435a5401;
+                    CORE_ID: s_axi_rdata <= 32'h435a5402;
+                    SEARCH_LOW: s_axi_rdata <= {12'b0, configured_low};
+                    SEARCH_HIGH: s_axi_rdata <= {12'b0, configured_high};
                     default: begin
                         s_axi_rdata <= 0;
                         s_axi_rresp <= 2'b10;
@@ -284,7 +311,7 @@ module iq_fft_czt_axi (
     reg [9:0] host_tag [0:6];
     wire scanning = state == SCAN_COARSE || state == SCAN_FINE;
     wire kernel_pass = state == APPLY_KERNEL;
-    wire [9:0] host_stop = state == SCAN_COARSE ? 10'd460 :
+    wire [9:0] host_stop = state == SCAN_COARSE ? {1'b0, coarse_max[9:1]} :
                            state == SCAN_FINE ? 10'd511 : 10'd1023;
     wire host_issue = (scanning || kernel_pass) && host_count <= {1'b0, host_stop};
     wire [49:0] fft_q0, fft_q1;
@@ -324,11 +351,10 @@ module iq_fft_czt_axi (
     wire [10:0] index0 = {host_tag[5], 1'b0};
     wire [10:0] index1 = {host_tag[5], 1'b1};
     // At either band edge the CZT grid crosses the requested passband.
-    // Restrict the peak comparison to points inside 200 kHz..1.8 MHz.
-    wire [10:0] scan_min = state == SCAN_COARSE ? 11'd103 :
-                          coarse_peak == 103 ? 11'd205 : 11'd0;
-    wire [10:0] scan_max = state == SCAN_COARSE ? 11'd921 :
-                          coarse_peak == 921 ? 11'd818 : 11'd1023;
+    wire [10:0] scan_min = state == SCAN_COARSE ? {1'b0, coarse_min} :
+                          coarse_peak == {1'b0, coarse_min} ? {1'b0, fine_min} : 11'd0;
+    wire [10:0] scan_max = state == SCAN_COARSE ? {1'b0, coarse_max} :
+                          coarse_peak == {1'b0, coarse_max} ? {1'b0, fine_max} : 11'd1023;
     wire accept0 = index0 >= scan_min && index0 <= scan_max;
     wire accept1 = index1 >= scan_min && index1 <= scan_max;
     reg [49:0] pair_power, peak_power;
@@ -404,6 +430,8 @@ module iq_fft_czt_axi (
             end
             case (state)
                 IDLE: if (start) begin
+                    {fine_min, coarse_min} <= configured_low;
+                    {fine_max, coarse_max} <= configured_high;
                     capture_request <= 1;
                     result_done <= 0;
                     result_valid <= 0;
@@ -421,7 +449,7 @@ module iq_fft_czt_axi (
                 LOAD_COARSE: if (coarse_write && load_tag[0] == 511) state <= START_COARSE;
                 START_COARSE: state <= FFT_COARSE;
                 FFT_COARSE: if (fft_done) begin
-                    host_count <= 11'd51;
+                    host_count <= {2'b0, coarse_min[9:1]};
                     peak_bin <= 2047;
                     peak_power <= 0;
                     state <= SCAN_COARSE;
