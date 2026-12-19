@@ -1,0 +1,1323 @@
+#-----------------------------------------------------------
+# Vivado v2021.1 (64-bit)
+# SW Build 3247384 on Thu Jun 10 19:36:33 MDT 2021
+# IP Build 3246043 on Fri Jun 11 00:30:35 MDT 2021
+# Start of session at: Sat Dec 19 13:16:14 2026
+# Process ID: 9664
+# Current directory: C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_iq_fft_czt_axi_0_0_synth_1
+# Command line: vivado.exe -log system_iq_fft_czt_axi_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source system_iq_fft_czt_axi_0_0.tcl
+# Log file: C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_iq_fft_czt_axi_0_0_synth_1/system_iq_fft_czt_axi_0_0.vds
+# Journal file: C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_iq_fft_czt_axi_0_0_synth_1\vivado.jou
+#-----------------------------------------------------------
+source system_iq_fft_czt_axi_0_0.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/chatu/Documents/am-demod/hdl/library'.
+WARNING: [IP_Flow 19-2248] Failed to load user IP repository 'c:/Users/chatu/Documents/am-demod/ghdl/library'; Can't find the specified path.
+If this directory should no longer be in your list of user repositories, go to the IP Settings dialog and remove it.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2021.1/data/ip'.
+Command: synth_design -top system_iq_fft_czt_axi_0_0 -part xc7z020clg400-2 -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-2
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 8352
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:07 . Memory (MB): peak = 1136.293 ; gain = 0.000
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'system_iq_fft_czt_axi_0_0' [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_iq_fft_czt_axi_0_0/synth/system_iq_fft_czt_axi_0_0.v:58]
+INFO: [Synth 8-6157] synthesizing module 'iq_fft_czt_axi' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_axi.v:3]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_carrier_rom' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_carrier_rom' (1#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_cmul' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_cmul' (2#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:5]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_chirp_rom' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:1040]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_chirp_rom' (3#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:1040]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_kernel_rom' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:1564]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_kernel_rom' (4#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:1564]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_fft2048' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:75]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_butterfly' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:30]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_butterfly' (5#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:30]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_lane_roms' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:2600]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_0' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:2623]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_0' (6#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:2623]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_1' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:2766]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_1' (7#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:2766]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_2' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:2909]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_2' (8#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:2909]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_3' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3052]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_3' (9#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3052]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_4' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3195]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_4' (10#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3195]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_5' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3338]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_5' (11#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3338]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_6' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3481]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_6' (12#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3481]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_7' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3624]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_7' (13#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3624]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_8' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3767]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_8' (14#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3767]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_9' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3910]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_9' (15#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:3910]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_10' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4053]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_10' (16#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4053]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_11' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4196]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_11' (17#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4196]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_12' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4339]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_12' (18#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4339]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_13' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4482]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_13' (19#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4482]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_14' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4625]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_14' (20#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4625]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_twiddle_15' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4768]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_twiddle_15' (21#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:4768]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_lane_roms' (22#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_roms.v:2600]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_fft2048' (23#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:75]
+INFO: [Synth 8-6157] synthesizing module 'iq_czt_power' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_axi.v:515]
+INFO: [Synth 8-6155] done synthesizing module 'iq_czt_power' (24#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_axi.v:515]
+INFO: [Synth 8-6155] done synthesizing module 'iq_fft_czt_axi' (25#1) [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_axi.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'system_iq_fft_czt_axi_0_0' (26#1) [c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_iq_fft_czt_axi_0_0/synth/system_iq_fft_czt_axi_0_0.v:58]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:11 . Memory (MB): peak = 1136.293 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:12 . Memory (MB): peak = 1136.293 ; gain = 0.000
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:12 . Memory (MB): peak = 1136.293 ; gain = 0.000
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.622 . Memory (MB): peak = 1136.293 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1270.234 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.955 . Memory (MB): peak = 1292.395 ; gain = 22.160
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:20 ; elapsed = 00:00:28 . Memory (MB): peak = 1292.395 ; gain = 156.102
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-2
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:20 ; elapsed = 00:00:28 . Memory (MB): peak = 1292.395 ; gain = 156.102
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:20 ; elapsed = 00:00:28 . Memory (MB): peak = 1292.395 ; gain = 156.102
+---------------------------------------------------------------------------------
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[0].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[1].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[2].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[3].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[4].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[5].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[6].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[7].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[8].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[9].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[10].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[11].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[12].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[13].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[14].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[15].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[16].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[17].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[18].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[19].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[20].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[21].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[22].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[23].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[24].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[25].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[26].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[27].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[28].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[29].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[30].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[31].mem_reg. Setting write mode to NO_CHANGE 
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:24 ; elapsed = 00:00:34 . Memory (MB): peak = 1292.395 ; gain = 156.102
+---------------------------------------------------------------------------------
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[0].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[1].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[2].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[3].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[4].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[5].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[6].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[7].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[8].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[9].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[10].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[11].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[12].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[13].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[14].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[15].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[16].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[17].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[18].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[19].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[20].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[21].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[22].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[23].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[24].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[25].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[26].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[27].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[28].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[29].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[30].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[31].mem_reg. Setting write mode to NO_CHANGE 
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   50 Bit       Adders := 2     
+	   2 Input   44 Bit       Adders := 22    
+	   3 Input   44 Bit       Adders := 22    
+	   2 Input   38 Bit       Adders := 1     
+	   2 Input   32 Bit       Adders := 1     
+	   3 Input   27 Bit       Adders := 1     
+	   2 Input   26 Bit       Adders := 64    
+	   3 Input   26 Bit       Adders := 64    
+	   2 Input   25 Bit       Adders := 176   
+	   2 Input   11 Bit       Adders := 4     
+	   2 Input   10 Bit       Adders := 2     
+	   2 Input    8 Bit       Adders := 1     
+	   2 Input    7 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 2     
+	   2 Input    5 Bit       Adders := 2     
+	   2 Input    4 Bit       Adders := 3     
+	   2 Input    3 Bit       Adders := 1     
++---XORs : 
+	   2 Input      4 Bit         XORs := 2     
+	   2 Input      1 Bit         XORs := 3     
++---XORs : 
+	                6 Bit    Wide XORs := 3     
+	                5 Bit    Wide XORs := 1     
++---Registers : 
+	               72 Bit    Registers := 3     
+	               70 Bit    Registers := 1     
+	               64 Bit    Registers := 2     
+	               50 Bit    Registers := 277   
+	               48 Bit    Registers := 9     
+	               44 Bit    Registers := 44    
+	               36 Bit    Registers := 76    
+	               32 Bit    Registers := 5     
+	               27 Bit    Registers := 1     
+	               25 Bit    Registers := 6     
+	               20 Bit    Registers := 4     
+	               11 Bit    Registers := 11    
+	               10 Bit    Registers := 14    
+	                9 Bit    Registers := 10    
+	                8 Bit    Registers := 1     
+	                7 Bit    Registers := 2     
+	                6 Bit    Registers := 52    
+	                5 Bit    Registers := 35    
+	                4 Bit    Registers := 4     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 8     
+	                1 Bit    Registers := 66    
++---RAMs : 
+	              32K Bit	(512 X 64 bit)          RAMs := 1     
+	               3K Bit	(64 X 50 bit)          RAMs := 32    
++---ROMs : 
+	                    ROMs := 20    
++---Muxes : 
+	   2 Input   50 Bit        Muxes := 139   
+	   4 Input   50 Bit        Muxes := 2     
+	   2 Input   32 Bit        Muxes := 2     
+	   9 Input   32 Bit        Muxes := 1     
+	  18 Input   27 Bit        Muxes := 1     
+	   2 Input   27 Bit        Muxes := 1     
+	   2 Input   25 Bit        Muxes := 132   
+	  18 Input   25 Bit        Muxes := 1     
+	   2 Input   11 Bit        Muxes := 2     
+	   3 Input   11 Bit        Muxes := 1     
+	  18 Input   11 Bit        Muxes := 1     
+	   2 Input   10 Bit        Muxes := 6     
+	  18 Input   10 Bit        Muxes := 1     
+	   3 Input   10 Bit        Muxes := 1     
+	   7 Input    8 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 2     
+	   2 Input    6 Bit        Muxes := 8     
+	   7 Input    6 Bit        Muxes := 1     
+	   3 Input    5 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 2     
+	  18 Input    5 Bit        Muxes := 1     
+	   6 Input    4 Bit        Muxes := 1     
+	   3 Input    4 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 1     
+	  10 Input    4 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 1     
+	  18 Input    2 Bit        Muxes := 3     
+	   2 Input    2 Bit        Muxes := 2     
+	   4 Input    2 Bit        Muxes := 1     
+	  10 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 52    
+	  18 Input    1 Bit        Muxes := 12    
+	   3 Input    1 Bit        Muxes := 3     
+	   4 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+DSP Report: Generating DSP lanes[12].butterfly/rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register lanes[12].butterfly/rotate/bc_reg is absorbed into DSP lanes[12].butterfly/rotate/bc_reg.
+DSP Report: register lanes[12].butterfly/mul_sample_reg is absorbed into DSP lanes[12].butterfly/rotate/bc_reg.
+DSP Report: register lanes[12].butterfly/rotate/bc_reg is absorbed into DSP lanes[12].butterfly/rotate/bc_reg.
+DSP Report: operator lanes[12].butterfly/rotate/bc0 is absorbed into DSP lanes[12].butterfly/rotate/bc_reg.
+DSP Report: Generating DSP lanes[12].butterfly/rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register lanes[12].butterfly/mul_coefficient_reg is absorbed into DSP lanes[12].butterfly/rotate/ad_reg.
+DSP Report: register lanes[12].butterfly/rotate/ad_reg is absorbed into DSP lanes[12].butterfly/rotate/ad_reg.
+DSP Report: register lanes[12].butterfly/rotate/ad_reg is absorbed into DSP lanes[12].butterfly/rotate/ad_reg.
+DSP Report: operator lanes[12].butterfly/rotate/ad0 is absorbed into DSP lanes[12].butterfly/rotate/ad_reg.
+DSP Report: Generating DSP lanes[12].butterfly/rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register lanes[12].butterfly/mul_coefficient_reg is absorbed into DSP lanes[12].butterfly/rotate/bd_reg.
+DSP Report: register lanes[12].butterfly/mul_sample_reg is absorbed into DSP lanes[12].butterfly/rotate/bd_reg.
+DSP Report: register lanes[12].butterfly/rotate/bd_reg is absorbed into DSP lanes[12].butterfly/rotate/bd_reg.
+DSP Report: operator lanes[12].butterfly/rotate/bd0 is absorbed into DSP lanes[12].butterfly/rotate/bd_reg.
+DSP Report: Generating DSP lanes[12].butterfly/rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register lanes[12].butterfly/rotate/ac_reg is absorbed into DSP lanes[12].butterfly/rotate/ac_reg.
+DSP Report: register lanes[12].butterfly/rotate/ac_reg is absorbed into DSP lanes[12].butterfly/rotate/ac_reg.
+DSP Report: register lanes[12].butterfly/rotate/ac_reg is absorbed into DSP lanes[12].butterfly/rotate/ac_reg.
+DSP Report: operator lanes[12].butterfly/rotate/ac0 is absorbed into DSP lanes[12].butterfly/rotate/ac_reg.
+DSP Report: Generating DSP lanes[8].butterfly/rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register lanes[8].butterfly/rotate/bc_reg is absorbed into DSP lanes[8].butterfly/rotate/bc_reg.
+DSP Report: register lanes[8].butterfly/mul_sample_reg is absorbed into DSP lanes[8].butterfly/rotate/bc_reg.
+DSP Report: register lanes[8].butterfly/rotate/bc_reg is absorbed into DSP lanes[8].butterfly/rotate/bc_reg.
+DSP Report: operator lanes[8].butterfly/rotate/bc0 is absorbed into DSP lanes[8].butterfly/rotate/bc_reg.
+DSP Report: Generating DSP lanes[8].butterfly/rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register lanes[8].butterfly/mul_coefficient_reg is absorbed into DSP lanes[8].butterfly/rotate/ad_reg.
+DSP Report: register lanes[8].butterfly/rotate/ad_reg is absorbed into DSP lanes[8].butterfly/rotate/ad_reg.
+DSP Report: register lanes[8].butterfly/rotate/ad_reg is absorbed into DSP lanes[8].butterfly/rotate/ad_reg.
+DSP Report: operator lanes[8].butterfly/rotate/ad0 is absorbed into DSP lanes[8].butterfly/rotate/ad_reg.
+DSP Report: Generating DSP lanes[8].butterfly/rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register lanes[8].butterfly/mul_coefficient_reg is absorbed into DSP lanes[8].butterfly/rotate/bd_reg.
+DSP Report: register lanes[8].butterfly/mul_sample_reg is absorbed into DSP lanes[8].butterfly/rotate/bd_reg.
+DSP Report: register lanes[8].butterfly/rotate/bd_reg is absorbed into DSP lanes[8].butterfly/rotate/bd_reg.
+DSP Report: operator lanes[8].butterfly/rotate/bd0 is absorbed into DSP lanes[8].butterfly/rotate/bd_reg.
+DSP Report: Generating DSP lanes[8].butterfly/rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register lanes[8].butterfly/rotate/ac_reg is absorbed into DSP lanes[8].butterfly/rotate/ac_reg.
+DSP Report: register lanes[8].butterfly/rotate/ac_reg is absorbed into DSP lanes[8].butterfly/rotate/ac_reg.
+DSP Report: register lanes[8].butterfly/rotate/ac_reg is absorbed into DSP lanes[8].butterfly/rotate/ac_reg.
+DSP Report: operator lanes[8].butterfly/rotate/ac0 is absorbed into DSP lanes[8].butterfly/rotate/ac_reg.
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[24].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[24].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[24].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[24].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[24].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[18].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[18].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[18].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[18].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[18].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[11].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[11].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[11].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[11].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[11].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[25].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[25].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[25].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[25].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[25].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[26].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[26].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[26].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[26].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[26].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[27].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[27].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[27].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[27].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[27].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[24].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[18].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[11].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[25].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[26].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM banks[27].mem_reg. Setting write mode to NO_CHANGE 
+INFO: [Common 17-14] Message 'Synth 8-5775' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/re_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/re_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/re_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/re_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/re_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/re_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/re_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/re_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/re_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/re_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/re_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rotate/bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP rotate/bc_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: register rotate/bc_reg is absorbed into DSP rotate/bc_reg.
+DSP Report: operator rotate/bc0 is absorbed into DSP rotate/bc_reg.
+DSP Report: Generating DSP rotate/ad_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: register rotate/ad_reg is absorbed into DSP rotate/ad_reg.
+DSP Report: operator rotate/ad0 is absorbed into DSP rotate/ad_reg.
+DSP Report: Generating DSP rotate/bd_reg, operation Mode is: (A2*B2)'.
+DSP Report: register mul_coefficient_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register mul_sample_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: register rotate/bd_reg is absorbed into DSP rotate/bd_reg.
+DSP Report: operator rotate/bd0 is absorbed into DSP rotate/bd_reg.
+DSP Report: Generating DSP rotate/ac_reg, operation Mode is: (A2*B2)'.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: register rotate/ac_reg is absorbed into DSP rotate/ac_reg.
+DSP Report: operator rotate/ac0 is absorbed into DSP rotate/ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 're_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP bc_reg, operation Mode is: (A*B)'.
+DSP Report: register bc_reg is absorbed into DSP bc_reg.
+DSP Report: operator bc0 is absorbed into DSP bc_reg.
+DSP Report: Generating DSP ad_reg, operation Mode is: (A*B)'.
+DSP Report: register ad_reg is absorbed into DSP ad_reg.
+DSP Report: operator ad0 is absorbed into DSP ad_reg.
+DSP Report: Generating DSP bd_reg, operation Mode is: (A*B)'.
+DSP Report: register bd_reg is absorbed into DSP bd_reg.
+DSP Report: operator bd0 is absorbed into DSP bd_reg.
+DSP Report: Generating DSP ac_reg, operation Mode is: (A*B)'.
+DSP Report: register ac_reg is absorbed into DSP ac_reg.
+DSP Report: operator ac0 is absorbed into DSP ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 're_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP bc_reg, operation Mode is: (A*B)'.
+DSP Report: register bc_reg is absorbed into DSP bc_reg.
+DSP Report: operator bc0 is absorbed into DSP bc_reg.
+DSP Report: Generating DSP ad_reg, operation Mode is: (A*B)'.
+DSP Report: register ad_reg is absorbed into DSP ad_reg.
+DSP Report: operator ad0 is absorbed into DSP ad_reg.
+DSP Report: Generating DSP bd_reg, operation Mode is: (A*B)'.
+DSP Report: register bd_reg is absorbed into DSP bd_reg.
+DSP Report: operator bd0 is absorbed into DSP bd_reg.
+DSP Report: Generating DSP ac_reg, operation Mode is: (A*B)'.
+DSP Report: register ac_reg is absorbed into DSP ac_reg.
+DSP Report: operator ac0 is absorbed into DSP ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 're_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP bc_reg, operation Mode is: (A*B)'.
+DSP Report: register bc_reg is absorbed into DSP bc_reg.
+DSP Report: operator bc0 is absorbed into DSP bc_reg.
+DSP Report: Generating DSP ad_reg, operation Mode is: (A*B)'.
+DSP Report: register ad_reg is absorbed into DSP ad_reg.
+DSP Report: operator ad0 is absorbed into DSP ad_reg.
+DSP Report: Generating DSP bd_reg, operation Mode is: (A*B)'.
+DSP Report: register bd_reg is absorbed into DSP bd_reg.
+DSP Report: operator bd0 is absorbed into DSP bd_reg.
+DSP Report: Generating DSP ac_reg, operation Mode is: (A*B)'.
+DSP Report: register ac_reg is absorbed into DSP ac_reg.
+DSP Report: operator ac0 is absorbed into DSP ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 're_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP bc_reg, operation Mode is: (A*B)'.
+DSP Report: register bc_reg is absorbed into DSP bc_reg.
+DSP Report: operator bc0 is absorbed into DSP bc_reg.
+DSP Report: Generating DSP ad_reg, operation Mode is: (A*B)'.
+DSP Report: register ad_reg is absorbed into DSP ad_reg.
+DSP Report: operator ad0 is absorbed into DSP ad_reg.
+DSP Report: Generating DSP bd_reg, operation Mode is: (A*B)'.
+DSP Report: register bd_reg is absorbed into DSP bd_reg.
+DSP Report: operator bd0 is absorbed into DSP bd_reg.
+DSP Report: Generating DSP ac_reg, operation Mode is: (A*B)'.
+DSP Report: register ac_reg is absorbed into DSP ac_reg.
+DSP Report: operator ac0 is absorbed into DSP ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 're_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+WARNING: [Synth 8-3936] Found unconnected internal register 'ad_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:21]
+WARNING: [Synth 8-3936] Found unconnected internal register 'bc_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:22]
+DSP Report: Generating DSP bc_reg, operation Mode is: (A*B)'.
+DSP Report: register bc_reg is absorbed into DSP bc_reg.
+DSP Report: operator bc0 is absorbed into DSP bc_reg.
+DSP Report: Generating DSP ad_reg, operation Mode is: (A*B)'.
+DSP Report: register ad_reg is absorbed into DSP ad_reg.
+DSP Report: operator ad0 is absorbed into DSP ad_reg.
+DSP Report: Generating DSP bd_reg, operation Mode is: (A*B)'.
+DSP Report: register bd_reg is absorbed into DSP bd_reg.
+DSP Report: operator bd0 is absorbed into DSP bd_reg.
+DSP Report: Generating DSP ac_reg, operation Mode is: (A*B)'.
+DSP Report: register ac_reg is absorbed into DSP ac_reg.
+DSP Report: operator ac0 is absorbed into DSP ac_reg.
+WARNING: [Synth 8-3936] Found unconnected internal register 're_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:23]
+WARNING: [Synth 8-3936] Found unconnected internal register 'ac_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:19]
+WARNING: [Synth 8-3936] Found unconnected internal register 'bd_reg' and it is trimmed from '43' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:20]
+WARNING: [Synth 8-3936] Found unconnected internal register 'im_reg' and it is trimmed from '44' to '42' bits. [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_czt_fft2048.v:24]
+INFO: [Common 17-14] Message 'Synth 8-3936' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+DSP Report: Generating DSP bc_reg, operation Mode is: (A*B)'.
+DSP Report: register bc_reg is absorbed into DSP bc_reg.
+DSP Report: operator bc0 is absorbed into DSP bc_reg.
+DSP Report: Generating DSP ad_reg, operation Mode is: (A*B)'.
+DSP Report: register ad_reg is absorbed into DSP ad_reg.
+DSP Report: operator ad0 is absorbed into DSP ad_reg.
+DSP Report: Generating DSP bd_reg, operation Mode is: (A*B)'.
+DSP Report: register bd_reg is absorbed into DSP bd_reg.
+DSP Report: operator bd0 is absorbed into DSP bd_reg.
+DSP Report: Generating DSP ac_reg, operation Mode is: (A*B)'.
+DSP Report: register ac_reg is absorbed into DSP ac_reg.
+DSP Report: operator ac0 is absorbed into DSP ac_reg.
+DSP Report: Generating DSP im20, operation Mode is: A*B.
+DSP Report: operator im20 is absorbed into DSP im20.
+DSP Report: operator im20 is absorbed into DSP im20.
+DSP Report: Generating DSP im2_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register im2_reg is absorbed into DSP im2_reg.
+DSP Report: operator im20 is absorbed into DSP im2_reg.
+DSP Report: operator im20 is absorbed into DSP im2_reg.
+DSP Report: Generating DSP re20, operation Mode is: A*B.
+DSP Report: operator re20 is absorbed into DSP re20.
+DSP Report: operator re20 is absorbed into DSP re20.
+DSP Report: Generating DSP re2_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register re2_reg is absorbed into DSP re2_reg.
+DSP Report: operator re20 is absorbed into DSP re2_reg.
+DSP Report: operator re20 is absorbed into DSP re2_reg.
+DSP Report: Generating DSP im20, operation Mode is: A*B.
+DSP Report: operator im20 is absorbed into DSP im20.
+DSP Report: operator im20 is absorbed into DSP im20.
+DSP Report: Generating DSP im2_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register im2_reg is absorbed into DSP im2_reg.
+DSP Report: operator im20 is absorbed into DSP im2_reg.
+DSP Report: operator im20 is absorbed into DSP im2_reg.
+DSP Report: Generating DSP re20, operation Mode is: A*B.
+DSP Report: operator re20 is absorbed into DSP re20.
+DSP Report: operator re20 is absorbed into DSP re20.
+DSP Report: Generating DSP re2_reg, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: register re2_reg is absorbed into DSP re2_reg.
+DSP Report: operator re20 is absorbed into DSP re2_reg.
+DSP Report: operator re20 is absorbed into DSP re2_reg.
+INFO: [Synth 8-4471] merging register 'zoom_start_reg[10:0]' into 'zoom_start_reg[10:0]' [C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/iq_fft_czt/iq_fft_czt_axi.v:265]
+DSP Report: Generating DSP fine_millihz_q160, operation Mode is: (A:0xea6d1b)*B2.
+DSP Report: register fine_millihz_q160 is absorbed into DSP fine_millihz_q160.
+DSP Report: operator fine_millihz_q160 is absorbed into DSP fine_millihz_q160.
+DSP Report: operator fine_millihz_q160 is absorbed into DSP fine_millihz_q160.
+DSP Report: Generating DSP fine_millihz_q16_reg, operation Mode is: C+A2*(B:0xe).
+DSP Report: register fine_millihz_q16_reg is absorbed into DSP fine_millihz_q16_reg.
+DSP Report: register fine_millihz_q16_reg is absorbed into DSP fine_millihz_q16_reg.
+DSP Report: operator fine_millihz_q160 is absorbed into DSP fine_millihz_q16_reg.
+DSP Report: operator fine_millihz_q160 is absorbed into DSP fine_millihz_q16_reg.
+DSP Report: Generating DSP frequency_millihz_reg, operation Mode is: (C or 0)+(((A:0x1dcd65)*B2)' or 0).
+DSP Report: register zoom_start_reg is absorbed into DSP frequency_millihz_reg.
+DSP Report: register frequency_millihz_reg is absorbed into DSP frequency_millihz_reg.
+DSP Report: register coarse_millihz_reg is absorbed into DSP frequency_millihz_reg.
+DSP Report: operator frequency_millihz1 is absorbed into DSP frequency_millihz_reg.
+DSP Report: operator coarse_millihz0 is absorbed into DSP frequency_millihz_reg.
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].chirp_pipe_reg[0][35]' (FDE) to 'pre_chirp[0].chirp_pipe_reg[0][35]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_i_reg[0]' (FDRE) to 'pre_chirp[1].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_i_reg[1]' (FDRE) to 'pre_chirp[1].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_i_reg[2]' (FDRE) to 'pre_chirp[1].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_i_reg[3]' (FDRE) to 'pre_chirp[1].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_i_reg[4]' (FDRE) to 'pre_chirp[1].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_i_reg[5]' (FDRE) to 'pre_chirp[1].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_i_reg[6]' (FDRE) to 'pre_chirp[1].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_i_reg[7]' (FDRE) to 'pre_chirp[1].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_q_reg[0]' (FDRE) to 'pre_chirp[1].carrier_q_reg[1]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_q_reg[1]' (FDRE) to 'pre_chirp[1].carrier_q_reg[2]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_q_reg[2]' (FDRE) to 'pre_chirp[1].carrier_q_reg[3]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_q_reg[3]' (FDRE) to 'pre_chirp[1].carrier_q_reg[4]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_q_reg[4]' (FDRE) to 'pre_chirp[1].carrier_q_reg[5]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_q_reg[5]' (FDRE) to 'pre_chirp[1].carrier_q_reg[6]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].carrier_q_reg[6]' (FDRE) to 'pre_chirp[1].carrier_q_reg[7]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\pre_chirp[1].carrier_q_reg[7] )
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].chirp_pipe_reg[0][17]' (FDE) to 'pre_chirp[0].chirp_pipe_reg[0][17]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_i_reg[0]' (FDRE) to 'pre_chirp[0].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_i_reg[1]' (FDRE) to 'pre_chirp[0].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_i_reg[2]' (FDRE) to 'pre_chirp[0].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_i_reg[3]' (FDRE) to 'pre_chirp[0].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_i_reg[4]' (FDRE) to 'pre_chirp[0].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_i_reg[5]' (FDRE) to 'pre_chirp[0].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_i_reg[6]' (FDRE) to 'pre_chirp[0].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_i_reg[7]' (FDRE) to 'pre_chirp[0].carrier_q_reg[0]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_q_reg[0]' (FDRE) to 'pre_chirp[0].carrier_q_reg[1]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_q_reg[1]' (FDRE) to 'pre_chirp[0].carrier_q_reg[2]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_q_reg[2]' (FDRE) to 'pre_chirp[0].carrier_q_reg[3]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_q_reg[3]' (FDRE) to 'pre_chirp[0].carrier_q_reg[4]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_q_reg[4]' (FDRE) to 'pre_chirp[0].carrier_q_reg[5]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_q_reg[5]' (FDRE) to 'pre_chirp[0].carrier_q_reg[6]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[0].carrier_q_reg[6]' (FDRE) to 'pre_chirp[0].carrier_q_reg[7]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\pre_chirp[0].carrier_q_reg[7] )
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].chirp_pipe_reg[1][35]' (FDE) to 'pre_chirp[0].chirp_pipe_reg[1][35]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].chirp_pipe_reg[1][17]' (FDE) to 'pre_chirp[0].chirp_pipe_reg[1][17]'
+INFO: [Synth 8-3886] merging instance 'kernel_d1_reg[29]' (FDE) to 'kernel_d1_reg[32]'
+INFO: [Synth 8-3886] merging instance 'kernel_d1_reg[31]' (FDE) to 'kernel_d1_reg[33]'
+INFO: [Synth 8-3886] merging instance 'kernel_d1_reg[34]' (FDE) to 'kernel_d1_reg[35]'
+INFO: [Synth 8-3886] merging instance 'kernel_d1_reg[15]' (FDE) to 'kernel_d1_reg[16]'
+INFO: [Synth 8-3886] merging instance 'kernel_d1_reg[16]' (FDE) to 'kernel_d1_reg[17]'
+INFO: [Synth 8-3886] merging instance 'kernel_d1_reg[67]' (FDE) to 'kernel_d1_reg[69]'
+INFO: [Synth 8-3886] merging instance 'kernel_d1_reg[70]' (FDE) to 'kernel_d1_reg[71]'
+INFO: [Synth 8-3886] merging instance 'kernel_d1_reg[51]' (FDE) to 'kernel_d1_reg[53]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].chirp_pipe_reg[2][35]' (FDE) to 'pre_chirp[0].chirp_pipe_reg[2][35]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].chirp_pipe_reg[2][17]' (FDE) to 'pre_chirp[0].chirp_pipe_reg[2][17]'
+INFO: [Synth 8-3886] merging instance 'kernel_d2_reg[29]' (FDE) to 'kernel_d2_reg[32]'
+INFO: [Synth 8-3886] merging instance 'kernel_d2_reg[31]' (FDE) to 'kernel_d2_reg[33]'
+INFO: [Synth 8-3886] merging instance 'kernel_d2_reg[34]' (FDE) to 'kernel_d2_reg[35]'
+INFO: [Synth 8-3886] merging instance 'kernel_d2_reg[15]' (FDE) to 'kernel_d2_reg[16]'
+INFO: [Synth 8-3886] merging instance 'kernel_d2_reg[16]' (FDE) to 'kernel_d2_reg[17]'
+INFO: [Synth 8-3886] merging instance 'kernel_d2_reg[67]' (FDE) to 'kernel_d2_reg[69]'
+INFO: [Synth 8-3886] merging instance 'kernel_d2_reg[70]' (FDE) to 'kernel_d2_reg[71]'
+INFO: [Synth 8-3886] merging instance 'kernel_d2_reg[51]' (FDE) to 'kernel_d2_reg[53]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].chirp_pipe_reg[3][35]' (FDE) to 'pre_chirp[0].chirp_pipe_reg[3][35]'
+INFO: [Synth 8-3886] merging instance 'pre_chirp[1].chirp_pipe_reg[3][17]' (FDE) to 'pre_chirp[0].chirp_pipe_reg[3][17]'
+INFO: [Synth 8-3886] merging instance 'kernel_coeff_reg[29]' (FDE) to 'kernel_coeff_reg[32]'
+INFO: [Synth 8-3886] merging instance 'kernel_coeff_reg[31]' (FDE) to 'kernel_coeff_reg[33]'
+INFO: [Synth 8-3886] merging instance 'kernel_coeff_reg[34]' (FDE) to 'kernel_coeff_reg[35]'
+INFO: [Synth 8-3886] merging instance 'kernel_coeff_reg[15]' (FDE) to 'kernel_coeff_reg[16]'
+INFO: [Synth 8-3886] merging instance 'kernel_coeff_reg[16]' (FDE) to 'kernel_coeff_reg[17]'
+INFO: [Synth 8-3886] merging instance 'kernel_coeff_reg[67]' (FDE) to 'kernel_coeff_reg[69]'
+INFO: [Synth 8-3886] merging instance 'kernel_coeff_reg[70]' (FDE) to 'kernel_coeff_reg[71]'
+INFO: [Synth 8-3886] merging instance 'kernel_coeff_reg[51]' (FDE) to 'kernel_coeff_reg[53]'
+INFO: [Synth 8-3886] merging instance 'pair_bin_reg[1]' (FDE) to 'host_tag_reg[6][0]'
+INFO: [Synth 8-3886] merging instance 'pair_bin_reg[2]' (FDE) to 'host_tag_reg[6][1]'
+INFO: [Synth 8-3886] merging instance 'pair_bin_reg[3]' (FDE) to 'host_tag_reg[6][2]'
+INFO: [Synth 8-3886] merging instance 'pair_bin_reg[4]' (FDE) to 'host_tag_reg[6][3]'
+INFO: [Synth 8-3886] merging instance 'pair_bin_reg[5]' (FDE) to 'host_tag_reg[6][4]'
+INFO: [Synth 8-3886] merging instance 'pair_bin_reg[6]' (FDE) to 'host_tag_reg[6][5]'
+INFO: [Synth 8-3886] merging instance 'pair_bin_reg[7]' (FDE) to 'host_tag_reg[6][6]'
+INFO: [Synth 8-3886] merging instance 'pair_bin_reg[8]' (FDE) to 'host_tag_reg[6][7]'
+INFO: [Synth 8-3886] merging instance 'pair_bin_reg[9]' (FDE) to 'host_tag_reg[6][8]'
+INFO: [Synth 8-3886] merging instance 'pair_bin_reg[10]' (FDE) to 'host_tag_reg[6][9]'
+INFO: [Synth 8-3886] merging instance 'load_count_reg_rep[0]' (FDE) to 'load_count_reg[0]'
+INFO: [Synth 8-3886] merging instance 'load_count_reg_rep[1]' (FDE) to 'load_count_reg[1]'
+INFO: [Synth 8-3886] merging instance 'load_count_reg_rep[2]' (FDE) to 'load_count_reg[2]'
+INFO: [Synth 8-3886] merging instance 'load_count_reg_rep[3]' (FDE) to 'load_count_reg[3]'
+INFO: [Synth 8-3886] merging instance 'load_count_reg_rep[4]' (FDE) to 'load_count_reg[4]'
+INFO: [Synth 8-3886] merging instance 'load_count_reg_rep[5]' (FDE) to 'load_count_reg[5]'
+INFO: [Synth 8-3886] merging instance 'load_count_reg_rep[6]' (FDE) to 'load_count_reg[6]'
+INFO: [Synth 8-3886] merging instance 'load_count_reg_rep[7]' (FDE) to 'load_count_reg[7]'
+INFO: [Synth 8-3886] merging instance 'load_count_reg_rep[8]' (FDE) to 'load_count_reg[8]'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\s_axi_rresp_reg[0] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\s_axi_bresp_reg[0] )
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:44 ; elapsed = 00:01:26 . Memory (MB): peak = 1292.395 ; gain = 156.102
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++---------------+------------+---------------+----------------+
+|Module Name    | RTL Object | Depth x Width | Implemented As | 
++---------------+------------+---------------+----------------+
+|iq_fft_czt_axi | state      | 32x5          | LUT            | 
++---------------+------------+---------------+----------------+
+
+
+Block RAM: Preliminary Mapping Report (see note below)
++--------------------------+-------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name               | RTL Object        | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++--------------------------+-------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|iq_czt_fft2048__GB0       | banks[16].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[21].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[17].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[10].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[9].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[15].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[0].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[1].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[8].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[2].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[7].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[3].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[29].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[19].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[13].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[24].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[18].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[11].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[25].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[26].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[27].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[14].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[20].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[12].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[6].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[5].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[4].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[28].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB6       | banks[31].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB6       | banks[30].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB6       | banks[23].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB6       | banks[22].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_fft_czt_axi__GC0       | input_frame_reg   | 512 x 64(NO_CHANGE)    | W |   | 512 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
++--------------------------+-------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+DSP: Preliminary Mapping Report (see note below)
++--------------------------+------------------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name               | DSP Mapping                        | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------------------+------------------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|system_iq_fft_czt_axi_0_0 | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|system_iq_fft_czt_axi_0_0 | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|system_iq_fft_czt_axi_0_0 | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|system_iq_fft_czt_axi_0_0 | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|system_iq_fft_czt_axi_0_0 | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|system_iq_fft_czt_axi_0_0 | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|system_iq_fft_czt_axi_0_0 | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|system_iq_fft_czt_axi_0_0 | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_butterfly          | (A2*B2)'                           | 25     | 18     | -      | -      | 43     | 1    | 1    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_cmul               | (A*B)'                             | 25     | 18     | -      | -      | 43     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|iq_czt_power              | A*B                                | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|iq_czt_power              | (PCIN>>17)+A*B                     | 25     | 8      | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|iq_czt_power              | A*B                                | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|iq_czt_power              | (PCIN>>17)+A*B                     | 25     | 8      | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|iq_czt_power              | A*B                                | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|iq_czt_power              | (PCIN>>17)+A*B                     | 25     | 8      | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|iq_czt_power              | A*B                                | 25     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|iq_czt_power              | (PCIN>>17)+A*B                     | 25     | 8      | -      | -      | 33     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|iq_fft_czt_axi__GC0       | (A:0xea6d1b)*B2                    | 25     | 11     | -      | -      | 48     | 0    | 1    | -    | -    | -     | 0    | 0    | 
+|iq_fft_czt_axi__GC0       | C+A2*(B:0xe)                       | 11     | 5      | 14     | -      | 14     | 1    | 0    | 0    | -    | -     | 0    | 1    | 
+|iq_fft_czt_axi            | (C or 0)+(((A:0x1dcd65)*B2)' or 0) | 21     | 11     | 22     | -      | 32     | 0    | 1    | 0    | -    | -     | 1    | 1    | 
++--------------------------+------------------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:56 ; elapsed = 00:01:43 . Memory (MB): peak = 1299.016 ; gain = 162.723
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:56 ; elapsed = 00:01:43 . Memory (MB): peak = 1303.270 ; gain = 166.977
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++--------------------------+-------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name               | RTL Object        | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++--------------------------+-------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|iq_czt_fft2048__GB0       | banks[16].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[21].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[17].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[10].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[9].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[15].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[0].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[1].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[8].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[2].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[7].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[3].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[29].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[19].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB0       | banks[13].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[24].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[18].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[11].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[25].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[26].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|system_iq_fft_czt_axi_0_0 | banks[27].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[14].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[20].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[12].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[6].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[5].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[4].mem_reg  | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB4       | banks[28].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB6       | banks[31].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB6       | banks[30].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB6       | banks[23].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_czt_fft2048__GB6       | banks[22].mem_reg | 64 x 50(NO_CHANGE)     | W |   | 64 x 50(NO_CHANGE)     |   | R | Port A and B     | 0      | 1      | 
+|iq_fft_czt_axi__GC0       | input_frame_reg   | 512 x 64(NO_CHANGE)    | W |   | 512 x 64(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
++--------------------------+-------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance transformi_4/fft_twiddles/lane_6/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance transformi_4/fft_twiddles/lane_6/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance transformi_4/fft_twiddles/lane_7/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance transformi_4/fft_twiddles/lane_7/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance transformi_4/fft_twiddles/lane_14/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance transformi_4/fft_twiddles/lane_14/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance transformi_4/fft_twiddles/lane_15/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance transformi_4/fft_twiddles/lane_15/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance insti_7/pre_chirp[0].carrier_lut/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance insti_7/pre_chirp[0].carrier_lut/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance insti_7/input_frame_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:00 ; elapsed = 00:02:03 . Memory (MB): peak = 1333.508 ; gain = 197.215
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance inst/pre_chirp[0].carrier_lut/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/pre_chirp[0].carrier_lut/data_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance inst/input_frame_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:06 ; elapsed = 00:02:12 . Memory (MB): peak = 1371.684 ; gain = 235.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:06 ; elapsed = 00:02:12 . Memory (MB): peak = 1371.684 ; gain = 235.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:08 ; elapsed = 00:02:15 . Memory (MB): peak = 1371.684 ; gain = 235.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:08 ; elapsed = 00:02:15 . Memory (MB): peak = 1371.684 ; gain = 235.391
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:09 ; elapsed = 00:02:16 . Memory (MB): peak = 1374.691 ; gain = 238.398
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:09 ; elapsed = 00:02:16 . Memory (MB): peak = 1374.691 ; gain = 238.398
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Static Shift Register Report:
++--------------------------+------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|Module Name               | RTL Name                                             | Length | Width | Reset Signal | Pull out first Reg | Pull out last Reg | SRL16E | SRLC32E | 
++--------------------------+------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|system_iq_fft_czt_axi_0_0 | inst/transform/lanes[13].butterfly/bypass_reg[3][49] | 4      | 800   | NO           | NO                 | YES               | 800    | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/transform/high_write_pipe_reg[6]                | 6      | 1     | NO           | NO                 | YES               | 1      | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/transform/row_hi_pipe_reg[8][5]                 | 9      | 6     | NO           | NO                 | YES               | 6      | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/transform/row_lo_pipe_reg[8][5]                 | 9      | 6     | NO           | NO                 | YES               | 6      | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/host_tag_reg[5][9]                              | 6      | 10    | NO           | NO                 | YES               | 10     | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/load_tag_reg[7][8]                              | 7      | 9     | NO           | NO                 | YES               | 9      | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/transform/valid_reg[8]                          | 9      | 1     | YES          | NO                 | YES               | 1      | 0       | 
+|system_iq_fft_czt_axi_0_0 | inst/load_valid_reg[7]                               | 7      | 1     | YES          | NO                 | YES               | 1      | 0       | 
++--------------------------+------------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |  2706|
+|2     |DSP48E1  |    99|
+|10    |LUT1     |   193|
+|11    |LUT2     |  5425|
+|12    |LUT3     |   298|
+|13    |LUT4     |  1844|
+|14    |LUT5     |  4985|
+|15    |LUT6     |  5682|
+|16    |MUXF7    |     1|
+|17    |RAMB18E1 |    16|
+|33    |RAMB36E1 |    37|
+|39    |SRL16E   |   834|
+|40    |FDPE     |     2|
+|41    |FDRE     | 10129|
+|42    |FDSE     |    43|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:09 ; elapsed = 00:02:16 . Memory (MB): peak = 1374.691 ; gain = 238.398
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 112 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:53 ; elapsed = 00:02:08 . Memory (MB): peak = 1374.691 ; gain = 82.297
+Synthesis Optimization Complete : Time (s): cpu = 00:01:09 ; elapsed = 00:02:18 . Memory (MB): peak = 1374.691 ; gain = 238.398
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.715 . Memory (MB): peak = 1388.672 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2859 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 1409.895 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete, checksum: 44e4395e
+INFO: [Common 17-83] Releasing license: Synthesis
+271 Infos, 101 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:19 ; elapsed = 00:02:33 . Memory (MB): peak = 1409.895 ; gain = 273.602
+INFO: [Common 17-1381] The checkpoint 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_iq_fft_czt_axi_0_0_synth_1/system_iq_fft_czt_axi_0_0.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 1409.895 ; gain = 0.000
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP system_iq_fft_czt_axi_0_0, cache-ID = 832b0966477296cb
+INFO: [Coretcl 2-1174] Renamed 62 cell refs.
+INFO: [Common 17-1381] The checkpoint 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.runs/system_iq_fft_czt_axi_0_0_synth_1/system_iq_fft_czt_axi_0_0.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1409.895 ; gain = 0.000
+INFO: [runtcl-4] Executing : report_utilization -file system_iq_fft_czt_axi_0_0_utilization_synth.rpt -pb system_iq_fft_czt_axi_0_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 19 13:19:30 2026...
