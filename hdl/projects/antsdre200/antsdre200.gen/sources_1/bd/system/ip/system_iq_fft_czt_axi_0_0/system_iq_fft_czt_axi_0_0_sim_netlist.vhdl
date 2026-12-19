@@ -1,10 +1,10 @@
 -- Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
--- Date        : Fri Dec 18 13:07:09 2026
+-- Date        : Fri Dec 18 12:20:50 2026
 -- Host        : meow running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode funcsim
---               c:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.gen/sources_1/bd/system/ip/system_iq_fft_czt_axi_0_0/system_iq_fft_czt_axi_0_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top system_iq_fft_czt_axi_0_0 -prefix
+--               system_iq_fft_czt_axi_0_0_ system_iq_fft_czt_axi_0_0_sim_netlist.vhdl
 -- Design      : system_iq_fft_czt_axi_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -25,8 +25,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_carrier_rom is
     loading_fine : in STD_LOGIC;
     data_reg_0 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_carrier_rom : entity is "iq_czt_carrier_rom";
 end system_iq_fft_czt_axi_0_0_iq_czt_carrier_rom;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_carrier_rom is
@@ -291,8 +289,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_chirp_rom is
     loading_fine : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 8 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_chirp_rom : entity is "iq_czt_chirp_rom";
 end system_iq_fft_czt_axi_0_0_iq_czt_chirp_rom;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_chirp_rom is
@@ -597,8 +593,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_cmul is
     \im_reg[39]_0\ : in STD_LOGIC_VECTOR ( 23 downto 0 );
     \result_reg[48]_0\ : in STD_LOGIC_VECTOR ( 47 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_cmul : entity is "iq_czt_cmul";
 end system_iq_fft_czt_axi_0_0_iq_czt_cmul;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_cmul is
@@ -116524,8 +116518,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_kernel_rom is
     data_reg_1_6 : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 2 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_kernel_rom : entity is "iq_czt_kernel_rom";
 end system_iq_fft_czt_axi_0_0_iq_czt_kernel_rom;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_kernel_rom is
@@ -117055,8 +117047,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_power is
     \pair_power_reg[49]_i_3\ : in STD_LOGIC_VECTOR ( 49 downto 0 );
     \power_reg[47]_1\ : in STD_LOGIC_VECTOR ( 47 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_power : entity is "iq_czt_power";
 end system_iq_fft_czt_axi_0_0_iq_czt_power;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_power is
@@ -122489,8 +122479,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_0 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_0 : entity is "iq_czt_twiddle_0";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_0;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_0 is
@@ -122655,8 +122643,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_1 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_1 : entity is "iq_czt_twiddle_1";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_1;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_1 is
@@ -122821,8 +122807,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_10 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_10 : entity is "iq_czt_twiddle_10";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_10;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_10 is
@@ -122987,8 +122971,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_11 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_11 : entity is "iq_czt_twiddle_11";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_11;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_11 is
@@ -123153,8 +123135,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_12 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_12 : entity is "iq_czt_twiddle_12";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_12;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_12 is
@@ -123319,8 +123299,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_13 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_13 : entity is "iq_czt_twiddle_13";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_13;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_13 is
@@ -123486,8 +123464,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_14 is
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 );
     data_reg_i_10_0 : in STD_LOGIC_VECTOR ( 8 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_14 : entity is "iq_czt_twiddle_14";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_14;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_14 is
@@ -123693,8 +123669,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_15 is
     data_reg_2 : in STD_LOGIC_VECTOR ( 1 downto 0 );
     data_reg_3 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_15 : entity is "iq_czt_twiddle_15";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_15;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_15 is
@@ -124061,8 +124035,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_2 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_2 : entity is "iq_czt_twiddle_2";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_2;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_2 is
@@ -124227,8 +124199,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_3 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_3 : entity is "iq_czt_twiddle_3";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_3;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_3 is
@@ -124393,8 +124363,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_4 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_4 : entity is "iq_czt_twiddle_4";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_4;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_4 is
@@ -124559,8 +124527,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_5 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_5 : entity is "iq_czt_twiddle_5";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_5;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_5 is
@@ -124725,8 +124691,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_6 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_6 : entity is "iq_czt_twiddle_6";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_6;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_6 is
@@ -124891,8 +124855,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_7 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_7 : entity is "iq_czt_twiddle_7";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_7;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_7 is
@@ -125057,8 +125019,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_8 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_8 : entity is "iq_czt_twiddle_8";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_8;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_8 is
@@ -125223,8 +125183,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_twiddle_9 is
     running : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_9 : entity is "iq_czt_twiddle_9";
 end system_iq_fft_czt_axi_0_0_iq_czt_twiddle_9;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_twiddle_9 is
@@ -125486,8 +125444,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_butterfly is
     \y1_reg[24]_0\ : in STD_LOGIC;
     \y1_reg[24]_1\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_butterfly : entity is "iq_czt_butterfly";
 end system_iq_fft_czt_axi_0_0_iq_czt_butterfly;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_butterfly is
@@ -259662,8 +259618,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_lane_roms is
     s_axi_aclk : in STD_LOGIC;
     data_reg_i_10 : in STD_LOGIC_VECTOR ( 8 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_lane_roms : entity is "iq_czt_lane_roms";
 end system_iq_fft_czt_axi_0_0_iq_czt_lane_roms;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_lane_roms is
@@ -259836,8 +259790,8 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_fft2048 is
     s_axi_aresetn_1 : out STD_LOGIC;
     \state_reg[0]\ : out STD_LOGIC;
     \state_reg[2]\ : out STD_LOGIC;
-    \state_reg[1]_0\ : out STD_LOGIC;
     E : out STD_LOGIC_VECTOR ( 0 to 0 );
+    \state_reg[1]_0\ : out STD_LOGIC;
     A : out STD_LOGIC_VECTOR ( 9 downto 0 );
     s_axi_aresetn_2 : out STD_LOGIC;
     \state_reg[0]_0\ : out STD_LOGIC_VECTOR ( 0 to 0 );
@@ -260180,6 +260134,11 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_fft2048 is
     \banks[26].mem_reg_98\ : in STD_LOGIC;
     \banks[26].mem_reg_99\ : in STD_LOGIC;
     \host_count_reg[0]_0\ : in STD_LOGIC;
+    \state_reg[0]_1\ : in STD_LOGIC;
+    \state_reg[0]_2\ : in STD_LOGIC;
+    \state_reg[0]_3\ : in STD_LOGIC;
+    \state_reg[0]_4\ : in STD_LOGIC;
+    \state_reg[0]_5\ : in STD_LOGIC;
     \banks[5].mem_reg_4\ : in STD_LOGIC_VECTOR ( 8 downto 0 );
     loading_fine : in STD_LOGIC;
     \banks[21].mem_reg_0\ : in STD_LOGIC;
@@ -260194,11 +260153,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_fft2048 is
     \banks[5].mem_reg_9\ : in STD_LOGIC;
     \banks[21].mem_reg_2\ : in STD_LOGIC;
     \banks[21].mem_reg_3\ : in STD_LOGIC;
-    \state_reg[0]_1\ : in STD_LOGIC;
-    \state_reg[0]_2\ : in STD_LOGIC;
-    \state_reg[0]_3\ : in STD_LOGIC;
-    \state_reg[0]_4\ : in STD_LOGIC_VECTOR ( 0 to 0 );
-    \state_reg[0]_5\ : in STD_LOGIC;
     \host_count_reg[0]_1\ : in STD_LOGIC;
     CO : in STD_LOGIC_VECTOR ( 0 to 0 );
     \host_count_reg[0]_2\ : in STD_LOGIC;
@@ -260207,6 +260161,7 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_fft2048 is
     D : in STD_LOGIC_VECTOR ( 2 downto 0 );
     \host_count_reg[4]_1\ : in STD_LOGIC;
     \host_count_reg[5]_1\ : in STD_LOGIC;
+    \state_reg[0]_6\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \im_reg[41]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \result_reg[24]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \result_reg[49]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
@@ -260291,8 +260246,6 @@ entity system_iq_fft_czt_axi_0_0_iq_czt_fft2048 is
     \host_q0_reg[0]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \host_select_d1_reg[0]_0\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_czt_fft2048 : entity is "iq_czt_fft2048";
 end system_iq_fft_czt_axi_0_0_iq_czt_fft2048;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_czt_fft2048 is
@@ -385019,28 +384972,29 @@ running_reg: unisim.vcomponents.FDRE
       Q => \stage_reg_n_0_[3]\,
       R => \^reset\
     );
-\state[4]_i_1\: unisim.vcomponents.LUT4
+\state[4]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFE"
+      INIT => X"FFFFFFFFFFFFFFBA"
     )
         port map (
       I0 => \state[4]_i_2_n_0\,
       I1 => \state_reg[0]_1\,
       I2 => \state_reg[0]_2\,
       I3 => \state_reg[0]_3\,
+      I4 => \state_reg[0]_4\,
+      I5 => \state_reg[0]_5\,
       O => E(0)
     );
-\state[4]_i_2\: unisim.vcomponents.LUT6
+\state[4]_i_2\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"FFFFFFFF66620040"
+      INIT => X"00AAB800"
     )
         port map (
-      I0 => Q(2),
-      I1 => Q(0),
-      I2 => \state_reg[0]_4\(0),
-      I3 => Q(3),
-      I4 => fft_done,
-      I5 => \state_reg[0]_5\,
+      I0 => fft_done,
+      I1 => Q(3),
+      I2 => \state_reg[0]_6\(0),
+      I3 => Q(0),
+      I4 => Q(2),
       O => \state[4]_i_2_n_0\
     );
 unscaled_i_1: unisim.vcomponents.LUT3
@@ -385443,8 +385397,8 @@ entity system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
     re2_reg : out STD_LOGIC_VECTOR ( 47 downto 0 );
     re2_reg_0 : out STD_LOGIC_VECTOR ( 47 downto 0 );
     s_axi_rresp : out STD_LOGIC_VECTOR ( 0 to 0 );
-    czt_scope : out STD_LOGIC;
     s_axi_bvalid : out STD_LOGIC;
+    czt_scope : out STD_LOGIC;
     s_axi_bresp : out STD_LOGIC_VECTOR ( 0 to 0 );
     s_axi_rvalid : out STD_LOGIC;
     S : out STD_LOGIC_VECTOR ( 3 downto 0 );
@@ -385780,8 +385734,8 @@ entity system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
     \re_reg[40]_20\ : out STD_LOGIC_VECTOR ( 23 downto 0 );
     \re_reg[17]_19\ : out STD_LOGIC_VECTOR ( 0 to 0 );
     s_axi_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    s_axi_wready : out STD_LOGIC;
     s_axi_awready : out STD_LOGIC;
+    s_axi_wready : out STD_LOGIC;
     s_axi_arready : out STD_LOGIC;
     s_axi_aclk : in STD_LOGIC;
     A : in STD_LOGIC_VECTOR ( 23 downto 0 );
@@ -385917,16 +385871,14 @@ entity system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
     adc_valid_i0 : in STD_LOGIC;
     adc_valid_q0 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi : entity is "iq_fft_czt_axi";
 end system_iq_fft_czt_axi_0_0_iq_fft_czt_axi;
 
 architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal C : STD_LOGIC_VECTOR ( 21 downto 0 );
   signal accept00 : STD_LOGIC;
-  signal accept0017_in : STD_LOGIC;
+  signal accept0020_in : STD_LOGIC;
   signal accept10 : STD_LOGIC;
-  signal accept1016_in : STD_LOGIC;
+  signal accept1019_in : STD_LOGIC;
   signal \ad_reg_i_18__10_n_3\ : STD_LOGIC;
   signal \ad_reg_i_18__10_n_6\ : STD_LOGIC;
   signal \ad_reg_i_18__9_n_3\ : STD_LOGIC;
@@ -386115,7 +386067,6 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal \capture_index[9]_i_3_n_0\ : STD_LOGIC;
   signal capture_index_reg : STD_LOGIC_VECTOR ( 9 downto 0 );
   signal capture_request_i_1_n_0 : STD_LOGIC;
-  signal capture_request_i_2_n_0 : STD_LOGIC;
   signal capture_request_reg_n_0 : STD_LOGIC;
   signal capture_started : STD_LOGIC;
   signal capture_started_i_1_n_0 : STD_LOGIC;
@@ -386557,11 +386508,11 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal loading_fine : STD_LOGIC;
   signal p_0_in : STD_LOGIC_VECTOR ( 9 downto 0 );
   signal p_0_in0_in : STD_LOGIC;
-  signal p_0_in9_in : STD_LOGIC;
+  signal p_0_in8_in : STD_LOGIC;
   signal p_1_in : STD_LOGIC;
-  signal p_20_in : STD_LOGIC;
-  signal p_27_in : STD_LOGIC;
+  signal p_23_in : STD_LOGIC;
   signal p_30_in : STD_LOGIC;
+  signal p_33_in : STD_LOGIC;
   signal p_4_in : STD_LOGIC;
   signal \pair_bin_reg_n_0_[0]\ : STD_LOGIC;
   signal pair_power : STD_LOGIC_VECTOR ( 49 downto 0 );
@@ -387095,9 +387046,11 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal result_done_reg_n_0 : STD_LOGIC;
   signal result_valid : STD_LOGIC;
   signal result_valid_i_1_n_0 : STD_LOGIC;
+  signal result_valid_i_2_n_0 : STD_LOGIC;
   signal \^s_axi_bresp\ : STD_LOGIC_VECTOR ( 0 to 0 );
   signal \s_axi_bresp[1]_i_1_n_0\ : STD_LOGIC;
   signal \s_axi_bresp[1]_i_2_n_0\ : STD_LOGIC;
+  signal \s_axi_bresp[1]_i_3_n_0\ : STD_LOGIC;
   signal \^s_axi_bvalid\ : STD_LOGIC;
   signal s_axi_bvalid_i_1_n_0 : STD_LOGIC;
   signal \s_axi_rdata[0]_i_1_n_0\ : STD_LOGIC;
@@ -387172,7 +387125,7 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal \s_axi_rdata[9]_i_2_n_0\ : STD_LOGIC;
   signal \s_axi_rresp[1]_i_1_n_0\ : STD_LOGIC;
   signal \^s_axi_rvalid\ : STD_LOGIC;
-  signal s_axi_rvalid022_out : STD_LOGIC;
+  signal s_axi_rvalid025_out : STD_LOGIC;
   signal s_axi_rvalid_i_1_n_0 : STD_LOGIC;
   signal sel0 : STD_LOGIC_VECTOR ( 10 downto 0 );
   signal sqrt_bit : STD_LOGIC;
@@ -387350,25 +387303,26 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal \sqrt_step[4]_i_3_n_0\ : STD_LOGIC;
   signal sqrt_trial : STD_LOGIC_VECTOR ( 26 downto 2 );
   signal state : STD_LOGIC;
-  signal state18_in : STD_LOGIC;
+  signal state17_in : STD_LOGIC;
   signal \state[4]_i_10_n_0\ : STD_LOGIC;
   signal \state[4]_i_11_n_0\ : STD_LOGIC;
-  signal \state[4]_i_12_n_0\ : STD_LOGIC;
   signal \state[4]_i_13_n_0\ : STD_LOGIC;
   signal \state[4]_i_14_n_0\ : STD_LOGIC;
   signal \state[4]_i_15_n_0\ : STD_LOGIC;
   signal \state[4]_i_16_n_0\ : STD_LOGIC;
   signal \state[4]_i_17_n_0\ : STD_LOGIC;
   signal \state[4]_i_18_n_0\ : STD_LOGIC;
+  signal \state[4]_i_19_n_0\ : STD_LOGIC;
   signal \state[4]_i_3_n_0\ : STD_LOGIC;
   signal \state[4]_i_4_n_0\ : STD_LOGIC;
   signal \state[4]_i_5_n_0\ : STD_LOGIC;
   signal \state[4]_i_6_n_0\ : STD_LOGIC;
   signal \state[4]_i_7_n_0\ : STD_LOGIC;
+  signal \state[4]_i_8_n_0\ : STD_LOGIC;
   signal \state[4]_i_9_n_0\ : STD_LOGIC;
-  signal \state_reg[4]_i_8_n_1\ : STD_LOGIC;
-  signal \state_reg[4]_i_8_n_2\ : STD_LOGIC;
-  signal \state_reg[4]_i_8_n_3\ : STD_LOGIC;
+  signal \state_reg[4]_i_12_n_1\ : STD_LOGIC;
+  signal \state_reg[4]_i_12_n_2\ : STD_LOGIC;
+  signal \state_reg[4]_i_12_n_3\ : STD_LOGIC;
   signal \state_reg_n_0_[0]\ : STD_LOGIC;
   signal \state_reg_n_0_[1]\ : STD_LOGIC;
   signal \state_reg_n_0_[2]\ : STD_LOGIC;
@@ -387380,7 +387334,7 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal transform_n_744 : STD_LOGIC;
   signal transform_n_745 : STD_LOGIC;
   signal transform_n_746 : STD_LOGIC;
-  signal transform_n_747 : STD_LOGIC;
+  signal transform_n_748 : STD_LOGIC;
   signal transform_n_759 : STD_LOGIC;
   signal transform_n_761 : STD_LOGIC;
   signal transform_n_762 : STD_LOGIC;
@@ -387484,7 +387438,7 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   signal \NLW_sqrt_remainder_reg[24]_i_3_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 2 );
   signal \NLW_sqrt_remainder_reg[24]_i_3_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal \NLW_sqrt_remainder_reg[24]_i_8_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal \NLW_state_reg[4]_i_8_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \NLW_state_reg[4]_i_12_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 3 downto 0 );
   attribute ASYNC_REG_boolean : boolean;
   attribute ASYNC_REG_boolean of \adc_request_sync_reg[0]\ : label is std.standard.true;
   attribute KEEP : string;
@@ -387496,7 +387450,7 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   attribute ASYNC_REG_boolean of \adc_reset_sync_reg[1]\ : label is std.standard.true;
   attribute KEEP of \adc_reset_sync_reg[1]\ : label is "yes";
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of aw_pending_i_1 : label is "soft_lutpair84";
+  attribute SOFT_HLUTNM of aw_pending_i_1 : label is "soft_lutpair83";
   attribute SOFT_HLUTNM of capture_ack_i_2 : label is "soft_lutpair106";
   attribute ASYNC_REG_boolean of \capture_ack_sync_reg[0]\ : label is std.standard.true;
   attribute KEEP of \capture_ack_sync_reg[0]\ : label is "yes";
@@ -387607,11 +387561,12 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   attribute ADDER_THRESHOLD of \phase_odd_reg[10]_i_2\ : label is 35;
   attribute ADDER_THRESHOLD of \phase_odd_reg[3]_i_2\ : label is 35;
   attribute ADDER_THRESHOLD of \phase_odd_reg[7]_i_2\ : label is 35;
+  attribute SOFT_HLUTNM of result_done_i_4 : label is "soft_lutpair98";
   attribute SOFT_HLUTNM of result_done_i_5 : label is "soft_lutpair89";
   attribute SOFT_HLUTNM of result_valid_i_1 : label is "soft_lutpair99";
   attribute SOFT_HLUTNM of s_axi_arready_INST_0 : label is "soft_lutpair107";
   attribute SOFT_HLUTNM of s_axi_awready_INST_0 : label is "soft_lutpair84";
-  attribute SOFT_HLUTNM of \s_axi_bresp[1]_i_3\ : label is "soft_lutpair98";
+  attribute SOFT_HLUTNM of \s_axi_bresp[1]_i_4\ : label is "soft_lutpair83";
   attribute X_INTERFACE_INFO : string;
   attribute X_INTERFACE_INFO of \s_axi_bresp_reg[1]\ : label is "xilinx.com:interface:aximm:1.0 S_AXI BRESP";
   attribute SOFT_HLUTNM of s_axi_bvalid_i_1 : label is "soft_lutpair98";
@@ -387656,7 +387611,6 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   attribute X_INTERFACE_INFO of \s_axi_rresp_reg[1]\ : label is "xilinx.com:interface:aximm:1.0 S_AXI RRESP";
   attribute SOFT_HLUTNM of s_axi_rvalid_i_1 : label is "soft_lutpair107";
   attribute X_INTERFACE_INFO of s_axi_rvalid_reg : label is "xilinx.com:interface:aximm:1.0 S_AXI RVALID";
-  attribute SOFT_HLUTNM of s_axi_wready_INST_0 : label is "soft_lutpair83";
   attribute SOFT_HLUTNM of \sqrt_input[0]_i_1\ : label is "soft_lutpair105";
   attribute SOFT_HLUTNM of \sqrt_input[10]_i_1\ : label is "soft_lutpair134";
   attribute SOFT_HLUTNM of \sqrt_input[11]_i_1\ : label is "soft_lutpair134";
@@ -387719,10 +387673,10 @@ architecture STRUCTURE of system_iq_fft_czt_axi_0_0_iq_fft_czt_axi is
   attribute SOFT_HLUTNM of \sqrt_step[2]_i_1\ : label is "soft_lutpair112";
   attribute SOFT_HLUTNM of \sqrt_step[3]_i_1\ : label is "soft_lutpair92";
   attribute SOFT_HLUTNM of \sqrt_step[4]_i_3\ : label is "soft_lutpair92";
-  attribute SOFT_HLUTNM of \state[4]_i_13\ : label is "soft_lutpair110";
-  attribute SOFT_HLUTNM of \state[4]_i_18\ : label is "soft_lutpair110";
-  attribute SOFT_HLUTNM of \state[4]_i_3\ : label is "soft_lutpair89";
-  attribute SOFT_HLUTNM of w_pending_i_1 : label is "soft_lutpair83";
+  attribute SOFT_HLUTNM of \state[4]_i_14\ : label is "soft_lutpair110";
+  attribute SOFT_HLUTNM of \state[4]_i_15\ : label is "soft_lutpair110";
+  attribute SOFT_HLUTNM of \state[4]_i_7\ : label is "soft_lutpair89";
+  attribute SOFT_HLUTNM of w_pending_i_1 : label is "soft_lutpair84";
 begin
   czt_scope <= \^czt_scope\;
   s_axi_bresp(0) <= \^s_axi_bresp\(0);
@@ -388401,7 +388355,7 @@ apply_kernel0: entity work.system_iq_fft_czt_axi_0_0_iq_czt_cmul
       ad_reg_7(3 downto 0) => ad_reg_26(3 downto 0),
       ad_reg_8(3 downto 0) => ad_reg_27(3 downto 0),
       ad_reg_9(3 downto 0) => ad_reg_28(3 downto 0),
-      \banks[26].mem_reg\ => transform_n_747,
+      \banks[26].mem_reg\ => transform_n_748,
       \banks[26].mem_reg_0\(15) => \pre_chirp[0].apply_input_chirp_n_164\,
       \banks[26].mem_reg_0\(14) => \pre_chirp[0].apply_input_chirp_n_165\,
       \banks[26].mem_reg_0\(13) => \pre_chirp[0].apply_input_chirp_n_166\,
@@ -388484,7 +388438,7 @@ apply_kernel1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_cmul_0
       ad_reg_7(3 downto 0) => ad_reg_35(3 downto 0),
       ad_reg_8(3 downto 0) => ad_reg_36(3 downto 0),
       ad_reg_9(3 downto 0) => ad_reg_37(3 downto 0),
-      \banks[26].mem_reg\ => transform_n_747,
+      \banks[26].mem_reg\ => transform_n_748,
       \im_reg[20]_0\(3 downto 0) => \im_reg[20]_0\(3 downto 0),
       \im_reg[39]_0\(23 downto 0) => \im_reg[39]_20\(23 downto 0),
       \im_reg[40]_0\(20 downto 0) => \im_reg[40]\(20 downto 0),
@@ -389133,7 +389087,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_27_in,
+      CE => p_30_in,
       D => p_0_in(0),
       Q => capture_index_reg(0),
       R => \capture_index[9]_i_1_n_0\
@@ -389141,7 +389095,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[1]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_27_in,
+      CE => p_30_in,
       D => p_0_in(1),
       Q => capture_index_reg(1),
       R => \capture_index[9]_i_1_n_0\
@@ -389149,7 +389103,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[2]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_27_in,
+      CE => p_30_in,
       D => p_0_in(2),
       Q => capture_index_reg(2),
       R => \capture_index[9]_i_1_n_0\
@@ -389157,7 +389111,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[3]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_27_in,
+      CE => p_30_in,
       D => p_0_in(3),
       Q => capture_index_reg(3),
       R => \capture_index[9]_i_1_n_0\
@@ -389165,7 +389119,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[4]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_27_in,
+      CE => p_30_in,
       D => p_0_in(4),
       Q => capture_index_reg(4),
       R => \capture_index[9]_i_1_n_0\
@@ -389173,7 +389127,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[5]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_27_in,
+      CE => p_30_in,
       D => p_0_in(5),
       Q => capture_index_reg(5),
       R => \capture_index[9]_i_1_n_0\
@@ -389181,7 +389135,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[6]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_27_in,
+      CE => p_30_in,
       D => p_0_in(6),
       Q => capture_index_reg(6),
       R => \capture_index[9]_i_1_n_0\
@@ -389189,7 +389143,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[7]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_27_in,
+      CE => p_30_in,
       D => p_0_in(7),
       Q => capture_index_reg(7),
       R => \capture_index[9]_i_1_n_0\
@@ -389197,7 +389151,7 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[8]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_27_in,
+      CE => p_30_in,
       D => p_0_in(8),
       Q => capture_index_reg(8),
       R => \capture_index[9]_i_1_n_0\
@@ -389205,35 +389159,23 @@ capture_ack_reg: unisim.vcomponents.FDRE
 \capture_index_reg[9]\: unisim.vcomponents.FDRE
      port map (
       C => adc_clk,
-      CE => p_27_in,
+      CE => p_30_in,
       D => p_0_in(9),
       Q => capture_index_reg(9),
       R => \capture_index[9]_i_1_n_0\
     );
-capture_request_i_1: unisim.vcomponents.LUT5
+capture_request_i_1: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FF040404"
+      INIT => X"FFFFF3FF00000002"
     )
         port map (
-      I0 => capture_request_i_2_n_0,
-      I1 => trigger_in,
-      I2 => trigger_previous,
-      I3 => \load_count[9]_i_4_n_0\,
-      I4 => capture_request_reg_n_0,
-      O => capture_request_i_1_n_0
-    );
-capture_request_i_2: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
-    )
-        port map (
-      I0 => capture_ack_sync(1),
-      I1 => \state_reg_n_0_[2]\,
-      I2 => \state_reg_n_0_[1]\,
+      I0 => \state[4]_i_4_n_0\,
+      I1 => capture_ack_sync(1),
+      I2 => czt_scope_i_3_n_0,
       I3 => \state_reg_n_0_[0]\,
-      I4 => \state_reg_n_0_[4]\,
-      I5 => \state_reg_n_0_[3]\,
-      O => capture_request_i_2_n_0
+      I4 => \host_count[5]_i_3_n_0\,
+      I5 => capture_request_reg_n_0,
+      O => capture_request_i_1_n_0
     );
 capture_request_reg: unisim.vcomponents.FDRE
      port map (
@@ -391909,7 +391851,7 @@ g0_b4: unisim.vcomponents.LUT5
      port map (
       C => s_axi_aclk,
       CE => '1',
-      D => p_20_in,
+      D => p_23_in,
       Q => \host_valid_reg_n_0_[0]\,
       R => reset
     );
@@ -391958,7 +391900,7 @@ g0_b4: unisim.vcomponents.LUT5
       C => s_axi_aclk,
       CE => '1',
       D => \host_valid_reg_n_0_[5]\,
-      Q => p_0_in9_in,
+      Q => p_0_in8_in,
       R => reset
     );
 input_frame_reg: unisim.vcomponents.RAMB36E1
@@ -392092,14 +392034,14 @@ input_frame_reg: unisim.vcomponents.RAMB36E1
       RSTREGB => '0',
       SBITERR => NLW_input_frame_reg_SBITERR_UNCONNECTED,
       WEA(3 downto 0) => B"0000",
-      WEBWE(7) => p_27_in,
-      WEBWE(6) => p_27_in,
-      WEBWE(5) => p_27_in,
-      WEBWE(4) => p_27_in,
-      WEBWE(3) => p_27_in,
-      WEBWE(2) => p_27_in,
-      WEBWE(1) => p_27_in,
-      WEBWE(0) => p_27_in
+      WEBWE(7) => p_30_in,
+      WEBWE(6) => p_30_in,
+      WEBWE(5) => p_30_in,
+      WEBWE(4) => p_30_in,
+      WEBWE(3) => p_30_in,
+      WEBWE(2) => p_30_in,
+      WEBWE(1) => p_30_in,
+      WEBWE(0) => p_30_in
     );
 input_frame_reg_i_1: unisim.vcomponents.LUT4
     generic map(
@@ -392122,7 +392064,7 @@ input_frame_reg_i_2: unisim.vcomponents.LUT5
       I2 => capture_ack_reg_n_0,
       I3 => adc_capture_reset,
       I4 => adc_request_sync(1),
-      O => p_27_in
+      O => p_30_in
     );
 kernel_lut: entity work.system_iq_fft_czt_axi_0_0_iq_czt_kernel_rom
      port map (
@@ -392660,13 +392602,13 @@ kernel_lut: entity work.system_iq_fft_czt_axi_0_0_iq_czt_kernel_rom
       I0 => loading_fine,
       I1 => transform_n_745,
       I2 => \load_count_reg_n_0_[9]\,
-      O => p_30_in
+      O => p_33_in
     );
 \load_valid_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
       CE => '1',
-      D => p_30_in,
+      D => p_33_in,
       Q => \load_valid_reg_n_0_[0]\,
       R => reset
     );
@@ -393122,9 +393064,9 @@ pair_valid_i_1: unisim.vcomponents.LUT6
       I0 => pair_valid_i_2_n_0,
       I1 => \host_valid_reg_n_0_[5]\,
       I2 => accept00,
-      I3 => accept0017_in,
+      I3 => accept0020_in,
       I4 => accept10,
-      I5 => accept1016_in,
+      I5 => accept1019_in,
       O => pair_valid0
     );
 pair_valid_i_10: unisim.vcomponents.LUT2
@@ -393723,7 +393665,7 @@ pair_valid_reg_i_4: unisim.vcomponents.CARRY4
      port map (
       CI => pair_valid_reg_i_11_n_0,
       CO(3 downto 2) => NLW_pair_valid_reg_i_4_CO_UNCONNECTED(3 downto 2),
-      CO(1) => accept0017_in,
+      CO(1) => accept0020_in,
       CO(0) => pair_valid_reg_i_4_n_3,
       CYINIT => '0',
       DI(3 downto 2) => B"00",
@@ -393752,7 +393694,7 @@ pair_valid_reg_i_6: unisim.vcomponents.CARRY4
      port map (
       CI => pair_valid_reg_i_19_n_0,
       CO(3 downto 2) => NLW_pair_valid_reg_i_6_CO_UNCONNECTED(3 downto 2),
-      CO(1) => accept1016_in,
+      CO(1) => accept1019_in,
       CO(0) => pair_valid_reg_i_6_n_3,
       CYINIT => '0',
       DI(3 downto 2) => B"00",
@@ -395713,7 +395655,7 @@ power_lane0: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power
     );
 power_lane1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power_1
      port map (
-      CO(0) => accept1016_in,
+      CO(0) => accept1019_in,
       D(49) => power_lane1_n_98,
       D(48) => power_lane1_n_99,
       D(47) => power_lane1_n_100,
@@ -395779,7 +395721,7 @@ power_lane1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power_1
       \pair_power_reg[49]\(49 downto 0) => power0(49 downto 0),
       \pair_power_reg[49]_0\(0) => accept10,
       \pair_power_reg[49]_1\(0) => accept00,
-      \pair_power_reg[49]_2\(0) => accept0017_in,
+      \pair_power_reg[49]_2\(0) => accept0020_in,
       \pair_power_reg[49]_i_16_0\(3) => power_lane0_n_154,
       \pair_power_reg[49]_i_16_0\(2) => power_lane0_n_155,
       \pair_power_reg[49]_i_16_0\(1) => power_lane0_n_156,
@@ -395887,7 +395829,7 @@ power_lane1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power_1
       ad_reg_9(3 downto 0) => ad_reg_207(3 downto 0),
       \banks[26].mem_reg\ => transform_n_745,
       \banks[26].mem_reg_0\(16 downto 0) => inverse_im0(24 downto 8),
-      \banks[26].mem_reg_1\ => transform_n_747,
+      \banks[26].mem_reg_1\ => transform_n_748,
       \banks[26].mem_reg_2\(16 downto 0) => kernel_product0(49 downto 33),
       \im_reg[20]_0\(3 downto 0) => \im_reg[20]_17\(3 downto 0),
       \im_reg[39]_0\(23 downto 0) => \im_reg[39]_16\(23 downto 0),
@@ -396379,7 +396321,7 @@ power_lane1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power_1
       ad_reg_9(3 downto 0) => ad_reg_227(3 downto 0),
       \banks[26].mem_reg\ => transform_n_745,
       \banks[26].mem_reg_0\(16 downto 0) => inverse_im1(24 downto 8),
-      \banks[26].mem_reg_1\ => transform_n_747,
+      \banks[26].mem_reg_1\ => transform_n_748,
       \banks[26].mem_reg_2\(16 downto 0) => kernel_product1(49 downto 33),
       \im_reg[20]_0\(3 downto 0) => \im_reg[20]_19\(3 downto 0),
       \im_reg[39]_0\(23 downto 0) => \im_reg[39]_18\(23 downto 0),
@@ -397037,16 +396979,17 @@ power_lane1: entity work.system_iq_fft_czt_axi_0_0_iq_czt_power_1
       Q => \processing_cycles_reg_n_0_[9]\,
       R => reset
     );
-result_done_i_1: unisim.vcomponents.LUT5
+result_done_i_1: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"ABBBA888"
+      INIT => X"ABBBBBBBA8888888"
     )
         port map (
       I0 => processing_cycles,
       I1 => result_done_i_2_n_0,
       I2 => result_done_i_3_n_0,
       I3 => result_done_i_4_n_0,
-      I4 => result_done_reg_n_0,
+      I4 => command_strobed_reg_n_0,
+      I5 => result_done_reg_n_0,
       O => result_done_i_1_n_0
     );
 result_done_i_2: unisim.vcomponents.LUT6
@@ -397062,30 +397005,26 @@ result_done_i_2: unisim.vcomponents.LUT6
       I5 => \state_reg_n_0_[3]\,
       O => result_done_i_2_n_0
     );
-result_done_i_3: unisim.vcomponents.LUT6
+result_done_i_3: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"0000000000000001"
+      INIT => X"FF04"
     )
         port map (
-      I0 => \write_address_reg_n_0_[2]\,
-      I1 => \write_address_reg_n_0_[3]\,
-      I2 => \write_address_reg_n_0_[0]\,
-      I3 => \write_address_reg_n_0_[1]\,
-      I4 => \write_address_reg_n_0_[5]\,
-      I5 => \write_address_reg_n_0_[4]\,
+      I0 => \state[4]_i_3_n_0\,
+      I1 => \command_reg_n_0_[0]\,
+      I2 => \state_reg_n_0_[3]\,
+      I3 => \command_reg_n_0_[1]\,
       O => result_done_i_3_n_0
     );
-result_done_i_4: unisim.vcomponents.LUT6
+result_done_i_4: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"0040000000000000"
+      INIT => X"0040"
     )
         port map (
-      I0 => \command_reg_n_0_[0]\,
-      I1 => \command_reg_n_0_[1]\,
-      I2 => command_strobed_reg_n_0,
-      I3 => \^s_axi_bvalid\,
-      I4 => aw_pending,
-      I5 => w_pending_reg_n_0,
+      I0 => \^s_axi_bvalid\,
+      I1 => aw_pending,
+      I2 => w_pending_reg_n_0,
+      I3 => \s_axi_bresp[1]_i_3_n_0\,
       O => result_done_i_4_n_0
     );
 result_done_i_5: unisim.vcomponents.LUT3
@@ -397113,9 +397052,22 @@ result_valid_i_1: unisim.vcomponents.LUT4
         port map (
       I0 => frequency_millihz2,
       I1 => \state_reg_n_0_[4]\,
-      I2 => result_done_i_2_n_0,
+      I2 => result_valid_i_2_n_0,
       I3 => result_valid,
       O => result_valid_i_1_n_0
+    );
+result_valid_i_2: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"AAAAAAAAAEAAAAAA"
+    )
+        port map (
+      I0 => result_done_i_2_n_0,
+      I1 => result_done_i_4_n_0,
+      I2 => \state_reg_n_0_[3]\,
+      I3 => command_strobed_reg_n_0,
+      I4 => \command_reg_n_0_[0]\,
+      I5 => \state[4]_i_3_n_0\,
+      O => result_valid_i_2_n_0
     );
 result_valid_reg: unisim.vcomponents.FDRE
      port map (
@@ -397144,32 +397096,46 @@ s_axi_awready_INST_0: unisim.vcomponents.LUT3
       I2 => aw_pending,
       O => s_axi_awready
     );
-\s_axi_bresp[1]_i_1\: unisim.vcomponents.LUT5
+\s_axi_bresp[1]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FEFFFE00"
+      INIT => X"FF80FFFFFF800000"
     )
         port map (
-      I0 => \write_address_reg_n_0_[1]\,
-      I1 => \write_address_reg_n_0_[0]\,
-      I2 => \s_axi_bresp[1]_i_2_n_0\,
-      I3 => commit,
-      I4 => \^s_axi_bresp\(0),
+      I0 => \s_axi_bresp[1]_i_2_n_0\,
+      I1 => command_strobed_reg_n_0,
+      I2 => \command_reg_n_0_[0]\,
+      I3 => \s_axi_bresp[1]_i_3_n_0\,
+      I4 => commit,
+      I5 => \^s_axi_bresp\(0),
       O => \s_axi_bresp[1]_i_1_n_0\
     );
 \s_axi_bresp[1]_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFFFFFFFFFFFFF8"
+      INIT => X"FFFFFFFFFFFFFFFE"
     )
         port map (
-      I0 => \command_reg_n_0_[0]\,
-      I1 => command_strobed_reg_n_0,
-      I2 => \write_address_reg_n_0_[4]\,
-      I3 => \write_address_reg_n_0_[5]\,
-      I4 => \write_address_reg_n_0_[3]\,
-      I5 => \write_address_reg_n_0_[2]\,
+      I0 => capture_ack_sync(1),
+      I1 => \state_reg_n_0_[2]\,
+      I2 => \state_reg_n_0_[1]\,
+      I3 => \state_reg_n_0_[0]\,
+      I4 => \state_reg_n_0_[4]\,
+      I5 => \state_reg_n_0_[3]\,
       O => \s_axi_bresp[1]_i_2_n_0\
     );
-\s_axi_bresp[1]_i_3\: unisim.vcomponents.LUT3
+\s_axi_bresp[1]_i_3\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FFFFFFFFFFFFFFFE"
+    )
+        port map (
+      I0 => \write_address_reg_n_0_[4]\,
+      I1 => \write_address_reg_n_0_[5]\,
+      I2 => \write_address_reg_n_0_[2]\,
+      I3 => \write_address_reg_n_0_[3]\,
+      I4 => \write_address_reg_n_0_[1]\,
+      I5 => \write_address_reg_n_0_[0]\,
+      O => \s_axi_bresp[1]_i_3_n_0\
+    );
+\s_axi_bresp[1]_i_4\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"08"
     )
@@ -397224,7 +397190,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => s_axi_araddr(2),
-      I1 => capture_request_i_2_n_0,
+      I1 => \s_axi_bresp[1]_i_2_n_0\,
       I2 => s_axi_araddr(4),
       I3 => s_axi_araddr(3),
       I4 => \s_axi_rdata[30]_i_2_n_0\,
@@ -397850,7 +397816,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
         port map (
       I0 => s_axi_arvalid,
       I1 => \^s_axi_rvalid\,
-      O => s_axi_rvalid022_out
+      O => s_axi_rvalid025_out
     );
 \s_axi_rdata[31]_i_2\: unisim.vcomponents.LUT4
     generic map(
@@ -398066,7 +398032,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[0]_i_1_n_0\,
       Q => s_axi_rdata(0),
       R => reset
@@ -398074,7 +398040,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[10]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[10]_i_1_n_0\,
       Q => s_axi_rdata(10),
       R => reset
@@ -398082,7 +398048,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[11]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[11]_i_1_n_0\,
       Q => s_axi_rdata(11),
       R => reset
@@ -398090,7 +398056,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[12]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[12]_i_1_n_0\,
       Q => s_axi_rdata(12),
       R => reset
@@ -398098,7 +398064,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[13]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[13]_i_1_n_0\,
       Q => s_axi_rdata(13),
       R => reset
@@ -398106,7 +398072,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[14]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[14]_i_1_n_0\,
       Q => s_axi_rdata(14),
       R => reset
@@ -398114,7 +398080,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[15]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[15]_i_1_n_0\,
       Q => s_axi_rdata(15),
       R => reset
@@ -398122,7 +398088,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[16]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[16]_i_1_n_0\,
       Q => s_axi_rdata(16),
       R => reset
@@ -398130,7 +398096,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[17]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[17]_i_1_n_0\,
       Q => s_axi_rdata(17),
       R => reset
@@ -398138,7 +398104,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[18]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[18]_i_1_n_0\,
       Q => s_axi_rdata(18),
       R => reset
@@ -398146,7 +398112,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[19]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[19]_i_1_n_0\,
       Q => s_axi_rdata(19),
       R => reset
@@ -398154,7 +398120,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[1]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[1]_i_1_n_0\,
       Q => s_axi_rdata(1),
       R => reset
@@ -398162,7 +398128,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[20]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[20]_i_1_n_0\,
       Q => s_axi_rdata(20),
       R => reset
@@ -398170,7 +398136,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[21]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[21]_i_1_n_0\,
       Q => s_axi_rdata(21),
       R => reset
@@ -398178,7 +398144,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[22]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[22]_i_1_n_0\,
       Q => s_axi_rdata(22),
       R => reset
@@ -398186,7 +398152,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[23]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[23]_i_1_n_0\,
       Q => s_axi_rdata(23),
       R => reset
@@ -398194,7 +398160,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[24]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[24]_i_1_n_0\,
       Q => s_axi_rdata(24),
       R => reset
@@ -398202,7 +398168,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[25]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[25]_i_1_n_0\,
       Q => s_axi_rdata(25),
       R => reset
@@ -398210,7 +398176,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[26]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[26]_i_1_n_0\,
       Q => s_axi_rdata(26),
       R => reset
@@ -398218,7 +398184,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[27]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[27]_i_1_n_0\,
       Q => s_axi_rdata(27),
       R => reset
@@ -398226,7 +398192,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[28]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[28]_i_1_n_0\,
       Q => s_axi_rdata(28),
       R => reset
@@ -398234,7 +398200,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[29]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[29]_i_1_n_0\,
       Q => s_axi_rdata(29),
       R => reset
@@ -398242,7 +398208,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[2]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[2]_i_1_n_0\,
       Q => s_axi_rdata(2),
       R => reset
@@ -398250,7 +398216,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[30]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[30]_i_1_n_0\,
       Q => s_axi_rdata(30),
       R => reset
@@ -398258,7 +398224,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[31]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[31]_i_2_n_0\,
       Q => s_axi_rdata(31),
       R => reset
@@ -398266,7 +398232,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[3]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[3]_i_1_n_0\,
       Q => s_axi_rdata(3),
       R => reset
@@ -398274,7 +398240,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[4]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[4]_i_1_n_0\,
       Q => s_axi_rdata(4),
       R => reset
@@ -398282,7 +398248,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[5]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[5]_i_1_n_0\,
       Q => s_axi_rdata(5),
       R => reset
@@ -398290,7 +398256,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[6]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[6]_i_1_n_0\,
       Q => s_axi_rdata(6),
       R => reset
@@ -398298,7 +398264,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[7]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[7]_i_1_n_0\,
       Q => s_axi_rdata(7),
       R => reset
@@ -398306,7 +398272,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[8]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[8]_i_1_n_0\,
       Q => s_axi_rdata(8),
       R => reset
@@ -398314,7 +398280,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rdata_reg[9]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rdata[9]_i_1_n_0\,
       Q => s_axi_rdata(9),
       R => reset
@@ -398335,7 +398301,7 @@ s_axi_bvalid_reg: unisim.vcomponents.FDRE
 \s_axi_rresp_reg[1]\: unisim.vcomponents.FDRE
      port map (
       C => s_axi_aclk,
-      CE => s_axi_rvalid022_out,
+      CE => s_axi_rvalid025_out,
       D => \s_axi_rresp[1]_i_1_n_0\,
       Q => s_axi_rresp(0),
       R => reset
@@ -398768,12 +398734,12 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
     );
 \sqrt_input[46]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"B8"
+      INIT => X"AC"
     )
         port map (
       I0 => \sqrt_input_reg_n_0_[44]\,
-      I1 => \state_reg_n_0_[0]\,
-      I2 => \peak_power_reg_n_0_[46]\,
+      I1 => \peak_power_reg_n_0_[46]\,
+      I2 => \state_reg_n_0_[0]\,
       O => sqrt_input(46)
     );
 \sqrt_input[47]_i_1\: unisim.vcomponents.LUT3
@@ -398788,12 +398754,12 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
     );
 \sqrt_input[48]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"B8"
+      INIT => X"AC"
     )
         port map (
       I0 => \sqrt_input_reg_n_0_[46]\,
-      I1 => \state_reg_n_0_[0]\,
-      I2 => \peak_power_reg_n_0_[48]\,
+      I1 => \peak_power_reg_n_0_[48]\,
+      I2 => \state_reg_n_0_[0]\,
       O => sqrt_input(48)
     );
 \sqrt_input[49]_i_1\: unisim.vcomponents.LUT3
@@ -400731,19 +400697,6 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
     );
 \state[4]_i_10\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"2000000000000000"
-    )
-        port map (
-      I0 => \load_tag_reg[7][3]__0_n_0\,
-      I1 => \state_reg_n_0_[3]\,
-      I2 => \state[4]_i_13_n_0\,
-      I3 => \load_tag_reg[7][0]__0_n_0\,
-      I4 => \load_tag_reg[7][1]__0_n_0\,
-      I5 => \load_tag_reg[7][2]__0_n_0\,
-      O => \state[4]_i_10_n_0\
-    );
-\state[4]_i_11\: unisim.vcomponents.LUT6
-    generic map(
       INIT => X"8000000000000000"
     )
         port map (
@@ -400753,9 +400706,9 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I3 => \load_tag_reg_n_0_[0][5]\,
       I4 => \load_valid_reg_n_0_[0]\,
       I5 => \load_tag_reg_n_0_[0][8]\,
-      O => \state[4]_i_11_n_0\
+      O => \state[4]_i_10_n_0\
     );
-\state[4]_i_12\: unisim.vcomponents.LUT6
+\state[4]_i_11\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"2000000000000000"
     )
@@ -400765,19 +400718,42 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I2 => \load_tag_reg_n_0_[0][2]\,
       I3 => \load_tag_reg_n_0_[0][1]\,
       I4 => \load_tag_reg_n_0_[0][0]\,
-      I5 => \state[4]_i_18_n_0\,
-      O => \state[4]_i_12_n_0\
+      I5 => \state[4]_i_15_n_0\,
+      O => \state[4]_i_11_n_0\
     );
-\state[4]_i_13\: unisim.vcomponents.LUT2
+\state[4]_i_13\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0000000000000080"
+    )
+        port map (
+      I0 => sqrt_step(3),
+      I1 => sqrt_step(4),
+      I2 => \state[4]_i_14_n_0\,
+      I3 => sqrt_step(0),
+      I4 => sqrt_step(1),
+      I5 => sqrt_step(2),
+      O => \state[4]_i_13_n_0\
+    );
+\state[4]_i_14\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"8"
     )
         port map (
       I0 => \state_reg_n_0_[1]\,
       I1 => \state_reg_n_0_[2]\,
-      O => \state[4]_i_13_n_0\
+      O => \state[4]_i_14_n_0\
     );
-\state[4]_i_14\: unisim.vcomponents.LUT5
+\state[4]_i_15\: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"04"
+    )
+        port map (
+      I0 => \state_reg_n_0_[2]\,
+      I1 => \state_reg_n_0_[1]\,
+      I2 => \state_reg_n_0_[0]\,
+      O => \state[4]_i_15_n_0\
+    );
+\state[4]_i_16\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"FBFF0400"
     )
@@ -400787,9 +400763,9 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I2 => \state_reg_n_0_[4]\,
       I3 => \state_reg_n_0_[0]\,
       I4 => \host_tag_reg[6]_3\(9),
-      O => \state[4]_i_14_n_0\
+      O => \state[4]_i_16_n_0\
     );
-\state[4]_i_15\: unisim.vcomponents.LUT3
+\state[4]_i_17\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"80"
     )
@@ -400797,9 +400773,9 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I0 => \host_tag_reg[6]_3\(8),
       I1 => \host_tag_reg[6]_3\(7),
       I2 => \host_tag_reg[6]_3\(6),
-      O => \state[4]_i_15_n_0\
+      O => \state[4]_i_17_n_0\
     );
-\state[4]_i_16\: unisim.vcomponents.LUT4
+\state[4]_i_18\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"8002"
     )
@@ -400808,9 +400784,9 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I1 => \host_tag_reg[6]_3\(5),
       I2 => \host_tag_reg[6]_3\(4),
       I3 => \host_select[3]_i_17_n_0\,
-      O => \state[4]_i_16_n_0\
+      O => \state[4]_i_18_n_0\
     );
-\state[4]_i_17\: unisim.vcomponents.LUT4
+\state[4]_i_19\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"8002"
     )
@@ -400819,41 +400795,29 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I1 => \host_tag_reg[6]_3\(1),
       I2 => \host_tag_reg[6]_3\(0),
       I3 => \host_select[3]_i_17_n_0\,
-      O => \state[4]_i_17_n_0\
+      O => \state[4]_i_19_n_0\
     );
-\state[4]_i_18\: unisim.vcomponents.LUT3
+\state[4]_i_3\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"04"
-    )
-        port map (
-      I0 => \state_reg_n_0_[2]\,
-      I1 => \state_reg_n_0_[1]\,
-      I2 => \state_reg_n_0_[0]\,
-      O => \state[4]_i_18_n_0\
-    );
-\state[4]_i_3\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"8FF88888"
-    )
-        port map (
-      I0 => \state_reg_n_0_[3]\,
-      I1 => \state[4]_i_7_n_0\,
-      I2 => \state_reg_n_0_[0]\,
-      I3 => \state_reg_n_0_[2]\,
-      I4 => \state_reg_n_0_[1]\,
-      O => \state[4]_i_3_n_0\
-    );
-\state[4]_i_4\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0040000080558000"
+      INIT => X"FFFE"
     )
         port map (
       I0 => \state_reg_n_0_[0]\,
-      I1 => state18_in,
-      I2 => p_0_in9_in,
-      I3 => \state_reg_n_0_[2]\,
-      I4 => \state_reg_n_0_[3]\,
-      I5 => \state_reg_n_0_[1]\,
+      I1 => \state_reg_n_0_[1]\,
+      I2 => \state_reg_n_0_[2]\,
+      I3 => capture_ack_sync(1),
+      O => \state[4]_i_3_n_0\
+    );
+\state[4]_i_4\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"80FF8080"
+    )
+        port map (
+      I0 => command_strobed_reg_n_0,
+      I1 => \command_reg_n_0_[0]\,
+      I2 => result_done_i_4_n_0,
+      I3 => trigger_previous,
+      I4 => trigger_in,
       O => \state[4]_i_4_n_0\
     );
 \state[4]_i_5\: unisim.vcomponents.LUT6
@@ -400863,39 +400827,38 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
         port map (
       I0 => \state_reg_n_0_[4]\,
       I1 => \state_reg_n_0_[0]\,
-      I2 => \state[4]_i_9_n_0\,
-      I3 => \state[4]_i_10_n_0\,
-      I4 => \state[4]_i_11_n_0\,
-      I5 => \state[4]_i_12_n_0\,
+      I2 => \state[4]_i_8_n_0\,
+      I3 => \state[4]_i_9_n_0\,
+      I4 => \state[4]_i_10_n_0\,
+      I5 => \state[4]_i_11_n_0\,
       O => \state[4]_i_5_n_0\
     );
 \state[4]_i_6\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000000004"
+      INIT => X"0040000080558000"
     )
         port map (
-      I0 => trigger_previous,
-      I1 => trigger_in,
-      I2 => capture_ack_sync(1),
+      I0 => \state_reg_n_0_[0]\,
+      I1 => state17_in,
+      I2 => p_0_in8_in,
       I3 => \state_reg_n_0_[2]\,
-      I4 => \state_reg_n_0_[1]\,
-      I5 => \state_reg_n_0_[0]\,
+      I4 => \state_reg_n_0_[3]\,
+      I5 => \state_reg_n_0_[1]\,
       O => \state[4]_i_6_n_0\
     );
-\state[4]_i_7\: unisim.vcomponents.LUT6
+\state[4]_i_7\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"0000000000000080"
+      INIT => X"8FF88888"
     )
         port map (
-      I0 => sqrt_step(3),
-      I1 => sqrt_step(4),
-      I2 => \state[4]_i_13_n_0\,
-      I3 => sqrt_step(0),
-      I4 => sqrt_step(1),
-      I5 => sqrt_step(2),
+      I0 => \state_reg_n_0_[3]\,
+      I1 => \state[4]_i_13_n_0\,
+      I2 => \state_reg_n_0_[0]\,
+      I3 => \state_reg_n_0_[2]\,
+      I4 => \state_reg_n_0_[1]\,
       O => \state[4]_i_7_n_0\
     );
-\state[4]_i_9\: unisim.vcomponents.LUT6
+\state[4]_i_8\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"8000000000000000"
     )
@@ -400906,6 +400869,19 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       I3 => \load_tag_reg[7][5]__0_n_0\,
       I4 => \load_valid_reg_n_0_[7]\,
       I5 => \load_tag_reg[7][8]__0_n_0\,
+      O => \state[4]_i_8_n_0\
+    );
+\state[4]_i_9\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"2000000000000000"
+    )
+        port map (
+      I0 => \load_tag_reg[7][3]__0_n_0\,
+      I1 => \state_reg_n_0_[3]\,
+      I2 => \state[4]_i_14_n_0\,
+      I3 => \load_tag_reg[7][0]__0_n_0\,
+      I4 => \load_tag_reg[7][1]__0_n_0\,
+      I5 => \load_tag_reg[7][2]__0_n_0\,
       O => \state[4]_i_9_n_0\
     );
 \state_reg[0]\: unisim.vcomponents.FDRE
@@ -400948,20 +400924,20 @@ s_axi_wready_INST_0: unisim.vcomponents.LUT3
       Q => \state_reg_n_0_[4]\,
       R => reset
     );
-\state_reg[4]_i_8\: unisim.vcomponents.CARRY4
+\state_reg[4]_i_12\: unisim.vcomponents.CARRY4
      port map (
       CI => '0',
-      CO(3) => state18_in,
-      CO(2) => \state_reg[4]_i_8_n_1\,
-      CO(1) => \state_reg[4]_i_8_n_2\,
-      CO(0) => \state_reg[4]_i_8_n_3\,
+      CO(3) => state17_in,
+      CO(2) => \state_reg[4]_i_12_n_1\,
+      CO(1) => \state_reg[4]_i_12_n_2\,
+      CO(0) => \state_reg[4]_i_12_n_3\,
       CYINIT => '1',
       DI(3 downto 0) => B"0000",
-      O(3 downto 0) => \NLW_state_reg[4]_i_8_O_UNCONNECTED\(3 downto 0),
-      S(3) => \state[4]_i_14_n_0\,
-      S(2) => \state[4]_i_15_n_0\,
-      S(1) => \state[4]_i_16_n_0\,
-      S(0) => \state[4]_i_17_n_0\
+      O(3 downto 0) => \NLW_state_reg[4]_i_12_O_UNCONNECTED\(3 downto 0),
+      S(3) => \state[4]_i_16_n_0\,
+      S(2) => \state[4]_i_17_n_0\,
+      S(1) => \state[4]_i_18_n_0\,
+      S(0) => \state[4]_i_19_n_0\
     );
 transform: entity work.system_iq_fft_czt_axi_0_0_iq_czt_fft2048
      port map (
@@ -401156,7 +401132,7 @@ transform: entity work.system_iq_fft_czt_axi_0_0_iq_czt_fft2048
       \banks[21].mem_reg_1\ => \load_tag_reg[7][1]__0_n_0\,
       \banks[21].mem_reg_2\ => \load_valid_reg_n_0_[0]\,
       \banks[21].mem_reg_3\ => \load_valid_reg_n_0_[7]\,
-      \banks[21].mem_reg_i_53_0\(0) => p_0_in9_in,
+      \banks[21].mem_reg_i_53_0\(0) => p_0_in8_in,
       \banks[22].mem_reg_0\ => \load_tag_reg[7][4]__0_n_0\,
       \banks[26].mem_reg_0\ => \pre_chirp[0].apply_input_chirp_n_163\,
       \banks[26].mem_reg_1\ => \pre_chirp[1].apply_input_chirp_n_164\,
@@ -401448,14 +401424,15 @@ transform: entity work.system_iq_fft_czt_axi_0_0_iq_czt_fft2048
       s_axi_aresetn_1 => transform_n_744,
       s_axi_aresetn_2 => transform_n_759,
       \state_reg[0]\ => transform_n_745,
-      \state_reg[0]_0\(0) => p_20_in,
+      \state_reg[0]_0\(0) => p_23_in,
       \state_reg[0]_1\ => \state[4]_i_3_n_0\,
       \state_reg[0]_2\ => \state[4]_i_4_n_0\,
       \state_reg[0]_3\ => \state[4]_i_5_n_0\,
-      \state_reg[0]_4\(0) => capture_ack_sync(1),
-      \state_reg[0]_5\ => \state[4]_i_6_n_0\,
+      \state_reg[0]_4\ => \state[4]_i_6_n_0\,
+      \state_reg[0]_5\ => \state[4]_i_7_n_0\,
+      \state_reg[0]_6\(0) => capture_ack_sync(1),
       \state_reg[1]\ => transform_n_742,
-      \state_reg[1]_0\ => transform_n_747,
+      \state_reg[1]_0\ => transform_n_748,
       \state_reg[2]\ => transform_n_746,
       valid_reg_r_4_0 => transform_n_741
     );

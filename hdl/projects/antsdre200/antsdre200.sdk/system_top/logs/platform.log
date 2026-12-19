@@ -16406,3 +16406,1060 @@ TRACE::2026-12-18.12:38:57::SCWMssOS::DEBUG:  swdes dump  C:/Users/chatu/Documen
 C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
 
 TRACE::2026-12-18.12:38:57::SCWMssOS::Sw design exists and opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:34:48::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:48::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:48::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:48::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:48::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:48::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:48::SCWPlatform::Do not have an existing db opened. 
+TRACE::2026-12-19.12:34:52::SCWPlatform::Opened new HwDB with name system_top_1
+TRACE::2026-12-19.12:34:52::SCWReader::Active system found as  system_top
+TRACE::2026-12-19.12:34:52::SCWReader::Handling sysconfig system_top
+TRACE::2026-12-19.12:34:52::SCWDomain::checking for install qemu data   : 
+TRACE::2026-12-19.12:34:52::SCWDomain:: Using the QEMU Data from install at  : c:/Xilinx/Vitis/2021.1/data/emulation/platforms/zynq/sw/a9_standalone/qemu/
+TRACE::2026-12-19.12:34:52::SCWDomain:: Using the QEMU args  from install at  : c:/Xilinx/Vitis/2021.1/data/emulation/platforms/zynq/sw/a9_standalone/qemu/qemu_args.txt
+TRACE::2026-12-19.12:34:52::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:52::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:52::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:52::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:52::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:52::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:52::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:52::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:52::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:52::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:52::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:52::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:52::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:52::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:52::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:52::SCWReader::Boot application domain added for zynq_fsbl
+TRACE::2026-12-19.12:34:52::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:52::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:52::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:52::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:52::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:52::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:52::SCWMssOS::Checking the sw design at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:52::SCWMssOS::DEBUG:  swdes dump  
+TRACE::2026-12-19.12:34:52::SCWMssOS::No sw design opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:52::SCWMssOS::mss exists loading the mss file  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:52::SCWMssOS::Opened the sw design from mss  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:52::SCWMssOS::Adding the swdes entry C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss with des name system
+TRACE::2026-12-19.12:34:52::SCWMssOS::updating the scw layer about changes
+TRACE::2026-12-19.12:34:53::SCWMssOS::Opened the sw design.  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:53::SCWMssOS::Checking the sw design at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::DEBUG:  swdes dump  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-12-19.12:34:53::SCWMssOS::Sw design exists and opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS:: library already available in sw design:  xilffs:4.5
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:53::SCWMssOS::Checking the sw design at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::DEBUG:  swdes dump  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-12-19.12:34:53::SCWMssOS::Sw design exists and opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS:: library already available in sw design:  xilrsa:1.6
+TRACE::2026-12-19.12:34:53::SCWMssOS::Saving the mss changes C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2026-12-19.12:34:53::SCWMssOS::Completed writemss as part of save.
+TRACE::2026-12-19.12:34:53::SCWMssOS::Commit changes completed.
+TRACE::2026-12-19.12:34:53::SCWReader::Adding prebuilt librarypaths as   
+TRACE::2026-12-19.12:34:53::SCWReader::Adding prebuilt incpaths  as   
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:53::SCWMssOS::Checking the sw design at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::DEBUG:  swdes dump  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-12-19.12:34:53::SCWMssOS::Sw design exists and opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWReader::No isolation master present  
+TRACE::2026-12-19.12:34:53::SCWDomain::checking for install qemu data   : 
+TRACE::2026-12-19.12:34:53::SCWDomain:: Using the QEMU Data from install at  : c:/Xilinx/Vitis/2021.1/data/emulation/platforms/zynq/sw/a9_standalone/qemu/
+TRACE::2026-12-19.12:34:53::SCWDomain:: Using the QEMU args  from install at  : c:/Xilinx/Vitis/2021.1/data/emulation/platforms/zynq/sw/a9_standalone/qemu/qemu_args.txt
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:53::SCWMssOS::Checking the sw design at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::DEBUG:  swdes dump  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-12-19.12:34:53::SCWMssOS::No sw design opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::mss exists loading the mss file  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::Opened the sw design from mss  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::Adding the swdes entry C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss with des name system_0
+TRACE::2026-12-19.12:34:53::SCWMssOS::updating the scw layer about changes
+TRACE::2026-12-19.12:34:53::SCWMssOS::Opened the sw design.  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::Saving the mss changes C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2026-12-19.12:34:53::SCWMssOS::Completed writemss as part of save.
+TRACE::2026-12-19.12:34:53::SCWMssOS::Commit changes completed.
+TRACE::2026-12-19.12:34:53::SCWReader::Adding prebuilt librarypaths as   
+TRACE::2026-12-19.12:34:53::SCWReader::Adding prebuilt incpaths  as   
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:53::SCWMssOS::Checking the sw design at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::DEBUG:  swdes dump  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss|system_0||
+C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-12-19.12:34:53::SCWMssOS::Sw design exists and opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWReader::No isolation master present  
+LOG::2026-12-19.12:34:53::SCWPlatform::Started generating the artifacts platform system_top
+TRACE::2026-12-19.12:34:53::SCWPlatform::Sanity checking of platform is completed
+LOG::2026-12-19.12:34:53::SCWPlatform::Started generating the artifacts for system configuration system_top
+LOG::2026-12-19.12:34:53::SCWSystem::Checking the domain zynq_fsbl
+LOG::2026-12-19.12:34:53::SCWSystem::Doing application build for :  zynq_fsbl
+TRACE::2026-12-19.12:34:53::SCWBDomain::Not a forced makefile updation, No changes are present. 
+TRACE::2026-12-19.12:34:53::SCWDomain::Building the domain as part of full build :  zynq_fsbl
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:34:53::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:34:53::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:34:53::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:34:53::SCWMssOS::Checking the sw design at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWMssOS::DEBUG:  swdes dump  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss|system_0||
+C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-12-19.12:34:53::SCWMssOS::Sw design exists and opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:34:53::SCWBDomain::Completed writing the mss file at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp
+TRACE::2026-12-19.12:34:53::SCWBDomain::bsp generated is upto date with the mss file. Skipping bsp generation.
+TRACE::2026-12-19.12:34:53::SCWBDomain::Not a forced makefile updation, No changes are present. 
+TRACE::2026-12-19.12:34:53::SCWBDomain::System Command Ran  C:&  cd  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl& make -C  zynq_fsbl_bsp & make 
+TRACE::2026-12-19.12:34:53::SCWBDomain::make: Entering directory 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fs
+TRACE::2026-12-19.12:34:53::SCWBDomain::bl_bsp'
+
+TRACE::2026-12-19.12:34:53::SCWBDomain::make --no-print-directory seq_libs
+
+TRACE::2026-12-19.12:34:53::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/coresightps_dcc_v1_8/src"
+
+TRACE::2026-12-19.12:34:53::SCWBDomain::make -C ps7_cortexa9_0/libsrc/coresightps_dcc_v1_8/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none
+TRACE::2026-12-19.12:34:53::SCWBDomain::-eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=h
+TRACE::2026-12-19.12:34:53::SCWBDomain::ard -nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:53::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_11/src"
+
+TRACE::2026-12-19.12:34:53::SCWBDomain::make -C ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-e
+TRACE::2026-12-19.12:34:53::SCWBDomain::abi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=har
+TRACE::2026-12-19.12:34:53::SCWBDomain::d -nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:53::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/ddrps_v1_2/src"
+
+TRACE::2026-12-19.12:34:53::SCWBDomain::make -C ps7_cortexa9_0/libsrc/ddrps_v1_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:34:53::SCWBDomain::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:34:53::SCWBDomain::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:53::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/devcfg_v3_7/src"
+
+TRACE::2026-12-19.12:34:53::SCWBDomain::make -C ps7_cortexa9_0/libsrc/devcfg_v3_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:34:53::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:34:53::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:54::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/dmaps_v2_8/src"
+
+TRACE::2026-12-19.12:34:54::SCWBDomain::make -C ps7_cortexa9_0/libsrc/dmaps_v2_8/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:34:54::SCWBDomain::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:34:54::SCWBDomain::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:54::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/emacps_v3_14/src"
+
+TRACE::2026-12-19.12:34:54::SCWBDomain::make -C ps7_cortexa9_0/libsrc/emacps_v3_14/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+TRACE::2026-12-19.12:34:54::SCWBDomain::" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+TRACE::2026-12-19.12:34:54::SCWBDomain::tartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:54::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/gpiops_v3_9/src"
+
+TRACE::2026-12-19.12:34:54::SCWBDomain::make -C ps7_cortexa9_0/libsrc/gpiops_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:34:54::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:34:54::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:54::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/iic_v3_8/src"
+
+TRACE::2026-12-19.12:34:54::SCWBDomain::make -C ps7_cortexa9_0/libsrc/iic_v3_8/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:34:54::SCWBDomain::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:34:54::SCWBDomain::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:56::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/qspips_v3_9/src"
+
+TRACE::2026-12-19.12:34:56::SCWBDomain::make -C ps7_cortexa9_0/libsrc/qspips_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:34:56::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:34:56::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:57::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/scugic_v4_5/src"
+
+TRACE::2026-12-19.12:34:57::SCWBDomain::make -C ps7_cortexa9_0/libsrc/scugic_v4_5/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:34:57::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:34:57::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:57::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/scutimer_v2_3/src"
+
+TRACE::2026-12-19.12:34:57::SCWBDomain::make -C ps7_cortexa9_0/libsrc/scutimer_v2_3/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-a
+TRACE::2026-12-19.12:34:57::SCWBDomain::s" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -no
+TRACE::2026-12-19.12:34:57::SCWBDomain::startfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:57::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/scuwdt_v2_4/src"
+
+TRACE::2026-12-19.12:34:57::SCWBDomain::make -C ps7_cortexa9_0/libsrc/scuwdt_v2_4/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:34:57::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:34:57::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:58::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/sdps_v3_12/src"
+
+TRACE::2026-12-19.12:34:58::SCWBDomain::make -C ps7_cortexa9_0/libsrc/sdps_v3_12/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:34:58::SCWBDomain::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:34:58::SCWBDomain::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:34:59::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/spips_v3_6/src"
+
+TRACE::2026-12-19.12:34:59::SCWBDomain::make -C ps7_cortexa9_0/libsrc/spips_v3_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:34:59::SCWBDomain::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:34:59::SCWBDomain::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:00::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/standalone_v7_5/src"
+
+TRACE::2026-12-19.12:35:00::SCWBDomain::make -C ps7_cortexa9_0/libsrc/standalone_v7_5/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+TRACE::2026-12-19.12:35:00::SCWBDomain::-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+TRACE::2026-12-19.12:35:00::SCWBDomain::nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:04::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/uartps_v3_11/src"
+
+TRACE::2026-12-19.12:35:04::SCWBDomain::make -C ps7_cortexa9_0/libsrc/uartps_v3_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+TRACE::2026-12-19.12:35:04::SCWBDomain::" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+TRACE::2026-12-19.12:35:04::SCWBDomain::tartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:04::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/usbps_v2_7/src"
+
+TRACE::2026-12-19.12:35:04::SCWBDomain::make -C ps7_cortexa9_0/libsrc/usbps_v2_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:04::SCWBDomain::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:04::SCWBDomain::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:05::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/xadcps_v2_6/src"
+
+TRACE::2026-12-19.12:35:05::SCWBDomain::make -C ps7_cortexa9_0/libsrc/xadcps_v2_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:05::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:05::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:06::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/xilffs_v4_5/src"
+
+TRACE::2026-12-19.12:35:06::SCWBDomain::make -C ps7_cortexa9_0/libsrc/xilffs_v4_5/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:06::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:06::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:07::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/xilrsa_v1_6/src"
+
+TRACE::2026-12-19.12:35:07::SCWBDomain::make -C ps7_cortexa9_0/libsrc/xilrsa_v1_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:07::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:07::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:07::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/xilrsa_v1_6/src"
+
+TRACE::2026-12-19.12:35:07::SCWBDomain::make -C ps7_cortexa9_0/libsrc/xilrsa_v1_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:07::SCWBDomain::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:07::SCWBDomain::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::'Finished building libraries sequentially.'
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -j 2 --no-print-directory par_libs
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/coresightps_dcc_v1_8/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/coresightps_dcc_v1_8/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none
+TRACE::2026-12-19.12:35:08::SCWBDomain::-eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=h
+TRACE::2026-12-19.12:35:08::SCWBDomain::ard -nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_11/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-e
+TRACE::2026-12-19.12:35:08::SCWBDomain::abi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=har
+TRACE::2026-12-19.12:35:08::SCWBDomain::d -nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/ddrps_v1_2/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/ddrps_v1_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:08::SCWBDomain::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:08::SCWBDomain::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/devcfg_v3_7/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/devcfg_v3_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:08::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:08::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/dmaps_v2_8/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/dmaps_v2_8/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:08::SCWBDomain::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:08::SCWBDomain::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/emacps_v3_14/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/emacps_v3_14/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+TRACE::2026-12-19.12:35:08::SCWBDomain::" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+TRACE::2026-12-19.12:35:08::SCWBDomain::tartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/gpiops_v3_9/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/gpiops_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:08::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:08::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/iic_v3_8/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/iic_v3_8/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:08::SCWBDomain::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:08::SCWBDomain::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/qspips_v3_9/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/qspips_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:08::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:08::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/scugic_v4_5/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/scugic_v4_5/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:08::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:08::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/scutimer_v2_3/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/scutimer_v2_3/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-a
+TRACE::2026-12-19.12:35:08::SCWBDomain::s" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -no
+TRACE::2026-12-19.12:35:08::SCWBDomain::startfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/scuwdt_v2_4/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/scuwdt_v2_4/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:08::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:08::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/sdps_v3_12/src"
+
+TRACE::2026-12-19.12:35:08::SCWBDomain::make -C ps7_cortexa9_0/libsrc/sdps_v3_12/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:08::SCWBDomain::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:08::SCWBDomain::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/spips_v3_6/src"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::make -C ps7_cortexa9_0/libsrc/spips_v3_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:09::SCWBDomain::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:09::SCWBDomain::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/standalone_v7_5/src"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::make -C ps7_cortexa9_0/libsrc/standalone_v7_5/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+TRACE::2026-12-19.12:35:09::SCWBDomain::-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+TRACE::2026-12-19.12:35:09::SCWBDomain::nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/uartps_v3_11/src"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::make -C ps7_cortexa9_0/libsrc/uartps_v3_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+TRACE::2026-12-19.12:35:09::SCWBDomain::" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+TRACE::2026-12-19.12:35:09::SCWBDomain::tartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/usbps_v2_7/src"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::make -C ps7_cortexa9_0/libsrc/usbps_v2_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:09::SCWBDomain::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:09::SCWBDomain::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/xadcps_v2_6/src"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::make -C ps7_cortexa9_0/libsrc/xadcps_v2_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:09::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:09::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/xilffs_v4_5/src"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::make -C ps7_cortexa9_0/libsrc/xilffs_v4_5/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:09::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:09::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::"Running Make include in ps7_cortexa9_0/libsrc/xilrsa_v1_6/src"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::make -C ps7_cortexa9_0/libsrc/xilrsa_v1_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:09::SCWBDomain:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:09::SCWBDomain::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/coresightps_dcc_v1_8/src"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::make -C ps7_cortexa9_0/libsrc/coresightps_dcc_v1_8/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-ea
+TRACE::2026-12-19.12:35:09::SCWBDomain::bi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard
+TRACE::2026-12-19.12:35:09::SCWBDomain:: -nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_11/src"
+
+TRACE::2026-12-19.12:35:09::SCWBDomain::make -C ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_11/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+TRACE::2026-12-19.12:35:09::SCWBDomain::-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+TRACE::2026-12-19.12:35:09::SCWBDomain::nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/ddrps_v1_2/src"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::make -C ps7_cortexa9_0/libsrc/ddrps_v1_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2026-12-19.12:35:10::SCWBDomain::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2026-12-19.12:35:10::SCWBDomain::iles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/devcfg_v3_7/src"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::make -C ps7_cortexa9_0/libsrc/devcfg_v3_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:10::SCWBDomain::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:10::SCWBDomain::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/dmaps_v2_8/src"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::make -C ps7_cortexa9_0/libsrc/dmaps_v2_8/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2026-12-19.12:35:10::SCWBDomain::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2026-12-19.12:35:10::SCWBDomain::iles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/emacps_v3_14/src"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::make -C ps7_cortexa9_0/libsrc/emacps_v3_14/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+TRACE::2026-12-19.12:35:10::SCWBDomain::ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+TRACE::2026-12-19.12:35:10::SCWBDomain::tfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/gpiops_v3_9/src"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::make -C ps7_cortexa9_0/libsrc/gpiops_v3_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:10::SCWBDomain::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:10::SCWBDomain::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/iic_v3_8/src"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::make -C ps7_cortexa9_0/libsrc/iic_v3_8/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARCH
+TRACE::2026-12-19.12:35:10::SCWBDomain::IVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfil
+TRACE::2026-12-19.12:35:10::SCWBDomain::es -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/qspips_v3_9/src"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::make -C ps7_cortexa9_0/libsrc/qspips_v3_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:10::SCWBDomain::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:10::SCWBDomain::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/scugic_v4_5/src"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::make -C ps7_cortexa9_0/libsrc/scugic_v4_5/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:10::SCWBDomain::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:10::SCWBDomain::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/scutimer_v2_3/src"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::make -C ps7_cortexa9_0/libsrc/scutimer_v2_3/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:10::SCWBDomain::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:10::SCWBDomain::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/scuwdt_v2_4/src"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::make -C ps7_cortexa9_0/libsrc/scuwdt_v2_4/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:10::SCWBDomain::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:10::SCWBDomain::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/sdps_v3_12/src"
+
+TRACE::2026-12-19.12:35:10::SCWBDomain::make -C ps7_cortexa9_0/libsrc/sdps_v3_12/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2026-12-19.12:35:10::SCWBDomain::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2026-12-19.12:35:10::SCWBDomain::iles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/spips_v3_6/src"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::make -C ps7_cortexa9_0/libsrc/spips_v3_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2026-12-19.12:35:11::SCWBDomain::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2026-12-19.12:35:11::SCWBDomain::iles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/standalone_v7_5/src"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::make -C ps7_cortexa9_0/libsrc/standalone_v7_5/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+TRACE::2026-12-19.12:35:11::SCWBDomain::" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+TRACE::2026-12-19.12:35:11::SCWBDomain::tartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/uartps_v3_11/src"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::make -C ps7_cortexa9_0/libsrc/uartps_v3_11/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+TRACE::2026-12-19.12:35:11::SCWBDomain::ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+TRACE::2026-12-19.12:35:11::SCWBDomain::tfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/usbps_v2_7/src"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::make -C ps7_cortexa9_0/libsrc/usbps_v2_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2026-12-19.12:35:11::SCWBDomain::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2026-12-19.12:35:11::SCWBDomain::iles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/xadcps_v2_6/src"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::make -C ps7_cortexa9_0/libsrc/xadcps_v2_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:11::SCWBDomain::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:11::SCWBDomain::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::"Running Make libs in ps7_cortexa9_0/libsrc/xilffs_v4_5/src"
+
+TRACE::2026-12-19.12:35:11::SCWBDomain::make -C ps7_cortexa9_0/libsrc/xilffs_v4_5/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:11::SCWBDomain::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:11::SCWBDomain::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:12::SCWBDomain::'Finished building libraries parallelly.'
+
+TRACE::2026-12-19.12:35:12::SCWBDomain::make --no-print-directory archive
+
+TRACE::2026-12-19.12:35:12::SCWBDomain::arm-none-eabi-ar -r  ps7_cortexa9_0/lib/libxil.a ps7_cortexa9_0/lib/xadcps_selftest.o ps7_cortexa9_0/lib/xplatform_info.o ps7_c
+TRACE::2026-12-19.12:35:12::SCWBDomain::ortexa9_0/lib/xil_mem.o ps7_cortexa9_0/lib/xspips_sinit.o ps7_cortexa9_0/lib/xusbps_endpoint.o ps7_cortexa9_0/lib/xspips_selfte
+TRACE::2026-12-19.12:35:12::SCWBDomain::st.o ps7_cortexa9_0/lib/xdevcfg_hw.o ps7_cortexa9_0/lib/xil_sleeptimer.o ps7_cortexa9_0/lib/xqspips_options.o ps7_cortexa9_0/li
+TRACE::2026-12-19.12:35:12::SCWBDomain::b/xdmaps_g.o ps7_cortexa9_0/lib/xscutimer_g.o ps7_cortexa9_0/lib/xsdps_options.o ps7_cortexa9_0/lib/xil_misc_psreset_api.o ps7_
+TRACE::2026-12-19.12:35:12::SCWBDomain::cortexa9_0/lib/xdmaps_sinit.o ps7_cortexa9_0/lib/xscutimer_sinit.o ps7_cortexa9_0/lib/xemacps_hw.o ps7_cortexa9_0/lib/inbyte.o 
+TRACE::2026-12-19.12:35:12::SCWBDomain::ps7_cortexa9_0/lib/xdmaps_selftest.o ps7_cortexa9_0/lib/xscutimer_selftest.o ps7_cortexa9_0/lib/putnum.o ps7_cortexa9_0/lib/xqs
+TRACE::2026-12-19.12:35:12::SCWBDomain::pips_hw.o ps7_cortexa9_0/lib/xgpiops_g.o ps7_cortexa9_0/lib/xsdps.o ps7_cortexa9_0/lib/close.o ps7_cortexa9_0/lib/xemacps_g.o p
+TRACE::2026-12-19.12:35:12::SCWBDomain::s7_cortexa9_0/lib/xgpiops_sinit.o ps7_cortexa9_0/lib/xuartps.o ps7_cortexa9_0/lib/xgpiops_selftest.o ps7_cortexa9_0/lib/xscuwdt
+TRACE::2026-12-19.12:35:12::SCWBDomain::.o ps7_cortexa9_0/lib/xusbps_intr.o ps7_cortexa9_0/lib/xil_clocking.o ps7_cortexa9_0/lib/time.o ps7_cortexa9_0/lib/xiic_intr.o 
+TRACE::2026-12-19.12:35:12::SCWBDomain::ps7_cortexa9_0/lib/xil_printf.o ps7_cortexa9_0/lib/kill.o ps7_cortexa9_0/lib/xiic_g.o ps7_cortexa9_0/lib/xuartps_g.o ps7_cortex
+TRACE::2026-12-19.12:35:12::SCWBDomain::a9_0/lib/xadcps.o ps7_cortexa9_0/lib/xiic_stats.o ps7_cortexa9_0/lib/xuartps_sinit.o ps7_cortexa9_0/lib/xuartps_selftest.o ps7_
+TRACE::2026-12-19.12:35:12::SCWBDomain::cortexa9_0/lib/outbyte.o ps7_cortexa9_0/lib/lseek.o ps7_cortexa9_0/lib/xiic_slave.o ps7_cortexa9_0/lib/xspips.o ps7_cortexa9_0/
+TRACE::2026-12-19.12:35:12::SCWBDomain::lib/xusbps_hw.o ps7_cortexa9_0/lib/xl2cc_counter.o ps7_cortexa9_0/lib/xiic_options.o ps7_cortexa9_0/lib/asm_vectors.o ps7_corte
+TRACE::2026-12-19.12:35:12::SCWBDomain::xa9_0/lib/abort.o ps7_cortexa9_0/lib/xscugic_intr.o ps7_cortexa9_0/lib/getpid.o ps7_cortexa9_0/lib/xil_testcache.o ps7_cortexa9
+TRACE::2026-12-19.12:35:12::SCWBDomain::_0/lib/xdevcfg_sinit.o ps7_cortexa9_0/lib/xdmaps.o ps7_cortexa9_0/lib/xscutimer.o ps7_cortexa9_0/lib/xdevcfg_selftest.o ps7_cor
+TRACE::2026-12-19.12:35:12::SCWBDomain::texa9_0/lib/xpm_counter.o ps7_cortexa9_0/lib/_sbrk.o ps7_cortexa9_0/lib/xemacps_sinit.o ps7_cortexa9_0/lib/xqspips_g.o ps7_cort
+TRACE::2026-12-19.12:35:12::SCWBDomain::exa9_0/lib/xgpiops.o ps7_cortexa9_0/lib/xusbps_g.o ps7_cortexa9_0/lib/xsdps_sinit.o ps7_cortexa9_0/lib/xiic_dyn_master.o ps7_co
+TRACE::2026-12-19.12:35:12::SCWBDomain::rtexa9_0/lib/xqspips_selftest.o ps7_cortexa9_0/lib/xil_exception.o ps7_cortexa9_0/lib/xil_testmem.o ps7_cortexa9_0/lib/xemacps_
+TRACE::2026-12-19.12:35:12::SCWBDomain::control.o ps7_cortexa9_0/lib/xiic_master.o ps7_cortexa9_0/lib/open.o ps7_cortexa9_0/lib/xil_assert.o ps7_cortexa9_0/lib/xsdps_h
+TRACE::2026-12-19.12:35:12::SCWBDomain::ost.o ps7_cortexa9_0/lib/xcoresightpsdcc.o ps7_cortexa9_0/lib/xscugic_hw.o ps7_cortexa9_0/lib/xiic.o ps7_cortexa9_0/lib/sleep.o
+TRACE::2026-12-19.12:35:12::SCWBDomain:: ps7_cortexa9_0/lib/xiic_selftest.o ps7_cortexa9_0/lib/cpputest_time.o ps7_cortexa9_0/lib/_open.o ps7_cortexa9_0/lib/fcntl.o ps
+TRACE::2026-12-19.12:35:12::SCWBDomain::7_cortexa9_0/lib/print.o ps7_cortexa9_0/lib/read.o ps7_cortexa9_0/lib/_exit.o ps7_cortexa9_0/lib/xdevcfg.o ps7_cortexa9_0/lib/x
+TRACE::2026-12-19.12:35:12::SCWBDomain::adcps_intr.o ps7_cortexa9_0/lib/xqspips.o ps7_cortexa9_0/lib/xemacps.o ps7_cortexa9_0/lib/xil_cache.o ps7_cortexa9_0/lib/xspips
+TRACE::2026-12-19.12:35:12::SCWBDomain::_g.o ps7_cortexa9_0/lib/xil_testio.o ps7_cortexa9_0/lib/xiic_multi_master.o ps7_cortexa9_0/lib/xiic_sinit.o ps7_cortexa9_0/lib/
+TRACE::2026-12-19.12:35:12::SCWBDomain::unlink.o ps7_cortexa9_0/lib/xusbps.o ps7_cortexa9_0/lib/xil_spinlock.o ps7_cortexa9_0/lib/translation_table.o ps7_cortexa9_0/li
+TRACE::2026-12-19.12:35:12::SCWBDomain::b/write.o ps7_cortexa9_0/lib/xil_mmu.o ps7_cortexa9_0/lib/boot.o ps7_cortexa9_0/lib/xemacps_bdring.o ps7_cortexa9_0/lib/cpu_ini
+TRACE::2026-12-19.12:35:12::SCWBDomain::t.o ps7_cortexa9_0/lib/usleep.o ps7_cortexa9_0/lib/xspips_options.o ps7_cortexa9_0/lib/xil_sleepcommon.o ps7_cortexa9_0/lib/xsc
+TRACE::2026-12-19.12:35:12::SCWBDomain::ugic_g.o ps7_cortexa9_0/lib/xgpiops_intr.o ps7_cortexa9_0/lib/xscugic_sinit.o ps7_cortexa9_0/lib/xdevcfg_g.o ps7_cortexa9_0/lib
+TRACE::2026-12-19.12:35:12::SCWBDomain::/xscugic_selftest.o ps7_cortexa9_0/lib/xuartps_hw.o ps7_cortexa9_0/lib/xspips_hw.o ps7_cortexa9_0/lib/xtime_l.o ps7_cortexa9_0/
+TRACE::2026-12-19.12:35:12::SCWBDomain::lib/xil_util.o ps7_cortexa9_0/lib/xuartps_intr.o ps7_cortexa9_0/lib/xsdps_card.o ps7_cortexa9_0/lib/xdmaps_hw.o ps7_cortexa9_0/
+TRACE::2026-12-19.12:35:12::SCWBDomain::lib/xiic_l.o ps7_cortexa9_0/lib/sbrk.o ps7_cortexa9_0/lib/xgpiops_hw.o ps7_cortexa9_0/lib/xsdps_g.o ps7_cortexa9_0/lib/fstat.o 
+TRACE::2026-12-19.12:35:12::SCWBDomain::ps7_cortexa9_0/lib/errno.o ps7_cortexa9_0/lib/xdevcfg_intr.o ps7_cortexa9_0/lib/xuartps_options.o ps7_cortexa9_0/lib/vectors.o 
+TRACE::2026-12-19.12:35:12::SCWBDomain::ps7_cortexa9_0/lib/xscuwdt_g.o ps7_cortexa9_0/lib/xscuwdt_sinit.o ps7_cortexa9_0/lib/xemacps_intr.o ps7_cortexa9_0/lib/xscuwdt_
+TRACE::2026-12-19.12:35:12::SCWBDomain::selftest.o ps7_cortexa9_0/lib/xusbps_sinit.o ps7_cortexa9_0/lib/isatty.o ps7_cortexa9_0/lib/xil-crt0.o ps7_cortexa9_0/lib/xscug
+TRACE::2026-12-19.12:35:12::SCWBDomain::ic.o ps7_cortexa9_0/lib/xadcps_g.o ps7_cortexa9_0/lib/xqspips_sinit.o ps7_cortexa9_0/lib/xadcps_sinit.o
+
+TRACE::2026-12-19.12:35:14::SCWBDomain::'Finished building libraries'
+
+TRACE::2026-12-19.12:35:14::SCWBDomain::make: Leaving directory 'C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsb
+TRACE::2026-12-19.12:35:14::SCWBDomain::l_bsp'
+
+TRACE::2026-12-19.12:35:14::SCWBDomain::arm-none-eabi-gcc -o fsbl.elf  sd.o  nand.o  image_mover.o  md5.o  fsbl_hooks.o  main.o  nor.o  qspi.o  rsa.o  ps7_init.o  pcap
+TRACE::2026-12-19.12:35:14::SCWBDomain::.o  fsbl_handoff.o -MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard   -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+TRACE::2026-12-19.12:35:14::SCWBDomain::Wl,-build-id=none -specs=Xilinx.spec  -lrsa -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgc
+TRACE::2026-12-19.12:35:14::SCWBDomain::c,-lc,--end-group -Wl,--start-group,-lrsa,-lxil,-lgcc,-lc,--end-group                                          -Wl,--gc-section
+TRACE::2026-12-19.12:35:14::SCWBDomain::s -Lzynq_fsbl_bsp/ps7_cortexa9_0/lib -L./ -Tlscript.ld
+
+LOG::2026-12-19.12:35:15::SCWSystem::Checking the domain standalone_ps7_cortexa9_0
+LOG::2026-12-19.12:35:15::SCWSystem::Not a boot domain 
+LOG::2026-12-19.12:35:15::SCWSystem::Started Processing the domain standalone_ps7_cortexa9_0
+TRACE::2026-12-19.12:35:15::SCWDomain::Generating domain artifcats
+TRACE::2026-12-19.12:35:15::SCWMssOS::Generating standalone artifcats
+TRACE::2026-12-19.12:35:15::SCWMssOS::Copying the qemu file from  c:/Xilinx/Vitis/2021.1/data/emulation/platforms/zynq/sw/a9_standalone/qemu/qemu_args.txt To C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/qemu/
+TRACE::2026-12-19.12:35:15::SCWMssOS::Copying the qemu file from  c:/Xilinx/Vitis/2021.1/data/emulation/platforms/zynq/sw/a9_standalone/qemu/qemu_args.txt To C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/export/system_top/sw/system_top/standalone_ps7_cortexa9_0/qemu/
+TRACE::2026-12-19.12:35:15::SCWMssOS:: Copying the user libraries. 
+TRACE::2026-12-19.12:35:15::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:15::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:15::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:15::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:35:15::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:15::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:35:15::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:35:15::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:35:15::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:35:15::SCWMssOS::Checking the sw design at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:35:15::SCWMssOS::DEBUG:  swdes dump  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss|system_0||
+C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::Sw design exists and opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:35:15::SCWMssOS::Completed writing the mss file at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp
+TRACE::2026-12-19.12:35:15::SCWMssOS::Mss edits present, copying mssfile into export location C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:35:15::SCWMssOS::bsp generated is upto date with the mss file. Skipping bsp generation.
+TRACE::2026-12-19.12:35:15::SCWMssOS::BSP is already built. skipping the bsp build ... 
+TRACE::2026-12-19.12:35:15::SCWDomain::Building the domain as part of full build :  standalone_ps7_cortexa9_0
+TRACE::2026-12-19.12:35:15::SCWMssOS::doing bsp build ... 
+TRACE::2026-12-19.12:35:15::SCWMssOS::System Command Ran  C: & cd  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp & make 
+TRACE::2026-12-19.12:35:15::SCWMssOS::make --no-print-directory seq_libs
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::'Finished building libraries sequentially.'
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::make -j 2 --no-print-directory par_libs
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/coresightps_dcc_v1_8/src"
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::make -C ps7_cortexa9_0/libsrc/coresightps_dcc_v1_8/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none
+TRACE::2026-12-19.12:35:15::SCWMssOS::-eabi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=h
+TRACE::2026-12-19.12:35:15::SCWMssOS::ard -nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_11/src"
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::make -C ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-e
+TRACE::2026-12-19.12:35:15::SCWMssOS::abi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=har
+TRACE::2026-12-19.12:35:15::SCWMssOS::d -nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/ddrps_v1_2/src"
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::make -C ps7_cortexa9_0/libsrc/ddrps_v1_2/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:15::SCWMssOS::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:15::SCWMssOS::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/devcfg_v3_7/src"
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::make -C ps7_cortexa9_0/libsrc/devcfg_v3_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:15::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:15::SCWMssOS::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:15::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/dmaps_v2_8/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/dmaps_v2_8/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:16::SCWMssOS::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:16::SCWMssOS::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/emacps_v3_14/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/emacps_v3_14/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+TRACE::2026-12-19.12:35:16::SCWMssOS::" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+TRACE::2026-12-19.12:35:16::SCWMssOS::tartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/gpiops_v3_9/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/gpiops_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:16::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:16::SCWMssOS::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/iic_v3_8/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/iic_v3_8/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:16::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:16::SCWMssOS::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/qspips_v3_9/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/qspips_v3_9/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:16::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:16::SCWMssOS::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/scugic_v4_5/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scugic_v4_5/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:16::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:16::SCWMssOS::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/scutimer_v2_3/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scutimer_v2_3/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-a
+TRACE::2026-12-19.12:35:16::SCWMssOS::s" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -no
+TRACE::2026-12-19.12:35:16::SCWMssOS::startfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/scuwdt_v2_4/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scuwdt_v2_4/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:16::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:16::SCWMssOS::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/sdps_v3_12/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/sdps_v3_12/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:16::SCWMssOS::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:16::SCWMssOS::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/spips_v3_6/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/spips_v3_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:16::SCWMssOS::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:16::SCWMssOS::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/standalone_v7_5/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/standalone_v7_5/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+TRACE::2026-12-19.12:35:16::SCWMssOS::-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+TRACE::2026-12-19.12:35:16::SCWMssOS::nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/uartps_v3_11/src"
+
+TRACE::2026-12-19.12:35:16::SCWMssOS::make -C ps7_cortexa9_0/libsrc/uartps_v3_11/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+TRACE::2026-12-19.12:35:16::SCWMssOS::" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+TRACE::2026-12-19.12:35:16::SCWMssOS::tartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/usbps_v2_7/src"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::make -C ps7_cortexa9_0/libsrc/usbps_v2_7/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:17::SCWMssOS::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:17::SCWMssOS::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::"Running Make include in ps7_cortexa9_0/libsrc/xadcps_v2_6/src"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::make -C ps7_cortexa9_0/libsrc/xadcps_v2_6/src -s include  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as"
+TRACE::2026-12-19.12:35:17::SCWMssOS:: "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nost
+TRACE::2026-12-19.12:35:17::SCWMssOS::artfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/coresightps_dcc_v1_8/src"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::make -C ps7_cortexa9_0/libsrc/coresightps_dcc_v1_8/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-ea
+TRACE::2026-12-19.12:35:17::SCWMssOS::bi-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard
+TRACE::2026-12-19.12:35:17::SCWMssOS:: -nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_11/src"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::make -C ps7_cortexa9_0/libsrc/cpu_cortexa9_v2_11/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi
+TRACE::2026-12-19.12:35:17::SCWMssOS::-as" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -
+TRACE::2026-12-19.12:35:17::SCWMssOS::nostartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/ddrps_v1_2/src"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::make -C ps7_cortexa9_0/libsrc/ddrps_v1_2/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2026-12-19.12:35:17::SCWMssOS::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2026-12-19.12:35:17::SCWMssOS::iles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/devcfg_v3_7/src"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::make -C ps7_cortexa9_0/libsrc/devcfg_v3_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:17::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:17::SCWMssOS::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/dmaps_v2_8/src"
+
+TRACE::2026-12-19.12:35:17::SCWMssOS::make -C ps7_cortexa9_0/libsrc/dmaps_v2_8/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2026-12-19.12:35:17::SCWMssOS::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2026-12-19.12:35:17::SCWMssOS::iles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/emacps_v3_14/src"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::make -C ps7_cortexa9_0/libsrc/emacps_v3_14/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+TRACE::2026-12-19.12:35:18::SCWMssOS::ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+TRACE::2026-12-19.12:35:18::SCWMssOS::tfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/gpiops_v3_9/src"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::make -C ps7_cortexa9_0/libsrc/gpiops_v3_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:18::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:18::SCWMssOS::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/iic_v3_8/src"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::make -C ps7_cortexa9_0/libsrc/iic_v3_8/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "ARCH
+TRACE::2026-12-19.12:35:18::SCWMssOS::IVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartfil
+TRACE::2026-12-19.12:35:18::SCWMssOS::es -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/qspips_v3_9/src"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::make -C ps7_cortexa9_0/libsrc/qspips_v3_9/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:18::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:18::SCWMssOS::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/scugic_v4_5/src"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scugic_v4_5/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:18::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:18::SCWMssOS::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/scutimer_v2_3/src"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scutimer_v2_3/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" 
+TRACE::2026-12-19.12:35:18::SCWMssOS::"ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nosta
+TRACE::2026-12-19.12:35:18::SCWMssOS::rtfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/scuwdt_v2_4/src"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::make -C ps7_cortexa9_0/libsrc/scuwdt_v2_4/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:18::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:18::SCWMssOS::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/sdps_v3_12/src"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::make -C ps7_cortexa9_0/libsrc/sdps_v3_12/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2026-12-19.12:35:18::SCWMssOS::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2026-12-19.12:35:18::SCWMssOS::iles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/spips_v3_6/src"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::make -C ps7_cortexa9_0/libsrc/spips_v3_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2026-12-19.12:35:18::SCWMssOS::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2026-12-19.12:35:18::SCWMssOS::iles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/standalone_v7_5/src"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::make -C ps7_cortexa9_0/libsrc/standalone_v7_5/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as
+TRACE::2026-12-19.12:35:18::SCWMssOS::" "ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nos
+TRACE::2026-12-19.12:35:18::SCWMssOS::tartfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/uartps_v3_11/src"
+
+TRACE::2026-12-19.12:35:18::SCWMssOS::make -C ps7_cortexa9_0/libsrc/uartps_v3_11/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "
+TRACE::2026-12-19.12:35:18::SCWMssOS::ARCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostar
+TRACE::2026-12-19.12:35:18::SCWMssOS::tfiles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:19::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/usbps_v2_7/src"
+
+TRACE::2026-12-19.12:35:19::SCWMssOS::make -C ps7_cortexa9_0/libsrc/usbps_v2_7/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "AR
+TRACE::2026-12-19.12:35:19::SCWMssOS::CHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostartf
+TRACE::2026-12-19.12:35:19::SCWMssOS::iles -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:19::SCWMssOS::"Running Make libs in ps7_cortexa9_0/libsrc/xadcps_v2_6/src"
+
+TRACE::2026-12-19.12:35:19::SCWMssOS::make -C ps7_cortexa9_0/libsrc/xadcps_v2_6/src -s libs  "SHELL=CMD" "COMPILER=arm-none-eabi-gcc" "ASSEMBLER=arm-none-eabi-as" "A
+TRACE::2026-12-19.12:35:19::SCWMssOS::RCHIVER=arm-none-eabi-ar" "COMPILER_FLAGS=  -O2 -c" "EXTRA_COMPILER_FLAGS=-mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -nostart
+TRACE::2026-12-19.12:35:19::SCWMssOS::files -g -Wall -Wextra -fno-tree-loop-distribute-patterns"
+
+TRACE::2026-12-19.12:35:19::SCWMssOS::'Finished building libraries parallelly.'
+
+TRACE::2026-12-19.12:35:19::SCWMssOS::make --no-print-directory archive
+
+TRACE::2026-12-19.12:35:19::SCWMssOS::arm-none-eabi-ar -r  ps7_cortexa9_0/lib/libxil.a ps7_cortexa9_0/lib/xadcps_selftest.o ps7_cortexa9_0/lib/xplatform_info.o ps7_c
+TRACE::2026-12-19.12:35:19::SCWMssOS::ortexa9_0/lib/xil_mem.o ps7_cortexa9_0/lib/xspips_sinit.o ps7_cortexa9_0/lib/xusbps_endpoint.o ps7_cortexa9_0/lib/xspips_selfte
+TRACE::2026-12-19.12:35:19::SCWMssOS::st.o ps7_cortexa9_0/lib/xdevcfg_hw.o ps7_cortexa9_0/lib/xil_sleeptimer.o ps7_cortexa9_0/lib/xqspips_options.o ps7_cortexa9_0/li
+TRACE::2026-12-19.12:35:19::SCWMssOS::b/xdmaps_g.o ps7_cortexa9_0/lib/xscutimer_g.o ps7_cortexa9_0/lib/xsdps_options.o ps7_cortexa9_0/lib/xil_misc_psreset_api.o ps7_
+TRACE::2026-12-19.12:35:19::SCWMssOS::cortexa9_0/lib/xdmaps_sinit.o ps7_cortexa9_0/lib/xscutimer_sinit.o ps7_cortexa9_0/lib/xemacps_hw.o ps7_cortexa9_0/lib/inbyte.o 
+TRACE::2026-12-19.12:35:19::SCWMssOS::ps7_cortexa9_0/lib/xdmaps_selftest.o ps7_cortexa9_0/lib/xscutimer_selftest.o ps7_cortexa9_0/lib/putnum.o ps7_cortexa9_0/lib/xqs
+TRACE::2026-12-19.12:35:19::SCWMssOS::pips_hw.o ps7_cortexa9_0/lib/xgpiops_g.o ps7_cortexa9_0/lib/xsdps.o ps7_cortexa9_0/lib/close.o ps7_cortexa9_0/lib/xemacps_g.o p
+TRACE::2026-12-19.12:35:19::SCWMssOS::s7_cortexa9_0/lib/xgpiops_sinit.o ps7_cortexa9_0/lib/xuartps.o ps7_cortexa9_0/lib/xgpiops_selftest.o ps7_cortexa9_0/lib/xqspips
+TRACE::2026-12-19.12:35:19::SCWMssOS::_selftest.o ps7_cortexa9_0/lib/xscuwdt.o ps7_cortexa9_0/lib/xusbps_intr.o ps7_cortexa9_0/lib/xil_clocking.o ps7_cortexa9_0/lib/
+TRACE::2026-12-19.12:35:19::SCWMssOS::time.o ps7_cortexa9_0/lib/xiic_intr.o ps7_cortexa9_0/lib/xil_printf.o ps7_cortexa9_0/lib/kill.o ps7_cortexa9_0/lib/xiic_g.o ps7
+TRACE::2026-12-19.12:35:19::SCWMssOS::_cortexa9_0/lib/xuartps_g.o ps7_cortexa9_0/lib/xadcps.o ps7_cortexa9_0/lib/xiic_stats.o ps7_cortexa9_0/lib/xuartps_sinit.o ps7_
+TRACE::2026-12-19.12:35:19::SCWMssOS::cortexa9_0/lib/xuartps_selftest.o ps7_cortexa9_0/lib/outbyte.o ps7_cortexa9_0/lib/lseek.o ps7_cortexa9_0/lib/xiic_slave.o ps7_c
+TRACE::2026-12-19.12:35:19::SCWMssOS::ortexa9_0/lib/xspips.o ps7_cortexa9_0/lib/xusbps_hw.o ps7_cortexa9_0/lib/xl2cc_counter.o ps7_cortexa9_0/lib/xiic_options.o ps7_
+TRACE::2026-12-19.12:35:19::SCWMssOS::cortexa9_0/lib/asm_vectors.o ps7_cortexa9_0/lib/abort.o ps7_cortexa9_0/lib/xscugic_intr.o ps7_cortexa9_0/lib/getpid.o ps7_corte
+TRACE::2026-12-19.12:35:19::SCWMssOS::xa9_0/lib/xil_testcache.o ps7_cortexa9_0/lib/xdevcfg_sinit.o ps7_cortexa9_0/lib/xdmaps.o ps7_cortexa9_0/lib/xscutimer.o ps7_cor
+TRACE::2026-12-19.12:35:19::SCWMssOS::texa9_0/lib/xdevcfg_selftest.o ps7_cortexa9_0/lib/xpm_counter.o ps7_cortexa9_0/lib/_sbrk.o ps7_cortexa9_0/lib/xemacps_sinit.o p
+TRACE::2026-12-19.12:35:19::SCWMssOS::s7_cortexa9_0/lib/xqspips_g.o ps7_cortexa9_0/lib/xgpiops.o ps7_cortexa9_0/lib/xusbps_g.o ps7_cortexa9_0/lib/xsdps_sinit.o ps7_c
+TRACE::2026-12-19.12:35:19::SCWMssOS::ortexa9_0/lib/xiic_dyn_master.o ps7_cortexa9_0/lib/xil_exception.o ps7_cortexa9_0/lib/xil_testmem.o ps7_cortexa9_0/lib/xemacps_
+TRACE::2026-12-19.12:35:19::SCWMssOS::control.o ps7_cortexa9_0/lib/xiic_master.o ps7_cortexa9_0/lib/open.o ps7_cortexa9_0/lib/xil_assert.o ps7_cortexa9_0/lib/xsdps_h
+TRACE::2026-12-19.12:35:19::SCWMssOS::ost.o ps7_cortexa9_0/lib/xcoresightpsdcc.o ps7_cortexa9_0/lib/xscugic_hw.o ps7_cortexa9_0/lib/xiic.o ps7_cortexa9_0/lib/sleep.o
+TRACE::2026-12-19.12:35:19::SCWMssOS:: ps7_cortexa9_0/lib/xiic_selftest.o ps7_cortexa9_0/lib/cpputest_time.o ps7_cortexa9_0/lib/_open.o ps7_cortexa9_0/lib/fcntl.o ps
+TRACE::2026-12-19.12:35:19::SCWMssOS::7_cortexa9_0/lib/print.o ps7_cortexa9_0/lib/read.o ps7_cortexa9_0/lib/_exit.o ps7_cortexa9_0/lib/xdevcfg.o ps7_cortexa9_0/lib/x
+TRACE::2026-12-19.12:35:19::SCWMssOS::adcps_intr.o ps7_cortexa9_0/lib/xqspips.o ps7_cortexa9_0/lib/xemacps.o ps7_cortexa9_0/lib/xil_cache.o ps7_cortexa9_0/lib/xspips
+TRACE::2026-12-19.12:35:19::SCWMssOS::_g.o ps7_cortexa9_0/lib/xil_testio.o ps7_cortexa9_0/lib/xiic_multi_master.o ps7_cortexa9_0/lib/xiic_sinit.o ps7_cortexa9_0/lib/
+TRACE::2026-12-19.12:35:19::SCWMssOS::unlink.o ps7_cortexa9_0/lib/xusbps.o ps7_cortexa9_0/lib/xil_spinlock.o ps7_cortexa9_0/lib/translation_table.o ps7_cortexa9_0/li
+TRACE::2026-12-19.12:35:19::SCWMssOS::b/write.o ps7_cortexa9_0/lib/xil_mmu.o ps7_cortexa9_0/lib/boot.o ps7_cortexa9_0/lib/xemacps_bdring.o ps7_cortexa9_0/lib/cpu_ini
+TRACE::2026-12-19.12:35:19::SCWMssOS::t.o ps7_cortexa9_0/lib/usleep.o ps7_cortexa9_0/lib/xspips_options.o ps7_cortexa9_0/lib/xil_sleepcommon.o ps7_cortexa9_0/lib/xsc
+TRACE::2026-12-19.12:35:19::SCWMssOS::ugic_g.o ps7_cortexa9_0/lib/xgpiops_intr.o ps7_cortexa9_0/lib/xscugic_sinit.o ps7_cortexa9_0/lib/xdevcfg_g.o ps7_cortexa9_0/lib
+TRACE::2026-12-19.12:35:19::SCWMssOS::/xscugic_selftest.o ps7_cortexa9_0/lib/xuartps_hw.o ps7_cortexa9_0/lib/xspips_hw.o ps7_cortexa9_0/lib/xtime_l.o ps7_cortexa9_0/
+TRACE::2026-12-19.12:35:19::SCWMssOS::lib/xil_util.o ps7_cortexa9_0/lib/xuartps_intr.o ps7_cortexa9_0/lib/xsdps_card.o ps7_cortexa9_0/lib/xdmaps_hw.o ps7_cortexa9_0/
+TRACE::2026-12-19.12:35:19::SCWMssOS::lib/xiic_l.o ps7_cortexa9_0/lib/sbrk.o ps7_cortexa9_0/lib/xgpiops_hw.o ps7_cortexa9_0/lib/xsdps_g.o ps7_cortexa9_0/lib/fstat.o 
+TRACE::2026-12-19.12:35:19::SCWMssOS::ps7_cortexa9_0/lib/errno.o ps7_cortexa9_0/lib/xdevcfg_intr.o ps7_cortexa9_0/lib/xuartps_options.o ps7_cortexa9_0/lib/vectors.o 
+TRACE::2026-12-19.12:35:19::SCWMssOS::ps7_cortexa9_0/lib/xscuwdt_g.o ps7_cortexa9_0/lib/xscuwdt_sinit.o ps7_cortexa9_0/lib/xemacps_intr.o ps7_cortexa9_0/lib/xscuwdt_
+TRACE::2026-12-19.12:35:19::SCWMssOS::selftest.o ps7_cortexa9_0/lib/xusbps_sinit.o ps7_cortexa9_0/lib/isatty.o ps7_cortexa9_0/lib/xil-crt0.o ps7_cortexa9_0/lib/xscug
+TRACE::2026-12-19.12:35:19::SCWMssOS::ic.o ps7_cortexa9_0/lib/xadcps_g.o ps7_cortexa9_0/lib/xqspips_sinit.o ps7_cortexa9_0/lib/xadcps_sinit.o
+
+TRACE::2026-12-19.12:35:20::SCWMssOS::'Finished building libraries'
+
+TRACE::2026-12-19.12:35:21::SCWMssOS::Copying to export directory.
+TRACE::2026-12-19.12:35:22::SCWMssOS:: Checking if to create the Supporting Applications
+TRACE::2026-12-19.12:35:22::SCWMssOS:: No Linux domain exists, trying to generate FSBL 
+LOG::2026-12-19.12:35:22::SCWSystem::Completed Processing the domain standalone_ps7_cortexa9_0
+LOG::2026-12-19.12:35:22::SCWSystem::Completed Processing the sysconfig system_top
+LOG::2026-12-19.12:35:22::SCWPlatform::Completed generating the artifacts for system configuration system_top
+TRACE::2026-12-19.12:35:22::SCWPlatform::Started preparing the platform 
+TRACE::2026-12-19.12:35:22::SCWSystem::Writing the bif file for system config system_top
+TRACE::2026-12-19.12:35:22::SCWSystem::dir created 
+TRACE::2026-12-19.12:35:22::SCWSystem::Writing the bif 
+TRACE::2026-12-19.12:35:22::SCWPlatform::Started writing the spfm file 
+TRACE::2026-12-19.12:35:22::SCWPlatform::Started writing the xpfm file 
+TRACE::2026-12-19.12:35:22::SCWPlatform::Completed generating the platform
+TRACE::2026-12-19.12:35:22::SCWMssOS::Saving the mss changes C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:35:22::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2026-12-19.12:35:22::SCWMssOS::Completed writemss as part of save.
+TRACE::2026-12-19.12:35:22::SCWMssOS::Commit changes completed.
+TRACE::2026-12-19.12:35:22::SCWMssOS::Saving the mss changes C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:35:22::SCWMssOS::Found a swdesign opened with the mssfile.
+TRACE::2026-12-19.12:35:22::SCWMssOS::Completed writemss as part of save.
+TRACE::2026-12-19.12:35:22::SCWMssOS::Commit changes completed.
+TRACE::2026-12-19.12:35:22::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:35:22::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:35:22::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:35:22::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:35:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:35:22::SCWMssOS::Checking the sw design at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:35:22::SCWMssOS::DEBUG:  swdes dump  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss|system_0||
+C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-12-19.12:35:22::SCWMssOS::Sw design exists and opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss
+TRACE::2026-12-19.12:35:22::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:35:22::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:35:22::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:35:22::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:35:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:35:22::SCWMssOS::Checking the sw design at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:35:22::SCWMssOS::DEBUG:  swdes dump  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss|system_0||
+C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-12-19.12:35:22::SCWMssOS::Sw design exists and opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:35:22::SCWWriter::formatted JSON is {
+	"platformName":	"system_top",
+	"sprVersion":	"2.0",
+	"mode":	"gui",
+	"dsaType":	"Fixed",
+	"platformDesc":	"system_top",
+	"platHandOff":	"<platformDir>.xsa",
+	"platIntHandOff":	"<platformDir>/hw/system_top.xsa",
+	"deviceType":	"zynq",
+	"platIsPrebuiltAutogen":	"false",
+	"platIsNoBootBsp":	"false",
+	"hasFsblMakeHasChanges":	"false",
+	"hasPmufwMakeHasChanges":	"false",
+	"fsblExtraCompilerFlags":	"-MMD -MP       -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard ",
+	"platPreBuiltFlag":	false,
+	"platformSamplesDir":	"",
+	"platActiveSys":	"system_top",
+	"systems":	[{
+			"systemName":	"system_top",
+			"systemDesc":	"system_top",
+			"sysIsBootAutoGen":	"true",
+			"systemDispName":	"system_top",
+			"sysActiveDom":	"standalone_ps7_cortexa9_0",
+			"sysDefaultDom":	"standalone_ps7_cortexa9_0",
+			"domains":	[{
+					"domainName":	"zynq_fsbl",
+					"domainDispName":	"zynq_fsbl",
+					"domainDesc":	"FSBL Application BSP - Auto Generated.",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"debugEnable":	"",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.5",
+					"mssFile":	"",
+					"md5Digest":	"38d83393d979b55c3c50dffa3b455dd8",
+					"compatibleApp":	"zynq_fsbl",
+					"domType":	"bootDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	["xilffs:4.5", "xilrsa:1.6"],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}, {
+					"domainName":	"standalone_ps7_cortexa9_0",
+					"domainDispName":	"standalone_ps7_cortexa9_0",
+					"domainDesc":	"standalone_ps7_cortexa9_0",
+					"processors":	"ps7_cortexa9_0",
+					"os":	"standalone",
+					"sdxOs":	"standalone",
+					"qemuArgs":	"c:/Xilinx/Vitis/2021.1/data/emulation/platforms/zynq/sw/a9_standalone/qemu/qemu_args.txt",
+					"qemuData":	"c:/Xilinx/Vitis/2021.1/data/emulation/platforms/zynq/sw/a9_standalone/qemu/",
+					"debugEnable":	"False",
+					"domRuntimes":	["cpp"],
+					"swRepo":	"",
+					"mssOsVer":	"7.5",
+					"mssFile":	"",
+					"md5Digest":	"6a75cbfaa0ab4ab03f6cb4d7213bf40c",
+					"compatibleApp":	"",
+					"domType":	"mssDomain",
+					"arch":	"32-bit",
+					"appSettings":	{
+						"appCompilerFlags":	"",
+						"appLinkerFlags":	""
+					},
+					"addedLibs":	[],
+					"libOptions":	{
+						"libsContainingOptions":	[]
+					},
+					"prebuiltLibs":	{
+						"prebuiltIncPath":	[],
+						"prebuiltLibPath":	[]
+					},
+					"isolation":	{
+					}
+				}]
+		}]
+}
+KEYINFO::2026-12-19.12:35:22::SCWPlatform::updated the xpfm file.
+TRACE::2026-12-19.12:35:22::SCWPlatform::Trying to open the hw design at C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform::DSA given C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform::DSA absoulate path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform::DSA directory C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw
+TRACE::2026-12-19.12:35:22::SCWPlatform:: Platform Path C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/hw/system_top.xsa
+TRACE::2026-12-19.12:35:22::SCWPlatform:: Unique name xilinx:::0.0
+TRACE::2026-12-19.12:35:22::SCWPlatform::Trying to set the existing hwdb with name system_top_1
+TRACE::2026-12-19.12:35:22::SCWPlatform::Opened existing hwdb system_top_1
+TRACE::2026-12-19.12:35:22::SCWPlatform::Found the Hw Db part of the input DSA
+TRACE::2026-12-19.12:35:22::SCWMssOS::Checking the sw design at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss
+TRACE::2026-12-19.12:35:22::SCWMssOS::DEBUG:  swdes dump  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss|system_0||
+C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/zynq_fsbl/zynq_fsbl_bsp/system.mss|system||
+
+TRACE::2026-12-19.12:35:22::SCWMssOS::Sw design exists and opened at  C:/Users/chatu/Documents/am-demod/hdl/projects/antsdre200/antsdre200.sdk/system_top/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/system.mss

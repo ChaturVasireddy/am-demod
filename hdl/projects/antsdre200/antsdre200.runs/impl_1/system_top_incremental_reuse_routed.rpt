@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2021.1 (win64) Build 3247384 Thu Jun 10 19:36:33 MDT 2021
-| Date         : Fri Dec 18 13:21:52 2026
+| Date         : Fri Dec 18 21:44:22 2026
 | Host         : meow running 64-bit major release  (build 9200)
 | Command      : report_incremental_reuse -file system_top_incremental_reuse_routed.rpt
 | Design       : system_top
@@ -46,9 +46,9 @@ Table of Contents
 +-------+------------------------------+------------------------------------+----------------------------+--------------------+--------+
 |  Type | Matched % (of Initial Total) | Initial Reuse % (of Initial Total) | Current Reuse % (of Total) | Fixed % (of Total) |  Total |
 +-------+------------------------------+------------------------------------+----------------------------+--------------------+--------+
-| Cells |                        99.96 |                              99.97 |                      99.94 |               0.41 |  61599 |
-| Nets  |                        99.99 |                              99.83 |                      99.03 |               0.00 |  52476 |
-| Pins  |                            - |                              99.93 |                      92.25 |                  - | 230866 |
+| Cells |                        99.96 |                              99.97 |                      98.34 |               0.41 |  61601 |
+| Nets  |                        99.98 |                              99.83 |                      91.67 |               0.00 |  59029 |
+| Pins  |                            - |                              99.93 |                      77.92 |                  - | 243979 |
 | Ports |                       100.00 |                             100.00 |                     100.00 |             100.00 |    210 |
 +-------+------------------------------+------------------------------------+----------------------------+--------------------+--------+
 
@@ -66,8 +66,8 @@ Table of Contents
 +--------------------------------+----------------------------+
 | Vivado Version                 |                     2021.1 |
 | DCP State                      |                 POST_ROUTE |
-| Recorded WNS                   |                      0.135 |
-| Recorded WHS                   |                      0.102 |
+| Recorded WNS                   |                      0.062 |
+| Recorded WHS                   |                      0.037 |
 | Reference Speed File Version   | PRODUCTION 1.12 2019-11-22 |
 | Incremental Speed File Version | PRODUCTION 1.12 2019-11-22 |
 +--------------------------------+----------------------------+
@@ -85,9 +85,9 @@ Table of Contents
 | synth_design    |             |             |     < 1 min |     < 1 min |     < 1 min |     < 1 min |
 | opt_design      |             |             |       00:01 |       00:01 |       00:01 |       00:01 |
 | read_checkpoint |             |             |       00:01 |       00:01 |       00:01 |       00:01 |
-| place_design    |       0.119 |       0.131 |       00:02 |       00:02 |       00:03 |       00:02 |
-| phys_opt_design |       0.119 |       0.131 |     < 1 min |     < 1 min |     < 1 min |     < 1 min |
-| route_design    |       0.135 |       0.062 |       00:02 |       00:04 |       00:01 |       00:02 |
+| place_design    |       0.131 |      -2.459 |       00:02 |       00:03 |       00:02 |       00:03 |
+| phys_opt_design |       0.131 |       0.004 |     < 1 min |     < 1 min |     < 1 min |     < 1 min |
+| route_design    |       0.062 |       0.136 |       00:04 |       00:08 |       00:02 |       00:09 |
 +-----------------+-------------+-------------+-------------+-------------+-------------+-------------+
 
 
@@ -153,16 +153,16 @@ route_design
 7. Non Reuse Information
 ------------------------
 
-+------------------------------------------------------+------+
-|                         Type                         |   %  |
-+------------------------------------------------------+------+
-| Non-Reused Cells                                     | 0.05 |
-|   New                                                | 0.02 |
-|   Discarded illegal placement due to netlist changes | 0.01 |
-|   Discarded to improve timing                        | 0.02 |
-| Partially reused nets                                | 0.00 |
-| Non-Reused nets                                      | 0.96 |
-| Non-Reused Ports                                     | 0.00 |
-+------------------------------------------------------+------+
++-------------------------------+------+
+|              Type             |   %  |
++-------------------------------+------+
+| Non-Reused Cells              | 1.65 |
+|   Moved by Tool               | 0.01 |
+|   New                         | 0.02 |
+|   Discarded to improve timing | 1.62 |
+| Partially reused nets         | 0.00 |
+| Non-Reused nets               | 8.32 |
+| Non-Reused Ports              | 0.00 |
++-------------------------------+------+
 
 
